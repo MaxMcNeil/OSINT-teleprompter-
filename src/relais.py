@@ -249,7 +249,14 @@ def _jonction(a, b):
 
 
 def _appel(f, cle, m, msgs, temperature, json_mode):
-    body = {"model": m, "messages": msgs, "temperature": max(0.0, min(1.0, temperature)), "max_tokens": 8000}
+    mt = 8000
+    if f["nom"] == "Groq":
+        # offre gratuite Groq : la limite par minute compte la question ET la réponse réservée (max_tokens). Réserver
+        # 8000 rendait toute longue question « trop grosse » : on réserve ce qui reste ; une réponse coupée est
+        # complétée par la suite (SUITE), jamais redemandée en entier
+        est = sum(len(str(x.get("content") or "")) for x in msgs) / 3.2
+        mt = int(max(1500, min(8000, 7600 - est)))
+    body = {"model": m, "messages": msgs, "temperature": max(0.0, min(1.0, temperature)), "max_tokens": mt}
     if "gpt-oss" in m:
         body["reasoning_effort"] = "low"
     if f["nom"] == "OpenRouter":        # modèles « qui réfléchissent » : réflexion courte, sinon réponse vide après 2 min
@@ -280,6 +287,9 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
             print(f"  ! {f['nom']} {m} : réponse coupée → demande de la suite seulement ({n}/4)")
             b2 = dict(body, messages=list(msgs) + [{"role": "assistant", "content": out}, {"role": "user", "content": SUITE}])
             b2.pop("response_format", None)
+            if f["nom"] == "Groq":      # la question grossit du texte déjà écrit : réserve recalculée
+                est2 = sum(len(str(x.get("content") or "")) for x in b2["messages"]) / 3.2
+                b2["max_tokens"] = int(max(1000, min(8000, 7600 - est2)))
             try:
                 r2 = requests.post(f["url"], json=b2, headers=h, timeout=_TIMEOUT)
                 j2 = r2.json() if r2.status_code == 200 else {}
