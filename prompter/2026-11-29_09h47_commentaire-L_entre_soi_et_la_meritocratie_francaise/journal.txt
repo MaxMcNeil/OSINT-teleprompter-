@@ -1,0 +1,22 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : L_entre_soi_et_la_meritocratie_francaise_explique_la_de-BM0spIvdCZU.mp4
+[  0.0 min]    transcription Groq : 489 mots
+[  0.0 min]    30 phrases, 2:56, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 8 passages…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
+[  0.1 min]    ouverture 0:40 (24 s) — 7 passage(s) vérifié(s)
+[  0.1 min] [3/4] Écriture de tes annonces et réactions…
+[  0.1 min]    vidéo : « L’entre soi et la méritocratie française explique la déchéance de la France » — chaîne « AGORA TVNEWS »
+[  0.2 min]    sujet retenu : l'entrelacement des élites médiatiques, politiques et économiques françaises à travers des réseaux d'influence fermés
+[  0.2 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.2 min]   1 clé(s) Gemini chargée(s)
+[  0.2 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite
+[  0.2 min]   > clé n°1 / gemini-3.8-flash
+[  0.2 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.2 min]    ! vérification de la citation impossible (Recherche Google intégrée indisponible (pas de quota de rech)
+[  0.2 min]    citation (liste sûre) : « Toute guerre est fondée sur la tromperie. » — Sun Tzu
+[  0.2 min] [4/4] Commentaire de « L_entre_soi_et_la_meritocratie_francaise_explique_la_de-BM0spIvdCZU.mp4 »
+[  0.2 min] 
+[  0.2 min] Script : 1761 mots ≈ 12.1 min de parole + 1.9 min de passages · 7 « écoutez ça » · ouverture choc à 0:40 · 14 s
+[  0.2 min] 
+[  0.2 min] IA utilisées : Groq gpt-oss-120b ×3, Groq gpt-oss-20b ×2
