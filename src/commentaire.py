@@ -109,6 +109,12 @@ def transcrire(video: str, lang_hint: str = "auto") -> tuple[list, str]:
     return words, code
 
 
+def _milieu(t: str) -> bool:
+    """Phrase qui commence par une minuscule (alphabet latin, grec, cyrillique) : morceau d'une phrase coupée."""
+    m = re.search(r"\w", str(t or ""))
+    return bool(m) and m.group(0).isalpha() and m.group(0).islower()
+
+
 def phrases(words: list) -> list:
     out, cur = [], []
 
@@ -190,6 +196,13 @@ TRANSCRIPTION :
             a -= 1
         if re.match(CONNECT, S[a]["text"]):
             rejets.append(f"[{a}] commence par « {S[a]['text'][:12]}… »")
+            return None
+        # jamais un passage qui commence au MILIEU d'une phrase (minuscule en tête : la vidéo commentée démarre en plein
+        # mot, ou la transcription a coupé) : on démarre à la phrase suivante, sinon le passage est refusé
+        while a < b and _milieu(S[a]["text"]) and S[b]["t1"] - S[a + 1]["t0"] >= P_MIN - 1.5:
+            a += 1
+        if _milieu(S[a]["text"]):
+            rejets.append(f"[{a}] commence au milieu d'une phrase « {S[a]['text'][:16]}… »")
             return None
         while b > a and S[b]["t1"] - S[a]["t0"] > P_MAX:          # trop long : on finit plus tôt
             b -= 1
@@ -289,6 +302,29 @@ _RAPPEL = re.compile(r"(?i)(rappel|souvien|même (type|principe|logique|schéma)
                      r"parallèle|précédent|à l['’]image d|tout comme)")
 
 
+# « je » réservé au commentateur : quand l'IA fait parler l'auteur de la vidéo à la 1re personne (« Je présente ici une carte
+# du pouvoir »), la phrase est remise à la 3e personne (« L'auteur présente ici… »)
+_JE_AUTEUR = {"présente": "présente", "montre": "montre", "dresse": "dresse", "décris": "décrit", "explique": "explique",
+              "raconte": "raconte", "révèle": "révèle", "dévoile": "dévoile", "expose": "expose", "retrace": "retrace",
+              "déroule": "déroule", "remonte": "remonte", "cite": "cite", "énumère": "énumère", "démontre": "démontre",
+              "détaille": "détaille", "énumère": "énumère", "retrace": "retrace"}
+# (pas de « je dénonce / j'accuse / je vais vous montrer » : ce sont aussi des phrases du commentateur lui-même)
+_JE_RE = re.compile(r"(?i)\b(je|j['’])\s*(" + "|".join(sorted((re.escape(k) for k in _JE_AUTEUR), key=len, reverse=True)) + r")\b")
+
+
+def jeAuteur(t: str, lang_code: str) -> tuple[str, int]:
+    if lang_code != "fr" or not t:
+        return t, 0
+    n = [0]
+
+    def rep(m):
+        n[0] += 1
+        v = _JE_AUTEUR[m.group(2).lower()]
+        debut = m.start() == 0 or re.search(r"[.!?…]\s*$", t[:m.start()])
+        return ("L'auteur de la vidéo " if debut else "l'auteur de la vidéo ") + v
+    return _JE_RE.sub(rep, t), n[0]
+
+
 def sansPrecedentInvente(t: str, transcription: str) -> tuple[str, int]:
     low = transcription.lower()
     garde, ote = [], 0
@@ -318,7 +354,8 @@ SUJET : déduis-le du titre et de TOUTE la transcription ci-dessous, et écris-l
 CE sujet. Un mot dit en passant (ex. « l'IA » dans une phrase d'introduction) n'est PAS le sujet : n'en fais jamais un fil
 conducteur. N'invente aucune conséquence, aucun contrat, aucun bénéfice, aucun lien entre personnes que la vidéo ou un fait public
 avéré ne dit pas : « à qui ça profite » devient alors une QUESTION, jamais une affirmation.
-PROTECTION (obligatoire, sans tiédir le ton) : le commentateur (« je ») n'est PAS l'auteur de la vidéo. Tout ce qui vient de la vidéo
+PROTECTION (obligatoire, sans tiédir le ton) : le commentateur (« je ») n'est PAS l'auteur de la vidéo ; ce que fait ou dit
+l'auteur s'écrit TOUJOURS à la 3e personne (« l'auteur présente… », jamais « je présente… »). Tout ce qui vient de la vidéo
 est attribué : « selon {src} », « d'après cette vidéo », « l'auteur affirme »… Le hook reste une attaque à chaud, indignée, MAIS
 attribuée (« Selon {src}, … ») ; l'intro dit clairement, une fois, que ces affirmations viennent de {src} et que tu n'as « aucun
 moyen de les vérifier » ; chaque accusation grave contre une personne nommée est rappelée comme une affirmation de la vidéo
@@ -414,11 +451,24 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         r, n = sansPrecedentInvente(t, transcription)
         ote[0] += n
         return r
+    nje = [0]
+
+    def sur0(t):
+        r, n = jeAuteur(t, lang["code"])
+        nje[0] += n
+        return r
+    _sur = sur
+
+    def sur(t):          # noqa: F811  — précédents inventés retirés, puis « je » de l'auteur remis à la 3e personne
+        return sur0(_sur(t))
     for b in blocs.values():
         b["reaction"] = sur(clean(b.get("reaction")))
+        b["annonce"] = sur0(clean(b.get("annonce")))
     res = {"hook": sur(sansQuemande(clean(j.get("hook")))), "intro": sur(intro), "conclusion": sur(sansQuemande(clean(j.get("conclusion"))))}
     if ote[0]:
         print(f"   {ote[0]} phrase(s) retirée(s) : précédent « historique » inventé par l'IA (affaire, club ou procès inexistant)")
+    if nje[0]:
+        print(f"   {nje[0]} « je » de l'auteur de la vidéo remis à la 3e personne (« l'auteur de la vidéo … »)")
     return {"hook": res["hook"], "intro": res["intro"],
             "conclusion": res["conclusion"],
             "blocs": [{"annonce": clean((blocs.get(k + 1) or {}).get("annonce")),
@@ -431,6 +481,12 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
 # la phrase qui le porte est retirée
 QUEMANDE = re.compile(r"(?i)\b(lik(ez|e)|partag(ez|e)|abonn(ez|e)|abonnement|cloche|commentaires?|écrivez|ecrivez|subscribe|"
                       r"like and|share th|comment below|iscriv|condivid|اشترك|تعليق)")
+def _court(t: str, n: int) -> str:
+    """Texte raccourci à n caractères au plus, coupé entre deux mots (« … » si coupé)."""
+    t = " ".join(str(t or "").split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;: ") + " …"
+
+
 def sansQuemande(t: str) -> str:
     return " ".join(p for p in re.split(r"(?<=[.!?…؟])\s+", str(t or "")) if p and not QUEMANDE.search(p)).strip()
 
@@ -488,8 +544,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     ann = [f"# Commentaire : {video_nom}", "", f"**OUVERTURE CHOC** ({_fmt(ouv['start'])}) : « {ouv['citation']} »", "",
            "## Citation, hook, accueil", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(ps, tx["blocs"])):
-        L += [b["annonce"] or f"{p['titre']}.", "", f"🎬 {DEC} !", "", (f"[ ne pas lire — on entend (VO) : « {p['citation'][:220]} » — en clair : « {b['traduction'][:260]} » ]"
-                 if b.get("traduction") else f"[ ne pas lire — on entend : « {p['citation'][:220]} » ]"), "",
+        L += [b["annonce"] or f"{p['titre']}.", "", f"🎬 {DEC} !", "", (f"[ ne pas lire — on entend (VO) : « {_court(p['citation'], 320)} » — en clair : « {_court(b['traduction'], 360)} » ]"
+                 if b.get("traduction") else f"[ ne pas lire — on entend : « {_court(p['citation'], 320)} » ]"), "",
               b["reaction"] or "[ ta réaction, librement ]", ""]
         ann += [f"## {k + 1}. {p['titre']}  ({_fmt(p['start'])} → {_fmt(p['end'])}, {p['end'] - p['start']:.0f} s)", "",
                 b["annonce"], "", f"> 🎬 **{DEC} !** — « {p['citation']} »" + (f"\n>\n> *{b['traduction']}*" if b.get("traduction") else ""), "", b["reaction"], ""]
