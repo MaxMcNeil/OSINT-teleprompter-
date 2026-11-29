@@ -294,7 +294,11 @@ est attribué : « selon {src} », « d'après cette vidéo », « l'auteur affi
 attribuée (« Selon {src}, … ») ; l'intro dit clairement, une fois, que ces affirmations viennent de {src} et que tu n'as « aucun
 moyen de les vérifier » ; chaque accusation grave contre une personne nommée est rappelée comme une affirmation de la vidéo
 (« si c'est vrai… », « ce que la vidéo affirme, sans que je puisse le vérifier… »). Ta colère vise le SYSTÈME décrit, jamais
-une affirmation non vérifiée présentée comme un fait.
+une affirmation non vérifiée présentée comme un fait. La protection ne refroidit JAMAIS le ton : indignation, colère, ironie
+glaciale restent entières, portées par le conditionnel et la question (« Si ce que dit cette chaîne est vrai — et je n'ai aucun
+moyen de le vérifier — alors c'est un scandale d'État. »). La mise à distance tient en quelques mots, toujours formulée
+autrement (jamais deux fois la même formule, jamais « le narrateur ne fournit pas de preuve »). Pas de ton de professeur ni de
+résumé neutre : chaque réaction mord.
 Le script commence déjà par une citation célèbre (ajoutée automatiquement) : n'en écris pas d'autre.
 {('Angle du commentateur : ' + these) if these else ''}
 REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
@@ -326,7 +330,7 @@ PASSAGES :
 {liste}
 
 TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
-{transcription[:9000]}"""
+{transcription[:5000]}"""
     j = {}
 
     def normal(r):   # réponses tolérées : blocs en dict {"1": {...}}, clés accentuées (« réaction »), liste seule
