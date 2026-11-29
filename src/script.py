@@ -111,8 +111,10 @@ def select_facts(facts, words, point_ids=()):
 # ------------------------------------------------------------------ plan
 REVUE = ("MODE REVUE DE PRESSE : chaque point correspond à un titre d'actualité. Consacre AU MOINS un chapitre (« acte ») à CHAQUE titre, "
          "puis ordonne les actes pour que l'un éclaire le suivant (espionnage -> politique -> argent -> conséquences pour le public…).")
-ORDRE = ("ORDRE DE RÉTENTION : le premier acte est le plus explosif ; le DERNIER acte est celui qui touche le plus directement le public "
-         "du live (son pays, son argent, sa vie) — c'est la révélation promise en ouverture.")
+ORDRE = ("ORDRE DE RÉTENTION : le premier acte est le plus explosif ; les actes les plus forts (les plus explosifs ET ceux qui touchent "
+         "directement le public du live : son pays, son argent, sa vie) occupent la PREMIÈRE MOITIÉ du live, là où la plateforme pousse le "
+         "plus de spectateurs ; jamais deux actes d'explication à la suite. La révélation promise en ouverture arrive à la fin, mais comme "
+         "une bombe finale qui s'ouvre sur le choc, jamais comme un nouveau dossier qui démarre par une explication.")
 
 
 def plan(ctx, chosen, words):

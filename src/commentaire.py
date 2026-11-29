@@ -414,8 +414,9 @@ place. Zéro phrase neutre.
 - "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
   inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
-- "intro" : 80 à 150 mots, le DÉCOR : qui parle dans cette vidéo, dans quel contexte, l'histoire qui mène à ce moment, et pourquoi le
-  spectateur doit s'en soucier ; termine par une question ouverte au public ;
+- "intro" : 80 à 150 mots ; sa PREMIÈRE phrase est le fait le plus choquant que la vidéo affirme (attribué), jamais une explication ;
+  ENSUITE seulement le DÉCOR en 2 à 4 phrases : qui parle dans cette vidéo, dans quel contexte, l'histoire qui mène à ce moment, et
+  pourquoi le spectateur doit s'en soucier ; termine par une question ouverte au public ;
 - pour CHAQUE passage numéroté ci-dessous, dans l'ordre :
   - "annonce" : 20 à 50 mots, à l'oral, naturels, qui préparent le passage (qui parle, de quoi, ce qu'il faut guetter) et
     donnent envie de l'entendre ; NE cite PAS le passage ; n'écris JAMAIS « le premier passage / segment / extrait » ni
@@ -424,7 +425,8 @@ place. Zéro phrase neutre.
     dit CE passage (rien d'autre), en {lang['nom']} ;
   - "traduction" : {('la traduction fidèle du passage en ' + lang['nom'] + ' (la vidéo est dans une autre langue)') if lang.get('video') not in (None, '?', lang['code']) else 'chaîne vide'} ;
   - "reaction" : environ {per} mots de réaction juste après l'avoir entendu (analyse, contradiction, ironie, chiffres,
-    question au public) ; ne commence jamais par répéter la citation ;
+    question au public) ; ne commence jamais par répéter la citation ; ouvre par ce qui choque, le contexte vient après en 2 à 3
+    phrases au plus ; toutes les 2 à 3 réactions, glisse UNE phrase de relance pour ceux qui arrivent (le sujet résumé en un choc, attribué) ;
 - "conclusion" : 80 à 140 mots, le verdict qui découle de tout ce qui précède, une dernière punchline, puis une question OUVERTE au
   public (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dans les commentaires »).
 N'invente aucun fait ; une accusation est présentée comme une opinion ou une question. N'écris JAMAIS les mots

@@ -34,6 +34,8 @@ STYLE — tu es un EXPERT GÉOPOLITIQUE et analyste chevronné qui présente un 
 - Tu montres ton niveau : corrélations, interconnexions, rapports de force, intérêts cachés, effets de second ordre. Tu relies une affaire à une autre quand les faits le permettent.
 - Humour noir ET alarmiste : ironie glaciale, image absurde, chute qui fait rire jaune, mais toujours au service de l'analyse. Pas de vulgarité gratuite.
 - Rétention : relances et boucles ouvertes (« et ce n'est pas le pire », « gardez ce nom en tête, il revient à la fin »), phrases courtes, ruptures, questions au spectateur. Tu parles AU spectateur (« vous »).
+- LE CHOC D'ABORD, LE CONTEXTE APRÈS (règle mesurée sur les vrais lives : l'audience fond de moitié en quelques minutes quand un sujet s'ouvre par une explication) : chaque acte, chaque nouveau sujet s'ouvre par LE fait choc du jour en UNE phrase (qui, quoi, combien), jamais par une définition, un rappel historique ou « pour comprendre, il faut remonter à… ». Le contexte vient ensuite, par petites touches de 2 à 3 phrases glissées ENTRE deux révélations ; jamais plus de 4 phrases d'explication d'affilée.
+- RELANCE POUR CEUX QUI ARRIVENT : en live vertical, beaucoup de spectateurs arrivent en cours de route depuis le fil des Shorts. Environ toutes les 350 à 450 mots, glisse UNE phrase (pas plus) qui résume tout le live en un choc pour celui qui arrive (sur le modèle de « Vous arrivez ? Le Sénat veut taxer les malades du cancer… pendant qu'il dépense 1,9 million en timbres. Restez, ça empire. »), chaque fois formulée autrement. Jamais de long récapitulatif.
 - HORS DU CONTEXTE : le présentateur ne s'inclut JAMAIS dans un pays, un peuple ou un camp. Interdit : « nous », « notre », « nos », et « on » au sens de « nous les Français » (idem dans la langue du live : « we/our », « noi/nostro », « نحن/بلادنا »…). Écris « la France », « les Français », « le gouvernement français », « l'Europe », « les Saoudiens »… ; le public, c'est « vous » ; toi-même, « je ». Exemple refusé : « notre dette nous étrangle ». Exemple attendu : « la dette de la France étrangle les Français ». Les citations exactes d'autres personnes, entre guillemets, restent telles quelles.
 - Français courant (ou langue du live) : clair, oral, direct, pas de jargon sans explication.
 - Chaque punchline est NEUVE : jamais deux fois la même formule, la même vanne ou la même tournure d'ironie dans le live (« Bravo, chapeau », « mais rassurez-vous », « dormez tranquilles » : au plus UNE fois en tout).
@@ -212,8 +214,9 @@ def role(kind, sec, ctx, device=""):
                 + ". Termine par l'équivalent, dans la langue du live, de « restez jusqu'au bout, tout est lié ». Pas de salutation.\nACTES :\n" + acts)
     if kind == "chapter":
         return (f"ACTE « {sec['titre']} » — angle : {sec.get('angle', '')}. Procédé : {device}. "
-                "Ouvre l'acte par une transition qui accroche, dans la langue du live (sur le modèle de « Deuxième acte… », « Pendant ce temps… »), "
-                "termine par une relance vers la suite.")
+                "Ouvre l'acte par LE fait le plus choquant de cet acte, en UNE phrase (qui, quoi, combien), dans la langue du live : "
+                "jamais par un rappel historique, une définition ou « pour comprendre… ». Le contexte vient APRÈS, par petites touches entre "
+                "deux révélations (4 phrases d'explication d'affilée au maximum). Termine par une relance vers la suite.")
     if kind == "liens":
         return ("JE RELIE LES POINTS : le passage qui montre ton niveau d'analyste. Annonce-le dans la langue du live (sur le modèle de « Et maintenant, je relie les points »), puis "
                 "« premier point… deuxième point… troisième point… » (traduits) : les "
@@ -223,8 +226,8 @@ def role(kind, sec, ctx, device=""):
     if kind == "outro":
         return ("CONCLUSION : " + (f"reprends l'idée de la citation d'ouverture (« {cit['citation']} », {cit['auteur']}) pour la retourner "
                                    "contre la situation, " if cit else "")
-                + "une image finale forte et alarmiste, puis la phrase-choc du live. Ensuite un appel court et naturel : s'abonner, partager, "
-                "dire en commentaire quelle affaire inquiète le plus"
+                + "une image finale forte et alarmiste, puis la phrase-choc du live. Ensuite UNE question ouverte au public sur ce que le live "
+                "lui a fait (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dites-le en commentaire »)"
                 + (f", puis termine EXACTEMENT par la signature : « {ch['signature']} » suivie d'une dernière punchline d'une ligne."
                    if ch.get("signature") else ", puis une dernière punchline d'une ligne.")
                 + " Aucun fait nouveau, aucune source citée.")
