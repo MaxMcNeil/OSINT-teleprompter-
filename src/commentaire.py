@@ -312,10 +312,39 @@ _JE_AUTEUR = {"présente": "présente", "montre": "montre", "dresse": "dresse", 
 _JE_RE = re.compile(r"(?i)\b(je|j['’])\s*(" + "|".join(sorted((re.escape(k) for k in _JE_AUTEUR), key=len, reverse=True)) + r")\b")
 
 
+_IRR = {"suis": "est", "ai": "a", "vais": "va", "peux": "peut", "veux": "veut", "dois": "doit", "sais": "sait", "fais": "fait",
+        "dis": "dit", "vois": "voit"}
+
+
+def _conj3(v: str) -> str:
+    """1re personne → 3e personne du présent (« sers » → « sert », « présente » → « présente », « prends » → « prend »)."""
+    lv = v.lower()
+    if lv in _IRR:
+        return _IRR[lv]
+    if lv.endswith("ds"):
+        return v[:-1]
+    if lv.endswith(("s", "x")):
+        return v[:-1] + "t"
+    return v
+
+
+# « Selon la chaîne X, je sers… » : après « selon / d'après <source>, », le « je » est forcément l'auteur de la vidéo
+_SELON_JE = re.compile(r"(?i)((?:^|(?<=[.!?…]\s))(?:selon|d['’]après)\b[^.!?…]{0,80}?,\s*)(je|j['’])\s*([a-zàâçéèêëîïôûùüÿœ]+)")
+
+
 def jeAuteur(t: str, lang_code: str) -> tuple[str, int]:
     if lang_code != "fr" or not t:
         return t, 0
     n = [0]
+
+    def rep_selon(m):
+        # « Selon moi, je… », « Selon la vidéo, je n'ai aucun moyen de vérifier… » : c'est bien le commentateur
+        if re.match(r"(?i)(selon|d['’]après)\s+moi\b", m.group(1)) or m.group(3).lower() in (
+                "n", "ne", "me", "m", "le", "la", "les", "l", "vous", "te", "y", "en", "lui", "leur"):
+            return m.group(0)
+        n[0] += 1
+        return m.group(1) + "l'auteur de la vidéo " + _conj3(m.group(3))
+    t = _SELON_JE.sub(rep_selon, t)
 
     def rep(m):
         n[0] += 1
