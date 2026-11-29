@@ -303,10 +303,12 @@ Le script commence déjà par une citation célèbre (ajoutée automatiquement) 
 {('Angle du commentateur : ' + these) if these else ''}
 REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
 dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS jamais écrire d'étiquette (« FAIT : »,
-« ANALYSE : », « PUNCHLINE : »). Contre-lectures : ce que la version officielle oublie ; un précédent historique avéré seulement
-s'il éclaire VRAIMENT ce sujet (jamais plaqué). Zéro phrase neutre.
+« ANALYSE : », « PUNCHLINE : »). Contre-lectures : ce que la version officielle oublie ; un précédent historique seulement
+s'il éclaire VRAIMENT ce sujet ET que tu es CERTAIN qu'il a existé sous ce nom (affaire jugée, scandale connu de tous) : n'invente
+JAMAIS une affaire, un « club », un « plan » ou un scandale ; dans le doute, aucun précédent, une question à la place. Zéro phrase neutre.
 Écris :
-- "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, ce qui est révoltant ou
+- "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
+  un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
   inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
 - "intro" : 80 à 150 mots, le DÉCOR : qui parle dans cette vidéo, dans quel contexte, l'histoire qui mène à ce moment, et pourquoi le
   spectateur doit s'en soucier ; termine par une question ouverte au public ;
@@ -330,7 +332,7 @@ PASSAGES :
 {liste}
 
 TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
-{transcription[:5000]}"""
+{transcription[:3000]}"""
     j = {}
 
     def normal(r):   # réponses tolérées : blocs en dict {"1": {...}}, clés accentuées (« réaction »), liste seule
