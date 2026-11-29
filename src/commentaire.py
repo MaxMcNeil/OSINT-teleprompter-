@@ -147,8 +147,11 @@ la vidéo commentée peut être dans une autre langue (code détecté : {lang.ge
 Voici la transcription de la vidéo commentée, en phrases numérotées : [numéro] horaire (durée) texte.
 
 1. OUVERTURE : le passage LE PLUS CHOQUANT / controversé / fort de toute la vidéo (il ouvrira la vidéo, avant tout).
-2. PASSAGES : {n_voulu} passages à faire écouter, DANS L'ORDRE DE LA VIDÉO, qui portent les idées clés, les déclarations
-   fortes, les contradictions, les chiffres, ce qui fait réagir. Chaque passage : phrases CONSÉCUTIVES, de {P_MIN:.0f} à
+2. PASSAGES : AU PLUS {n_voulu} passages à faire écouter (MOINS s'il n'y en a pas assez de vraiment forts : la qualité
+   prime), DANS L'ORDRE DE LA VIDÉO, qui portent le SUJET de la vidéo : faits, accusations, chiffres, déclarations fortes,
+   contradictions. JAMAIS : une blague, un jeu de mots, une digression, un aparté, une référence incompréhensible hors
+   contexte (ex. « une sorte de balibakayoko inversé », « je vais faire un petit bracelet électronique »), une moquerie
+   gratuite, une transition. Un passage s'arrête AVANT une digression ou une blague qui suit. Chaque passage : phrases CONSÉCUTIVES, de {P_MIN:.0f} à
    {P_MAX:.0f} secondes au total (additionne les durées), compréhensible seul, qui commence au début d'une phrase et finit à
    la fin d'une phrase. Les passages ne se chevauchent pas. Aucun passage ne reprend l'ouverture (déjà entendue).
 3. Pour chaque passage : un titre court (3 à 7 mots) qui annonce ce qui va suivre, fidèle à ce qui est dit.
@@ -227,8 +230,10 @@ TRANSCRIPTION :
                 ps.append(p)
     prendre(j.get("passages"))
     # trop de passages refusés par la vérification (trop longs, coupés, chevauchement…) : on en redemande d'AUTRES
+    # (moins de passages que demandé n'est PAS un échec : l'IA n'en garde que de vraiment forts ; on n'en redemande que
+    # si la vérification en a refusé au point d'en avoir moins de 3)
     for _ in range(2):
-        if len(ps) >= max(2, n_voulu - 1):
+        if len(ps) >= min(3, n_voulu):
             break
         pris = ", ".join(f"[{q['a']}-{q['b']}]" for q in sorted(ps + ([ouv] if ouv else []), key=lambda q: q["a"]))
         print(f"   {len(ps)}/{n_voulu} passage(s) valable(s) (refusés : {'; '.join(rejets[-6:]) or 'chevauchement'}) :"
@@ -236,7 +241,8 @@ TRANSCRIPTION :
         j2 = llm.ask_json(prompt + f"""
 
 DÉJÀ PRIS (n'en reprends AUCUNE phrase) : {pris or 'rien'}.
-Donne {n_voulu - len(ps)} AUTRES passages (même règles : {P_MIN:.0f} à {P_MAX:.0f} s, phrases entières), même format JSON.""",
+Donne jusqu'à {n_voulu - len(ps)} AUTRES passages, SEULEMENT s'ils sont forts et sur le sujet (mêmes règles : {P_MIN:.0f} à
+{P_MAX:.0f} s, phrases entières, ni blague ni digression), même format JSON.""",
                           temperature=0.4) or {}
         prendre(j2.get("passages"))
     ps.sort(key=lambda p: p["start"])
@@ -389,7 +395,9 @@ est attribué : « selon {src} », « d'après cette vidéo », « l'auteur affi
 attribuée (« Selon {src}, … ») ; l'intro dit clairement, une fois, que ces affirmations viennent de {src} et que tu n'as « aucun
 moyen de les vérifier » ; chaque accusation grave contre une personne nommée est rappelée comme une affirmation de la vidéo
 (« si c'est vrai… », « ce que la vidéo affirme, sans que je puisse le vérifier… »). Ta colère vise le SYSTÈME décrit, jamais
-une affirmation non vérifiée présentée comme un fait. La protection ne refroidit JAMAIS le ton : indignation, colère, ironie
+une affirmation non vérifiée présentée comme un fait. L'HUMOUR de l'auteur reste de l'humour : une blague, une image ou une
+exagération (« je vais faire un petit bracelet électronique ») n'est JAMAIS prise au premier degré ni transformée en thèse
+(surveillance, complot…) ; au mieux, tu en souris en une demi-phrase. La protection ne refroidit JAMAIS le ton : indignation, colère, ironie
 glaciale restent entières, portées par le conditionnel et la question (« Si ce que dit cette chaîne est vrai — et je n'ai aucun
 moyen de le vérifier — alors c'est un scandale d'État. »). La mise à distance tient en quelques mots, toujours formulée
 autrement (jamais deux fois la même formule, jamais « le narrateur ne fournit pas de preuve »). Pas de ton de professeur ni de
@@ -538,6 +546,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     print(f"   {len(S)} phrases, {_fmt(dur_v)}, vidéo en « {lang['video']} » → ton script en {lang['nom']}")
     mots = round(a.duree * a.wpm)
     n = max(4, min(14, round(a.duree / 2)))           # ≈ un passage toutes les 2 min de ton commentaire
+    n = min(n, max(3, round(dur_v / 35)))              # …mais jamais plus que la vidéo commentée n'en contient de forts
+                                                       # (vidéo de 3 min : 5 au plus — sinon blagues et apartés y passent)
     print(f"[2/4] Choix de l'ouverture et de {n} passages…")
     ouv, ps = choisir(S, lang, n, a.these)
     print(f"   ouverture {_fmt(ouv['start'])} ({ouv['end'] - ouv['start']:.0f} s) — {len(ps)} passage(s) vérifié(s)")
