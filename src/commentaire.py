@@ -246,18 +246,61 @@ def _cle(k) -> str:
 NUMEROTE = re.compile(r"\b(premi[eè]re?|deuxi[eè]me|second[e]?|troisi[eè]me|quatri[eè]me|cinqui[eè]me|sixi[eè]me|"
                       r"septi[eè]me|huiti[eè]me|neuvi[eè]me|dixi[eè]me|\d+\s*(?:e|è|ème|eme|er|re)|dernier|derni[eè]re)"
                       r"\s+(passage|segment|extrait|clip|moment|partie)s?\b", re.I)
-def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int) -> dict:
+def infos_video(video_nom: str) -> dict:
+    """Titre et chaîne de la vidéo commentée : d'après YouTube si son identifiant est dans le nom du fichier
+    (« …-BM0spIvdCZU.mp4 »), sinon d'après le nom du fichier. Jamais bloquant."""
+    base = os.path.splitext(os.path.basename(video_nom))[0]
+    m = re.search(r"(?:^|[-_ ])([A-Za-z0-9_-]{11})$", base)
+    vid = m.group(1) if m and re.search(r"[A-Z]", m.group(1)) and re.search(r"[a-z0-9]", m.group(1)) else ""
+    sur = bool(vid) and bool(re.search(r"[\d_-]", vid))      # un vrai identifiant YouTube contient presque toujours un chiffre
+    titre = re.sub(r"[_\s]+", " ", base[: m.start()] if sur else base).strip(" -_")
+    info = {"titre": titre, "chaine": "", "id": vid}
+    key = next((k for k in _keys("YT_API_KEYS", "YT_API_KEY", "YOUTUBE_API_KEYS_PLUS") if k), "")
+    if vid and key:
+        try:
+            import urllib.request
+            u = f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}&key={key}"
+            sn = (json.load(urllib.request.urlopen(u, timeout=20)).get("items") or [{}])[0].get("snippet") or {}
+            if sn:
+                info["titre"] = sn.get("title") or info["titre"]
+                info["chaine"] = sn.get("channelTitle") or ""
+            else:                   # ce n'était pas un identifiant YouTube : nom du fichier entier
+                info["titre"], info["id"] = re.sub(r"[_\s]+", " ", base).strip(" -_"), ""
+        except Exception as e:
+            print(f"   ! titre / chaîne de la vidéo non lus sur YouTube ({str(e)[:80]}) : nom du fichier utilisé")
+    return info
+
+
+LABELS = re.compile(r"(?i)\b(FAIT|PHRASE ENTENDUE|ANALYSE|PUNCHLINE|HISTORIQUE|PR[ÉE]C[ÉE]DENT)\s*:\s*")
+
+
+def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int, info: dict | None = None,
+           transcription: str = "") -> dict:
     dec = DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"])
+    info = info or {}
+    src = (f"la chaîne « {info['chaine']} »" if info.get("chaine") else "l'auteur de cette vidéo")
     per = min(220, max(40, int(mots_cible * 0.8 / max(1, len(ps)))))   # une réaction n'est jamais un monologue
     liste = "\n".join(f"[{k + 1}] « {p['citation'][:500]} »" for k, p in enumerate(ps))
     prompt = f"""Tu écris le texte de prompteur d'un commentateur YouTube qui RÉAGIT à une vidéo (langue : {lang['nom']}), dans le
 style de sa chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{(', satire mordante' if style == 'satirique' else ', regard d’expert qui démonte')} ;
 jamais un texte tiède qui répète la version officielle. Le spectateur vient de voir l'ouverture choc : « {ouv['citation'][:500]} ».
+VIDÉO COMMENTÉE : titre « {info.get('titre') or '?'} »{(', chaîne « ' + info['chaine'] + ' »') if info.get('chaine') else ''}.
+SUJET : déduis-le du titre et de TOUTE la transcription ci-dessous, et écris-le dans "sujet" (une phrase). Tout le script parle de
+CE sujet. Un mot dit en passant (ex. « l'IA » dans une phrase d'introduction) n'est PAS le sujet : n'en fais jamais un fil
+conducteur. N'invente aucune conséquence, aucun contrat, aucun bénéfice, aucun lien entre personnes que la vidéo ou un fait public
+avéré ne dit pas : « à qui ça profite » devient alors une QUESTION, jamais une affirmation.
+PROTECTION (obligatoire, sans tiédir le ton) : le commentateur (« je ») n'est PAS l'auteur de la vidéo. Tout ce qui vient de la vidéo
+est attribué : « selon {src} », « d'après cette vidéo », « l'auteur affirme »… Le hook reste une attaque à chaud, indignée, MAIS
+attribuée (« Selon {src}, … ») ; l'intro dit clairement, une fois, que ces affirmations viennent de {src} et que tu n'as « aucun
+moyen de les vérifier » ; chaque accusation grave contre une personne nommée est rappelée comme une affirmation de la vidéo
+(« si c'est vrai… », « ce que la vidéo affirme, sans que je puisse le vérifier… »). Ta colère vise le SYSTÈME décrit, jamais
+une affirmation non vérifiée présentée comme un fait.
 Le script commence déjà par une citation célèbre (ajoutée automatiquement) : n'en écris pas d'autre.
 {('Angle du commentateur : ' + these) if these else ''}
-REGISTRE : chaque réaction suit FAIT ou PHRASE ENTENDUE -> ANALYSE (pourquoi c'est grave, à qui ça profite, quel précédent, quelle
-contradiction) -> PUNCHLINE qui claque (humour noir ou alarme). Contre-lectures : ce que la version officielle oublie, les précédents
-historiques avérés (ex. les « armes de destruction massive » en Irak) quand ils éclairent vraiment le sujet. Zéro phrase neutre.
+REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
+dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS jamais écrire d'étiquette (« FAIT : »,
+« ANALYSE : », « PUNCHLINE : »). Contre-lectures : ce que la version officielle oublie ; un précédent historique avéré seulement
+s'il éclaire VRAIMENT ce sujet (jamais plaqué). Zéro phrase neutre.
 Écris :
 - "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, ce qui est révoltant ou
   inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
@@ -277,10 +320,13 @@ historiques avérés (ex. les « armes de destruction massive » en Irak) quand 
 N'invente aucun fait ; une accusation est présentée comme une opinion ou une question. N'écris JAMAIS les mots
 « {dec} » toi-même (ils sont ajoutés automatiquement).
 {hors_contexte.REGLE} (Ne s'applique pas à "traduction", qui reste fidèle.)
-Réponds UNIQUEMENT en JSON : {{"hook": "...", "intro": "...", "blocs": [{{"n": 1, "titre": "...", "annonce": "...", "traduction": "...", "reaction": "..."}}], "conclusion": "..."}}
+Réponds UNIQUEMENT en JSON : {{"sujet": "...", "hook": "...", "intro": "...", "blocs": [{{"n": 1, "titre": "...", "annonce": "...", "traduction": "...", "reaction": "..."}}], "conclusion": "..."}}
 
 PASSAGES :
-{liste}"""
+{liste}
+
+TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
+{transcription[:9000]}"""
     j = {}
 
     def normal(r):   # réponses tolérées : blocs en dict {"1": {...}}, clés accentuées (« réaction »), liste seule
@@ -317,11 +363,16 @@ PASSAGES :
             return 0
     blocs = {_n(b): b for b in (j.get("blocs") or []) if isinstance(b, dict)}
     pat = re.compile(re.escape(dec), re.I)
-    clean = lambda t: pat.sub("", " ".join(str(t or "").split())).strip()     # noqa: E731
+    clean = lambda t: LABELS.sub("", pat.sub("", " ".join(str(t or "").split()))).strip()     # noqa: E731
     for b in blocs.values():    # dernier filet : une annonce encore numérotée est remplacée par le titre du passage
         if NUMEROTE.search(str(b.get("annonce") or "")):
             b["annonce"] = ""
-    return {"hook": sansQuemande(clean(j.get("hook"))), "intro": sansQuemande(clean(j.get("intro"))),
+    intro = sansQuemande(clean(j.get("intro")))
+    if not re.search(r"(?i)v[ée]rifi", intro):      # filet : la mise à distance est TOUJOURS dite une fois
+        intro = (f"Tout ce que vous allez entendre vient de {src} : des affirmations que je n'ai aucun moyen de vérifier. "
+                 + intro).strip() if lang["code"] == "fr" else intro
+    print(f"   sujet retenu : {str(j.get('sujet') or '?')[:150]}")
+    return {"hook": sansQuemande(clean(j.get("hook"))), "intro": intro,
             "conclusion": sansQuemande(clean(j.get("conclusion"))),
             "blocs": [{"annonce": clean((blocs.get(k + 1) or {}).get("annonce")),
                        "traduction": clean((blocs.get(k + 1) or {}).get("traduction")),
@@ -359,7 +410,9 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     ouv, ps = choisir(S, lang, n, a.these)
     print(f"   ouverture {_fmt(ouv['start'])} ({ouv['end'] - ouv['start']:.0f} s) — {len(ps)} passage(s) vérifié(s)")
     print("[3/4] Écriture de tes annonces et réactions…")
-    tx = ecrire(lang, a.style, a.these, ouv, ps, mots)
+    info = infos_video(video_nom)
+    print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
+    tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S))
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
