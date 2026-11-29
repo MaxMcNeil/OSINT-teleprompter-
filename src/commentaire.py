@@ -274,6 +274,35 @@ def infos_video(video_nom: str) -> dict:
 LABELS = re.compile(r"(?i)\b(FAIT|PHRASE ENTENDUE|ANALYSE|PUNCHLINE|HISTORIQUE|PR[ÉE]C[ÉE]DENT)\s*:\s*")
 
 
+# précédents historiques : les IA gratuites en INVENTENT (« le scandale du club de l'Opéra », « le procès de la Banque de
+# France en 2008 »…). Seuls passent ceux de cette liste (affaires réelles, connues de tous) ou un nom dit dans la vidéo.
+PRECEDENTS_SURS = ("armes de destruction massive", "Irak", "Panama Papers", "Pandora Papers", "LuxLeaks", "Paradise Papers",
+                   "Cahuzac", "Fillon", "emplois fictifs", "Benalla", "McKinsey", "Mediator", "sang contaminé", "Clearstream",
+                   "Bettencourt", "Karachi", "Crédit Lyonnais", "Tapie", "Watergate", "Snowden", "NSA", "Uber Files",
+                   "Dieselgate", "Enron", "Lehman", "subprimes", "Tchernobyl", "Dreyfus", "Rainbow Warrior", "Elf",
+                   "Bygmalion", "Sarkozy-Kadhafi", "financement libyen", "Gilets jaunes", "Epstein", "Cambridge Analytica",
+                   "Pegasus", "Qatargate", "Mazars")
+_SURS = re.compile("(?i)" + "|".join(re.escape(x) for x in PRECEDENTS_SURS))
+_PREC = re.compile(r"(?i)\b(scandale|affaire|procès|révélations?|club|cercle|plan|dossier)\s+(?:du|de la|des|de l['’]|d['’]|de)\s*"
+                   r"[«\"“]?\s*([^.,;:!?»\"”]{3,50})")
+_RAPPEL = re.compile(r"(?i)(rappel|souvien|même (type|principe|logique|schéma)|comme lors|déjà (été )?dénoncé|on a vu|"
+                     r"parallèle|précédent|à l['’]image d|tout comme)")
+
+
+def sansPrecedentInvente(t: str, transcription: str) -> tuple[str, int]:
+    low = transcription.lower()
+    garde, ote = [], 0
+    for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
+        m = _PREC.search(ph)
+        if m and not _SURS.search(ph) and (_RAPPEL.search(ph) or "«" in ph[m.start():m.end()]):
+            mots = [w for w in re.findall(r"[\w'’-]{4,}", m.group(2).lower())][:2]
+            if not mots or not all(w in low for w in mots):
+                ote += 1
+                continue
+        garde.append(ph)
+    return " ".join(x for x in garde if x).strip(), ote
+
+
 def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int, info: dict | None = None,
            transcription: str = "") -> dict:
     dec = DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"])
@@ -304,8 +333,9 @@ Le script commence déjà par une citation célèbre (ajoutée automatiquement) 
 REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
 dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS jamais écrire d'étiquette (« FAIT : »,
 « ANALYSE : », « PUNCHLINE : »). Contre-lectures : ce que la version officielle oublie ; un précédent historique seulement
-s'il éclaire VRAIMENT ce sujet ET que tu es CERTAIN qu'il a existé sous ce nom (affaire jugée, scandale connu de tous) : n'invente
-JAMAIS une affaire, un « club », un « plan » ou un scandale ; dans le doute, aucun précédent, une question à la place. Zéro phrase neutre.
+s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(PRECEDENTS_SURS)}. N'invente JAMAIS une
+affaire, un « club », un « plan » ou un scandale (toute autre référence est retirée du script) ; dans le doute, une question à la
+place. Zéro phrase neutre.
 Écris :
 - "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
@@ -378,8 +408,19 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         intro = (f"Tout ce que vous allez entendre vient de {src} : des affirmations que je n'ai aucun moyen de vérifier. "
                  + intro).strip() if lang["code"] == "fr" else intro
     print(f"   sujet retenu : {str(j.get('sujet') or '?')[:150]}")
-    return {"hook": sansQuemande(clean(j.get("hook"))), "intro": intro,
-            "conclusion": sansQuemande(clean(j.get("conclusion"))),
+    ote = [0]
+
+    def sur(t):
+        r, n = sansPrecedentInvente(t, transcription)
+        ote[0] += n
+        return r
+    for b in blocs.values():
+        b["reaction"] = sur(clean(b.get("reaction")))
+    res = {"hook": sur(sansQuemande(clean(j.get("hook")))), "intro": sur(intro), "conclusion": sur(sansQuemande(clean(j.get("conclusion"))))}
+    if ote[0]:
+        print(f"   {ote[0]} phrase(s) retirée(s) : précédent « historique » inventé par l'IA (affaire, club ou procès inexistant)")
+    return {"hook": res["hook"], "intro": res["intro"],
+            "conclusion": res["conclusion"],
             "blocs": [{"annonce": clean((blocs.get(k + 1) or {}).get("annonce")),
                        "traduction": clean((blocs.get(k + 1) or {}).get("traduction")),
                        "titre": clean((blocs.get(k + 1) or {}).get("titre"))[:70],
