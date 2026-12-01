@@ -103,6 +103,7 @@ jobs:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
           DOSSIER: montage-joints
           LIEN: ${{ inputs.video_commentee }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
           pip install -q "faster-whisper>=1.1,<2" || echo "::notice::transcription locale indisponible : Groq seulement"
@@ -123,19 +124,63 @@ jobs:
             # lien d'une PAGE vidéo (TikTok, YouTube, X, Instagram, Facebook…) : téléchargée avec yt-dlp, puis déposée dans
             # Drive « montage-joints » (le Montage la lit là) — plus besoin de Termux ni de site de téléchargement
             if ! printf '%s' "${LIEN%%\?*}" | grep -qiE '\.(mp4|mov|m4v|webm|mkv)$'; then
-              pip install -q -U yt-dlp >/dev/null 2>&1 || pip install -q yt-dlp
+              pip install -q -U "yt-dlp[default,curl-cffi]" >/dev/null 2>&1 || pip install -q -U yt-dlp >/dev/null 2>&1 || pip install -q yt-dlp
               ID=$(printf '%s' "$LIEN" | md5sum | cut -c1-8)
               OK=""
+              XA=()   # YouTube bloque souvent les serveurs GitHub : tes cookies (secret YT_COOKIES, facultatif) + jeton PO
+              if printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then
+                if [ -n "${YT_COOKIES:-}" ]; then
+                  printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/yt-cookies.txt"; chmod 600 "$RUNNER_TEMP/yt-cookies.txt"
+                  XA+=(--cookies "$RUNNER_TEMP/yt-cookies.txt")
+                fi
+                if command -v docker >/dev/null && timeout 120 pip install -q --timeout 30 bgutil-ytdlp-pot-provider >/dev/null 2>&1 \
+                   && timeout 180 docker run --name bgutil-provider -d --rm --init -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider >/dev/null 2>&1; then
+                  echo "Jeton PO YouTube : prêt"
+                else
+                  pip uninstall -y -q bgutil-ytdlp-pot-provider >/dev/null 2>&1 || true
+                fi
+              fi
+              dl() { yt-dlp --no-playlist --no-warnings -q --retries 5 \
+                       -f "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4 \
+                       -o "$RUNNER_TEMP/commentee/%(extractor_key)s_%(uploader_id|uploader|inconnu).40s_%(id)s.%(ext)s" \
+                       --restrict-filenames "${XA[@]}" "$@" "$LIEN" 2> "$RUNNER_TEMP/ytdlp.err"; }
               for essai in 1 2 3; do
-                if yt-dlp --no-playlist --no-warnings -q --retries 5 \
-                     -f "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4 \
-                     -o "$RUNNER_TEMP/commentee/%(extractor_key)s_%(uploader_id|uploader|inconnu).40s_%(id)s.%(ext)s" \
-                     --restrict-filenames "$LIEN" 2> "$RUNNER_TEMP/ytdlp.err"; then OK=1; break; fi
+                if [ "$essai" = 2 ] && printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then V=(--extractor-args "youtube:player_client=tv")
+                elif [ "$essai" = 3 ] && printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then V=(--extractor-args "youtube:player_client=mweb")
+                else V=(); fi
+                if dl "${V[@]}"; then OK=1; break; fi
                 sleep $((essai * 8))
               done
+              # YouTube refuse encore (« not a bot ») : une autre adresse internet, Cloudflare WARP (gratuit, sans compte)
+              if [ -z "$OK" ] && printf '%s' "$LIEN" | grep -qiE 'youtu\.?be' && grep -qiE 'not a bot|sign in|403' "$RUNNER_TEMP/ytdlp.err"; then
+                K=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+                if timeout 300 bash -c "curl -fsSL --retry 3 https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output $K \
+                     && echo 'deb [signed-by=$K] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main' | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null \
+                     && sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/cloudflare-client.list -o Dir::Etc::sourceparts=- \
+                     && sudo apt-get install -y -qq --no-install-recommends cloudflare-warp" >/dev/null 2>&1; then
+                  for i in 1 2 3 4 5; do warp-cli --accept-tos status >/dev/null 2>&1 && break; sleep 3; done
+                  warp-cli --accept-tos registration new >/dev/null 2>&1 || true
+                  warp-cli --accept-tos mode proxy >/dev/null 2>&1 || true
+                  warp-cli --accept-tos connect >/dev/null 2>&1 || true
+                  for i in $(seq 1 15); do
+                    curl -s --max-time 10 -x socks5h://127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -q '^warp=on' && break; sleep 2
+                  done
+                  dl --proxy socks5://127.0.0.1:40000 && OK=1 \
+                    || { dl --proxy socks5://127.0.0.1:40000 --extractor-args "youtube:player_client=tv" && OK=1; } || true
+                  [ -n "$OK" ] && echo "Vidéo YouTube récupérée via Cloudflare WARP"
+                fi
+              fi
               F=$(ls -t "$RUNNER_TEMP/commentee"/*.mp4 2>/dev/null | head -1 || true)
               if [ -z "$OK" ] || [ -z "$F" ]; then
                 E=$(grep -m1 -iE 'error' "$RUNNER_TEMP/ytdlp.err" | cut -c1-220)
+                if printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then
+                  echo "::error title=YouTube a bloqué GitHub::$LIEN — ${E:-raison inconnue}. Ton téléphone n'est pas bloqué : dans Termux → yt-dlp -f \"b[ext=mp4]/b\" -o \"%(title).50s.mp4\" \"$LIEN\" && rclone copy *.mp4 $(printf '%s' "${R:-gdrive}"):montage-joints && rm -f *.mp4 — puis relance avec le champ vide."
+                  { echo "### ❌ YouTube a bloqué le téléchargement depuis GitHub (malgré jeton PO / cookies / autre adresse)"; echo
+                    echo "Ton téléphone, lui, n'est pas bloqué. Dans **Termux** :"; echo; echo '```'
+                    echo "yt-dlp -f \"b[ext=mp4]/b\" -o \"%(title).50s.mp4\" \"$LIEN\" && rclone copy *.mp4 ${R:-gdrive}:montage-joints && rm -f *.mp4"
+                    echo '```'; echo; echo "Puis relance avec le champ « video_commentee » **vide** (la vidéo la plus récente de montage-joints est prise)."; } >> "$GITHUB_STEP_SUMMARY"
+                  exit 1
+                fi
                 echo "::error title=Vidéo non téléchargée::$LIEN — ${E:-raison inconnue}. Si la plateforme exige un compte (vidéo protégée) : télécharge-la en MP4 (ex. ssstik.io), dépose-la dans Google Drive → montage-joints, puis relance avec le champ vide."
                 { echo "### ❌ Vidéo non téléchargée"; echo; echo "$LIEN"; echo; echo "\`${E:-raison inconnue}\`"; echo
                   echo "Solution : télécharge-la en **MP4** (ex. ssstik.io), dépose-la dans Google Drive → **montage-joints**, puis relance avec le champ « video_commentee » **vide** (la vidéo la plus récente du dossier est prise)."; } >> "$GITHUB_STEP_SUMMARY"
