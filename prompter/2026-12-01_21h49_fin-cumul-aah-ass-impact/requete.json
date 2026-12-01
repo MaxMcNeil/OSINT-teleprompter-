@@ -1,0 +1,72 @@
+{
+ "sujet": "Fin du cumul AAH-ASS : des milliers de personnes handicapées perdent jusqu'à 600 € par mois",
+ "these": "Le cumul AAH-ASS est supprimé, privant des milliers de personnes handicapées de jusqu'à 600 € par mois.",
+ "langue": "fr",
+ "court": "Fin cumul AAH ASS impact",
+ "demontrer": "Le cumul AAH-ASS est supprimé, privant des milliers de personnes handicapées de jusqu'à 600 € par mois.",
+ "raisonnement": [
+  "Le gouvernement décide de mettre fin au cumul de l'Allocation aux Adultes Handicapés (AAH) avec l'Allocation de Solidarité aux Personnes Âgées (ASS).",
+  "Cette suppression entraîne une perte de revenu mensuel pour les bénéficiaires, pouvant atteindre 600 €.",
+  "Les personnes concernées sont majoritairement des handicapés dépendants de ces aides pour vivre décemment.",
+  "La mesure est justifiée par le gouvernement comme une nécessité budgétaire, mais elle impacte fortement les plus vulnérables.",
+  "Les critiques pointent la responsabilité du ministère du Travail et des solidarités ainsi que des décideurs politiques."
+ ],
+ "cibles": [
+  "Gouvernement français",
+  "Ministère du Travail, de l'Emploi et de l'Insertion",
+  "Députés et sénateurs ayant voté la réforme",
+  "Organisations de défense des personnes handicapées"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "Suppression du cumul AAH-ASS et cadre législatif",
+   "requetes": [
+    "texte loi suppression cumul AAH ASS",
+    "décret fin cumul AAH ASS 2024",
+    "AAH ASS elimination law text",
+    "نص قانون إلغاء التراكم AAH ASS"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "Montant perdu par les bénéficiaires après la réforme",
+   "requetes": [
+    "perte mensuelle AAH ASS 600 euros",
+    "impact financier suppression AAH ASS",
+    "AAH ASS loss amount",
+    "خسارة مالية إلغاء AAH ASS"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "Nombre de personnes concernées par la suppression du cumul",
+   "requetes": [
+    "nombre bénéficiaires AAH ASS 2023",
+    "statistiques cumul AAH ASS",
+    "AAH ASS beneficiaries count",
+    "عدد المستفيدين من AAH ASS"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "Arguments du gouvernement pour justifier la suppression",
+   "requetes": [
+    "raison budgetaire suppression AAH ASS",
+    "déclaration ministre travail AAH ASS",
+    "government rationale AAH ASS cut",
+    "مبررات الحكومة إلغاء AAH ASS"
+   ]
+  },
+  {
+   "id": "P5",
+   "intitule": "Réactions des organisations de défense du handicap",
+   "requetes": [
+    "rejet AAH ASS organisations handicap",
+    "manifestation suppression AAH ASS",
+    "handicap NGOs response AAH ASS",
+    "رد فعل منظمات الإعاقة على إلغاء AAH ASS"
+   ]
+  }
+ ]
+}
