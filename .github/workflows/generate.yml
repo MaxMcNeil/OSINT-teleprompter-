@@ -11,7 +11,7 @@ on:
           - commentaire d'une vidéo
         default: live
       video_commentee:
-        description: "Mode commentaire : VIDE = la vidéo est prise toute seule dans GOOGLE DRIVE → montage-joints (PAS dans Releases). Sinon : nom d'un fichier de montage-joints (rempli tout seul par le partage Termux), ou lien direct (.mp4…) — ⚠ avec un lien, dépose AUSSI la vidéo dans montage-joints : le Montage la lit là"
+        description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
         required: false
         default: ""
       sujet:
@@ -115,7 +115,46 @@ jobs:
             echo "DRIVE_DEST=$R:$DOSSIER" >> "$GITHUB_ENV"
           fi
           mkdir -p "$RUNNER_TEMP/commentee"
-          case "$LIEN" in http*) ;; *)
+          # le champ peut contenir le TEXTE complet copié dans TikTok (« Regarde cette vidéo… https://vm.tiktok.com/… ») :
+          # on garde seulement le lien
+          U=$(printf '%s' "$LIEN" | grep -oE 'https?://[^[:space:]"<>]+' | head -n1 || true)
+          [ -n "$U" ] && LIEN="$U"
+          case "$LIEN" in http*)
+            # lien d'une PAGE vidéo (TikTok, YouTube, X, Instagram, Facebook…) : téléchargée avec yt-dlp, puis déposée dans
+            # Drive « montage-joints » (le Montage la lit là) — plus besoin de Termux ni de site de téléchargement
+            if ! printf '%s' "${LIEN%%\?*}" | grep -qiE '\.(mp4|mov|m4v|webm|mkv)$'; then
+              pip install -q -U yt-dlp >/dev/null 2>&1 || pip install -q yt-dlp
+              ID=$(printf '%s' "$LIEN" | md5sum | cut -c1-8)
+              OK=""
+              for essai in 1 2 3; do
+                if yt-dlp --no-playlist --no-warnings -q --retries 5 \
+                     -f "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4 \
+                     -o "$RUNNER_TEMP/commentee/%(extractor_key)s_%(uploader_id|uploader|inconnu).40s_%(id)s.%(ext)s" \
+                     --restrict-filenames "$LIEN" 2> "$RUNNER_TEMP/ytdlp.err"; then OK=1; break; fi
+                sleep $((essai * 8))
+              done
+              F=$(ls -t "$RUNNER_TEMP/commentee"/*.mp4 2>/dev/null | head -1 || true)
+              if [ -z "$OK" ] || [ -z "$F" ]; then
+                E=$(grep -m1 -iE 'error' "$RUNNER_TEMP/ytdlp.err" | cut -c1-220)
+                echo "::error title=Vidéo non téléchargée::$LIEN — ${E:-raison inconnue}. Si la plateforme exige un compte (vidéo protégée) : télécharge-la en MP4 (ex. ssstik.io), dépose-la dans Google Drive → montage-joints, puis relance avec le champ vide."
+                { echo "### ❌ Vidéo non téléchargée"; echo; echo "$LIEN"; echo; echo "\`${E:-raison inconnue}\`"; echo
+                  echo "Solution : télécharge-la en **MP4** (ex. ssstik.io), dépose-la dans Google Drive → **montage-joints**, puis relance avec le champ « video_commentee » **vide** (la vidéo la plus récente du dossier est prise)."; } >> "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+              NOM=$(basename "$F")
+              { echo "VIDEO_COMMENTEE=$F"; echo "VIDEO_COMMENTEE_NOM=$NOM"; } >> "$GITHUB_ENV"
+              if [ -n "$R" ] && [ "$GITHUB_REF_NAME" != main ]; then
+                echo "### 🎬 Vidéo commentée : $NOM — téléchargée depuis le lien (essai sur une branche : rien déposé dans Drive)" >> "$GITHUB_STEP_SUMMARY"
+              elif [ -n "$R" ]; then
+                rclone copyto "$F" "$R:$DOSSIER/$NOM" --retries 5 -q \
+                  && echo "### 🎬 Vidéo commentée : $NOM — téléchargée depuis le lien et déposée dans Drive « $DOSSIER » (le Montage la lit là)" >> "$GITHUB_STEP_SUMMARY" \
+                  || echo "::warning title=Drive::vidéo téléchargée mais pas déposée dans « $DOSSIER » : dépose-la à la main pour le Montage ($NOM)."
+              else
+                echo "::warning title=Accès Drive manquant::vidéo téléchargée, mais ni elle ni la liste des passages ne peuvent être déposées dans Drive pour le Montage (secret RCLONE_CONF absent)."
+              fi
+              exit 0
+            fi ;;
+          *)
             if [ -n "$LIEN" ]; then    # nom d'un fichier de montage-joints (partage Termux) : CETTE vidéo, pas la plus lourde
               [ -n "$R" ] || { echo "::error title=Accès Drive manquant::secret RCLONE_CONF absent : impossible de lire « $LIEN » dans Drive."; exit 1; }
               NOM="$(basename "$LIEN")"
@@ -135,7 +174,8 @@ jobs:
             exit 0
           fi
           [ -n "$R" ] || { echo "::error title=Accès Drive manquant::Ajoute le secret RCLONE_CONF à ce dépôt (commande Termux dans le README, section « Mode commentaire »), ou donne un lien dans « video_commentee »."; exit 1; }
-          # la vidéo à commenter = la PLUS LOURDE vidéo du dossier, hors ta vidéo « moi… » (aucun nom à respecter)
+          # la vidéo à commenter = la vidéo déposée le plus RÉCEMMENT dans le dossier, hors ta vidéo « moi… » (aucun nom à
+          # respecter ; avant : la plus lourde, qui pouvait être une ancienne vidéo restée dans le dossier)
           LISTE="$RUNNER_TEMP/drive-liste.json"
           rclone lsjson "$R:$DOSSIER" --files-only --retries 5 > "$LISTE" 2> "$RUNNER_TEMP/drive-erreur.txt" || {
             echo "::error title=Drive illisible::impossible de lire le dossier Drive « $DOSSIER » : $(tail -c 300 "$RUNNER_TEMP/drive-erreur.txt" | tr '\n' ' ')"; exit 1; }
@@ -143,7 +183,7 @@ jobs:
           import json, re, sys
           v = [f for f in json.load(open(sys.argv[1])) if (re.search(r"\.(mp4|mov|mkv|webm|m4v|avi|3gp)$", f["Name"], re.I) or str(f.get("MimeType","")).startswith("video/"))
                and not f["Name"].lower().startswith("moi")]
-          print(max(v, key=lambda f: f["Size"])["Name"] if v else "")' "$LISTE")
+          print(max(v, key=lambda f: (f.get("ModTime") or "", f["Size"]))["Name"] if v else "")' "$LISTE")
           if [ -z "$NOM" ]; then
             # rien à commenter : dire exactement ce qui est dans le dossier (un son au lieu d'une vidéo, une vidéo « moi… », dossier vide)
             python3 - "$LISTE" "$DOSSIER" <<'PY'
