@@ -430,7 +430,9 @@ place. Zéro phrase neutre.
     relance courte (25 mots au plus) pour ceux qui arrivent : de quoi on parle en ce moment, en un choc, attribué ;
 - "conclusion" : 80 à 140 mots, le verdict qui découle de tout ce qui précède, une dernière punchline, puis une question OUVERTE au
   public (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dans les commentaires »).
-N'invente aucun fait ; une accusation est présentée comme une opinion ou une question. N'écris JAMAIS les mots
+N'invente aucun fait ; une accusation est présentée comme une opinion ou une question.
+Un suicide que la vidéo rapporte se dit sobrement, attribué ; jamais le moyen ni le détail de l'acte, jamais d'humour ni de punchline
+dessus, jamais présenté comme une issue. N'écris JAMAIS les mots
 « {dec} » toi-même (ils sont ajoutés automatiquement).
 {hors_contexte.REGLE} (Ne s'applique pas à "traduction", qui reste fidèle.)
 Réponds UNIQUEMENT en JSON : {{"sujet": "...", "hook": "...", "intro": "...", "blocs": [{{"n": 1, "titre": "...", "annonce": "...", "traduction": "...", "reaction": "..."}}], "conclusion": "..."}}
