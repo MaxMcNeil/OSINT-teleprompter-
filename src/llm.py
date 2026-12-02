@@ -110,7 +110,10 @@ def models():
         for m in client(0).models.list():
             name = (m.name or "").replace("models/", "")
             acts = getattr(m, "supported_actions", None) or []
-            if "flash" in name and "generateContent" in acts and not any(b in name for b in _BAD):
+            # jamais de « lite » (modèle allégé) : s'il ne reste que lui, mieux vaut te dire de relancer qu'un script médiocre
+            # (GEMINI_LITE=1 pour le réautoriser)
+            if "flash" in name and "generateContent" in acts and not any(b in name for b in _BAD) \
+                    and ("lite" not in name or os.getenv("GEMINI_LITE") == "1"):
                 found.append(name)
         found.sort(key=_rank)
     except Exception as e:

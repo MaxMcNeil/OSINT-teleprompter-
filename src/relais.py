@@ -34,23 +34,22 @@ FOURNISSEURS = [
     {"nom": "Groq", "url": "https://api.groq.com/openai/v1/chat/completions",
      "liste": "https://api.groq.com/openai/v1/models",
      "cles": ("GROQ_API_KEYS", "GROQ_API_KEY", "GROQ_API_KEYS_PLUS"),
-     "pref": [r"kimi-k2", r"gpt-oss-120b", r"llama-3\.3-70b", r"qwen3-32b", r"llama-4-maverick", r"gpt-oss-20b", r"llama-4-scout"],
+     "pref": [r"kimi-k2", r"gpt-oss-120b", r"llama-3\.3-70b", r"llama-4-maverick"],   # grands modèles seulement (jamais 20b / scout)
      "vision": [r"llama-4-scout", r"llama-4-maverick"],
-     "defaut": ["moonshotai/kimi-k2-instruct-0905", "openai/gpt-oss-120b", "llama-3.3-70b-versatile",
-                "meta-llama/llama-4-scout-17b-16e-instruct"]},
+     "defaut": ["moonshotai/kimi-k2-instruct-0905", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]},
     {"nom": "Cerebras", "url": "https://api.cerebras.ai/v1/chat/completions",
      "liste": "https://api.cerebras.ai/v1/models",
      "cles": ("CEREBRAS_API_KEYS", "CEREBRAS_API_KEY"),
-     "pref": [r"qwen-3-235b.*instruct", r"gpt-oss-120b", r"llama-3\.3-70b", r"qwen-3-32b", r"llama-4"],
+     "pref": [r"qwen-3-235b.*instruct", r"gpt-oss-120b", r"llama-3\.3-70b"],
      "vision": [],
      "defaut": ["gpt-oss-120b", "llama-3.3-70b"]},
     {"nom": "OpenRouter", "url": "https://openrouter.ai/api/v1/chat/completions",
      "liste": "https://openrouter.ai/api/v1/models",
      "cles": ("OPENROUTER_API_KEYS", "OPENROUTER_API_KEY"),
      "pref": [r"deepseek/deepseek-chat", r"kimi-k2", r"qwen3-235b", r"deepseek/deepseek-r1", r"gpt-oss-120b",
-              r"llama-3\.3-70b", r"gemma-3-27b", r"mistral-small",
+              r"llama-3\.3-70b",
               # catalogue gratuit de fin 2026 (l'ancien a disparu) : du plus fort au plus léger
-              r"nemotron-3-ultra", r"inkling-2", r"nemotron-3\.5-lightning", r"ling-3", r"particle-1", r"ernie-5"],
+              r"nemotron-3-ultra", r"inkling-2", r"ling-3", r"particle-1", r"ernie-5"],
      "vision": [r"llama-4", r"gemma-3-27b", r"qwen.*vl", r"mistral-small"],
      "defaut": ["deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free"],
      "gratuit_seulement": True},
@@ -108,7 +107,8 @@ def modeles(f, vision=False):
         reste = [i for i in ids if i not in choix and not _EXCLURE.search(i)
                  and not re.search(r"vision|scout|maverick|ocr|image|audio|speech|rerank|moderation|omni|nano|decider|code|-vl", i, re.I)
                  and not (re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())
-                          and max(float(x) for x in re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())) < 20)]
+                          and max(float(x) for x in re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())) < 70)
+                 and not re.search(r"lite|mini|small|tiny|lightning|flash-8b|gemma|20b", i, re.I)]   # jamais un petit modèle de repli
         choix += sorted(reste, key=lambda i: -max([int(x) for x in re.findall(r"(\d+)b", i.lower())] or [0]))
     _modeles[k] = choix
     if choix:
