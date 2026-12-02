@@ -1,0 +1,25 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : TikTok_jaipeurallahdecettemalad_7713669629826059553.mp4
+[  0.0 min]    transcription Groq : 336 mots
+[  0.0 min]    43 phrases, 2:25, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    2/4 passage(s) valable(s) (refusés : chevauchement) : l'IA en propose d'autres
+[  0.1 min]    ouverture 0:39 (14 s) — 4 passage(s) vérifié(s)
+[  0.1 min] [3/4] Écriture de tes annonces et réactions…
+[  0.1 min]    vidéo : « TikTok jaipeurallahdecettemalad 7713669629826059553 » — chaîne inconnue
+[  0.1 min]    ! réponse incomplète ou annonces numérotées (2/4 bons blocs) : nouvel essai
+[  0.1 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.1 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free
+[  1.0 min]    sujet retenu : Un éleveur filme l'utilisation courante d'antibiotiques et de désinfectant pour bâtiments dans l'eau de boisson des lapins destinés à la consommation 
+[  1.0 min]   1 clé(s) Gemini chargée(s)
+[  1.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  1.0 min]   > clé n°1 / gemini-3.8-flash
+[  1.0 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  1.0 min]    ! vérification de la citation impossible (Recherche Google intégrée indisponible (pas de quota de rech)
+[  1.0 min]    citation (liste sûre) : « Les forts font ce qu'ils peuvent, et les faibles subissent ce qu'ils doivent. » — Thucydide
+[  1.0 min] [4/4] Commentaire de « TikTok_jaipeurallahdecettemalad_7713669629826059553.mp4 »
+[  1.0 min] 
+[  1.0 min] Script : 1054 mots ≈ 7.3 min de parole + 0.8 min de passages · 4 « écoutez ça » · ouverture choc à 0:39 · 62 s
+[  1.0 min] 
+[  1.0 min] IA utilisées : Groq gpt-oss-120b ×4, OpenRouter nemotron-3-ultra-550b-a55b:free ×1
