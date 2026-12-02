@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 import time
 
-from . import config, hors_contexte, llm, structure
+from . import config, hors_contexte, llm, oral, structure
 
 # mot déclencheur à dire (et que le Montage écoute), par langue
 # ⚠ EXACTEMENT les annonces que le Montage reconnaît (Montage-LV-final, montage/keywords.py, testé là-bas) :
@@ -506,7 +506,7 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
     def sur(t):          # noqa: F811  — précédents inventés retirés, puis « je » de l'auteur remis à la 3e personne
         return sur0(_sur(t))
     for b in blocs.values():
-        b["reaction"] = sur(clean(b.get("reaction")))
+        b["reaction"] = oral.phrases_courtes(sur(clean(b.get("reaction"))))
         b["annonce"] = sur0(clean(b.get("annonce")))
     res = {"hook": sur(sansQuemande(clean(j.get("hook")))), "intro": sur(intro), "conclusion": sur(sansQuemande(clean(j.get("conclusion"))))}
     if ote[0]:

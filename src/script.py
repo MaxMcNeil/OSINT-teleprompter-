@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from . import config, langue, llm, structure
+from . import config, langue, llm, oral, structure
 
 MARK = re.compile(r"\[F\d+\]")
 
@@ -397,6 +397,8 @@ def generate(ctx, facts, words):
         try:
             s["text"] = write_section(ctx, s, s["budget"], by_id, tail, titles,
                                       device=devices[k % len(devices)], said=structure.deja_dit(secs[:k]))
+            if s.get("kind") in ("chapter", "hook", "liens"):
+                s["text"] = oral.phrases_courtes(s["text"])
         except (SystemExit, RuntimeError) as e:     # quota/délai : on garde ce qui est déjà écrit
             print(f"   ! écriture interrompue ({str(e)[:110]}) : {len(secs) - k} section(s) non écrite(s)")
             for rest in secs[k:]:
