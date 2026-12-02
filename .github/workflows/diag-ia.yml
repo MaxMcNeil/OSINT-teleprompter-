@@ -24,7 +24,7 @@ jobs:
           print("RESULTAT relais actifs :", [f["nom"] for f in relais.actifs()])
           for f in relais.actifs():
               print("RESULTAT", f["nom"], "modèles :", relais.modeles(f)[:5])
-          t = relais.ask("Dis en 10 mots pourquoi la dette publique inquiète. Réponds en français.")
+          t = relais.ask("Dis en 10 mots pourquoi la dette publique inquiète. Réponds en français."); t = getattr(t, "texte", None) or getattr(t, "text", None) or str(t)
           print("RESULTAT relais ask :", (t or "RIEN")[:150])
           r = llm.ask("Dis en 10 mots pourquoi la dette publique inquiète. Réponds en français.")
           print("RESULTAT gemini :", (llm.text(r) if r else "RIEN")[:150])

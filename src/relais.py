@@ -49,7 +49,7 @@ FOURNISSEURS = [
      "pref": [r"deepseek/deepseek-chat", r"kimi-k2", r"qwen3-235b", r"deepseek/deepseek-r1", r"gpt-oss-120b",
               r"llama-3\.3-70b",
               # catalogue gratuit de fin 2026 (l'ancien a disparu) : du plus fort au plus léger
-              r"nemotron-3-ultra", r"inkling-2", r"ling-3", r"particle-1", r"ernie-5"],
+              r"nemotron-3-ultra", r"inkling-2", r"ling-3", r"particle-1", r"ernie-5(?!.*(flash|lite|mini))"],
      "vision": [r"llama-4", r"gemma-3-27b", r"qwen.*vl", r"mistral-small"],
      "defaut": ["deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free"],
      "gratuit_seulement": True},
@@ -106,8 +106,9 @@ def modeles(f, vision=False):
     if not vision and ids:          # modèles de discussion non prévus (nouveautés du fournisseur) : en dernier recours
         reste = [i for i in ids if i not in choix and not _EXCLURE.search(i)
                  and not re.search(r"vision|scout|maverick|ocr|image|audio|speech|rerank|moderation|omni|nano|decider|code|-vl", i, re.I)
-                 and not (re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())
-                          and max(float(x) for x in re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())) < 70)
+                 # taille inconnue (ex. « toolcall », « flint ») = pas de garantie de qualité : seulement les grandes familles connues
+                 and (max([float(x) for x in re.findall(r"(\d+(?:\.\d+)?)b\b", i.lower())] or [0]) >= 70
+                      or re.search(r"deepseek|kimi|qwen3.*235|gpt-oss-120b|nemotron.*ultra|mistral-large|glm-[4-9]", i, re.I))
                  and not re.search(r"lite|mini|small|tiny|lightning|flash-8b|gemma|20b", i, re.I)]   # jamais un petit modèle de repli
         choix += sorted(reste, key=lambda i: -max([int(x) for x in re.findall(r"(\d+)b", i.lower())] or [0]))
     _modeles[k] = choix
