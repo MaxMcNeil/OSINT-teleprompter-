@@ -383,7 +383,7 @@ def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: 
     liste = "\n".join(f"[{k + 1}] « {p['citation'][:500]} »" for k, p in enumerate(ps))
     prompt = f"""Tu écris le texte de prompteur d'un commentateur YouTube qui RÉAGIT à une vidéo (langue : {lang['nom']}), dans le
 style de sa chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{(', satire mordante' if style == 'satirique' else ', regard d’expert qui démonte')} ;
-jamais un texte tiède qui répète la version officielle. Le spectateur vient de voir l'ouverture choc : « {ouv['citation'][:500]} ».
+jamais un texte tiède qui répète la version officielle.{structure.regles_public(lang["code"])} Le spectateur vient de voir l'ouverture choc : « {ouv['citation'][:500]} ».
 VIDÉO COMMENTÉE : titre « {info.get('titre') or '?'} »{(', chaîne « ' + info['chaine'] + ' »') if info.get('chaine') else ''}.
 SUJET : déduis-le du titre et de TOUTE la transcription ci-dessous, et écris-le dans "sujet" (une phrase). Tout le script parle de
 CE sujet. Un mot dit en passant (ex. « l'IA » dans une phrase d'introduction) n'est PAS le sujet : n'en fais jamais un fil

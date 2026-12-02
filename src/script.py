@@ -130,7 +130,7 @@ def plan(ctx, chosen, words):
     listing = "\n".join(f"{f['id']} | imp {f['importance']} | choc {f['choc']} | {f['pertinence_these']} | {f['fact'][:180]}"
                         for f in chosen)
     p = f"""Tu es rédacteur en chef d'un live YouTube d'investigation. SUJET : {ctx['sujet']}
-THÈSE : {ctx['these'] or '(aucune)'}
+THÈSE : {ctx['these'] or '(aucune)'}{structure.regles_public(ctx["lang"]["code"])}
 {comprehension(ctx)}
 {('POINTS DE LA REQUÊTE : ils DOIVENT TOUS être traités. Chaque point a au moins un chapitre qui lui est consacré (ou une partie clairement identifiable), et le titre_live doit refléter la requête sans l\'édulcorer :' + chr(10) + points_text(ctx)) if ctx.get('points') else ''}
 Construis le conducteur : {n_ch} chapitre(s) (davantage si nécessaire pour couvrir tous les points), chacun avec un ANGLE distinct (pas de redite, pas de hors-sujet),
@@ -218,7 +218,7 @@ def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), e
                + (f" ; ce chapitre porte surtout sur : {', '.join(sec['points'])}" if sec.get("points") else "") + ") :\n"
                + points_text(ctx) + "\n")
     p = f"""{structure.STYLE_EXPERT if expert else STYLE}
-
+{structure.regles_public(ctx["lang"]["code"])}
 {TRUTH}
 
 SUJET DU LIVE : {ctx['sujet']}{fil}

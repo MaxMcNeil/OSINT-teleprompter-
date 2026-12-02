@@ -311,3 +311,24 @@ def anti_repetition(secs, locked=("outro",), protect=()):
     if removed:
         print(f"   anti-répétition : {removed} formule(s) déjà dite(s) supprimée(s)")
     return removed
+
+
+# ------------------------------------------------------------------ PUBLIC DU GOLFE (chaîne arabe Gulf think-tank, monétisée)
+# Mesuré au tableau de bord (12/2026) : Oman 42 % et Arabie saoudite 35 % des vues, l'Arabie saoudite rapporte le plus.
+# Ligne voulue : même style que la chaîne française (du feu, alerte, indignation), mais pour le Golfe.
+GOLFE = """PUBLIC : le GOLFE (CCG). PRIORITÉ DES PAYS : Arabie saoudite d'abord, puis Oman, puis Koweït, puis Émirats (puis Qatar, Bahreïn).
+Quand le sujet touche l'un d'eux, dis-le tout de suite et explique ce que ça change POUR LUI (prix, emploi, sécurité, argent public).
+ANGLES QUI RETIENNENT CE PUBLIC : guerres et menaces, trahisons et brouilles entre dirigeants ou pays, crises, crashs et accidents,
+incidents diplomatiques, alliances qui se font ou se défont, critique des politiques et des décisions, questions sociales : chômage,
+marché de l'emploi, poids des travailleurs étrangers dans l'économie, coût de la vie. Les mauvaises nouvelles et les alertes d'abord.
+RÈGLES ABSOLUES : AUCUNE attaque, moquerie ou insinuation visant LA PERSONNE d'un souverain du Golfe (roi, émir, sultan, prince héritier)
+ou de sa famille, ni l'islam, les lieux saints, les symboles religieux. On critique les DÉCISIONS des gouvernements, ministères et
+institutions, avec des faits, toujours attribuées (« selon X », « une seule source, invérifiable à ce stade, affirme que… »).
+TRAVAILLEURS ÉTRANGERS : par les CHIFFRES (chômage des nationaux, part des étrangers par secteur, quotas de saoudisation, omanisation,
+koweïtisation, salaires) et les POLITIQUES — jamais d'insulte ni de généralisation contre une nationalité ou une communauté
+(règles YouTube : sinon vidéo démonétisée ou supprimée, et la chaîne est monétisée)."""
+
+
+def regles_public(code: str) -> str:
+    """Bloc éditorial propre au public de la langue (seulement l'arabe pour l'instant)."""
+    return ("\n" + GOLFE + "\n") if code == "ar" else ""
