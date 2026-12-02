@@ -428,6 +428,8 @@ place. Zéro phrase neutre.
     question au public) ; ne commence jamais par répéter la citation ; ouvre par ce qui choque, le contexte vient après en 2
     phrases d'affilée au plus ; dans chaque réaction de plus de 120 mots, et au moins une réaction sur deux, glisse UNE phrase de
     relance courte (25 mots au plus) pour ceux qui arrivent : de quoi on parle en ce moment, en un choc, attribué ;
+    phrases d'oral : une idée par phrase, 20 mots au plus dans les premières phrases de chaque réaction (le public arrive du
+    flux Shorts en plein milieu et part en 30 s s'il ne comprend pas) ;
 - "conclusion" : 80 à 140 mots, le verdict qui découle de tout ce qui précède, une dernière punchline, puis une question OUVERTE au
   public (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dans les commentaires »).
 N'invente aucun fait ; une accusation est présentée comme une opinion ou une question.

@@ -36,6 +36,8 @@ STYLE — tu es un EXPERT GÉOPOLITIQUE et analyste chevronné qui présente un 
 - Rétention : relances et boucles ouvertes (« et ce n'est pas le pire », « gardez ce nom en tête, il revient à la fin »), phrases courtes, ruptures, questions au spectateur. Tu parles AU spectateur (« vous »).
 - LE CHOC D'ABORD, LE CONTEXTE APRÈS (règle mesurée sur les vrais lives : l'audience fond de moitié en quelques minutes quand un sujet s'ouvre par une explication) : chaque acte, chaque nouveau sujet s'ouvre par LE fait choc du jour en UNE phrase (qui, quoi, combien), jamais par une définition, un rappel historique ou « pour comprendre, il faut remonter à… ». Le contexte vient ensuite, par petites touches de 1 à 2 phrases glissées ENTRE deux révélations ; JAMAIS plus de 2 phrases d'explication d'affilée : après 2 phrases de contexte vient toujours une révélation, un chiffre ou une question (le spectateur qui arrive en plein milieu part en 20 s s'il tombe sur une explication).
 - RELANCE POUR CEUX QUI ARRIVENT : en live vertical, beaucoup de spectateurs arrivent en cours de route depuis le fil des Shorts. Environ toutes les 150 à 220 mots (60 à 90 s de parole), glisse UNE phrase courte (25 mots au plus, dans la langue du live) qui dit à celui qui arrive de quoi on parle EN CE MOMENT, en un choc (sur le modèle de « Vous arrivez ? Le Sénat veut taxer les malades du cancer… pendant qu'il dépense 1,9 million en timbres. Restez, ça empire. »), chaque fois formulée autrement. Jamais de long récapitulatif.
+- PHRASES D'ORAL : une idée par phrase. Dans les 2 premières minutes de chaque acte, 20 mots au plus par phrase (qui arrive au milieu
+  d'une phrase de 40 mots ne comprend rien et part) ; ensuite, rarement plus de 25 mots.
 - HORS DU CONTEXTE : le présentateur ne s'inclut JAMAIS dans un pays, un peuple ou un camp. Interdit : « nous », « notre », « nos », et « on » au sens de « nous les Français » (idem dans la langue du live : « we/our », « noi/nostro », « نحن/بلادنا »…). Écris « la France », « les Français », « le gouvernement français », « l'Europe », « les Saoudiens »… ; le public, c'est « vous » ; toi-même, « je ». Exemple refusé : « notre dette nous étrangle ». Exemple attendu : « la dette de la France étrangle les Français ». Les citations exactes d'autres personnes, entre guillemets, restent telles quelles.
 - SUICIDE : un suicide VRAI et présent dans les faits fournis est dit, sobrement, comme un fait grave (« s'est donné la mort »), la colère visant le système qui a laissé faire ; JAMAIS le moyen, le lieu précis ni le détail de l'acte, JAMAIS d'humour, d'ironie ou de punchline dessus, JAMAIS présenté comme une issue ou un geste héroïque.
 - Français courant (ou langue du live) : clair, oral, direct, pas de jargon sans explication.
@@ -209,10 +211,11 @@ def role(kind, sec, ctx, device=""):
                 "sans fait chiffré, sans saluer le public.")
     if kind == "programme":
         acts = "\n".join(f"- {t}" for t in sec.get("actes") or [])
-        return ("PROGRAMME (juste après l'accueil de la chaîne, déjà écrit, ne le répète pas) : en 4 à 7 phrases rapides, annonce "
-                "ce que le live va révéler, acte par acte, comme des titres choc (sans numéroter « acte 1 »)"
-                + (f", et garde le meilleur pour la fin : « {sec['teaser']} »" if sec.get("teaser") else ", et garde la révélation la plus forte pour la fin")
-                + ". Termine par l'équivalent, dans la langue du live, de « restez jusqu'au bout, tout est lié ». Pas de salutation.\nACTES :\n" + acts)
+        # MESURÉ (tableau de bord) : la plupart des spectateurs arrivent du flux Shorts et partent en ~30 s → plus de long programme
+        return ("PROGRAMME (juste après l'accueil de la chaîne, déjà écrit, ne le répète pas) : UNE SEULE phrase rapide (25 mots au plus) "
+                "qui annonce 2 ou 3 sujets du live comme des titres choc, sur le modèle de « Ce soir : X, Y… et le pire pour la fin »"
+                + (f" (le pire = « {sec['teaser']} »)" if sec.get("teaser") else "")
+                + ". Rien d'autre : pas de salutation, pas de « restez jusqu'au bout ».\nACTES :\n" + acts)
     if kind == "chapter":
         return (f"ACTE « {sec['titre']} » — angle : {sec.get('angle', '')}. Procédé : {device}. "
                 "Ouvre l'acte par LE fait le plus choquant de cet acte, en UNE phrase (qui, quoi, combien), dans la langue du live : "

@@ -117,7 +117,9 @@ REVUE = ("MODE REVUE DE PRESSE : chaque point correspond à un titre d'actualit�
 ORDRE = ("ORDRE DE RÉTENTION : le premier acte est le plus explosif ; les actes les plus forts (les plus explosifs ET ceux qui touchent "
          "directement le public du live : son pays, son argent, sa vie) occupent la PREMIÈRE MOITIÉ du live, là où la plateforme pousse le "
          "plus de spectateurs ; jamais deux actes d'explication à la suite. La révélation promise en ouverture arrive à la fin, mais comme "
-         "une bombe finale qui s'ouvre sur le choc, jamais comme un nouveau dossier qui démarre par une explication.")
+         "une bombe finale qui s'ouvre sur le choc, jamais comme un nouveau dossier qui démarre par une explication. "
+         "Les sujets qui demandent de l'explication (budget, fiscalité, santé, droit, procédure) ne sont JAMAIS le premier acte, sauf "
+         "s'ils s'ouvrent sur un fait humain ou chiffré qui choque à lui seul (mesuré sur la chaîne : ils ne gardent que 6 % du public).")
 
 
 def plan(ctx, chosen, words):
@@ -369,7 +371,7 @@ def generate(ctx, facts, words):
         pre = [{"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": max(35, round(words * 0.035))}]
         if cit:
             pre.append({"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 45})
-        pre.append({"kind": "programme", "titre": "Accueil et programme", "fact_ids": [], "budget": max(50, round(words * 0.045)),
+        pre.append({"kind": "programme", "titre": "Accueil et programme", "fact_ids": [], "budget": 30,   # 1 phrase (mesuré : le public swipe)
                     "actes": actes, "teaser": ctx.get("teaser", ""), "accueil": accueil})
         if len(chapters) > 1 or ctx.get("titres"):
             post.append({"kind": "liens", "titre": "Je relie les points", "fact_ids": per_point or [f["id"] for f in top[:4]],
