@@ -300,7 +300,7 @@ def _ask_gemini(prompt, temperature: float = 0.7, json_mode: bool = False,
                 continue
             if "INVALID_ARGUMENT" in head or head.startswith("400"):
                 raise RuntimeError(f"requête refusée par Gemini : {msg[:200]}")
-            if "NOT_FOUND" in msg or "404" in msg[:40]:
+            if "NOT_FOUND" in msg or "404" in msg[:40] or "410" in msg[:40] or "no longer available" in msg.lower():
                 print(f"  ! {model} introuvable (clé n°{i + 1}), suivant")
                 _dead.add((i, model, False))
                 continue

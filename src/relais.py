@@ -328,7 +328,7 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
                                                        "maximum context", "request too big", "tokens per minute (tpm): limit")):
         print(f"  ! {f['nom']} {m} : requête trop grosse pour ce modèle : modèle suivant")
         return "trop_gros"
-    if r.status_code == 404 or "model_not_found" in low or "decommissioned" in low or "does not exist" in low \
+    if r.status_code in (404, 410) or "model_not_found" in low or "decommissioned" in low or "does not exist" in low \
             or "terms acceptance" in low or "does not support" in low:
         print(f"  ! {f['nom']} {m} : modèle indisponible : écarté")
         for k in _cles(*f["cles"]):
