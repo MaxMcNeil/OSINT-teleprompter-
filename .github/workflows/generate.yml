@@ -170,6 +170,43 @@ jobs:
                   [ -n "$OK" ] && echo "Vidéo YouTube récupérée via Cloudflare WARP"
                 fi
               fi
+              # TikTok refuse le serveur GitHub (« Video not available », code 10231, région, compte…) : 2 secours gratuits, sans compte
+              if [ -z "$OK" ] && printf '%s' "$LIEN" | grep -qiE 'tiktok\.com'; then
+                UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+                # 1) TikWM (service public de téléchargement TikTok) : renvoie le lien direct de la vidéo
+                for essai in 1 2 3; do
+                  J=$(curl -s --max-time 40 -A "$UA" --get --data-urlencode "url=$LIEN" --data "hd=1" https://www.tikwm.com/api/ || true)
+                  U=$(printf '%s' "$J" | jq -r '.data.hdplay // .data.play // empty' 2>/dev/null || true)
+                  if [ -n "$U" ]; then
+                    case "$U" in http*) ;; *) U="https://www.tikwm.com$U" ;; esac
+                    AUT=$(printf '%s' "$J" | jq -r '.data.author.unique_id // "inconnu"' | tr -cd 'A-Za-z0-9._-' | cut -c1-40)
+                    VID=$(printf '%s' "$J" | jq -r '.data.id // empty' | tr -cd '0-9')
+                    if curl -fsSL --max-time 300 --retry 3 -A "$UA" -o "$RUNNER_TEMP/commentee/TikTok_${AUT}_${VID:-$ID}.mp4" "$U" \
+                       && [ "$(stat -c %s "$RUNNER_TEMP/commentee/TikTok_${AUT}_${VID:-$ID}.mp4")" -gt 100000 ]; then
+                      OK=1; echo "Vidéo TikTok récupérée par le secours TikWM"; break
+                    fi
+                    rm -f "$RUNNER_TEMP/commentee/TikTok_${AUT}_${VID:-$ID}.mp4"
+                  fi
+                  sleep $((essai * 5))
+                done
+                # 2) yt-dlp avec une autre adresse internet (Cloudflare WARP) : vidéo bloquée dans la région du serveur
+                if [ -z "$OK" ]; then
+                  K=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+                  if timeout 300 bash -c "curl -fsSL --retry 3 https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output $K \
+                       && echo 'deb [signed-by=$K] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main' | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null \
+                       && sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/cloudflare-client.list -o Dir::Etc::sourceparts=- \
+                       && sudo apt-get install -y -qq --no-install-recommends cloudflare-warp" >/dev/null 2>&1; then
+                    for i in 1 2 3 4 5; do warp-cli --accept-tos status >/dev/null 2>&1 && break; sleep 3; done
+                    warp-cli --accept-tos registration new >/dev/null 2>&1 || true
+                    warp-cli --accept-tos mode proxy >/dev/null 2>&1 || true
+                    warp-cli --accept-tos connect >/dev/null 2>&1 || true
+                    for i in $(seq 1 15); do
+                      curl -s --max-time 10 -x socks5h://127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -q '^warp=on' && break; sleep 2
+                    done
+                    dl --proxy socks5://127.0.0.1:40000 && { OK=1; echo "Vidéo TikTok récupérée via Cloudflare WARP"; } || true
+                  fi
+                fi
+              fi
               F=$(ls -t "$RUNNER_TEMP/commentee"/*.mp4 2>/dev/null | head -1 || true)
               if [ -z "$OK" ] || [ -z "$F" ]; then
                 E=$(grep -m1 -iE 'error' "$RUNNER_TEMP/ytdlp.err" | cut -c1-220)
@@ -181,7 +218,7 @@ jobs:
                     echo '```'; echo; echo "Puis relance avec le champ « video_commentee » **vide** (la vidéo la plus récente de montage-joints est prise)."; } >> "$GITHUB_STEP_SUMMARY"
                   exit 1
                 fi
-                echo "::error title=Vidéo non téléchargée::$LIEN — ${E:-raison inconnue}. Si la plateforme exige un compte (vidéo protégée) : télécharge-la en MP4 (ex. ssstik.io), dépose-la dans Google Drive → montage-joints, puis relance avec le champ vide."
+                echo "::error title=Vidéo non téléchargée (malgré les secours)::$LIEN — ${E:-raison inconnue}. Ton téléphone, lui, y a accès : dans Termux → yt-dlp -o \"%(title).50s.mp4\" \"$LIEN\" && rclone copy *.mp4 ${R:-gdrive}:montage-joints && rm -f *.mp4 — puis relance avec le champ vide."
                 { echo "### ❌ Vidéo non téléchargée"; echo; echo "$LIEN"; echo; echo "\`${E:-raison inconnue}\`"; echo
                   echo "Solution : télécharge-la en **MP4** (ex. ssstik.io), dépose-la dans Google Drive → **montage-joints**, puis relance avec le champ « video_commentee » **vide** (la vidéo la plus récente du dossier est prise)."; } >> "$GITHUB_STEP_SUMMARY"
                 exit 1
