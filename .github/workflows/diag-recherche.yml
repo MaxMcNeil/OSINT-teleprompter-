@@ -5,21 +5,28 @@ on:
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
     steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
       - run: |
-          pip install -q requests
           python3 - <<'PY'
-          import requests, re, html
-          UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"fr-FR,fr;q=0.9"}
-          q="antibiotiques élevage lapins eau de boisson"
-          def show(n,r,pat):
-              t=r.text; m=re.findall(pat,t,re.S)[:3]
-              print("RESULTAT",n,r.status_code,len(t),[html.unescape(re.sub('<[^>]+>','',x))[:60] for x in m])
-          W={"User-Agent":"OSINT-teleprompter/1.0 (https://github.com/MaxMcNeil/OSINT-teleprompter-; bot de verification) python-requests"}
-          show("bing-html", requests.get("https://www.bing.com/search",params={"q":q,"setlang":"fr","cc":"FR"},headers=UA,timeout=20), r'<li class="b_algo".*?<h2[^>]*>(.*?)</h2>')
-          show("wikiquote-fr", requests.get("https://fr.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"Les forts font ce qu'ils peuvent","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
-          show("wikiquote-en", requests.get("https://en.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"strong do what they can weak suffer what they must","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
-          show("wikipedia-fr", requests.get("https://fr.wikipedia.org/w/api.php",params={"action":"query","list":"search","srsearch":"Mediator affaire","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
-          show("gnews-cit", requests.get("https://news.google.com/rss/search",params={"q":'"Les forts font ce qu\'ils peuvent"',"hl":"fr","gl":"FR","ceid":"FR:fr"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
+          from src import websearch, structure, collect
+          for q in ["Thucydide Les forts font ce qu'ils peuvent", "antibiotiques élevage lapins eau de boisson"]:
+              r = websearch.chercher(q, n=5, wiki=True)
+              print("RESULTAT chercher", q[:40], "→", len(r), [x["moteur"] for x in r][:9], "|", " / ".join(x["titre"][:40] for x in r[:3]))
+          vrai = {"citation": "Je pense, donc je suis.", "auteur": "René Descartes", "source": "Discours de la méthode"}
+          faux = {"citation": "Je pense, donc je suis.", "auteur": "Napoléon Bonaparte", "source": "Mémorial de Sainte-Hélène"}
+          print("RESULTAT citation vraie →", structure._verifier(vrai))
+          print("RESULTAT citation fausse →", structure._verifier(faux))
+          s = collect.grounded("lapins antibiotiques eau de boisson élevage France")
+          print("RESULTAT grounded →", len(s), "sources", [x.publisher for x in s][:6])
           PY
