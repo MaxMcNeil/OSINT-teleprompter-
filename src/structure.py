@@ -116,6 +116,9 @@ def _repli(ctx):
     words = set(_norm(ctx["sujet"] + " " + (ctx.get("these") or "") + " "
                       + " ".join(x["intitule"] for x in ctx.get("points") or [])).split())
     best = max(CITATIONS, key=lambda c: len(words & set(c["themes"].split())))
+    if not words & set(best["themes"].split()):      # aucune citation sûre ne parle de CE sujet : on ouvre directement sur le choc
+        print("   aucune citation sûre en rapport avec le sujet : ouverture directe sur le choc")
+        return None
     c = dict(best)
     if ctx["lang"]["code"] != "fr":
         try:
@@ -139,17 +142,24 @@ def _verifier(c):
     p = (f"Vérifie avec une recherche web : la citation « {c['citation']} » est-elle AUTHENTIQUEMENT de {c['auteur']} "
          f"({c['source']}), et non une citation apocryphe ou mal attribuée ? Une traduction usuelle fidèle compte comme authentique. "
          "Réponds sur la première ligne uniquement par OUI ou NON, puis une phrase de justification.")
+    t = ""
     try:
-        t = llm.text(llm.ask(p, temperature=0.0, search=True, retries=3, fatal=False))
+        t = llm.text(llm.ask(p, temperature=0.0, search=True, retries=3, fatal=False)) or ""
     except Exception as e:
-        print(f"   ! vérification de la citation impossible ({str(e)[:60]})")
-        return None
+        print(f"   ! recherche Google intégrée indisponible pour vérifier la citation ({str(e)[:60]}) → recherche web gratuite")
     first = (t.strip().splitlines() or [""])[0].upper()
-    if "OUI" in first or "YES" in first:
+    if first.startswith("OUI") or first.startswith("YES"):
         return True
-    if "NON" in first or "NO" in first:
+    if first.startswith("NON") or first.startswith("NO"):
         return False
-    return None
+    # SECOURS sans quota : Bing / DuckDuckGo / Wikiquote, puis une IA tranche d'après les seuls extraits trouvés
+    from . import websearch
+    ok = websearch.verifier(
+        f"La citation « {c['citation']} » est-elle AUTHENTIQUEMENT de {c['auteur']} ({c['source']}) ? Une traduction usuelle fidèle compte.",
+        [f'"{c["citation"][:90]}" {c["auteur"]}', f"{c['auteur']} citation {c['citation'][:60]}"],
+        lambda q: llm.text(llm.ask(q, temperature=0.0, fatal=False)))
+    print(f"   citation vérifiée par recherche web gratuite : {'confirmée' if ok else 'non confirmée' if ok is False else 'rien de clair'}")
+    return ok
 
 
 def citation(ctx):

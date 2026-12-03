@@ -326,7 +326,10 @@ def grounded(query):
     prompt = (f"Recherche sur le web : {query}\n"
               "Donne les faits chiffrés, dates, noms, décisions et déclarations les plus solides, "
               "en citant les sites sources.")
-    r = llm.ask(prompt, temperature=0.2, search=True, fatal=False)
+    try:
+        r = llm.ask(prompt, temperature=0.2, search=True, fatal=False)
+    except Exception:              # pas de quota de recherche Google sur la clé : secours gratuit plus bas
+        r = None
     out = []
     try:
         for c in r.candidates[0].grounding_metadata.grounding_chunks or []:
@@ -335,6 +338,12 @@ def grounded(query):
                                   publisher=c.web.title or "", meta={"requete": query}))
     except Exception:
         pass
+    if not out:                    # recherche Google intégrée sans quota / en panne : recherche web GRATUITE (Bing, DuckDuckGo)
+        from . import websearch
+        from urllib.parse import urlparse
+        for x in websearch.chercher(query, n=8):
+            out.append(Source(kind="web", title=x["titre"], url=x["url"], publisher=urlparse(x["url"]).netloc.replace("www.", ""), text=x["extrait"],
+                              meta={"requete": query, "extrait": x["extrait"][:400], "moteur": x["moteur"]}))
     return out
 
 

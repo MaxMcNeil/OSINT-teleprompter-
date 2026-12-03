@@ -374,6 +374,62 @@ def sansPrecedentInvente(t: str, transcription: str) -> tuple[str, int]:
     return " ".join(x for x in garde if x).strip(), ote
 
 
+# ORIGINE INVENTÉE (« l'extrait provient d'un reportage de Radio-Canada ») : un média, une émission ou un auteur nommé comme
+# ORIGINE de la vidéo n'est gardé que s'il figure dans le titre, la chaîne ou la transcription. Sinon la phrase est retirée.
+_ORIG = re.compile(r"(?i:\b(?:reportage|émission|documentaire|enquête|interview|journal|extrait|séquence|vidéo|images?)\b)[^.!?…]{0,40}?"
+                   r"(?i:\b(?:de|d['’]|du|par|sur|signée?s?|diffusée?s?(?: par| sur)?|tirée?s?(?: de| d['’])?|provient (?:de|d['’]|du)))\s*"
+                   r"((?:[A-ZÉÈÀÂÎÔÛ][\w'’.&-]+)(?:[ -](?:[A-ZÉÈÀÂÎÔÛ0-9][\w'’.&-]+))*)")
+
+
+def sansOrigineInventee(t: str, reference: str) -> tuple[str, int]:
+    ref = (reference or "").lower()
+    garde, ote = [], 0
+    for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
+        m = _ORIG.search(ph)
+        if m and "«" not in ph:
+            nom = m.group(1).strip(" .")
+            mots = [w for w in re.findall(r"[\w'’-]{3,}", nom.lower()) if w not in ("selon", "cette", "vidéo")]
+            if mots and not any(w in ref for w in mots):
+                ote += 1
+                continue
+        garde.append(ph)
+    return " ".join(x for x in garde if x).strip(), ote
+
+
+def _oral_fr(t: str) -> str:
+    """Coquilles de « parlé » écrites au prompteur (« c't'une » → « c'est une »)."""
+    return re.sub(r"(?i)\bc['’]t['’]", "c'est ", str(t or "")).replace("c'est  ", "c'est ")
+
+
+def precedentsJustes(textes: dict, sujet: str) -> int:
+    """Un précédent (même de la liste sûre) n'est gardé que s'il est EXACT et colle au sujet (même mécanisme) — une IA juge
+    toutes les phrases concernées en UN appel ; en cas de doute ou d'IA indisponible, la phrase est retirée (prudence)."""
+    phr = []
+    for k, t in textes.items():
+        for i, ph in enumerate(re.split(r"(?<=[.!?…])\s+", str(t or ""))):
+            if _SURS.search(ph):
+                phr.append((k, i, ph))
+    if not phr:
+        return 0
+    liste = "\n".join(f"{n}. {ph}" for n, (_, _, ph) in enumerate(phr))
+    try:
+        j = llm.ask_json(f"""SUJET de la vidéo commentée : {sujet}
+Chaque phrase ci-dessous rapproche le sujet d'une affaire passée. Pour chacune : le rappel est-il FACTUELLEMENT EXACT (ce qui s'est
+vraiment passé dans cette affaire) ET pertinent (même mécanisme : même type de faute, de mensonge ou de danger) ?
+{liste}
+Réponds en JSON : {{"retirer": [numéros des phrases inexactes ou hors sujet]}}""", temperature=0.0) or {}
+        retirer = {int(x) for x in (j.get("retirer") or []) if str(x).isdigit()}
+    except Exception:
+        retirer = set(range(len(phr)))
+    par = {}
+    for n, (k, i, _) in enumerate(phr):
+        if n in retirer:
+            par.setdefault(k, set()).add(i)
+    for k, idx in par.items():
+        textes[k] = " ".join(ph for i, ph in enumerate(re.split(r"(?<=[.!?…])\s+", str(textes[k] or ""))) if i not in idx).strip()
+    return sum(len(v) for v in par.values())
+
+
 def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int, info: dict | None = None,
            transcription: str = "") -> dict:
     dec = DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"])
@@ -491,10 +547,15 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
     print(f"   sujet retenu : {str(j.get('sujet') or '?')[:150]}")
     ote = [0]
 
+    nori = [0]
+    reference = " ".join([str(info.get("titre") or ""), str(info.get("chaine") or ""), transcription or ""])
+
     def sur(t):
         r, n = sansPrecedentInvente(t, transcription)
         ote[0] += n
-        return r
+        r, n2 = sansOrigineInventee(r, reference)
+        nori[0] += n2
+        return _oral_fr(r) if lang["code"] == "fr" else r
     nje = [0]
 
     def sur0(t):
@@ -509,6 +570,17 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         b["reaction"] = oral.phrases_courtes(sur(clean(b.get("reaction"))))
         b["annonce"] = sur0(clean(b.get("annonce")))
     res = {"hook": sur(sansQuemande(clean(j.get("hook")))), "intro": sur(intro), "conclusion": sur(sansQuemande(clean(j.get("conclusion"))))}
+    # précédents de la liste sûre mais mal employés (« le Mediator, c'est l'automédication ») : vérifiés en UN appel
+    textes = {"hook": res["hook"], "intro": res["intro"], "conclusion": res["conclusion"],
+              **{f"r{k}": b["reaction"] for k, b in blocs.items()}}
+    npj = precedentsJustes(textes, str(j.get("sujet") or info.get("titre") or ""))
+    if npj:
+        res.update({k: textes[k] for k in ("hook", "intro", "conclusion")})
+        for k, b in blocs.items():
+            b["reaction"] = textes[f"r{k}"]
+        print(f"   {npj} rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet")
+    if nori[0]:
+        print(f"   {nori[0]} phrase(s) retirée(s) : origine de la vidéo (média, émission) citée sans apparaître dans le titre ni la vidéo")
     if ote[0]:
         print(f"   {ote[0]} phrase(s) retirée(s) : précédent « historique » inventé par l'IA (affaire, club ou procès inexistant)")
     if nje[0]:
