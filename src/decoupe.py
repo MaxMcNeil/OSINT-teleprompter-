@@ -39,11 +39,26 @@ def _mots(t):
     return len(str(t).split())
 
 
-def _meta(x):
+# hashtag d'un pays du Golfe sur un sujet qui ne le concerne pas = désabonnements (mesuré) → retiré
+PAYS = [(re.compile(r"^#(السعودية|السعوديه|المملكة|saudi|arabiesaoudite)", re.I), re.compile(r"سعود|الرياض|جدة|المملكة|saoudi|saudi|riyad", re.I)),
+        (re.compile(r"^#(عمان|سلطنة_?عمان|oman)$", re.I), re.compile(r"عُ?مان|مسقط|oman|mascate", re.I)),
+        (re.compile(r"^#(الكويت|koweit|kuwait)$", re.I), re.compile(r"كويت|koweït|koweit|kuwait", re.I)),
+        (re.compile(r"^#(الإمارات|الامارات|emirats|uae)", re.I), re.compile(r"إمارات|امارات|دبي|أبو ?ظبي|émirats|emirats|dubai|dubaï|abou ?dhabi", re.I))]
+ARABE = re.compile(r"[\u0600-\u06FF]")
+
+
+def _pertinent(h, texte):
+    for r, nom in PAYS:
+        if r.match(h):
+            return bool(nom.search(texte or ""))
+    return True
+
+
+def _meta(x, texte=""):
     hs = []
     for h in x.get("hashtags") or []:
         h = "#" + re.sub(r"\s+", "_", str(h).lstrip("#").strip())
-        if len(h) > 2 and not HORS_SUJET.match(h):
+        if len(h) > 2 and not HORS_SUJET.match(h) and _pertinent(h, texte):
             hs.append(h)
     return {"titre": str(x.get("titre") or "").strip()[:100], "description": str(x.get("description") or "").strip(),
             "hashtags": hs[:6], "tags": [str(t).lstrip("#").strip() for t in (x.get("tags") or []) if str(t).strip()][:12]}
@@ -72,7 +87,7 @@ découpés dans l'enregistrement de ce live. Voici le script, section par sectio
    "fin" : 1 ou 2 phrases {langue} qui referment le sujet comme une fin de reportage (bilan + question ouverte au public), SANS fait
    nouveau, sans « likez / abonnez-vous », sans « ce live », sans « nous ».
 3) Pour chaque Short et chaque vidéo : "titre" (provocateur et original, 70 caractères max, {langue}), "description" (2 phrases,
-   {langue}), "hashtags" (3 à 6 : pays et sujet RÉELS seulement, jamais de tendance hors sujet{" ; pays dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
+   {langue}), "hashtags" (3 à 6 : pays et sujet RÉELS DU PASSAGE seulement, jamais de tendance hors sujet{" ; un pays du Golfe UNIQUEMENT s'il est concerné par ce passage, et alors dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
    "tags" (8 à 12 mots-clés de recherche, sans #).
 Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "debut_autonome": "", "titre": "…", "description": "…",
 "hashtags": ["#…"], "tags": ["…"]}}], "videos": [{{"section": n, "fin": "…", "titre": "…", "description": "…", "hashtags": ["#…"], "tags": ["…"]}}]}}"""
@@ -104,7 +119,10 @@ def valider(j, sections):
             print(f"   découpe : short écarté (section {i + 1}) : {n} mots")
             continue
         pris.add(i)
-        shorts.append({"i": i, "de": de, "a": a, "debut": str(s.get("debut_autonome") or "").strip(), "meta": _meta(s)})
+        debut = str(s.get("debut_autonome") or "").strip()
+        if debut and (bool(ARABE.search(debut)) != bool(ARABE.search(ph[de][0])) or _mots(debut) > _mots(ph[de][0]) * 2 + 8):
+            debut = ""                                   # autre langue que le script / réécriture délirante
+        shorts.append({"i": i, "de": de, "a": a, "debut": debut, "meta": _meta(s, sections[i].get("titre", "") + " " + sections[i]["text"])})
     for v in j.get("videos") or []:
         try:
             i = int(v.get("section")) - 1
@@ -114,7 +132,10 @@ def valider(j, sections):
             continue
         if len(_phrases(sections[i]["text"])) < 6:
             continue
-        videos.append({"i": i, "fin": str(v.get("fin") or "").strip(), "meta": _meta(v)})
+        fin = str(v.get("fin") or "").strip()
+        if fin and bool(ARABE.search(fin)) != bool(ARABE.search(sections[i]["text"])):
+            fin = ""
+        videos.append({"i": i, "fin": fin, "meta": _meta(v, sections[i].get("titre", "") + " " + sections[i]["text"])})
     return {"shorts": shorts, "videos": videos} if shorts or videos else None
 
 
