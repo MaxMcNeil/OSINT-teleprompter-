@@ -339,6 +339,23 @@ jobs:
           rclone copyto "$P" "$DRIVE_DEST/commentaire-passages.json" -q
           echo "✅ Liste des passages déposée dans Drive : commentaire-passages.json (le Montage la lit tout seul)." >> "$GITHUB_STEP_SUMMARY"
 
+      # 📜 LIVE PENSÉ POUR ÊTRE RECOUPÉ : decoupe.json (passages 🎬 Shorts / 📼 reportages) déposé dans Drive decoupe-lives/ ;
+      # Push-overlay → Video to Shorts → formule « depuis le script » le retrouve tout seul. Essai sur une branche : rien déposé.
+      - name: Découpe — déposer decoupe.json pour Video to Shorts (Drive decoupe-lives)
+        if: success() && !startsWith(inputs.mode, 'commentaire') && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          P=$(find prompter -mindepth 2 -maxdepth 2 -name decoupe.json -newer "$RUNNER_TEMP/debut" | head -1)
+          [ -n "$P" ] && [ -n "$RCLONE_CONF" ] || { echo "Rien à déposer (pas de decoupe.json ou pas d'accès Drive)."; exit 0; }
+          for i in 1 2 3; do command -v rclone >/dev/null && break; curl -sSf --retry 3 https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || sleep 5; done
+          mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          R=$(grep -m1 -oE '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]')
+          timeout 180 rclone copyto "$P" "$R:decoupe-lives/$(date -u +%Y%m%d-%H%M)-osint.json" -q \
+            && echo "✅ decoupe.json déposé dans Drive decoupe-lives/ (Video to Shorts → « depuis le script » le retrouve tout seul)." >> "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning::decoupe.json non déposé dans Drive (non bloquant : il reste dans prompter/)."
+
       - name: Enregistrer les fichiers dans prompter/ (branche main)
         if: always()
         env:
