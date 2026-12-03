@@ -1,4 +1,4 @@
-"""Relais IA gratuits (API compatibles OpenAI) : Groq -> Cerebras -> OpenRouter (modèles « :free »).
+"""Relais IA gratuits (API compatibles OpenAI) : Groq -> Mistral -> Cerebras -> Cohere -> OpenRouter (« :free ») -> OVHcloud (sans compte).
 
 Chaque fournisseur est facultatif (sans clé, il est ignoré). Les modèles disponibles sont lus en direct chez chaque
 fournisseur, puis classés selon nos préférences : un modèle retiré par le fournisseur ne casse jamais un run.
@@ -37,12 +37,28 @@ FOURNISSEURS = [
      "pref": [r"kimi-k2", r"gpt-oss-120b", r"llama-3\.3-70b", r"llama-4-maverick"],   # grands modèles seulement (jamais 20b / scout)
      "vision": [r"llama-4-scout", r"llama-4-maverick"],
      "defaut": ["moonshotai/kimi-k2-instruct-0905", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]},
+    # MISTRAL (offre gratuite « Experiment », sans carte) : Large puis Medium, très bons en français
+    {"nom": "Mistral", "url": "https://api.mistral.ai/v1/chat/completions",
+     "liste": "https://api.mistral.ai/v1/models",
+     "cles": ("MISTRAL_API_KEYS", "MISTRAL_API_KEY"),
+     "pref": [r"^mistral-large-latest$", r"^mistral-medium-latest$"],
+     "vision": [],
+     "defaut": ["mistral-large-latest", "mistral-medium-latest"],
+     "seulement_pref": True},
     {"nom": "Cerebras", "url": "https://api.cerebras.ai/v1/chat/completions",
      "liste": "https://api.cerebras.ai/v1/models",
      "cles": ("CEREBRAS_API_KEYS", "CEREBRAS_API_KEY"),
      "pref": [r"qwen-3-235b.*instruct", r"gpt-oss-120b", r"llama-3\.3-70b"],
      "vision": [],
      "defaut": ["gpt-oss-120b", "llama-3.3-70b"]},
+    # COHERE (clé gratuite « Trial », ~1000 appels / mois) : Command A, très bon en arabe
+    {"nom": "Cohere", "url": "https://api.cohere.ai/compatibility/v1/chat/completions",
+     "liste": "https://api.cohere.ai/compatibility/v1/models",
+     "cles": ("COHERE_API_KEYS", "COHERE_API_KEY"),
+     "pref": [r"^command-a-plus", r"^command-a-\d"],
+     "vision": [],
+     "defaut": ["command-a-plus-05-2026", "command-a-03-2025"],
+     "seulement_pref": True},
     {"nom": "OpenRouter", "url": "https://openrouter.ai/api/v1/chat/completions",
      "liste": "https://openrouter.ai/api/v1/models",
      "cles": ("OPENROUTER_API_KEYS", "OPENROUTER_API_KEY"),
@@ -53,6 +69,14 @@ FOURNISSEURS = [
      "vision": [r"llama-4", r"gemma-3-27b", r"qwen.*vl", r"mistral-small"],
      "defaut": ["deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free"],
      "gratuit_seulement": True},
+    # OVHCLOUD AI Endpoints : SANS AUCUN COMPTE (2 requêtes / min par modèle) → roue de secours ; clé facultative OVH_AI_TOKEN
+    {"nom": "OVHcloud", "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+     "liste": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
+     "cles": ("OVH_AI_TOKEN",),
+     "pref": [r"gpt-oss-120b", r"qwen3.*(235|397)b", r"llama-3_3-70b"],
+     "vision": [],
+     "defaut": ["gpt-oss-120b", "Qwen3.5-397B-A17B", "Meta-Llama-3_3-70B-Instruct"],
+     "anonyme": True, "seulement_pref": True},
 ]
 _EXCLURE = re.compile(r"whisper|guard|tts|playai|embed|distil|compound|orpheus|safeguard|allam", re.I)
 
@@ -65,8 +89,18 @@ USAGE = Counter()
 _vides = Counter()         # (fournisseur, modèle) -> réponses vides
 
 
+def _cf(f):
+    """Clés du fournisseur ; [""] pour un fournisseur utilisable sans compte (OVHcloud), sauf OVH_DESACTIVE=1."""
+    c = _cles(*f["cles"])
+    return c or ([""] if f.get("anonyme") and os.getenv("OVH_DESACTIVE") != "1" else [])
+
+
+def _auth(cle):
+    return {"Authorization": f"Bearer {cle}"} if cle else {}
+
+
 def actifs():
-    return [f for f in FOURNISSEURS if _cles(*f["cles"])]
+    return [f for f in FOURNISSEURS if _cf(f)]
 
 
 def _classer(ids, prefs):
@@ -84,7 +118,7 @@ def modeles(f, vision=False):
         return _modeles[k]
     ids = []
     try:
-        h = {} if f.get("gratuit_seulement") else {"Authorization": f"Bearer {_cles(*f['cles'])[0]}"}
+        h = {} if f.get("gratuit_seulement") else _auth(_cf(f)[0])
         r = requests.get(f["liste"], headers=h, timeout=30)
         data = r.json().get("data", []) if r.status_code == 200 else []
         for m in data:
@@ -103,7 +137,7 @@ def modeles(f, vision=False):
         print(f"  ! {f['nom']} : liste des modèles indisponible ({str(e)[:60]}), liste par défaut")
     prefs = f["vision"] if vision else f["pref"]
     choix = _classer(ids or f["defaut"], prefs) if prefs else []
-    if not vision and ids:          # modèles de discussion non prévus (nouveautés du fournisseur) : en dernier recours
+    if not vision and ids and not f.get("seulement_pref"):          # modèles de discussion non prévus (nouveautés du fournisseur) : en dernier recours
         reste = [i for i in ids if i not in choix and not _EXCLURE.search(i)
                  and not re.search(r"vision|scout|maverick|ocr|image|audio|speech|rerank|moderation|omni|nano|decider|code|-vl", i, re.I)
                  # taille inconnue (ex. « toolcall », « flint ») = pas de garantie de qualité : seulement les grandes familles connues
@@ -186,7 +220,7 @@ def _ask1(prompt, temperature=0.7, json_mode=False, deadline=None):
     taille = _taille(prompt)
     msgs = _messages(prompt, json_mode)
     for f in actifs():
-        cles = [c for c in _cles(*f["cles"]) if (f["nom"], c) not in _cles_ko]
+        cles = [c for c in _cf(f) if (f["nom"], c) not in _cles_ko]
         for m in modeles(f, vision):
             if taille >= _taille_max.get((f["nom"], m), 10 ** 9):
                 continue
@@ -229,7 +263,7 @@ def _cle_ok(f, cle):
     if k not in _verif:
         url = "https://openrouter.ai/api/v1/key" if f["nom"] == "OpenRouter" else f["liste"]
         try:
-            r = requests.get(url, headers={"Authorization": f"Bearer {cle}"}, timeout=20)
+            r = requests.get(url, headers=_auth(cle), timeout=20)
             _verif[k] = r.status_code == 200
         except Exception:
             _verif[k] = True        # vérification impossible : on ne condamne pas la clé sur un doute
@@ -262,7 +296,7 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
         body["reasoning_effort"] = "low"
     if f["nom"] == "OpenRouter":        # modèles « qui réfléchissent » : réflexion courte, sinon réponse vide après 2 min
         body["reasoning"] = {"effort": "low", "exclude": True}
-    h = {"Authorization": f"Bearer {cle}", "Content-Type": "application/json"}
+    h = {**_auth(cle), "Content-Type": "application/json"}
     if f["nom"] == "OpenRouter":
         h.update({"HTTP-Referer": "https://github.com/MaxMcNeil/OSINT-teleprompter-", "X-Title": "OSINT-teleprompter"})
     try:
@@ -308,7 +342,7 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
         _vides[(f["nom"], m)] += 1
         if f["nom"] == "OpenRouter" or _vides[(f["nom"], m)] >= 2:
             print(f"  ! {f['nom']} {m} : réponse vide{f' ({fin})' if fin else ''} : écarté pour ce run")
-            for k in _cles(*f["cles"]):
+            for k in _cf(f):
                 _morts.add((f["nom"], k, m))
             return "modele_ko"
         print(f"  ! {f['nom']} {m} : réponse vide{f' ({fin})' if fin else ''} : modèle suivant")
@@ -318,7 +352,7 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
         detail = " ".join(txt.split())[:140]
         if r.status_code == 403 and _cle_ok(f, cle):
             print(f"  ! {f['nom']} {m} : accès refusé à CE modèle ({detail}) — la clé est valide : modèle suivant")
-            for k in _cles(*f["cles"]):
+            for k in _cf(f):
                 _morts.add((f["nom"], k, m))
             return "modele_ko"
         print(f"  ! {f['nom']} : clé refusée ({r.status_code} : {detail}) : écartée pour ce run — si ça se répète, "
@@ -332,11 +366,11 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
     if r.status_code in (404, 410) or "model_not_found" in low or "decommissioned" in low or "does not exist" in low \
             or "terms acceptance" in low or "does not support" in low:
         print(f"  ! {f['nom']} {m} : modèle indisponible : écarté")
-        for k in _cles(*f["cles"]):
+        for k in _cf(f):
             _morts.add((f["nom"], k, m))
         return "modele_ko"
     if r.status_code == 429:
-        if any(x in low for x in ("per day", "(tpd)", "(rpd)", "daily", "free-models-per-day")):
+        if any(x in low for x in ("per day", "(tpd)", "(rpd)", "daily", "free-models-per-day", "month", "trial key")):
             print(f"  ! {f['nom']} {m} : quota du jour épuisé : écarté pour ce run")
             _morts.add((f["nom"], cle, m))
             return "jour"
