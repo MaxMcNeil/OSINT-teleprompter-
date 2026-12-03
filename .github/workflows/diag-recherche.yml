@@ -16,12 +16,10 @@ jobs:
           def show(n,r,pat):
               t=r.text; m=re.findall(pat,t,re.S)[:3]
               print("RESULTAT",n,r.status_code,len(t),[html.unescape(re.sub('<[^>]+>','',x))[:60] for x in m])
-          show("bing-rss-mkt", requests.get("https://www.bing.com/search",params={"q":q,"format":"rss","mkt":"fr-FR","setlang":"fr","cc":"FR"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
-          show("mojeek", requests.get("https://www.mojeek.com/search",params={"q":q},headers=UA,timeout=20), r'<a class="title"[^>]*>(.*?)</a>')
-          show("ddg-lite", requests.post("https://lite.duckduckgo.com/lite/",data={"q":q},headers=UA,timeout=20), r"class='result-link'>(.*?)</a>")
-          show("ddg-html", requests.post("https://html.duckduckgo.com/html/",data={"q":q},headers=UA,timeout=20), r'class="result__a"[^>]*>(.*?)</a>')
-          show("gnews", requests.get("https://news.google.com/rss/search",params={"q":q,"hl":"fr","gl":"FR","ceid":"FR:fr"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
-          show("wikiquote", requests.get("https://fr.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"Les forts font ce qu'ils peuvent Thucydide","format":"json"},headers=UA,timeout=20), r'"title":"(.*?)"')
-          show("wikiquote-en", requests.get("https://en.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"\"strong do what they can\" Thucydides","format":"json"},headers=UA,timeout=20), r'"title":"(.*?)"')
-          show("searx-yahoo", requests.get("https://search.yahoo.com/search",params={"p":q},headers=UA,timeout=20), r'<h3 class="title[^"]*"[^>]*>(.*?)</h3>')
+          W={"User-Agent":"OSINT-teleprompter/1.0 (https://github.com/MaxMcNeil/OSINT-teleprompter-; bot de verification) python-requests"}
+          show("bing-html", requests.get("https://www.bing.com/search",params={"q":q,"setlang":"fr","cc":"FR"},headers=UA,timeout=20), r'<li class="b_algo".*?<h2[^>]*>(.*?)</h2>')
+          show("wikiquote-fr", requests.get("https://fr.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"Les forts font ce qu'ils peuvent","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
+          show("wikiquote-en", requests.get("https://en.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"strong do what they can weak suffer what they must","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
+          show("wikipedia-fr", requests.get("https://fr.wikipedia.org/w/api.php",params={"action":"query","list":"search","srsearch":"Mediator affaire","format":"json"},headers=W,timeout=20), r'"title":"(.*?)"')
+          show("gnews-cit", requests.get("https://news.google.com/rss/search",params={"q":'"Les forts font ce qu\'ils peuvent"',"hl":"fr","gl":"FR","ceid":"FR:fr"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
           PY
