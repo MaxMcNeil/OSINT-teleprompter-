@@ -473,11 +473,28 @@ def main():
     except OSError:
         pass
 
+    # LE LIVE PENSÉ POUR ÊTRE RECOUPÉ : passages 🎬 SHORT et 📼 VIDÉO marqués au prompteur (à lire mot pour mot) + decoupe.json
+    prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
+    if not manquent and not late():
+        try:
+            from . import decoupe, structure
+            propres = [{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs]
+            nom_chaine = structure.chaine(lang["code"]).get("nom", "")
+            choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json)
+            prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
+            for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
+                secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]
+            decoupe.ecrire(d, DEC, lang["code"], nom_chaine, titre)
+            print(f"   découpage préparé : {len(DEC['shorts'])} short(s), {len(DEC['videos'])} vidéo(s) marqués au prompteur")
+        except Exception as e:
+            prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
+            print(f"   ! découpage Shorts/vidéos ignoré ({str(e)[:80]}) → script sans passages marqués")
+
     print("[5/5] Documents de sortie…")
     _STOP["protege"] = True        # le script est écrit : un arrêt de sécurité ne doit plus interrompre l'enregistrement
-    clean_txt = "\n\n".join(script.clean(s["text"]) for s in secs)
+    clean_txt = "\n\n".join(prompteur)
     annot = f"# {titre}\n\n" + "\n\n".join(f"## {s['titre']}\n\n{s['text']}" for s in secs)
-    final_words = len(clean_txt.split())
+    final_words = len(re.sub(r"(?m)^▶[^\n]*$", "", clean_txt).split())
     stats = {"duree": a.duree, "mots": final_words, "n_sources": len(sources), "n_faits": len(facts)}
     # le script d'abord : plus rien d'après (liens, miniature, réseau lent) ne peut le faire perdre
     _w(os.path.join(d, "script_teleprompter.txt"), clean_txt + "\n")
