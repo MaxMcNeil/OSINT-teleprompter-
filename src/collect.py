@@ -342,7 +342,9 @@ def grounded(query):
         from . import websearch
         from urllib.parse import urlparse
         for x in websearch.chercher(query, n=8):
-            out.append(Source(kind="web", title=x["titre"], url=x["url"], publisher=urlparse(x["url"]).netloc.replace("www.", ""), text=x["extrait"],
+            pub = x["titre"].rsplit(" - ", 1)[1] if x["moteur"] == "Google Actualités" and " - " in x["titre"] \
+                else urlparse(x["url"]).netloc.replace("www.", "")
+            out.append(Source(kind="web", title=x["titre"], url=x["url"], publisher=pub, text=x["extrait"],
                               meta={"requete": query, "extrait": x["extrait"][:400], "moteur": x["moteur"]}))
     return out
 
