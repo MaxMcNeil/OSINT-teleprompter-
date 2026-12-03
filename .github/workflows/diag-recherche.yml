@@ -5,32 +5,23 @@ on:
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-      GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: { python-version: "3.12" }
-      - run: pip install -q -r requirements.txt
       - run: |
+          pip install -q requests
           python3 - <<'PY'
-          from src import websearch, structure, collect, commentaire
-          for q in ["Thucydide « Les forts font ce qu'ils peuvent »", "antibiotiques élevage lapins eau de boisson"]:
-              r = websearch.chercher(q, n=5, wiki=True)
-              print("RESULTAT chercher", q[:40], "→", len(r), "résultats :", [x["moteur"] for x in r][:8], (r[0]["titre"][:70] if r else ""))
-          vrai = {"citation": "Je pense, donc je suis.", "auteur": "René Descartes", "source": "Discours de la méthode"}
-          faux = {"citation": "Je pense, donc je suis.", "auteur": "Napoléon Bonaparte", "source": "Mémorial de Sainte-Hélène"}
-          print("RESULTAT citation vraie →", structure._verifier(vrai))
-          print("RESULTAT citation fausse →", structure._verifier(faux))
-          s = collect.grounded("lapins antibiotiques eau de boisson élevage France")
-          print("RESULTAT grounded →", len(s), "sources", [x.publisher for x in s][:5])
-          t = {"a": "Rappel : l'affaire du Mediator a montré que l'automédication industrielle tue.",
-               "b": "Comme pour le Mediator, un produit dangereux est resté autorisé malgré les alertes des médecins."}
-          n = commentaire.precedentsJustes(t, "Un éleveur verse antibiotiques et désinfectant dans l'eau des lapins, avec l'accord du vétérinaire")
-          print("RESULTAT précédents retirés", n, "→", t)
+          import requests, re, html
+          UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"fr-FR,fr;q=0.9"}
+          q="antibiotiques élevage lapins eau de boisson"
+          def show(n,r,pat):
+              t=r.text; m=re.findall(pat,t,re.S)[:3]
+              print("RESULTAT",n,r.status_code,len(t),[html.unescape(re.sub('<[^>]+>','',x))[:60] for x in m])
+          show("bing-rss-mkt", requests.get("https://www.bing.com/search",params={"q":q,"format":"rss","mkt":"fr-FR","setlang":"fr","cc":"FR"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
+          show("mojeek", requests.get("https://www.mojeek.com/search",params={"q":q},headers=UA,timeout=20), r'<a class="title"[^>]*>(.*?)</a>')
+          show("ddg-lite", requests.post("https://lite.duckduckgo.com/lite/",data={"q":q},headers=UA,timeout=20), r"class='result-link'>(.*?)</a>")
+          show("ddg-html", requests.post("https://html.duckduckgo.com/html/",data={"q":q},headers=UA,timeout=20), r'class="result__a"[^>]*>(.*?)</a>')
+          show("gnews", requests.get("https://news.google.com/rss/search",params={"q":q,"hl":"fr","gl":"FR","ceid":"FR:fr"},headers=UA,timeout=20), r"<item><title>(.*?)</title>")
+          show("wikiquote", requests.get("https://fr.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"Les forts font ce qu'ils peuvent Thucydide","format":"json"},headers=UA,timeout=20), r'"title":"(.*?)"')
+          show("wikiquote-en", requests.get("https://en.wikiquote.org/w/api.php",params={"action":"query","list":"search","srsearch":"\"strong do what they can\" Thucydides","format":"json"},headers=UA,timeout=20), r'"title":"(.*?)"')
+          show("searx-yahoo", requests.get("https://search.yahoo.com/search",params={"p":q},headers=UA,timeout=20), r'<h3 class="title[^"]*"[^>]*>(.*?)</h3>')
           PY
