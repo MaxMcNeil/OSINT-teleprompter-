@@ -218,6 +218,7 @@ def ecrire(d, sortie, code, chaine, titre):
     """decoupe.json (toujours) + decoupe.md (si quelque chose est marqué)."""
     from datetime import datetime, timezone
     json.dump({"version": 1, "source": "osint", "lang": code, "titre": titre, "chaine": chaine,
+               "run": {"depot": os.getenv("GITHUB_REPOSITORY", ""), "id": os.getenv("GITHUB_RUN_ID", "")},
                "date": datetime.now(timezone.utc).isoformat(), **sortie},
               open(os.path.join(d, "decoupe.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if sortie["shorts"] or sortie["videos"]:
