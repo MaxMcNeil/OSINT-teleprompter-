@@ -1,0 +1,35 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : Immersion_exceptionnelle_dans_un_elevage_intensif_de_lapins-_trq-rbGmKk.mp4
+[  0.1 min]    transcription Groq : 1786 mots
+[  0.1 min]    189 phrases, 11:25, vidéo en « fr » → ton script en français
+[  0.1 min] [2/4] Choix de l'ouverture et de 10 passages…
+[  0.2 min]   relais Groq : openai/gpt-oss-120b
+[  0.2 min]    ouverture 0:35 (9 s) — 10 passage(s) vérifié(s)
+[  0.2 min] [3/4] Écriture de tes annonces et réactions…
+[  0.2 min]    vidéo : « Immersion exceptionnelle dans un élevage intensif de lapins - Sur le front avec Hugo Clément » — chaîne « Sur le front avec Hugo Clément -France Télévisions »
+[  0.2 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.2 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, particle-ai/particle-1:free
+[  2.6 min]    sujet retenu : L'élevage intensif de lapins en France utilise massivement des antibiotiques critiques pour la santé humaine en prévention, créant une bombe d'antibio
+[  2.7 min]   1 clé(s) Gemini chargée(s)
+[  2.7 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  2.7 min]   > clé n°1 / gemini-3.8-flash
+[  2.7 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  2.7 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[  2.8 min]    citation vérifiée par recherche web gratuite : rien de clair
+[  2.8 min]    citation (liste sûre) : « Les forts font ce qu'ils peuvent, et les faibles subissent ce qu'ils doivent. » — Thucydide
+[  2.8 min] [4/4] Commentaire de « Immersion_exceptionnelle_dans_un_elevage_intensif_de_lapins-_trq-rbGmKk.mp4 »
+[  2.8 min] 
+[  2.8 min] Script : 2280 mots ≈ 15.7 min de parole + 3.4 min de passages · 10 « écoutez ça » · ouverture choc à 0:35 · 167 s
+[  2.8 min] 
+[  2.8 min] IA utilisées : Groq gpt-oss-120b ×9, OpenRouter nemotron-3-ultra-550b-a55b:free ×1
+[  2.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  2.8 min] 
+[  2.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[  2.8 min] |---|---|---:|---:|---:|
+[  2.8 min] | Groq | openai/gpt-oss-120b | 9 | 11 227 | 2 809 |
+[  2.8 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 1 | 3 725 | 3 607 |
+[  2.8 min] | Total | | 10 | 14 952 | 6 416 |
+[  2.8 min] 
+[  2.8 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[  2.8 min] - Si tout passait par Gemini payant : 0.02 $ en 2.5 Flash, 0.08 $ en 3.5 Flash
+[  2.8 min] 
