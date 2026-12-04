@@ -282,7 +282,7 @@ def infos_video(video_nom: str) -> dict:
             sn = (json.load(urllib.request.urlopen(u, timeout=20)).get("items") or [{}])[0].get("snippet") or {}
             if sn:
                 info["titre"] = sn.get("title") or info["titre"]
-                info["chaine"] = sn.get("channelTitle") or ""
+                info["chaine"] = re.sub(r"\s+-\s*([^-]{3,})$", r" (\1)", sn.get("channelTitle") or "").strip()
             else:                   # ce n'était pas un identifiant YouTube : nom du fichier entier
                 info["titre"], info["id"] = re.sub(r"[_\s]+", " ", base).strip(" -_"), ""
         except Exception as e:
@@ -296,7 +296,7 @@ def infos_video(video_nom: str) -> dict:
             u = f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={mo.group(1)}&key={key}"
             sn = (json.load(urllib.request.urlopen(u, timeout=20)).get("items") or [{}])[0].get("snippet") or {}
             if sn.get("channelTitle"):
-                info["chaine"], info["origine_titre"] = sn["channelTitle"], sn.get("title") or ""
+                info["chaine"], info["origine_titre"] = re.sub(r"\s+-\s*([^-]{3,})$", r" (\1)", sn["channelTitle"]).strip(), sn.get("title") or ""
                 print(f"   source d'origine : chaîne « {info['chaine']} » — « {info['origine_titre'][:80]} »")
         except Exception as e:
             print(f"   ! source d'origine non lue sur YouTube ({str(e)[:80]})")
@@ -407,6 +407,25 @@ def sansOrigineInventee(t: str, reference: str) -> tuple[str, int]:
                 continue
         garde.append(ph)
     return " ".join(x for x in garde if x).strip(), ote
+
+
+# PROTECTION JURIDIQUE : une accusation forte (illégal, complices, fraude, poison…) jamais dite comme un fait établi —
+# sans « selon / d'après / si c'est vrai… » dans la phrase, elle est précédée de « Si ce que montre cette vidéo est vrai, »
+_ACCUSE = re.compile(r"(?i)\b(ill[ée]ga(l|le|ux|les)|complices?|fraude|frauduleu|criminel|crime|empoisonn|mafi|corrompu|escroqu|"
+                     r"tromperie|mensonge d'[ÉE]tat|hors[- ]la[- ]loi|hors[- ]loi)")
+_ATTRIB = re.compile(r"(?i)\b(selon|d['’]apr[èe]s|si c['’]est|si c['’][ée]tait|si ce que|si (c|ce|cela|ça)\b.*\b(vrai|av[ée]r[ée]|exact)|"
+                     r"aurai(en)?t|pr[ée]sum|affirme|accuse|dit-il|montre|la vid[ée]o|cette cha[îi]ne|le reportage|l['’][ée]leveur)")
+
+
+def accusationsAttribuees(t: str) -> tuple[str, int]:
+    out, n = [], 0
+    for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
+        if _ACCUSE.search(ph) and not _ATTRIB.search(ph) and not ph.lstrip().startswith(("«", '"', "[")):
+            m = re.match(r"^([^:]{3,45}:\s*)(.+)$", ph)          # « Le verdict tombe : … » → après les deux-points
+            tete, corps = (m.group(1), m.group(2)) if m else ("", ph)
+            ph, n = tete + ("S" if not tete else "s") + "i ce que montre cette vidéo est vrai, " + corps[:1].lower() + corps[1:], n + 1
+        out.append(ph)
+    return " ".join(out), n
 
 
 def _oral_fr(t: str) -> str:
@@ -593,6 +612,14 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         for k, b in blocs.items():
             b["reaction"] = textes[f"r{k}"]
         print(f"   {npj} rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet")
+    if lang["code"] == "fr":
+        nacc = 0
+        for k in ("hook", "intro", "conclusion"):
+            res[k], n_ = accusationsAttribuees(res[k]); nacc += n_
+        for b in blocs.values():
+            b["reaction"], n_ = accusationsAttribuees(b["reaction"]); nacc += n_
+        if nacc:
+            print(f"   {nacc} accusation(s) forte(s) remise(s) au conditionnel (« si ce que montre cette vidéo est vrai »)")
     if nori[0]:
         print(f"   {nori[0]} phrase(s) retirée(s) : origine de la vidéo (média, émission) citée sans apparaître dans le titre ni la vidéo")
     if ote[0]:
