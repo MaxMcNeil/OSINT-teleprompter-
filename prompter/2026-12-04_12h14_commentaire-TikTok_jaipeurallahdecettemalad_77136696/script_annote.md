@@ -4,12 +4,12 @@
 
 ## Citation, hook, accueil
 
-Selon la chaîne « Sur le front avec Hugo Clément -France Télévisions », un éleveur balance : antibiotiques et désinfectant à bâtiment dans l'eau des lapins. C'est du bacillette, comme on achète du pain. Et quand ça marche plus, on change de poison. Gardez ça en tête, le pire arrive.
+Selon la chaîne « Sur le front avec Hugo Clément (France Télévisions) », un éleveur balance : antibiotiques et désinfectant à bâtiment dans l'eau des lapins. C'est du bacillette, comme on achète du pain. Et quand ça marche plus, on change de poison. Gardez ça en tête, le pire arrive.
 Bienvenue dans le Journal du NON, et la réponse est Non.
 
 ## Décor
 
-Tout ce que vous allez entendre vient de la chaîne « Sur le front avec Hugo Clément -France Télévisions » : des affirmations que je n'ai aucun moyen de vérifier. Selon la chaîne « Sur le front avec Hugo Clément -France Télévisions », un éleveur de lapins avoue verser du désinfectant pour bâtiments et des antibiotiques dans l'abreuvoir des bêtes, avec la bénédiction de son vétérinaire. L'équipe de Hugo Clément a pénétré dans un élevage sous silence. L'éleveur veut briser l'omerta. Il montre les flacons, explique la combine. Les portes sont fermées à clé pour que personne ne voie. Vous mangez cette viande. Vous ignorez ce qu'elle a bu. Jusqu'où l'omerta de la filière cunicole ira-t-elle pour protéger ses marges ?
+Tout ce que vous allez entendre vient de la chaîne « Sur le front avec Hugo Clément (France Télévisions) » : des affirmations que je n'ai aucun moyen de vérifier. Selon la chaîne « Sur le front avec Hugo Clément (France Télévisions) », un éleveur de lapins avoue verser du désinfectant pour bâtiments et des antibiotiques dans l'abreuvoir des bêtes, avec la bénédiction de son vétérinaire. L'équipe de Hugo Clément a pénétré dans un élevage sous silence. L'éleveur veut briser l'omerta. Il montre les flacons, explique la combine. Les portes sont fermées à clé pour que personne ne voie. Vous mangez cette viande. Vous ignorez ce qu'elle a bu. Jusqu'où l'omerta de la filière cunicole ira-t-elle pour protéger ses marges ?
 
 ## 1. Antibiotiques en libre-service dans l'eau des lapins  (0:17 → 0:38, 21 s)
 
@@ -25,7 +25,7 @@ Il sort un bidon qui sent la fraise : du virucide pour murs, et le véto valide 
 
 > 🎬 **ÉCOUTEZ ÇA !** — « Ah ouais. Ça sent la fraise. Il y en a beaucoup qui se mettent à utiliser ça. Quand j'ai su qu'on pouvait utiliser ça dans l'autre boisson, j'ai dit là, il y a un sacré problème. Je lui ai dit, c'est pas possible. Donc je me suis renseigné auprès de mon véto. »
 
-Là, le décor bascule dans l'horreur pure. Du virucide pour pulvériser les murs, et on le boit les lapins. L'odeur fraise ne masque pas le crime. Le véto, lui, trouve ça « beaucoup mieux pour le consommateur ». Mieux que l'antibio, le poison pour bâtiment ? C'est du cynisme clinique. On désinfecte l'animal de l'intérieur pour masquer la saleté de l'extérieur. Rappel : la vidéo montre un véto cautionner du désinfectant à bâtiment dans l'eau de boisson, d'après « Sur le front ».
+Là, le décor bascule dans l'horreur pure. Du virucide pour pulvériser les murs, et les lapins le boivent. L'odeur fraise ne masque pas le crime. Le véto, lui, trouve ça « beaucoup mieux pour le consommateur ». Mieux que l'antibio, le poison pour bâtiment ? C'est du cynisme clinique. On désinfecte l'animal de l'intérieur pour masquer la saleté de l'extérieur. Rappel : la vidéo montre un véto cautionner du désinfectant à bâtiment dans l'eau de boisson, d'après « Sur le front ».
 
 ## 3. L'éleveur lance l'alerte pour les consommateurs  (1:35 → 1:48, 13 s)
 
@@ -37,6 +37,6 @@ L'éleveur confirme : il fait ce qu'il veut avec le produit. Son but : briser l'
 
 ## Conclusion
 
-Le verdict tombe : l'élevage industriel français trempe sa viande dans un cocktail chimique illégal, validé par des vétérinaires complices. L'antibiorésistance se construit dans votre assiette, au gout fraise. Votre lapin à la moutarde a peut-être bu du virucide ce matin. Combien d'autres élevages fonctionnent en toute impunité derrière des portes closes ?
+Le verdict tombe : si ce que montre cette vidéo est vrai, l'élevage industriel français trempe sa viande dans un cocktail chimique illégal, validé par des vétérinaires complices. L'antibiorésistance se construit dans votre assiette, au goût de fraise. Votre lapin à la moutarde a peut-être bu du virucide ce matin. Combien d'autres élevages fonctionnent en toute impunité derrière des portes closes ?
 
 On se retrouve très vite dans le Journal du NON.
