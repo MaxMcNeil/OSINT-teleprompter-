@@ -66,6 +66,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 135
     env:
+      COUT_IA_JSON: /tmp/cout-ia.json
       # clés communes à la génération et au ciblage du Finder
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -382,3 +383,12 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: cout-ia-${{ github.job }}
+          path: /tmp/cout-ia.json
+          if-no-files-found: ignore
+          retention-days: 90

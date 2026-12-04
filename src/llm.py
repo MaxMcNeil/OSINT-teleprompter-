@@ -6,6 +6,8 @@ import threading
 import time
 
 from google import genai
+from . import cout_ia
+cout_ia.installer()      # jetons et coût de chaque run (résumé du run + artifact « cout-ia »)
 from google.genai import types
 
 # Aucun filtre côté API : le ton est piloté par les prompts.
@@ -282,6 +284,7 @@ def _ask_gemini(prompt, temperature: float = 0.7, json_mode: bool = False,
             )
             _strikes.pop((i, model, bool(search)), None)
             USAGE_GEMINI[0] += 1
+            cout_ia.noter_genai(model, r)
             return r
         except Exception as e:  # réseau, quota, surcharge
             last = e
