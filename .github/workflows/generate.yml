@@ -11,7 +11,7 @@ on:
           - commentaire d'une vidéo
         default: live
       video_commentee:
-        description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
+        description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (+ facultatif, après un espace : le lien de la SOURCE D'ORIGINE, ex. la vidéo YouTube du média que le TikTok a repris → le script cite ce média, jamais un média deviné) (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
         required: false
         default: ""
       sujet:
@@ -121,7 +121,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/commentee"
           # le champ peut contenir le TEXTE complet copié dans TikTok (« Regarde cette vidéo… https://vm.tiktok.com/… ») :
           # on garde seulement le lien
-          U=$(printf '%s' "$LIEN" | grep -oE 'https?://[^[:space:]"<>]+' | head -n1 || true)
+          U=$(printf '%s' "$LIEN" | grep -oE 'https?://[^[:space:]"<>|]+' | head -n1 || true)
+          # 2e lien (facultatif) = la SOURCE D'ORIGINE de l'extrait (ex. la vidéo YouTube du média que le TikTok a repris) :
+          # le script cite alors cette chaîne (« selon la chaîne X »), jamais un média deviné par l'IA
+          O=$(printf '%s' "$LIEN" | grep -oE 'https?://[^[:space:]"<>|]+' | sed -n 2p || true)
+          [ -n "$O" ] && { echo "SOURCE_ORIGINE=$O" >> "$GITHUB_ENV"; echo "Source d'origine indiquée : $O"; }
           [ -n "$U" ] && LIEN="$U"
           case "$LIEN" in http*)
             # lien d'une PAGE vidéo (TikTok, YouTube, X, Instagram, Facebook…) : téléchargée avec yt-dlp, puis déposée dans
