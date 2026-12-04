@@ -84,6 +84,7 @@ jobs:
       OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
       LLM_PRIORITE: relais
       YT_API_KEY: ${{ secrets.YT_API_KEY }}
       YT_API_KEYS: ${{ secrets.YT_API_KEYS }}

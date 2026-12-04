@@ -1,4 +1,4 @@
-"""Relais IA gratuits (API compatibles OpenAI) : Groq -> Mistral -> Cerebras -> Cohere -> OpenRouter (« :free ») -> OVHcloud (sans compte).
+"""Relais IA gratuits (API compatibles OpenAI) : Groq -> Mistral -> Cerebras -> Cohere -> OpenRouter (« :free ») -> Ollama Cloud -> OVHcloud (sans compte).
 
 Chaque fournisseur est facultatif (sans clé, il est ignoré). Les modèles disponibles sont lus en direct chez chaque
 fournisseur, puis classés selon nos préférences : un modèle retiré par le fournisseur ne casse jamais un run.
@@ -69,6 +69,14 @@ FOURNISSEURS = [
      "vision": [r"llama-4", r"gemma-3-27b", r"qwen.*vl", r"mistral-small"],
      "defaut": ["deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free"],
      "gratuit_seulement": True},
+    # OLLAMA CLOUD (inscription gratuite, sans carte ; limites par semaine, 1 requête à la fois)
+    {"nom": "Ollama Cloud", "url": "https://ollama.com/v1/chat/completions",
+     "liste": "https://ollama.com/v1/models",
+     "cles": ("OLLAMA_API_KEY",),
+     "pref": [r"^deepseek-v\d+(\.\d+)?-pro", r"^kimi-k\d+(\.\d+)?-pro", r"^gpt-oss:120b", r"^mistral-large-\d", r"^glm-\d+(\.\d+)?$"],
+     "vision": [],
+     "defaut": ["deepseek-v4-pro", "kimi-k3.1-pro", "gpt-oss:120b", "mistral-large-4", "glm-5.3"],
+     "seulement_pref": True},
     # OVHCLOUD AI Endpoints : SANS AUCUN COMPTE (2 requêtes / min par modèle) → roue de secours ; clé facultative OVH_AI_TOKEN
     {"nom": "OVHcloud", "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
      "liste": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
