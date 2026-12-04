@@ -1,0 +1,63 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : Immersion_exceptionnelle_dans_un_elevage_intensif_de_lapins-_trq-rbGmKk.mp4
+[  0.1 min]    transcription Groq : 1786 mots
+[  0.1 min]    189 phrases, 11:25, vidéo en « fr » → ton script en français
+[  0.1 min] [2/4] Choix de l'ouverture et de 8 passages…
+[  0.1 min]   relais Groq : openai/gpt-oss-120b
+[  0.2 min]    ouverture 0:35 (9 s) — 4 passage(s) vérifié(s)
+[  0.2 min] [3/4] Écriture de tes annonces et réactions…
+[  0.2 min]    vidéo : « Immersion exceptionnelle dans un élevage intensif de lapins - Sur le front avec Hugo Clément » — chaîne « Sur le front avec Hugo Clément -France Télévisions »
+[  0.2 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.2 min]   relais Cohere : command-a-plus-05-2026, command-a-03-2025
+[  1.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  1.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[  2.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[  2.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[  2.9 min]   ! JSON invalide (Expecting property name enclosed in double quotes: line 7 column 15 (char 169)), nouvel essai
+[  3.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  3.7 min]   ! JSON invalide (Expecting value: line 13 column 4 (char 181)), nouvel essai
+[  3.7 min]    ? réponse reçue : clés [], blocs 0
+[  3.7 min]    ! réponse incomplète ou annonces numérotées (0/4 bons blocs) : nouvel essai
+[  4.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  4.5 min]   ! JSON invalide (Expecting value: line 1 column 1 (char 0)), nouvel essai
+[  5.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  5.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[  6.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[  7.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[  7.9 min]   ! JSON invalide (Expecting value: line 1 column 140 (char 139)), nouvel essai
+[  7.9 min]    ? réponse reçue : clés [], blocs 0
+[  7.9 min]    ! réponse incomplète ou annonces numérotées (0/4 bons blocs) : nouvel essai
+[  8.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  9.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[  9.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 10.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 11.1 min]   ! JSON invalide (Expecting ',' delimiter: line 3 column 1 (char 2900)), nouvel essai
+[ 11.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 12.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 12.8 min]   ! JSON invalide (Extra data: line 2 column 1 (char 164)), nouvel essai
+[ 12.8 min]    ? réponse reçue : clés [], blocs 0
+[ 12.8 min]    ! 4 bloc(s) à revoir : à improviser (marqués dans le script)
+[ 12.8 min]    sujet retenu : ?
+[ 12.9 min]   1 clé(s) Gemini chargée(s)
+[ 12.9 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[ 12.9 min]   > clé n°1 / gemini-3.8-flash
+[ 12.9 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[ 12.9 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[ 12.9 min]    citation vérifiée par recherche web gratuite : confirmée
+[ 12.9 min]    citation : « La guerre est la continuation de la politique par d’autres moyens. » — Carl von Clausewitz (vérifiée)
+[ 12.9 min] [4/4] Commentaire de « Immersion_exceptionnelle_dans_un_elevage_intensif_de_lapins-_trq-rbGmKk.mp4 »
+[ 12.9 min] 
+[ 12.9 min] Script : 356 mots ≈ 2.5 min de parole + 1.2 min de passages · 4 « écoutez ça » · ouverture choc à 0:35 · 775 s
+[ 12.9 min] 
+[ 12.9 min] IA utilisées : Cohere command-a-plus-05-2026 ×6, Groq gpt-oss-120b ×3
+[ 12.9 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 12.9 min] 
+[ 12.9 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 12.9 min] |---|---|---:|---:|---:|
+[ 12.9 min] | Cohere | command-a-plus-05-2026 | 22 | 348 837 | 163 885 |
+[ 12.9 min] | Groq | openai/gpt-oss-120b | 3 | 7 453 | 885 |
+[ 12.9 min] | Total | | 25 | 356 290 | 164 770 |
+[ 12.9 min] 
+[ 12.9 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[ 12.9 min] - Si tout passait par Gemini payant : 0.52 $ en 2.5 Flash, 2.02 $ en 3.5 Flash
+[ 12.9 min] 
