@@ -287,6 +287,19 @@ def infos_video(video_nom: str) -> dict:
                 info["titre"], info["id"] = re.sub(r"[_\s]+", " ", base).strip(" -_"), ""
         except Exception as e:
             print(f"   ! titre / chaîne de la vidéo non lus sur YouTube ({str(e)[:80]}) : nom du fichier utilisé")
+    # SOURCE D'ORIGINE donnée avec le lien (2e lien du champ « video_commentee ») : c'est ce média qui est cité
+    o = os.getenv("SOURCE_ORIGINE", "")
+    mo = re.search(r"(?:youtu\.be/|[?&]v=|/shorts/|/live/)([A-Za-z0-9_-]{11})", o)
+    if mo and key:
+        try:
+            import urllib.request
+            u = f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={mo.group(1)}&key={key}"
+            sn = (json.load(urllib.request.urlopen(u, timeout=20)).get("items") or [{}])[0].get("snippet") or {}
+            if sn.get("channelTitle"):
+                info["chaine"], info["origine_titre"] = sn["channelTitle"], sn.get("title") or ""
+                print(f"   source d'origine : chaîne « {info['chaine']} » — « {info['origine_titre'][:80]} »")
+        except Exception as e:
+            print(f"   ! source d'origine non lue sur YouTube ({str(e)[:80]})")
     return info
 
 
