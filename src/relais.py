@@ -58,7 +58,8 @@ FOURNISSEURS = [
      "pref": [r"^command-a-plus", r"^command-a-\d"],
      "vision": [],
      "defaut": ["command-a-plus-05-2026", "command-a-03-2025"],
-     "seulement_pref": True},
+     # en JSON, Command A part en boucle jusqu'à la limite (vu le 04/12 : 22 réponses coupées, 0 bloc utilisable) → textes seulement
+     "seulement_pref": True, "sans_json": True},
     {"nom": "OpenRouter", "url": "https://openrouter.ai/api/v1/chat/completions",
      "liste": "https://openrouter.ai/api/v1/models",
      "cles": ("OPENROUTER_API_KEYS", "OPENROUTER_API_KEY"),
@@ -220,6 +221,8 @@ def _ask1(prompt, temperature=0.7, json_mode=False, deadline=None):
     taille = _taille(prompt)
     msgs = _messages(prompt, json_mode)
     for f in actifs():
+        if json_mode and f.get("sans_json"):
+            continue
         cles = [c for c in _cf(f) if (f["nom"], c) not in _cles_ko]
         for m in modeles(f, vision):
             if taille >= _taille_max.get((f["nom"], m), 10 ** 9):

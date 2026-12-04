@@ -46,6 +46,11 @@ Pour une vidéo où tu **commentes la vidéo de quelqu'un d'autre** (guide compl
    **Vidéo en anglais, arabe… :** ta langue est gardée (`langue` auto = français ; `ar` pour Gulf think-tank) ; les
    passages restent en VO et le script te donne leur traduction (« en clair : … ») ; le Montage les sous-titre dans ta
    langue.
+   **La vidéo est une reprise (TikTok…) d'un reportage d'un média ?** Colle **deux liens** dans `video_commentee`,
+   séparés par un espace : d'abord la vidéo à commenter, puis la **vidéo d'origine** (YouTube) :
+   `https://vm.tiktok.com/… https://youtu.be/…` → le script cite **ce média** (« selon la chaîne *Sur le front avec Hugo
+   Clément* »). Sans 2e lien : « selon l'auteur de cette vidéo » — jamais un média deviné par l'IA (une origine inventée,
+   ex. « un reportage de Radio-Canada », est retirée automatiquement).
 4. Il dépose **`commentaire-passages.json`** dans `montage-joints` pour le Montage. La vidéo commentée **n'est jamais
    déplacée ni supprimée** (le fond vert et le Montage s'en servent ensuite).
 
