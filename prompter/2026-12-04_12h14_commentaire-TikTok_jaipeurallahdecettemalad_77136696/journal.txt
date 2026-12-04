@@ -1,0 +1,42 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : TikTok_jaipeurallahdecettemalad_7713669629826059553.mp4
+[  0.0 min]    transcription Groq : 336 mots
+[  0.0 min]    43 phrases, 2:25, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.1 min]    2/4 passage(s) valable(s) (refusés : chevauchement) : l'IA en propose d'autres
+[  0.1 min]    ouverture 0:39 (14 s) — 3 passage(s) vérifié(s)
+[  0.1 min] [3/4] Écriture de tes annonces et réactions…
+[  0.1 min]    source d'origine : chaîne « Sur le front avec Hugo Clément -France Télévisions » — « Immersion exceptionnelle dans un élevage intensif de lapins - Sur le front avec  »
+[  0.1 min]    vidéo : « TikTok jaipeurallahdecettemalad 7713669629826059553 » — chaîne « Sur le front avec Hugo Clément -France Télévisions »
+[  0.2 min]    ! réponse incomplète ou annonces numérotées (1/3 bons blocs) : nouvel essai
+[  0.2 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.2 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, particle-ai/particle-1:free
+[  0.6 min]    sujet retenu : Un éleveur de lapins révèle l'usage systématique d'antibiotiques et de désinfectant pour bâtiments dans l'eau de boisson des animaux, avec l'aval d'un
+[  0.6 min]    1 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  0.7 min]   1 clé(s) Gemini chargée(s)
+[  0.7 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.7 min]   > clé n°1 / gemini-3.8-flash
+[  0.7 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.7 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[  0.7 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.7 min]   relais Cohere : command-a-plus-05-2026, command-a-03-2025
+[  0.8 min]    citation vérifiée par recherche web gratuite : rien de clair
+[  0.8 min]    aucune citation sûre en rapport avec le sujet : ouverture directe sur le choc
+[  0.8 min] [4/4] Commentaire de « TikTok_jaipeurallahdecettemalad_7713669629826059553.mp4 »
+[  0.8 min] 
+[  0.8 min] Script : 745 mots ≈ 5.1 min de parole + 0.8 min de passages · 3 « écoutez ça » · ouverture choc à 0:39 · 47 s
+[  0.8 min] 
+[  0.8 min] IA utilisées : Groq gpt-oss-120b ×5, OpenRouter nemotron-3-ultra-550b-a55b:free ×1, Cohere command-a-plus-05-2026 ×1
+[  0.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  0.8 min] 
+[  0.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[  0.8 min] |---|---|---:|---:|---:|
+[  0.8 min] | Groq | openai/gpt-oss-120b | 5 | 6 666 | 2 785 |
+[  0.8 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 1 | 2 912 | 2 608 |
+[  0.8 min] | Cohere | command-a-plus-05-2026 | 1 | 2 288 | 764 |
+[  0.8 min] | Total | | 7 | 11 866 | 6 157 |
+[  0.8 min] 
+[  0.8 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[  0.8 min] - Si tout passait par Gemini payant : 0.02 $ en 2.5 Flash, 0.07 $ en 3.5 Flash
+[  0.8 min] 
