@@ -214,7 +214,34 @@ jobs:
                   fi
                 fi
               fi
-              F=$(ls -t "$RUNNER_TEMP/commentee"/*.mp4 2>/dev/null | head -1 || true)
+              # YouTube refuse GitHub : même secours que TikTok, une autre adresse internet (Cloudflare WARP)
+              if [ -z "$OK" ] && printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then
+                K=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+                if command -v warp-cli >/dev/null || timeout 300 bash -c "curl -fsSL --retry 3 https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output $K \
+                     && echo 'deb [signed-by=$K] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main' | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null \
+                     && sudo apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/cloudflare-client.list -o Dir::Etc::sourceparts=- \
+                     && sudo apt-get install -y -qq --no-install-recommends cloudflare-warp" >/dev/null 2>&1; then
+                  for i in 1 2 3 4 5; do warp-cli --accept-tos status >/dev/null 2>&1 && break; sleep 3; done
+                  warp-cli --accept-tos registration new >/dev/null 2>&1 || true
+                  warp-cli --accept-tos mode proxy >/dev/null 2>&1 || true
+                  warp-cli --accept-tos connect >/dev/null 2>&1 || true
+                  for i in $(seq 1 15); do curl -s --max-time 10 -x socks5h://127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace | grep -q '^warp=on' && break; sleep 2; done
+                  dl --proxy socks5://127.0.0.1:40000 && { OK=1; echo "Vidéo YouTube récupérée via Cloudflare WARP"; } || true
+                fi
+              fi
+              # DERNIER SECOURS : la vidéo est DÉJÀ dans Drive montage-joints (déposée avant, par toi ou un run précédent) →
+              # reconnue à son identifiant (YouTube : 11 caractères ; TikTok : numéro) dans le nom du fichier, et utilisée
+              if [ -z "$OK" ] && [ -n "$R" ]; then
+                VI=$(printf '%s' "$LIEN" | grep -oE '(youtu\.be/|[?&]v=|/shorts/|/live/)[A-Za-z0-9_-]{11}' | grep -oE '[A-Za-z0-9_-]{11}$' | head -1 || true)
+                [ -n "$VI" ] || VI=$(printf '%s' "$LIEN" | grep -oE '/video/[0-9]{8,}' | grep -oE '[0-9]+' | head -1 || true)
+                if [ -n "$VI" ]; then
+                  D=$(timeout 120 rclone lsf "$R:$DOSSIER" --files-only 2>/dev/null | grep -F -- "$VI" | grep -iE '\.(mp4|mov|m4v|webm|mkv)$' | head -1 || true)
+                  if [ -n "$D" ] && timeout 900 rclone copyto "$R:$DOSSIER/$D" "$RUNNER_TEMP/commentee/$D" -q; then
+                    OK=1; echo "::notice title=Vidéo prise dans Drive::téléchargement refusé, mais « $D » était déjà dans montage-joints : elle est utilisée."
+                  fi
+                fi
+              fi
+              F=$(ls -t "$RUNNER_TEMP/commentee"/*.mp4 "$RUNNER_TEMP/commentee"/*.mov "$RUNNER_TEMP/commentee"/*.webm "$RUNNER_TEMP/commentee"/*.mkv 2>/dev/null | head -1 || true)
               if [ -z "$OK" ] || [ -z "$F" ]; then
                 E=$(grep -m1 -iE 'error' "$RUNNER_TEMP/ytdlp.err" | cut -c1-220)
                 if printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then
