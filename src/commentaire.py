@@ -411,7 +411,8 @@ def sansOrigineInventee(t: str, reference: str) -> tuple[str, int]:
 
 def _oral_fr(t: str) -> str:
     """Coquilles de « parlé » écrites au prompteur (« c't'une » → « c'est une »)."""
-    return re.sub(r"(?i)\bc['’]t['’]", "c'est ", str(t or "")).replace("c'est  ", "c'est ")
+    # « c't'une », « c't une », « c'tune » → « c'est une »
+    return re.sub(r"(?i)\bc['’]t(?:['’]|\s+|(?=[aeiouéèêh]))", "c'est ", str(t or "")).replace("c'est  ", "c'est ").replace("c'est est ", "c'est ")
 
 
 def precedentsJustes(textes: dict, sujet: str) -> int:
