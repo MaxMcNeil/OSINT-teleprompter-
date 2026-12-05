@@ -5,7 +5,7 @@ Ce qui bloque, pourquoi, quand ça se débloque et quoi faire.
 <!-- workflows:start -->
 ## Workflows
 
-_Vérifié le 04/12/2026 à 12:49 (heure italienne), automatiquement à la fin de chacun de tes lancements (aucune exécution planifiée)._
+_Vérifié le 05/12/2026 à 21:24 (heure italienne), automatiquement à la fin de chacun de tes lancements (aucune exécution planifiée)._
 
 ✅ **Tout fonctionne** : aucun workflow en échec.
 
@@ -15,6 +15,6 @@ _Vérifié le 04/12/2026 à 12:49 (heure italienne), automatiquement à la fin d
 - ✅ **diag-recherche (essai, jamais sur main)** : dernier lancement réussi (03/12 à 07:07) · [voir](https://github.com/MaxMcNeil/OSINT-teleprompter-/actions/runs/47047584264)
 - ✅ **diag-tiktok (essai, jamais sur main)** : dernier lancement réussi (02/12 à 22:01) · [voir](https://github.com/MaxMcNeil/OSINT-teleprompter-/actions/runs/46969675361)
 - ✅ **essai flux monde (temporaire)** : dernier lancement réussi (25/11 à 12:38) · [voir](https://github.com/MaxMcNeil/OSINT-teleprompter-/actions/runs/45606283267)
-- ✅ **Générer le script du live** : dernier lancement réussi (04/12 à 12:49) · [voir](https://github.com/MaxMcNeil/OSINT-teleprompter-/actions/runs/47327964689)
+- ℹ️ **Générer le script du live** : dernier lancement annulé (05/12 à 21:24) — à la main ou remplacé par un plus récent ; dernier succès le 04/12 à 13:15 · [voir](https://github.com/MaxMcNeil/OSINT-teleprompter-/actions/runs/47564577894)
 
 <!-- workflows:end -->
