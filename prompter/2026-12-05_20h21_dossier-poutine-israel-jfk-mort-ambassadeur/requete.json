@@ -1,0 +1,72 @@
+{
+ "sujet": "Russia’s US Ambassador Found Dead In D.C. After Delivering Putin’s 350-Page Dossier Linking Israel to JFK Assassination",
+ "these": "Le dossier de 350 pages de Poutine lie Israël à l’assassinat de JFK et l’ambassadeur russe aux États‑Unis aurait été tué pour le faire taire.",
+ "langue": "fr",
+ "court": "Dossier Poutine Israël JFK mort ambassadeur",
+ "demontrer": "Le dossier de 350 pages de Poutine lie Israël à l’assassinat de JFK et l’ambassadeur russe aux États‑Unis aurait été tué pour le faire taire.",
+ "raisonnement": [
+  "Poutine aurait commandé un dossier liant Israël à l’assassinat de JFK",
+  "L’ambassadeur russe a reçu et diffusé ce dossier à Washington",
+  "Après sa remise, l’ambassadeur a été retrouvé mort à D.C.",
+  "Sa mort serait un assassinat destiné à empêcher la diffusion du dossier"
+ ],
+ "cibles": [
+  "Vladimir Poutine",
+  "Le gouvernement russe",
+  "L’État d’Israël",
+  "Le FBI / services de renseignement américains",
+  "L’ambassadeur russe aux États‑Unis"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "Existence et contenu du dossier de 350 pages attribué à Poutine",
+   "requetes": [
+    "dossier 350 pages Poutine",
+    "document Poutine Israël JFK",
+    "Putin dossier Israel JFK",
+    "وثيقة بوتين إسرائيل جون كينيدي"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "Circonstances du décès de l’ambassadeur russe à Washington",
+   "requetes": [
+    "mort ambassadeur russe D.C.",
+    "décès ambassadeur Russie Washington",
+    "Russian ambassador death Washington",
+    "وفاة السفير الروسي واشنطن"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "Lien allégué entre Israël et l’assassinat de JFK dans le dossier",
+   "requetes": [
+    "Israël assassinat JFK",
+    "Israel JFK assassination link",
+    "lien Israël JFK",
+    "إسرائيل اغتيال جون كينيدي"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "Réactions officielles des États‑Unis et de la Russie à la mort de l’ambassadeur",
+   "requetes": [
+    "déclaration USA ambassadeur mort",
+    "réaction Russie mort ambassadeur",
+    "US response ambassador death",
+    "رد الولايات المتحدة على وفاة السفير"
+   ]
+  },
+  {
+   "id": "P5",
+   "intitule": "Enquêtes et conclusions des services de renseignement sur le meurtre",
+   "requetes": [
+    "enquête meurtre ambassadeur russe",
+    "investigation ambassador murder",
+    "FBI investigation ambassador death",
+    "تحقيق مقتل السفير الروسي"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+[  0.0 min]    délai du run : 75 min (arrêt de sécurité à 80 min)
+[  0.0 min] [1/5] Cible : 30.0 min = 4350 mots (145 mots/min), langue français, style expert
+[  0.0 min] [2/5] Collecte multi-sources…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    thèse comprise : Le dossier de 350 pages de Poutine lie Israël à l’assassinat de JFK et l’ambassadeur russe aux États‑Unis aurait été tué pour le faire taire.
+[  0.0 min]    raisonnement : Poutine aurait commandé un dossier liant Israël à l’assassinat de JFK -> L’ambassadeur russe a reçu et diffusé ce dossier à Washington -> Après sa remise, l’ambassadeur a été retrouvé mort à D.C. -> Sa mort serait un assassinat destiné à empêcher la diffusion du dossier
+[  0.0 min]    requête décomposée en 5 point(s) ; recherche courte : « Dossier Poutine Israël JFK mort ambassadeur »
+[  0.0 min]      P1 : Existence et contenu du dossier de 350 pages attribué à Poutine
+[  0.0 min]      P2 : Circonstances du décès de l’ambassadeur russe à Washington
+[  0.0 min]      P3 : Lien allégué entre Israël et l’assassinat de JFK dans le dossier
+[  0.0 min]      P4 : Réactions officielles des États‑Unis et de la Russie à la mort de l’ambassadeur
+[  0.0 min]      P5 : Enquêtes et conclusions des services de renseignement sur le meurtre
+[  0.0 min]    requêtes : dossier 350 pages Poutine | mort ambassadeur russe D.C. | Israël assassinat JFK | déclaration USA ambassadeur mort | enquête meurtre ambassadeur russe | document Poutine Israël JFK | Putin dossier Israel JFK | وثيقة بوتين إسرائيل جون كينيدي | décès ambassadeur Russie Washington | Russian ambassador death Washington | وفاة السفير الروسي واشنطن | Israel JFK assassination link | lien Israël JFK | إسرائيل اغتيال جون كينيدي | réaction Russie mort ambassadeur | US response ambassador death | رد الولايات المتحدة على وفاة السفير | investigation ambassador murder | FBI investigation ambassador death | تحقيق مقتل السفير الروسي | dossier 350 pages Poutine JFK Israël | mort ambassadeur russe Washington enquête officielle | date publication dossier Poutine JFK | official US statements ambassador death | תגובות בפורום X על מותו של השגריר הרוסי | contradictions in Russian‑US diplomatic reports
+[  0.1 min]   1 clé(s) Gemini chargée(s)
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.2 min]    flux hors grands médias : 1858 articles de 54 sources
+[  0.3 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.3 min]   ! collecte: IncompleteRead(520 bytes read)
+[  0.3 min]   ! collecte: [SSL: UNEXPECTED_RECORD] unexpected record (_ssl.c:2581)
+[  3.2 min]    collecte brute : presse 94, bing 37, web 36, flux-monde 25, youtube 8
+[  3.2 min]    152 sources uniques ; récupération des textes…
+[  3.3 min]    textes complets récupérés : 74/152 sources
+[  3.3 min] [3/5] Extraction et vérification des faits…
+[  3.3 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  3.3 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, particle-ai/particle-1:free
+[  3.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  4.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  6.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
