@@ -356,7 +356,8 @@ def expand_queries(sujet, these, lang_nom, avoid=(), n=None):
          f"Génère {n} requêtes de recherche web courtes (2 à 7 mots), en {lang_nom} "
          "(dont 2 en anglais, et 1 dans la langue du pays au cœur du sujet s'il est différent), pour trouver : chiffres officiels, dates, décisions de justice, "
          "rapports, déclarations exactes, affaires, réactions sur X et forums, couverture "
-         "internationale, contradictions et promesses non tenues. "
+         "internationale, contradictions et promesses non tenues, ET la valeur ajoutée : historique et chronologie (comment on en est arrivé là), "
+         "précédents comparables (ici ou à l'étranger), qui finance / qui en profite, faits peu connus ou passés inaperçus, prévisions et scénarios d'experts. "
          f"Évite ces requêtes déjà faites : {list(avoid)[:20]}.\n"
          "Réponds en JSON : une liste de chaînes.")
     try:

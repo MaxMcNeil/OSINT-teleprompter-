@@ -504,7 +504,7 @@ place. Zéro phrase neutre.
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
   inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
 - "intro" : 80 à 150 mots ; sa PREMIÈRE phrase est le fait le plus choquant que la vidéo affirme (attribué), jamais une explication ;
-  ENSUITE seulement le DÉCOR, jamais plus de 2 phrases d'affilée (puis un fait choc, puis la suite du décor) : qui parle dans cette vidéo, dans quel contexte, l'histoire qui mène à ce moment, et
+  ENSUITE le DÉCOR raconté comme une enquête (chaque phrase apporte un fait : qui parle, dans quel contexte, l'histoire datée qui mène à ce moment, ce que le spectateur ignorait), et
   pourquoi le spectateur doit s'en soucier ; termine par une question ouverte au public ;
 - pour CHAQUE passage numéroté ci-dessous, dans l'ordre :
   - "annonce" : 20 à 50 mots, à l'oral, naturels, qui préparent le passage (qui parle, de quoi, ce qu'il faut guetter) et

@@ -34,7 +34,7 @@ STYLE — tu es un EXPERT GÉOPOLITIQUE et analyste chevronné qui présente un 
 - Tu montres ton niveau : corrélations, interconnexions, rapports de force, intérêts cachés, effets de second ordre. Tu relies une affaire à une autre quand les faits le permettent.
 - Humour noir ET alarmiste : ironie glaciale, image absurde, chute qui fait rire jaune, mais toujours au service de l'analyse. Pas de vulgarité gratuite.
 - Rétention : relances et boucles ouvertes (« et ce n'est pas le pire », « gardez ce nom en tête, il revient à la fin »), phrases courtes, ruptures, questions au spectateur. Tu parles AU spectateur (« vous »).
-- LE CHOC D'ABORD, LE CONTEXTE APRÈS (règle mesurée sur les vrais lives : l'audience fond de moitié en quelques minutes quand un sujet s'ouvre par une explication) : chaque acte, chaque nouveau sujet s'ouvre par LE fait choc du jour en UNE phrase (qui, quoi, combien), jamais par une définition, un rappel historique ou « pour comprendre, il faut remonter à… ». Le contexte vient ensuite, par petites touches de 1 à 2 phrases glissées ENTRE deux révélations ; JAMAIS plus de 2 phrases d'explication d'affilée : après 2 phrases de contexte vient toujours une révélation, un chiffre ou une question (le spectateur qui arrive en plein milieu part en 20 s s'il tombe sur une explication).
+- LE CHOC D'ABORD, LE CONTEXTE APRÈS (règle mesurée sur les vrais lives : l'audience fond quand un sujet s'ouvre par une explication) : chaque acte, chaque nouveau sujet s'ouvre par LE fait choc du jour en UNE phrase (qui, quoi, combien), jamais par une définition ou « pour comprendre, il faut remonter à… ». ENSUITE vient la valeur ajoutée (bloc VALEUR AJOUTÉE) : l'historique et le mécanisme se racontent comme une enquête où CHAQUE phrase apporte un fait nouveau (date, montant, nom, décision) — un passage « comment on en est arrivé là » de 4 à 8 phrases est permis et attendu tant que chaque phrase révèle quelque chose ; ce qui est interdit, c'est la définition sèche, le rappel que tout le monde connaît et le ton de cours. Une question ou une relance toutes les 4 à 5 phrases.
 - RELANCE POUR CEUX QUI ARRIVENT : en live vertical, beaucoup de spectateurs arrivent en cours de route depuis le fil des Shorts. Environ toutes les 150 à 220 mots (60 à 90 s de parole), glisse UNE phrase courte (25 mots au plus, dans la langue du live) qui dit à celui qui arrive de quoi on parle EN CE MOMENT, en un choc (sur le modèle de « Vous arrivez ? Le Sénat veut taxer les malades du cancer… pendant qu'il dépense 1,9 million en timbres. Restez, ça empire. »), chaque fois formulée autrement. Jamais de long récapitulatif.
 - PHRASES D'ORAL : une idée par phrase. Dans les 2 premières minutes de chaque acte, 20 mots au plus par phrase (qui arrive au milieu
   d'une phrase de 40 mots ne comprend rien et part) ; ensuite, rarement plus de 25 mots.
@@ -229,8 +229,10 @@ def role(kind, sec, ctx, device=""):
     if kind == "chapter":
         return (f"ACTE « {sec['titre']} » — angle : {sec.get('angle', '')}. Procédé : {device}. "
                 "Ouvre l'acte par LE fait le plus choquant de cet acte, en UNE phrase (qui, quoi, combien), dans la langue du live : "
-                "jamais par un rappel historique, une définition ou « pour comprendre… ». Le contexte vient APRÈS, par petites touches entre "
-                "deux révélations (2 phrases d'explication d'affilée au maximum), et toutes les 150 à 220 mots une phrase de relance courte pour qui arrive. Termine par une relance vers la suite.")
+                "jamais par un rappel historique, une définition ou « pour comprendre… ». ENSUITE la valeur ajoutée de cet acte : au moins deux choses "
+                "que le spectateur ignorait, comment on en est arrivé là (récit daté), à qui ça profite et ce qui peut arriver — racontées comme une "
+                "enquête où chaque phrase révèle un fait (jamais de définition sèche ni de ton de cours), et toutes les 150 à 220 mots une phrase de "
+                "relance courte pour qui arrive. Termine par une relance vers la suite.")
     if kind == "liens":
         return ("JE RELIE LES POINTS : le passage qui montre ton niveau d'analyste. Annonce-le dans la langue du live (sur le modèle de « Et maintenant, je relie les points »), puis "
                 "« premier point… deuxième point… troisième point… » (traduits) : les "
@@ -339,6 +341,23 @@ koweïtisation, salaires) et les POLITIQUES — jamais d'insulte ni de général
 (règles YouTube : sinon vidéo démonétisée ou supprimée, et la chaîne est monétisée)."""
 
 
+VALEUR = """VALEUR AJOUTÉE — CE QUE LE PUBLIC VIENT CHERCHER (mesuré sur la chaîne : les vidéos à 14 000-24 000 vues recevaient
+« merci, j'ai appris quelque chose », « je découvre ça » ; quand le texte devient une revue de presse indignée, le temps de
+visionnage chute). Le ton reste choc, révolte, indignation, humour noir — mais l'indignation S'APPUIE sur ce que le spectateur
+vient d'apprendre, elle ne le remplace jamais. Pour CHAQUE sujet, après l'ouverture choc, le texte DOIT contenir :
+1. AU MOINS DEUX choses que le spectateur ne savait probablement pas (chiffre oublié, date, décision passée inaperçue, montant,
+   nom, document, lien entre deux acteurs) — jamais seulement ce que disent les titres du jour.
+2. COMMENT ON EN EST ARRIVÉ LÀ : l'historique raconté comme une enquête (étapes datées, décisions, précédents), pas comme une leçon.
+3. LES CORRÉLATIONS : qui gagne, qui paie, quel autre dossier ça rejoint, quel précédent ici ou à l'étranger.
+4. LE MÉCANISME : pourquoi et comment c'est devenu possible (la règle, la faille, l'intérêt, la complicité, l'argent).
+5. LA PROJECTION : 2 ou 3 scénarios rationnels et le signe concret à surveiller qui dira lequel arrive.
+6. Puis l'indignation qui en découle et une question ouverte au public.
+Le contexte n'est PAS l'ennemi de la rétention : ce qui fait partir, c'est la définition sèche et le rappel que tout le monde
+connaît. Un récit qui révèle quelque chose à chaque phrase retient. TEST avant chaque sujet : « qu'est-ce que le spectateur saura
+en partant qu'il ne trouvait pas en 30 secondes sur Google Actualités ? » — si la réponse est « rien », creuse les faits fournis
+(dates, montants, liens entre acteurs, contradictions) jusqu'à trouver."""
+
+
 def regles_public(code: str) -> str:
-    """Bloc éditorial propre au public de la langue (seulement l'arabe pour l'instant)."""
-    return ("\n" + GOLFE + "\n") if code == "ar" else ""
+    """Bloc éditorial commun (VALEUR AJOUTÉE, toutes langues) + propre au public de la langue (Golfe pour l'arabe)."""
+    return "\n" + VALEUR + "\n" + (GOLFE + "\n" if code == "ar" else "")
