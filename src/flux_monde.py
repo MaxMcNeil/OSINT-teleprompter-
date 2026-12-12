@@ -93,9 +93,10 @@ def _tendances(get):
             for n in re.split(r"<ht:news_item[\s>]", it)[1:3]:
                 titre, url = _txt(_tag(n, "ht:news_item_title")), _txt(_tag(n, "ht:news_item_url"))
                 if titre and url:
-                    out.append({"nom": f"{_txt(_tag(n, 'ht:news_item_source')) or 'presse'} (tendance Google {geo} : « {q} », {trafic or 'forte hausse'} recherches)",
+                    out.append({"nom": _txt(_tag(n, "ht:news_item_source")) or "presse",      # le média, cité normalement
                                 "titre": titre[:300], "url": url, "date": date.today().isoformat(),
-                                "desc": _txt(_tag(n, "ht:news_item_snippet"))[:600]})
+                                "desc": (f"Tendance Google ({geo}) : « {q} », {trafic or 'forte hausse'} recherches. "
+                                         + _txt(_tag(n, "ht:news_item_snippet")))[:600]})
     return out
 
 
