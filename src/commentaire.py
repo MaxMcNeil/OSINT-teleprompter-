@@ -600,7 +600,7 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
     def sur(t):          # noqa: F811  — précédents inventés retirés, puis « je » de l'auteur remis à la 3e personne
         return sur0(_sur(t))
     for b in blocs.values():
-        b["reaction"] = oral.phrases_courtes(sur(clean(b.get("reaction"))))
+        b["reaction"] = oral.finition_orale(oral.phrases_courtes(sur(clean(b.get("reaction")))))
         b["annonce"] = sur0(clean(b.get("annonce")))
     res = {"hook": sur(sansQuemande(clean(j.get("hook")))), "intro": sur(intro), "conclusion": sur(sansQuemande(clean(j.get("conclusion"))))}
     # précédents de la liste sûre mais mal employés (« le Mediator, c'est l'automédication ») : vérifiés en UN appel
