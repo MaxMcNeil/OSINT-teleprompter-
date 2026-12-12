@@ -39,7 +39,10 @@ TRUTH = """RÈGLES DE VÉRITÉ (non négociables) :
 2. Aucun fait, chiffre, date ou nom hors de la liste. Interdit de combler avec ta mémoire. SEULE exception, pour raconter
    « comment on en est arrivé là » : les grands repères historiques NOTOIRES (événement public majeur, loi ou crise connue de
    tous, avec son année) peuvent être rappelés sans marqueur — jamais de chiffre précis, de montant ou de citation de mémoire ;
-   au moindre doute, abstiens-toi.
+   au moindre doute, abstiens-toi. C'est aussi là qu'entre le PARALLÈLE HISTORIQUE attendu dans chaque acte : un précédent
+   NOTOIRE (date, ce qui s'est passé, comment ça a fini) et ce qu'il APPREND sur la suite — la signature de la chaîne.
+   La projection varie de forme d'un acte à l'autre (une échéance, ce que le précédent laisse prévoir, qui va payer) : jamais la
+   formule « deux scénarios… le signe à surveiller » à chaque acte ; « à mon sens / je pense » rarement, l'avis se dit franchement.
 3. SOURCES À L'ORAL — le moins possible : les sources complètes sont dans le commentaire épinglé, PAS dans la voix.
    - Fait établi (statut fait, confirmé, source fiable) : énonce-le CASH, sans « selon » ni nom de média. Le marqueur [F12] suffit.
    - Allégation, opinion, accusation, fait contredit ou non corroboré : attribue-le UNE fois, brièvement, à sa PREMIÈRE apparition (« d'après Le Monde », « c'est l'ONU qui le dit »). Les reprises suivantes du même fait n'ont pas besoin d'être réattribuées, sauf s'il vise une personne privée.
@@ -401,7 +404,7 @@ def generate(ctx, facts, words):
             s["text"] = write_section(ctx, s, s["budget"], by_id, tail, titles,
                                       device=devices[k % len(devices)], said=structure.deja_dit(secs[:k]))
             if s.get("kind") in ("chapter", "hook", "liens"):
-                s["text"] = oral.phrases_courtes(s["text"])
+                s["text"] = oral.finition_orale(oral.phrases_courtes(s["text"]), max_tics=2)
         except (SystemExit, RuntimeError) as e:     # quota/délai : on garde ce qui est déjà écrit
             print(f"   ! écriture interrompue ({str(e)[:110]}) : {len(secs) - k} section(s) non écrite(s)")
             for rest in secs[k:]:

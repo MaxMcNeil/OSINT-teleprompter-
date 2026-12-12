@@ -30,3 +30,31 @@ def phrases_courtes(texte, limite=300):
         suite = (m.group(1).capitalize() + " " + d) if m.group(1) else (d[:1].upper() + d[1:])
         out.append(f"{g}. {suite}")
     return " ".join(out)
+
+
+# FINITION ORALE (12/12/2026, constat sur la War Room du jour) : étiquettes lues à l'antenne (« Contexte. », « Mécanisme. »,
+# « Projection. »), tics d'IA (« À mon sens… », « Je pense… » dans chaque paragraphe), attribution orpheline (« Selon Democracy Now! »).
+_ETIQ_SEULE = re.compile(r"^(?:le |la |l'|mon |ma )?(contexte|m[ée]canisme|projection|analyse|historique|parall[èe]le(?: historique)?|"
+                         r"corr[ée]lations?|d[ée]cryptage|enjeux?|bilan|perspective|conclusion|r[ée]v[ée]lation|accroche)\s*[.:]\s*", re.I)
+_TIC = re.compile(r"^(?:à mon sens|à mon avis|selon moi|je pense (?:également |aussi )?que|je pense|je crois que|mon analyse est la suivante|"
+                  r"il me semble que)\s*[:,]?\s*", re.I)
+_ORPH = re.compile(r"^(?:selon|d['’]apr[èe]s|source|sources)\b[^,;:.!?…]{0,40}[.!?…]$", re.I)
+
+
+def finition_orale(texte, max_tics=1):
+    """Retire étiquettes et attributions orphelines ; « à mon sens / je pense » gardé max_tics fois (la phrase reste, sans la formule).
+    Langues à alphabet latin seulement (l'arabe n'est pas touché)."""
+    if not texte or re.search(r"[؀-ۿ]", texte):
+        return texte
+    tics, out = 0, []
+    for p in re.split(r"(?<=[.!?…])\s+(?=[A-ZÀ-Ý«\"“0-9])", texte.strip()):
+        x = _ETIQ_SEULE.sub("", p)
+        if _TIC.match(x):
+            tics += 1
+            if tics > max_tics:
+                x = _TIC.sub("", x)
+        x = x[:1].upper() + x[1:] if x else x
+        if not x or len(x.split()) < 2 or (_ORPH.match(x.strip()) and len(x.split()) <= 6):
+            continue
+        out.append(x)
+    return " ".join(out)
