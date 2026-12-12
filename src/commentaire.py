@@ -515,8 +515,8 @@ place. Zéro phrase neutre.
   - "traduction" : {('la traduction fidèle du passage en ' + lang['nom'] + ' (la vidéo est dans une autre langue)') if lang.get('video') not in (None, '?', lang['code']) else 'chaîne vide'} ;
   - "reaction" : environ {per} mots de réaction juste après l'avoir entendu (analyse, contradiction, ironie, chiffres,
     question au public) ; ne commence jamais par répéter la citation ; ouvre par ce qui choque, le contexte vient après en 2
-    phrases d'affilée au plus ; dans chaque réaction de plus de 120 mots, et au moins une réaction sur deux, glisse UNE phrase de
-    relance courte (25 mots au plus) pour ceux qui arrivent : de quoi on parle en ce moment, en un choc, attribué ;
+    phrases d'affilée au plus ; jamais de rappel « pour ceux qui arrivent » (le bandeau à l'écran le fait) ; dans au moins une réaction
+    sur deux, un précédent historique SÛR (daté, vérifiable, jamais inventé) et ce qu'il apprend sur la suite ;
     phrases d'oral : une idée par phrase, 20 mots au plus dans les premières phrases de chaque réaction (le public arrive du
     flux Shorts en plein milieu et part en 30 s s'il ne comprend pas) ;
 - "conclusion" : 80 à 140 mots, le verdict qui découle de tout ce qui précède, une dernière punchline, puis une question OUVERTE au
