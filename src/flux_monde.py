@@ -70,7 +70,62 @@ FLUX = [
     ('Asahi Shimbun (Japon)', 'https://www.asahi.com/rss/asahi/newsheadlines.rdf'),
     ('Korea Herald', 'https://www.koreaherald.com/rss/newsAll'),
     ("Truth Social (Donald Trump)", "https://trumpstruth.org/feed"),
+    ("Trends Journal", "https://trendsjournal.com/feed/"),
+    ("GDACS (alertes catastrophes ONU / UE)", "https://www.gdacs.org/xml/rss_24h.xml"),
 ]
+
+# SIGNAUX D'ALERTE (gratuits, sans clé) : ce que le public cherche en masse (Google Trends, chaque tendance avec ses articles de
+# presse) et les rappels de produits graves (RappelConso, DGCCRF / DGAL). Lus une fois par run, puis filtrés par le sujet comme
+# les flux ci-dessus ; une source morte est ignorée.
+TENDANCES_PAYS = ["FR", "SA", "OM", "KW", "AE", "QA", "BH", "IT", "US"]
+_GRAVE = re.compile(r"listeria|salmonell|e\.? ?coli|botuli|toxine|norovirus|hépatite|corps étranger|verre|métal|incendie|brûlure|"
+                    r"électrocution|explosion|intoxication|allergène non déclaré|mortel|décès", re.I)
+
+
+def _tendances(get):
+    out = []
+    for geo in TENDANCES_PAYS:
+        r = get(f"https://trends.google.com/trending/rss?geo={geo}", timeout=15)
+        if r is None or r.status_code != 200:
+            continue
+        for it in re.split(r"<item[\s>]", r.text)[1:40]:
+            q, trafic = _txt(_tag(it, "title")), _txt(_tag(it, "ht:approx_traffic"))
+            for n in re.split(r"<ht:news_item[\s>]", it)[1:3]:
+                titre, url = _txt(_tag(n, "ht:news_item_title")), _txt(_tag(n, "ht:news_item_url"))
+                if titre and url:
+                    out.append({"nom": f"{_txt(_tag(n, 'ht:news_item_source')) or 'presse'} (tendance Google {geo} : « {q} », {trafic or 'forte hausse'} recherches)",
+                                "titre": titre[:300], "url": url, "date": date.today().isoformat(),
+                                "desc": _txt(_tag(n, "ht:news_item_snippet"))[:600]})
+    return out
+
+
+def _rappels(get):
+    r = get("https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-trie/records"
+            "?limit=100&order_by=date_publication%20desc", timeout=20)
+    if r is None or r.status_code != 200:
+        return []
+    try:
+        res = r.json().get("results") or []
+    except Exception:
+        return []
+
+    def champ(x, *noms):
+        for n in noms:
+            for k, v in x.items():
+                if n in k.lower() and v:
+                    return " ".join(map(str, v)) if isinstance(v, list) else str(v)
+        return ""
+    out, vus = [], set()
+    for x in res:
+        produit, marque = champ(x, "libelle", "nom_du_produit", "titre"), champ(x, "marque")
+        motif = champ(x, "motif", "risques_encourus", "risque")
+        if not produit or not _GRAVE.search(motif + " " + champ(x, "risques_encourus")) or (marque, produit) in vus:
+            continue
+        vus.add((marque, produit))
+        out.append({"nom": "RappelConso (DGCCRF / DGAL)", "titre": f"Rappel produit : {produit} ({marque}) — {motif}"[:300],
+                    "url": champ(x, "lien_vers_la_fiche", "fiche_rappel", "lien") or "https://rappel.conso.gouv.fr/",
+                    "date": champ(x, "date_publication")[:10], "desc": f"Catégorie : {champ(x, 'categorie')} · Risques : {champ(x, 'risques_encourus')}"[:600]})
+    return out
 
 # quelques équivalences français → anglais (la plupart de ces flux sont en anglais)
 ALIAS = {"pologne": "poland polish", "iran": "iranian tehran", "israel": "israeli", "russie": "russia russian moscow kremlin",
@@ -136,6 +191,18 @@ def tout(get):
             with ThreadPoolExecutor(12) as ex:
                 for lot in ex.map(lambda f: _lire(f[0], f[1], get), FLUX):
                     res += lot
+                for f in (_tendances, _rappels):
+                    try:
+                        res += f(get)
+                    except Exception:
+                        pass
+            vus, uniq = set(), []
+            for x in res:                                  # un même article (plusieurs pays en tendance) n'est gardé qu'une fois
+                if x["url"] in vus:
+                    continue
+                vus.add(x["url"])
+                uniq.append(x)
+            res = uniq
             _cache = res
             print(f"   flux hors grands médias : {len(res)} articles de {len({x['nom'] for x in res})} sources")
         return _cache
