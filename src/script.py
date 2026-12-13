@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from . import config, langue, llm, oral, structure
+from . import config, histoire, langue, llm, oral, structure
 
 MARK = re.compile(r"\[F\d+\]")
 
@@ -440,6 +440,12 @@ def generate(ctx, facts, words):
         structure.anti_repetition(secs, protect=protect)
         if sum(wc(s["text"]) for s in secs) >= words * 0.95:
             break
+    # PARALLÈLES HISTORIQUES écrits de mémoire : exacts et pertinents, sinon retirés (une 2e IA juge ; les faits [F#] intacts)
+    hist = {i: sec["text"] for i, sec in enumerate(secs) if sec["kind"] in ("chapter", "hook", "liens", "outro")}
+    if hist:
+        histoire.verifier(hist, titre or ctx.get("these") or "", llm.ask_json)
+        for i, t in hist.items():
+            secs[i]["text"] = t
     # contrôle final de la langue sur tout le script (citation et accueil compris) : rien ne passe
     code, nom = ctx["lang"]["code"], ctx["lang"]["nom"]
     for sec in secs:
