@@ -28,6 +28,32 @@ LIB = {
 }
 
 
+POST: dict = {}     # rempli par build() : post Communauté
+POUCE = re.compile(r"\b(likez|liker|partagez|abonnez|like|share|subscribe|metti like|condividi|écrivez\s+\S+\s+si)\b", re.I)
+AVANT = {
+    "fr": ("🔴 EN DIRECT DANS 1 HEURE", "Ce que personne ne vous dit : ", "Ce soir :", "Activez la cloche 🔔 pour être prévenu dès le lancement."),
+    "en": ("🔴 LIVE IN 1 HOUR", "What nobody tells you: ", "Tonight:", "Turn on the bell 🔔 to be notified when we go live."),
+    "it": ("🔴 IN DIRETTA TRA 1 ORA", "Quello che nessuno vi dice: ", "Stasera:", "Attivate la campanella 🔔 per essere avvisati all'inizio."),
+    "ar": ("🔴 بث مباشر بعد ساعة", "ما لا يقوله لكم أحد: ", "الليلة:", "فعّلوا الجرس 🔔 حتى لا يفوتكم البث."),
+}
+
+
+def post_avant():
+    """post-communaute.txt : à publier ~1 h avant le live (l'API YouTube ne permet pas de publier un post Communauté)."""
+    if not POST:
+        return ""
+    h, fait, soir, cloche = AVANT.get(POST["code"], AVANT["en"])
+    out = [h, "", POST.get("choc") or POST.get("titre", ""), ""]
+    if POST.get("accroche") and POST.get("accroche") != POST.get("titre"):
+        out += [POST["accroche"], ""]
+    if POST.get("teaser"):
+        out += [fait + POST["teaser"], ""]
+    if POST.get("decouvrir"):
+        out += [soir] + [f"▶ {x}" for x in POST["decouvrir"]] + [""]
+    out += [cloche]
+    return "\n".join(out) + "\n"
+
+
 def _publishers(secs, facts, sources, n=7):
     """Médias réellement cités dans le script, du plus cité au moins cité."""
     fb = {f["id"]: f for f in facts}
@@ -76,7 +102,11 @@ Produis en JSON :
 - "decouvrir" : 4 à 6 lignes courtes « ce que vous allez découvrir » (une par affaire / révélation).
 - "tags" : 25 à 35 tags de recherche (noms propres, affaires, thèmes, requêtes que les gens tapent CETTE SEMAINE sur ces sujets), sans « # ».
 - "hashtags" : 10 à 15 hashtags tendance et précis (avec « # », sans espace), du plus spécifique au plus large.
-Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], "hashtags": [str]}}"""
+- "choc" : pour le POST COMMUNAUTÉ publié 1 h avant le live, UNE question choc qui dérange (8 à 16 mots), tirée du live ;
+  jamais « écrivez X si… », jamais « likez / partagez » ; toute accusation non prouvée reste une question.
+- "teaser" : UN fait marquant et peu connu tiré du DÉBUT DU SCRIPT (1 phrase, 25 mots max, avec un chiffre ou une date s'il y en a un) :
+  la valeur ajoutée qui donne envie de venir ; seulement ce que dit le script.
+Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], "hashtags": [str], "choc": str, "teaser": str}}"""
     j = None
     try:
         j = llm.ask_json(p, temperature=0.8)
@@ -115,6 +145,13 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
     if ch.get("nom") and _hashtag(ch["nom"]) and _hashtag(ch["nom"]) not in hashtags:
         hashtags.append(_hashtag(ch["nom"]))
 
+    # post Communauté (1 h avant le live) : matière gardée pour post_avant(), contrôlée dans la langue du live
+    def _ok(x):
+        x = " ".join(str(x or "").split())
+        return x if x and len(x) <= 220 and langue.paragraphe_ok(x, code) and not POUCE.search(x) else ""
+    POST.clear()
+    POST.update({"code": code, "titre": titres[0], "accroche": base["accroche"], "decouvrir": base["decouvrir"][:5],
+                 "choc": _ok(j.get("choc")) if isinstance(j, dict) else "", "teaser": _ok(j.get("teaser")) if isinstance(j, dict) else ""})
     desc = [base["accroche"], ""]
     if base["decouvrir"]:
         desc += [lib["decouvrir"]] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]

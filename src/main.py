@@ -325,6 +325,13 @@ def _description(ctx, titre, secs, facts, sources, d, problems):
     try:
         _w(os.path.join(d, "description.txt"), youtube.build(ctx, titre, secs, facts, sources))
         print("   description.txt écrit")
+        try:    # post Communauté (à publier ~1 h avant le live) — facultatif
+            pc = youtube.post_avant()
+            if pc:
+                _w(os.path.join(d, "post-communaute.txt"), pc)
+                print("   post-communaute.txt écrit (à poster ~1 h avant le live)")
+        except Exception as e:
+            print(f"   ! post Communauté non écrit : {str(e)[:120]}")
     except BaseException as e:      # jamais perdre le reste pour la description
         if isinstance(e, KeyboardInterrupt):
             raise
