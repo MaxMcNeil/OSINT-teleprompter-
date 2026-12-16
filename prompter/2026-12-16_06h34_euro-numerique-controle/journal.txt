@@ -1,0 +1,490 @@
+[  0.0 min]    délai du run : 110 min (arrêt de sécurité à 115 min)
+[  0.0 min] [1/5] Cible : 90.0 min = 13050 mots (145 mots/min), langue français, style podcast — grand dossier
+[  0.0 min] [2/5] Collecte multi-sources…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    raisonnement : Le Conseil de l'Union européenne a scellé un accord politique la nuit du 9 au 10 décembre 2026 pour lancer l'euro numérique. -> Le texte prévoit un plafond de détention non chiffré, ce qui permet de surveiller les avoirs individuels. -> La première émission prévue en 2029 introduira une monnaie programmable, donnant aux autorités la capacité de restreindre ou de conditionner les transactions. -> Cette évolution s'inscrit dans une logique de réduction progressive de l'argent liquide, renforçant le contrôle sur les flux monétaires. -> Des précédents historiques (décret 6102 de 1933, gel des comptes au Canada 2022, expérience du yuan numérique) montrent que les gouvernements utilisent les tech
+[  0.0 min]    requête décomposée en 8 point(s) ; recherche courte : « Euro numérique contrôle »
+[  0.0 min]      P1 : Accord politique du 9-10 décembre 2026 sur l'euro numérique
+[  0.0 min]      P2 : Plafond de détention non chiffré et ses implications de surveillance
+[  0.0 min]      P3 : Monnaie programmable et capacité de restriction des transactions
+[  0.0 min]      P4 : Fin programmée de l'argent liquide en Europe
+[  0.0 min]      P5 : Précédent du décret 6102 de 1933 sur l'or et le contrôle monétaire
+[  0.0 min]      P6 : Gel des comptes au Canada en 2022 comme modèle de contrôle
+[  0.0 min]      P7 : Expérience du yuan numérique chinois et ses usages de surveillance
+[  0.0 min]      P8 : Bénéficiaires réels de l'euro numérique : banques, États, grandes tech
+[  0.0 min]    requêtes : accord euro numérique 9 décembre 2026 | plafond détention euro numérique non chiffré | monnaie programmable euro numérique | fin argent liquide euro numérique | décret 6102 1933 or contrôle | gel comptes Canada 2022 | yuan numérique surveillance | qui profite euro numérique | déclaration politique euro numérique 10 décembre | EU digital euro agreement December 2026 | اتفاق اليورو الرقمي 9 ديسمبر 2026 | surveillance plafond euro digital | digital euro holding limit transparency | حد الاحتفاظ باليورو الرقمي غير المشفر | transaction restriction digital euro | programmable digital euro features | العملة القابلة للبرمجة اليورو الرقمي | cash abolition Europe timeline | cashless Europe digital euro plan | إلغاء النقود الورقية في أوروبا | 1933 gold confiscation decree | US Gold Confiscation 1933 decree | مرسوم 6102 1933 الذهب | Canada account freeze 2022 | Canada freeze bank accounts 2022 | تجميد الحسابات في كندا 2022 | digital yuan control mechanisms | yuan digital monitoring usage | اليوان الرقمي مراقبة | digital euro beneficiaries | beneficiaries of digital euro | من يستفيد من اليورو الرقمي | euro numérique plafond détention | digital euro 2029 rollout | ECB decree 6102 1933 gold | Cyprus 2013 capital controls impact | 中国数字人民币 监管政策 | digital euro control mechanisms
+[  0.1 min]   1 clé(s) Gemini chargée(s)
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.2 min]    flux hors grands médias : 2088 articles de 161 sources
+[  0.2 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[  0.2 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[  2.9 min]    collecte brute : bing 147, presse 118, web 36, flux-monde 25, youtube 14
+[  2.9 min]    258 sources uniques ; récupération des textes…
+[  3.0 min]    textes complets récupérés : 130/258 sources
+[  3.0 min] [3/5] Extraction et vérification des faits…
+[  3.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  3.0 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  3.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  5.8 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[  7.9 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[  8.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  8.6 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  9.5 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[ 11.8 min]    156 faits retenus (10 chiffres corrigés d'après la source, 6 écartés car introuvables)
+[ 11.8 min]    points sous-documentés : P5, P6 -> recherche ciblée
+[ 11.9 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 11.9 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 14.8 min]    collecte brute : web 7, bing 1, presse 1
+[ 14.8 min]    textes complets récupérés : 7/7 sources
+[ 15.3 min]    4 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
+[ 15.3 min]    matière insuffisante (160/343) -> recherche approfondie 1/2
+[ 15.3 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 17.4 min]    collecte brute : web 30, presse 15, youtube 9, gdelt 6, bing 5
+[ 17.7 min]    liens Google News décodés : 13 réussis, 0 échecs
+[ 17.7 min]    textes complets récupérés : 30/38 sources
+[ 24.5 min]    80 faits retenus (3 chiffres corrigés d'après la source, 6 écartés car introuvables)
+[ 24.5 min]    matière insuffisante (240/343) -> recherche approfondie 2/2
+[ 24.5 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 24.5 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 26.9 min]    collecte brute : web 26, presse 19, bing 7
+[ 27.2 min]    liens Google News décodés : 28 réussis, 0 échecs
+[ 27.2 min]    textes complets récupérés : 18/27 sources
+[ 31.2 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[ 35.1 min]    110 faits retenus (2 chiffres corrigés d'après la source, 4 écartés car introuvables)
+[ 35.1 min]    Vérification croisée des faits fragiles (source faible, allégation)…
+[ 35.9 min]    liens Google News décodés : 62 réussis, 4 échecs (Failed to fetch data attributes from Google News.)
+[ 35.9 min]    textes complets récupérés : 31/62 sources
+[ 36.5 min]   ! JSON invalide (Expecting ',' delimiter: line 1 column 97 (char 96)), nouvel essai
+[ 38.5 min]    14 faits fragiles vérifiés : 2 confirmés par une autre source, 0 contredits, 12 non corroborés, 0 non vérifiés
+[ 38.5 min]    faits et sources sauvegardés dans prompter/2026-12-16_06h34_euro-numerique-controle/donnees.json (récupérables même si la suite échoue)
+[ 38.5 min] [4/5] Écriture du script…
+[ 38.5 min]    343 faits retenus pour 13050 mots (7 en réserve) — style expert
+[ 42.1 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse vide (length) : écarté pour ce run
+[ 42.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 42.1 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
+[ 43.9 min]   ! OVHcloud gpt-oss-120b : réponse coupée → demande de la suite seulement (1/4)
+[ 43.9 min]   ! JSON invalide (Expecting ',' delimiter: line 5 column 23 (char 235)), nouvel essai
+[ 44.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 44.0 min]   ! OVHcloud gpt-oss-120b : limite par minute (1356248s) : modèle suivant
+[ 44.6 min]   ! OVHcloud Qwen3.5-397B-A17B : réponse vide (length) : modèle suivant
+[ 45.6 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[ 45.7 min]   relais Cohere : command-a-plus-05-2026, command-a-03-2025
+[ 45.8 min]    citation vérifiée par recherche web gratuite : rien de clair
+[ 45.8 min]    citation (liste sûre) : « Mais qui gardera les gardiens ? » — Juvénal
+[ 45.8 min]    écriture : Hook (457 mots)
+[ 46.3 min]    écriture : Citation (45 mots)
+[ 46.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 47.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 48.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 48.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 48.8 min]    ! langue : 124 paragraphe(s) hors français -> réécriture (1/2)
+[ 49.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 50.0 min]    ! langue : 124 paragraphe(s) hors français -> réécriture (2/2)
+[ 50.5 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 50.6 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 50.7 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 50.9 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 51.3 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 51.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 51.6 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 51.7 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 51.9 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 52.2 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 52.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 52.8 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 53.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 53.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 54.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 54.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 55.3 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je n’ai pas le texte exact où ma répons… ») : modèle suivant
+[ 55.4 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas traduire le texte demand… ») : modèle suivant
+[ 55.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 55.6 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 55.7 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 55.9 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.0 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.1 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas répondre à cette demande… ») : modèle suivant
+[ 56.2 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.2 min]   ! Cohere command-a-plus-05-2026 : quota du jour épuisé : écarté pour ce run
+[ 56.2 min]   ! Cohere command-a-03-2025 : quota du jour épuisé : écarté pour ce run
+[ 56.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.3 min]   ! OVHcloud Qwen3.5-397B-A17B : limite par minute (1355511s) : modèle suivant
+[ 56.3 min]   ! OVHcloud Meta-Llama-3_3-70B-Instruct : limite par minute (1355510s) : modèle suivant
+[ 56.3 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 56.3 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.3 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 56.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.7 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.8 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 56.8 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.8 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 56.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.9 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 56.9 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 56.9 min]   relais : tous les modèles saturés pour l'instant, pause 2s
+[ 57.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.0 min]   relais : tous les modèles saturés pour l'instant, pause 4s
+[ 57.0 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 57.0 min]   relais : tous les modèles saturés pour l'instant, pause 1s
+[ 57.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.1 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 57.1 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 57.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.3 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 57.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.4 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 57.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 57.4 min]   relais : tous les modèles saturés pour l'instant, pause 4s
+[ 57.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.5 min]   relais : tous les modèles saturés pour l'instant, pause 2s
+[ 57.5 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je ne peux pas traduire le texte car aucun paragraphe n’a ét… ») : modèle suivant
+[ 57.5 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 57.6 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 57.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 58.1 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je ne peux pas traduire le texte car aucun paragraphe n’a ét… ») : modèle suivant
+[ 58.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 58.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 58.2 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 58.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 58.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 58.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 58.3 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 58.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 58.4 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 58.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 58.4 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 58.5 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je n’ai pas reçu le texte à traduire. P… ») : modèle suivant
+[ 58.5 min]   relais : tous les modèles saturés pour l'instant, pause 2s
+[ 58.5 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 58.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 58.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 59.8 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais il n’y a aucun paragraphe fourni à trad… ») : modèle suivant
+[ 59.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 59.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 59.9 min]   ! Groq openai/gpt-oss-120b : quota du jour épuisé : écarté pour ce run
+[ 59.9 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas traduire le texte demand… ») : modèle suivant
+[ 59.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 59.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 60.0 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas traduire le texte demand… ») : modèle suivant
+[ 60.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 60.2 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 60.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.3 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 60.3 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.3 min]   relais : tous les modèles saturés pour l'instant, pause 4s
+[ 60.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.4 min]   relais : tous les modèles saturés pour l'instant, pause 2s
+[ 60.4 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.4 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 60.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.5 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 60.5 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.5 min]   relais : tous les modèles saturés pour l'instant, pause 2s
+[ 60.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.6 min]   relais : tous les modèles saturés pour l'instant, pause 4s
+[ 60.7 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.7 min]   relais : tous les modèles saturés pour l'instant, pause 1s
+[ 60.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 60.8 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.8 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 60.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 60.9 min]   ! Groq openai/gpt-oss-120b : limite par minute (6s) : modèle suivant
+[ 60.9 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 60.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 60.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 61.0 min]    langue : 120 paragraphe(s) traduit(s), 4 retiré(s)
+[ 61.0 min]    écriture : Accueil et programme (30 mots)
+[ 61.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 61.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 61.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 61.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 61.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 61.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 61.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 61.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 64.3 min]    écriture : Introduction (586 mots)
+[ 64.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 64.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 64.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 64.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 64.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 64.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 64.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 64.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 68.7 min]   ! LLM: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': -> nouvel essai dans 3s
+[ 68.8 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 69.0 min]   > clé n°1 / gemini-3.7-flash
+[ 71.1 min]    écriture : L'accord politique du 9-10 décembre 2026 (640 mots)
+[ 71.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 71.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 71.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 71.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 71.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 71.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 71.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 71.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 71.5 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 72.9 min]    écriture : Le plafond de détention non chiffré (651 mots)
+[ 72.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 72.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 73.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 73.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 73.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 73.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 73.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 73.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 76.0 min]    écriture : La monnaie programmable (634 mots)
+[ 76.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 76.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 76.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 76.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 76.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 76.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 76.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 76.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 76.6 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 76.7 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 76.9 min]   > clé n°1 / gemini-3.6-flash
+[ 77.8 min]    écriture : La fin programmée de l'argent liquide en Europe (625 mots)
+[ 77.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 77.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 77.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 77.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 78.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 78.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 78.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 78.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 78.3 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 78.5 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 82.2 min]    écriture : Le précédent du décret 6102 de 1933 sur l'or (606 mots)
+[ 82.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 82.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 82.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 82.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 82.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 82.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 82.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 82.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 82.6 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 83.7 min]    écriture : Le gel des comptes au Canada en 2022 (617 mots)
+[ 83.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 83.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 83.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 83.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 83.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 83.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 84.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 84.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 84.2 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 85.7 min]    écriture : L'expérience du yuan numérique chinois (631 mots)
+[ 85.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 85.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 85.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 85.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 85.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 85.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 86.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.5 min]    écriture : Les bénéficiaires réels de l'euro numérique (625 mots)
+[ 86.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 86.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 86.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 86.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 86.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 86.9 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[ 87.1 min]   ! quota journalier épuisé : clé n°1 / gemini-3.7-flash
+[ 89.4 min]    écriture : Les implications pour les citoyens européens (674 mots)
+[ 89.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 89.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 89.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 89.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 89.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 89.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 89.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 89.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 90.6 min]    écriture : Les conséquences pour les commerçants (625 mots)
+[ 90.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 90.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 90.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 90.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 90.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 90.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 90.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 90.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 91.6 min]    écriture : Les défis pour les banques (608 mots)
+[ 91.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 91.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 91.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 91.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 91.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 91.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 91.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 91.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 92.5 min]    écriture : Les enjeux de souveraineté monétaire (608 mots)
+[ 92.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 92.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 92.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 92.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 92.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 92.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 92.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 92.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 95.6 min]    écriture : Les risques pour la vie privée (631 mots)
+[ 95.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 95.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 95.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 95.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 95.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 95.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 95.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 95.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 97.3 min]    écriture : Les scénarios rationnels (654 mots)
+[ 97.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 97.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 97.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 97.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 97.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 97.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 97.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 97.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 98.3 min]    écriture : La question ouverte au public (625 mots)
+[ 98.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 98.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 98.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 98.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 98.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 98.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 98.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 98.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 99.3 min]    écriture : Conclusion (628 mots)
+[ 99.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 99.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 99.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 99.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 99.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 99.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 99.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 99.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[100.6 min]    écriture : Je relie les points (1044 mots)
+[100.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[100.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[100.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[100.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[100.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[100.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[100.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[100.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[101.8 min]    écriture : Conclusion (783 mots)
+[101.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[101.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[101.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[101.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[102.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[102.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[102.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[102.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[103.9 min]    citations orales répétées supprimées : 8 -> 7
+[103.9 min]    anti-répétition : 5104 formule(s) déjà dite(s) supprimée(s)
+[103.9 min]    calage 1: 20728/13050 mots
+[103.9 min]    coupe des phrases les moins utiles : 20728 -> 13243 mots
+[104.0 min]    précédents historiques : 11 phrase(s) contrôlée(s), 8 retirée(s) (jugé)
+[104.0 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas répondre à cette demande… ») : modèle suivant
+[104.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[104.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[104.1 min]    ! langue (contrôle final, Citation) : 6 traduit(s), 0 retiré(s)
+[104.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[104.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[104.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[104.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[104.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[104.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[104.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[104.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[105.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[105.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[105.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[105.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[105.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[105.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[105.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[105.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[106.6 min] [5/5] Documents de sortie…
+[106.6 min]    script enregistré : 12944 mots
+[106.6 min]    liens des sources ajoutés à la fin du script
+[106.6 min]    Titre + miniature (analyse du top 3 YouTube)…
+[106.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[106.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[106.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[106.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[106.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[106.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[106.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[106.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[107.6 min]    titre : Euro numérique : le piège | ok
+[107.6 min]    Titres + description YouTube…
+[107.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[107.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[107.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[107.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[107.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[107.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[107.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[107.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[108.2 min]    description.txt écrit
+[108.2 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[108.2 min] 
+[108.2 min] L'euro numérique : un outil de contrôle avant d'être une innovation de paiement
+[108.2 min] 
+[108.2 min] Script : 12944 mots ≈ 89.3 min (cible 90.0) · 392 sources · 350 faits vérifiés · 6494 s
+[108.2 min] 
+[108.2 min] IA utilisées : Groq gpt-oss-120b ×118, Cohere command-a-plus-05-2026 ×52, OpenRouter nemotron-3-ultra-550b-a55b:free ×44, refus gpt-oss-120b ×10, OVHcloud gpt-oss-120b ×1, OVHcloud Meta-Llama-3_3-70B-Instruct ×1, Gemini ×27
+[108.2 min] 
+[108.2 min] ⚠ Point P5 (« Précédent du décret 6102 de 1933 sur l'or et le contrôle monétaire ») : peu documenté (1 fait(s) cité(s)).
+[108.2 min] 
+[108.2 min] ⚠ Point P6 (« Gel des comptes au Canada en 2022 comme modèle de contrôle ») : peu documenté (1 fait(s) cité(s)).
+[108.2 min] 
+[108.2 min] ⚠ Langue : l'IA avait écrit des passages hors français : 126 paragraphe(s) traduit(s), 4 retiré(s) faute de traduction fiable. Le script final est entièrement en français.
+[108.2 min] Fichiers : prompter/2026-12-16_06h34_euro-numerique-controle
+[108.2 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[108.2 min] 
+[108.2 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[108.2 min] |---|---|---:|---:|---:|
+[108.2 min] | Cohere | command-a-plus-05-2026 | 60 | 179 157 | 129 950 |
+[108.2 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 48 | 137 272 | 135 688 |
+[108.2 min] | Gemini | gemini-3.6-flash | 18 | 92 134 | 119 004 |
+[108.2 min] | Groq | openai/gpt-oss-120b | 128 | 53 608 | 26 267 |
+[108.2 min] | Gemini | gemini-3.8-flash | 6 | 23 387 | 22 883 |
+[108.2 min] | OVHcloud | Meta-Llama-3_3-70B-Instruct | 1 | 19 511 | 1 044 |
+[108.2 min] | Gemini | gemini-3.7-flash | 3 | 18 226 | 24 390 |
+[108.2 min] | OVHcloud | Qwen3.5-397B-A17B | 1 | 18 121 | 8 000 |
+[108.2 min] | OVHcloud | gpt-oss-120b | 1 | 16 842 | 8 000 |
+[108.2 min] | Total | | 266 | 558 258 | 475 226 |
+[108.2 min] 
+[108.2 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[108.2 min] - Si tout passait par Gemini payant : 1.36 $ en 2.5 Flash, 5.11 $ en 3.5 Flash
+[108.2 min] 
