@@ -190,6 +190,59 @@ def _tidy(text, allowed):
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+SENT_SPLIT = re.compile(r"(?<=[.!?…])\s+")
+
+
+# Fuites de l'IA dans le texte à lire : raisonnement à voix haute (modèles « qui réfléchissent » : comptage de mots,
+# « Paragraph 1: », « Let's… »), consignes recopiées, refus, demandes de texte. Constaté le 16/12/2026 : 8 000 mots de
+# raisonnement dans une section de 45 mots (puis le calage avait coupé les vrais chapitres à sa place).
+META = re.compile(
+    r"\b(?:Paragraph|Paragraphe|Sentence|Phrase)\s*\d\s*[:(]|\bLet['’]s\b|\bWe need to\b|\bI need to\b|\bCount\s*:|"
+    r"\b\w+\(\d+\)\s+\w+\(\d+\)|\bmots? (?:est|sont) nécessaires?\b|\bil (?:ne )?(?:nous )?reste (?:que )?\d+ mots\b|"
+    r"\b(?:total|compte|décompte) de \d+ mots\b|\bword count\b|\bnombre de mots\b|"
+    r"Traduis ce paragraphe|Veuillez fournir (?:le|un|ce) (?:paragraphe|texte)|Impossible de fournir la traduction|Réponds uniquement|texte source n.a pas été fourni|"
+    r"French translation|keep markers|^\s*(?:Je suis désolé|Désolé, (?:je|mais)|I['’]m sorry|Sorry,)|\bAs an AI\b|\ben tant qu.IA\b|"
+    r"Voici (?:la traduction|le paragraphe traduit|le texte (?:réécrit|traduit|demandé|corrigé))|\bHere is the\b|"
+    r"\bLONGUEUR\s*:|tolérance ±|\b(?:FAITS À UTILISER|DÉJÀ TRAITÉ|RAPPEL FINAL)\b", re.I | re.M)
+
+
+def garde_fou(out, budget, titre=""):
+    """Retire les paragraphes de raisonnement / consignes / refus, puis ramène une réponse démesurée à sa longueur
+    (au-delà de 2× la demande, ce n'est plus le texte demandé : on garde les premières phrases)."""
+    paras = [x for x in re.split(r"\n\s*\n", out or "") if x.strip()]
+    bons, n_rm = [], 0
+    for x in paras:
+        if not META.search(x):
+            bons.append(x)
+        elif wc(x) <= 80:            # paragraphe court qui fuit : retiré entier
+            n_rm += 1
+        else:                        # long paragraphe : seules les phrases fautives partent
+            ph = [y for y in SENT_SPLIT.split(x.strip()) if y and not META.search(y)]
+            n_rm += 1
+            if ph:
+                bons.append(" ".join(ph))
+    if n_rm:
+        print(f"   ! {titre} : {n_rm} paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)")
+    out = "\n\n".join(bons)
+    n = wc(out)
+    if budget and n > max(budget * 2, budget + 150):
+        garde, cpt = [], 0
+        for para in re.split(r"\n\s*\n", out):
+            phr = []
+            for ph in SENT_SPLIT.split(para.strip()):
+                if cpt >= budget * 1.15:
+                    break
+                phr.append(ph)
+                cpt += wc(ph)
+            if phr:
+                garde.append(" ".join(phr))
+            if cpt >= budget * 1.15:
+                break
+        out = "\n\n".join(garde)
+        print(f"   ! {titre} : {n} mots pour {budget} demandés (réponse hors de contrôle) → ramenée à {wc(out)} mots")
+    return out
+
+
 def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), extra_ids=(), device="", said=()):
     ids = list(sec["fact_ids"]) + list(extra_ids)
     sel = [facts_by_id[i] for i in ids if i in facts_by_id]
@@ -245,12 +298,12 @@ FAITS À UTILISER :
 {mode}
 RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUEMENT en {ctx['lang']['nom']} (consignes et exemples ci-dessus = registre, pas langue).
 Écris maintenant le texte, rien d'autre."""
-    out = _tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids))
+    out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""))
     if not current and len(out.split()) < max(8, budget * 0.25):      # réponse vide / bloquée / tronquée : un second essai
-        out2 = _tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids))
+        out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""))
         if len(out2.split()) > len(out.split()):
             out = out2
-    return controle_langue(ctx, out, p, set(ids))
+    return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""))
 
 
 def _traducteur(ctx):
@@ -260,7 +313,11 @@ def _traducteur(ctx):
         q = (f"Traduis ce paragraphe de script parlé en {nom}, fidèlement, avec le même ton et le même rythme oral. "
              "Garde EXACTEMENT les marqueurs de source comme [F12], les chiffres et les noms propres. "
              f"Réponds uniquement par le paragraphe traduit, en {nom}.\n\n{par}")
-        return llm.text(llm.ask(q, temperature=0.2, fatal=False)).strip()
+        t = llm.text(llm.ask(q, temperature=0.2, fatal=False)).strip()
+        # refus, consigne recopiée, « veuillez fournir le texte », traduction 2× plus longue : pas une traduction → paragraphe retiré
+        if not t or META.search(t) or wc(t) > wc(par) * 2 + 20:
+            return ""
+        return t
     return traduire
 
 
@@ -383,7 +440,8 @@ def generate(ctx, facts, words):
         if len(chapters) > 1 or ctx.get("titres"):
             post.append({"kind": "liens", "titre": "Je relie les points", "fact_ids": per_point or [f["id"] for f in top[:4]],
                          "budget": max(70, round(words * 0.08)), "actes": actes})
-        post.append({"kind": "outro", "titre": "Conclusion", "fact_ids": [], "budget": max(60, round(words * 0.06))})
+        fin = "Le mot de la fin" if any(re.match(r"\s*conclu", c["titre"], re.I) for c in chapters) else "Conclusion"
+        post.append({"kind": "outro", "titre": fin, "fact_ids": [], "budget": max(60, round(words * 0.06))})
     else:
         pre = [{"kind": "hook", "titre": "Ouverture", "fact_ids": hook_ids, "budget": max(45, round(words * 0.05))}]
         post = [{"kind": "outro", "titre": "Conclusion", "fact_ids": outro_ids, "budget": max(55, round(words * 0.07))}]
@@ -459,7 +517,6 @@ def generate(ctx, facts, words):
     return titre, secs
 
 
-SENT_SPLIT = re.compile(r"(?<=[.!?…])\s+")
 
 
 def _sentence_value(sent, by_id):
@@ -471,6 +528,9 @@ def _sentence_value(sent, by_id):
 def _trim(secs, target, by_id, tol):
     """Raccourcit SANS appel LLM : retire d'abord les phrases de moindre valeur (jamais l'ouverture ni la conclusion)."""
     floor = target * (1 - tol)
+    for sec in secs:            # une section hors chapitre démesurée (ouverture, citation…) est ramenée AVANT de toucher aux chapitres
+        if sec["kind"] != "chapter" and sec.get("budget") and wc(sec["text"]) > max(sec["budget"] * 2.5, sec["budget"] + 200):
+            sec["text"] = garde_fou(sec["text"], sec["budget"], sec.get("titre", ""))
     total = sum(wc(s["text"]) for s in secs)
     cands = []
     for si, sec in enumerate(secs):
