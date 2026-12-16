@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 618, in <module>
+    main()
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 465, in main
+    titre, secs = script.generate(ctx, facts, words)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/script.py", line 418, in generate
+    titre, chapters = plan(ctx, chosen, words)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/script.py", line 152, in plan
+    j = llm.ask_json(p, temperature=0.5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/llm.py", line 387, in ask_json
+    return parse_json(text(ask(prompt, temperature=temperature, json_mode=True)))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/llm.py", line 231, in ask
+    raise SystemExit(msg)
+SystemExit: Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles et toutes les clés (gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash). Réessaie après 9h (Paris), ou active la fact

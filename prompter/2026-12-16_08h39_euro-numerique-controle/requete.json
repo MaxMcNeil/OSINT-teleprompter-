@@ -1,0 +1,103 @@
+{
+ "sujet": "Euro numérique : l'accord politique scellé dans la nuit du 9 au 10 décembre 2026, le plafond de détention non chiffré, la première émission visée en 2029, la monnaie programmable et la fin programmée de l'argent liquide en Europe — histoire, mécanismes, précédents (décret 6102 de 1933 sur l'or, Chypre 2013, gel des comptes au Canada en 2022, yuan numérique chinois), à qui ça profite",
+ "these": "L'euro numérique est un outil de contrôle avant d'être une innovation de paiement",
+ "langue": "fr",
+ "court": "Euro numérique contrôle",
+ "demontrer": "L'euro numérique est avant tout un outil de contrôle étatique, pas seulement une innovation de paiement.",
+ "raisonnement": [
+  "Le 9-10 décembre 2026, les dirigeants européens ont scellé un accord politique pour lancer l'euro numérique.",
+  "Cet accord fixe un plafond de détention non chiffré, permettant de surveiller les avoirs individuels.",
+  "La première émission prévue en 2029 introduira la monnaie programmable, facilitant la restriction d'usage par les autorités.",
+  "Le projet s'inscrit dans une logique de réduction progressive de l'argent liquide, renforçant le contrôle des flux monétaires.",
+  "Des précédents historiques (décret 6102 de 1933, gel des comptes au Canada 2022, yuan numérique) montrent que les monnaies numériques servent à contrôler les po"
+ ],
+ "cibles": [
+  "Commission européenne",
+  "Banque centrale européenne (BCE)",
+  "Gouvernements des États membres de l'UE",
+  "Institutions financières européennes",
+  "Citoyens européens"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "Accord politique du 9-10 décembre 2026 sur l'euro numérique",
+   "requetes": [
+    "accord euro numérique 9 décembre 2026",
+    "déclaration politique euro digital 10 décembre 2026",
+    "EU digital euro agreement December 2026",
+    "accord euro numérique 9 ديسمبر 2026"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "Plafond de détention non chiffré et ses implications de surveillance",
+   "requetes": [
+    "plafond détention euro numérique montant",
+    "surveillance plafond euro digital",
+    "digital euro holding limit surveillance",
+    "حد الاحتفاظ باليورو الرقمي"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "Programmabilité de l'euro numérique et possibilités de restriction d'usage",
+   "requetes": [
+    "monnaie programmable euro numérique",
+    "restriction usage euro digital",
+    "programmable digital euro control",
+    "العملة الرقمية القابلة للبرمجة"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "Fin programmée de l'argent liquide en Europe et ses conséquences",
+   "requetes": [
+    "fin argent liquide euro numérique",
+    "cash abolition Europe timeline",
+    "cashless Europe plan 2029",
+    "إلغاء النقود الورقية في أوروبا"
+   ]
+  },
+  {
+   "id": "P5",
+   "intitule": "Décret 6102 de 1933 sur l'or comme précédent de contrôle monétaire",
+   "requetes": [
+    "décret 6102 1933 or contrôle",
+    "1933 gold confiscation decree",
+    "décret or 1933 États-Unis",
+    "قانون الذهب 1933"
+   ]
+  },
+  {
+   "id": "P6",
+   "intitule": "Gel des comptes au Canada en 2022 comme exemple de contrôle numérique",
+   "requetes": [
+    "gel comptes Canada 2022",
+    "Canada account freeze digital",
+    "gel des comptes canadiens 2022",
+    "تجميد الحسابات في كندا 2022"
+   ]
+  },
+  {
+   "id": "P7",
+   "intitule": "Le yuan numérique chinois comme modèle de surveillance étatique",
+   "requetes": [
+    "yuan numérique surveillance",
+    "digital yuan control mechanisms",
+    "yuan digital Chine contrôle",
+    "اليوان الرقمي الصيني"
+   ]
+  },
+  {
+   "id": "P8",
+   "intitule": "Bénéficiaires réels du euro numérique : banques, gouvernements, tech",
+   "requetes": [
+    "qui profite euro numérique",
+    "digital euro beneficiaries",
+    "bénéficiaires euro digital",
+    "من يستفيد من اليورو الرقمي"
+   ]
+  }
+ ]
+}

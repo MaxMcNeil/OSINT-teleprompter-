@@ -1,0 +1,114 @@
+[  0.0 min]    délai du run : 110 min (arrêt de sécurité à 115 min)
+[  0.0 min] [1/5] Cible : 90.0 min = 13050 mots (145 mots/min), langue français, style podcast — grand dossier
+[  0.0 min] [2/5] Collecte multi-sources…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    raisonnement : Le 9-10 décembre 2026, les dirigeants européens ont scellé un accord politique pour lancer l'euro numérique. -> Cet accord fixe un plafond de détention non chiffré, permettant de surveiller les avoirs individuels. -> La première émission prévue en 2029 introduira la monnaie programmable, facilitant la restriction d'usage par les autorités. -> Le projet s'inscrit dans une logique de réduction progressive de l'argent liquide, renforçant le contrôle des flux monétaires. -> Des précédents historiques (décret 6102 de 1933, gel des comptes au Canada 2022, yuan numérique) montrent que les monnaies numériques servent à contrôler les po
+[  0.0 min]    requête décomposée en 8 point(s) ; recherche courte : « Euro numérique contrôle »
+[  0.0 min]      P1 : Accord politique du 9-10 décembre 2026 sur l'euro numérique
+[  0.0 min]      P2 : Plafond de détention non chiffré et ses implications de surveillance
+[  0.0 min]      P3 : Programmabilité de l'euro numérique et possibilités de restriction d'usage
+[  0.0 min]      P4 : Fin programmée de l'argent liquide en Europe et ses conséquences
+[  0.0 min]      P5 : Décret 6102 de 1933 sur l'or comme précédent de contrôle monétaire
+[  0.0 min]      P6 : Gel des comptes au Canada en 2022 comme exemple de contrôle numérique
+[  0.0 min]      P7 : Le yuan numérique chinois comme modèle de surveillance étatique
+[  0.0 min]      P8 : Bénéficiaires réels du euro numérique : banques, gouvernements, tech
+[  0.0 min]    requêtes : accord euro numérique 9 décembre 2026 | plafond détention euro numérique montant | monnaie programmable euro numérique | fin argent liquide euro numérique | décret 6102 1933 or contrôle | gel comptes Canada 2022 | yuan numérique surveillance | qui profite euro numérique | déclaration politique euro digital 10 décembre 2026 | EU digital euro agreement December 2026 | accord euro numérique 9 ديسمبر 2026 | surveillance plafond euro digital | digital euro holding limit surveillance | حد الاحتفاظ باليورو الرقمي | restriction usage euro digital | programmable digital euro control | العملة الرقمية القابلة للبرمجة | cash abolition Europe timeline | cashless Europe plan 2029 | إلغاء النقود الورقية في أوروبا | 1933 gold confiscation decree | décret or 1933 États-Unis | قانون الذهب 1933 | Canada account freeze digital | gel des comptes canadiens 2022 | تجميد الحسابات في كندا 2022 | digital yuan control mechanisms | yuan digital Chine contrôle | اليوان الرقمي الصيني | digital euro beneficiaries | bénéficiaires euro digital | من يستفيد من اليورو الرقمي | Euro numérique 2026 accord politique | plafond détention euro digital | first issuance euro digital 2029 | digital euro programmable | fin argent liquide Europe | décret 6102 or 1933 historique
+[  0.1 min]   1 clé(s) Gemini chargée(s)
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.3 min]    flux hors grands médias : 2121 articles de 162 sources
+[  0.3 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.3 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[  0.3 min]   ! collecte: Remote end closed connection without response
+[  2.8 min]    collecte brute : presse 184, bing 156, web 44, flux-monde 25, youtube 14
+[  2.8 min]    297 sources uniques ; récupération des textes…
+[  2.9 min]    textes complets récupérés : 129/297 sources
+[  2.9 min] [3/5] Extraction et vérification des faits…
+[  2.9 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  2.9 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  4.5 min]   ! Groq openai/gpt-oss-120b : quota du jour épuisé : écarté pour ce run
+[  5.0 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : quota du jour épuisé : écarté pour ce run
+[  5.0 min]   ! OpenRouter z-ai/glm-5.3:free : quota du jour épuisé : écarté pour ce run
+[  5.0 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
+[  5.4 min]   ! OVHcloud gpt-oss-120b : limite par minute (1351053s) : modèle suivant
+[  6.2 min]   ! OVHcloud Qwen3.5-397B-A17B : limite par minute (1351010s) : modèle suivant
+[  6.9 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[  6.9 min]   ! JSON invalide (Extra data: line 1 column 313 (char 312)), nouvel essai
+[  6.9 min]   ! OVHcloud Meta-Llama-3_3-70B-Instruct : limite par minute (1350964s) : modèle suivant
+[  7.1 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  7.3 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[  7.7 min]   > clé n°1 / gemini-3.7-flash
+[  8.8 min]    87 faits retenus (4 chiffres corrigés d'après la source, 6 écartés car introuvables)
+[  8.8 min]    points sous-documentés : P5, P6 -> recherche ciblée
+[  8.8 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[  8.8 min]   ! collecte: IncompleteRead(288 bytes read)
+[ 11.2 min]    collecte brute : web 6, bing 1, presse 1
+[ 11.2 min]    textes complets récupérés : 6/6 sources
+[ 12.6 min]    2 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
+[ 12.6 min]    matière insuffisante (89/343) -> recherche approfondie 1/2
+[ 12.6 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 12.6 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 15.5 min]    collecte brute : web 21, presse 17, bing 15
+[ 15.8 min]    liens Google News décodés : 13 réussis, 0 échecs
+[ 15.8 min]    textes complets récupérés : 30/35 sources
+[ 15.9 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 16.1 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 16.4 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 16.6 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 16.8 min]   > clé n°1 / gemini-3.6-flash
+[ 18.1 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 18.4 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 18.7 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 20.3 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 20.5 min]   ! quota journalier épuisé : clé n°1 / gemini-3.7-flash
+[ 20.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.6-flash
+[ 21.0 min]   > clé n°1 / gemini-3.5-flash
+[ 22.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[ 23.0 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[ 23.3 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
+[ 23.5 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
+[ 23.8 min]   > clé n°1 / gemini-2.5-flash
+[ 23.8 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
+[ 24.0 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
+[ 24.0 min]    70 faits retenus (2 chiffres corrigés d'après la source, 5 écartés car introuvables)
+[ 24.0 min]    matière insuffisante (159/343) -> recherche approfondie 2/2
+[ 24.1 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 24.1 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 26.8 min]    collecte brute : bing 14, presse 13, web 10
+[ 27.0 min]    liens Google News décodés : 23 réussis, 0 échecs
+[ 27.0 min]    textes complets récupérés : 28/30 sources
+[ 27.0 min]    ! lot de 5 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
+[ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
+[ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
+   ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles [ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
+
+[ 27.0 min]    ! lot de 5 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
+[ 27.0 min]    1 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
+[ 27.0 min]    ! matière limitée : 160 faits pour 343 idéalement ; le script approfondira l'analyse au lieu de broder.
+[ 27.0 min]    Vérification croisée des faits fragiles (source faible, allégation)…
+[ 27.7 min]    liens Google News décodés : 58 réussis, 0 échecs
+[ 27.7 min]    textes complets récupérés : 38/64 sources
+[ 27.8 min]    14 faits fragiles vérifiés : 0 confirmés par une autre source, 0 contredits, 5 non corroborés, 9 non vérifiés
+[ 27.8 min]    faits et sources sauvegardés dans prompter/2026-12-16_08h39_euro-numerique-controle/donnees.json (récupérables même si la suite échoue)
+[ 27.8 min] [4/5] Écriture du script…
+[ 27.8 min]    160 faits retenus pour 13050 mots (0 en réserve) — style expert
+[ 27.8 min] Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles et toutes les clés (gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash). Réessaie après 9h (Paris), ou active la fact
+[ 27.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 27.8 min] 
+[ 27.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 27.8 min] |---|---|---:|---:|---:|
+[ 27.8 min] | Groq | openai/gpt-oss-120b | 33 | 29 929 | 8 453 |
+[ 27.8 min] | Gemini | gemini-3.6-flash | 5 | 20 380 | 23 877 |
+[ 27.8 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 5 | 19 709 | 12 162 |
+[ 27.8 min] | Gemini | gemini-3.7-flash | 6 | 10 164 | 12 583 |
+[ 27.8 min] | Gemini | gemini-3.8-flash | 5 | 9 521 | 10 259 |
+[ 27.8 min] | OVHcloud | Meta-Llama-3_3-70B-Instruct | 1 | 4 260 | 1 102 |
+[ 27.8 min] | OVHcloud | Qwen3.5-397B-A17B | 1 | 3 817 | 2 850 |
+[ 27.8 min] | OVHcloud | gpt-oss-120b | 1 | 3 801 | 1 686 |
+[ 27.8 min] | Gemini | gemini-3.5-flash | 1 | 1 479 | 3 229 |
+[ 27.8 min] | Total | | 58 | 103 060 | 76 201 |
+[ 27.8 min] 
+[ 27.8 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[ 27.8 min] - Si tout passait par Gemini payant : 0.22 $ en 2.5 Flash, 0.84 $ en 3.5 Flash
+[ 27.8 min] 
