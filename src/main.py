@@ -507,12 +507,13 @@ def main():
 
     # LE LIVE PENSÉ POUR ÊTRE RECOUPÉ : passages 🎬 SHORT et 📼 VIDÉO marqués au prompteur (à lire mot pour mot) + decoupe.json
     prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
-    if not manquent and not late():
+    # podcast : les Shorts de l'épisode en dépendent → fait même tard dans le run (1 seul appel), s'il reste 3 min
+    if not manquent and (not late() or (ctx.get("podcast") and llm.elapsed() < llm.DEADLINE - 180)):
         try:
             from . import decoupe, structure
             propres = [{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs]
             nom_chaine = structure.chaine(lang["code"]).get("nom", "")
-            choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json)
+            choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json, podcast=bool(ctx.get("podcast")))
             prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
             for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
                 secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]

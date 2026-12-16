@@ -64,7 +64,7 @@ def _meta(x, texte=""):
             "hashtags": hs[:6], "tags": [str(t).lstrip("#").strip() for t in (x.get("tags") or []) if str(t).strip()][:12]}
 
 
-def choisir(sections, code, chaine, ask_json):
+def choisir(sections, code, chaine, ask_json, podcast=False):
     """sections = [{"titre", "kind", "text"(propre)}]. Renvoie {"shorts": [...], "videos": [...]} validé, ou None."""
     if not actif():
         return None
@@ -75,17 +75,20 @@ def choisir(sections, code, chaine, ask_json):
                         "\n".join(f"  [{k}] {p}" for k, (p, _) in enumerate(_phrases(sections[i]["text"]))) for i in cand)
     golfe = code == "ar"
     langue = "en ARABE standard (fusha), sans aucune lettre latine" if golfe else ("en français" if code == "fr" else f"dans la langue du script ({code})")
+    VID = ("2) VIDÉOS : AUCUNE — cet épisode de podcast EST déjà la vidéo longue → \"videos\": []." if podcast else
+           """2) VIDÉOS : choisis 1 à 3 sections de type chapter qui font chacune un reportage autonome de plusieurs minutes (les plus fortes).
+   "fin" : 1 ou 2 phrases LANGUE qui referment le sujet comme une fin de reportage (bilan + question ouverte au public), SANS fait
+   nouveau, sans « likez / abonnez-vous », sans « ce live », sans « nous ».""")
+    VID = VID.replace("LANGUE", langue)
     p = f"""Tu es le monteur d'une chaîne YouTube d'actualité (« {chaine} ») : tu prépares les SHORTS et les REPORTAGES qui seront
-découpés dans l'enregistrement de ce live. Voici le script, section par section, phrase par phrase (numéros entre crochets).
+découpés dans l'enregistrement de ce {"podcast" if podcast else "live"}. Voici le script, section par section, phrase par phrase (numéros entre crochets).
 {liste}
 
-1) SHORTS : choisis 2 à 5 passages (au plus un par section), chacun = phrases CONSÉCUTIVES d'une même section, 70 à 140 mots au
-   total (30 à 55 s). Le passage doit se comprendre SEUL (sans le reste du live), ouvrir sur le fait le plus choc et finir sur une
+1) SHORTS : choisis {"2 à 4 passages vraiment choc, sur les chapitres les plus forts" if podcast else "2 à 5 passages"} (au plus un par section), chacun = phrases CONSÉCUTIVES d'une même section, 70 à 140 mots au
+   total (30 à 55 s). Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
    chute forte (chiffre, question, accusation attribuée). Si sa 1re phrase dépend du contexte (« il », « ce pays », « cette
    affaire »), donne "debut_autonome" : la même phrase réécrite pour être comprise seule, SANS AUCUN fait nouveau.
-2) VIDÉOS : choisis 1 à 3 sections de type chapter qui font chacune un reportage autonome de plusieurs minutes (les plus fortes).
-   "fin" : 1 ou 2 phrases {langue} qui referment le sujet comme une fin de reportage (bilan + question ouverte au public), SANS fait
-   nouveau, sans « likez / abonnez-vous », sans « ce live », sans « nous ».
+{VID}
 3) Pour chaque Short et chaque vidéo : "titre" (provocateur et original, 70 caractères max, {langue}), "description" (2 phrases,
    {langue}), "hashtags" (3 à 6 : pays et sujet RÉELS DU PASSAGE seulement, jamais de tendance hors sujet{" ; un pays du Golfe UNIQUEMENT s'il est concerné par ce passage, et alors dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
    "tags" (8 à 12 mots-clés de recherche, sans #).
@@ -98,6 +101,8 @@ Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "deb
             raise
         print(f"   ! découpage Shorts/vidéos : IA indisponible ({str(e)[:80]}) → script sans passages marqués")
         return None
+    if podcast and isinstance(j, dict):
+        j["videos"] = []                    # l'épisode EST la vidéo longue : jamais de 📼 reportage à recouper
     return valider(j, sections)
 
 
