@@ -462,6 +462,26 @@ def main():
         d, sources, facts, pts, court, queries, short = _rechercher(a, lang, ctx, words, late)
 
     print("[4/5] Écriture du script…")
+    # écriture SAUVÉE SECTION PAR SECTION (sections.json) : si le quota coupe, la relance (mêmes champs, reprendre = auto)
+    # repart de la première section manquante — un podcast de 1–2 h peut s'écrire sur plusieurs jours de quota gratuit
+    f_sec = os.path.join(d, "sections.json")
+    try:
+        with open(f_sec, encoding="utf-8") as fh:
+            ctx["reprise_sections"] = json.load(fh)
+        if int(ctx["reprise_sections"].get("mots", 0)) != int(words):
+            ctx["reprise_sections"] = None          # autre durée demandée : plan à refaire
+        else:
+            print(f"   reprise de l'écriture : {len(ctx['reprise_sections'].get('textes') or {})} section(s) déjà écrite(s) gardée(s)")
+    except (OSError, ValueError):
+        ctx["reprise_sections"] = None
+
+    def _sauver(etat):
+        try:
+            with open(f_sec, "w", encoding="utf-8") as fh:
+                json.dump({**etat, "mots": words}, fh, ensure_ascii=False, indent=1)
+        except OSError:
+            pass
+    ctx["sauver_sections"] = _sauver
     titre, secs = script.generate(ctx, facts, words)
     titre = " ".join(str(titre).split()) or a.sujet
     reste = 0                          # présentateur HORS DU CONTEXTE : jamais « nous / notre / nos »

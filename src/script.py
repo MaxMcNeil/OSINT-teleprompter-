@@ -415,7 +415,17 @@ def generate(ctx, facts, words):
     expert = ctx.get("style", "expert") != "satirique"
     chosen, unused = select_facts(facts, words, [x["id"] for x in ctx.get("points") or []])
     print(f"   {len(chosen)} faits retenus pour {words} mots ({len(unused)} en réserve) — style {'expert' if expert else 'satirique'}")
-    titre, chapters = plan(ctx, chosen, words)
+    rep = ctx.get("reprise_sections") or {}
+    sauver = ctx.get("sauver_sections") or (lambda etat: None)
+    if rep.get("chapters"):                       # reprise : même plan, mêmes faits, rien n'est réécrit inutilement
+        titre, chapters = rep.get("titre", ""), [dict(c) for c in rep["chapters"]]
+        chapters = [c for c in chapters if all(i in by_id for i in c.get("fact_ids", []))] or chapters
+        print(f"   plan repris ({len(chapters)} chapitres)")
+    else:
+        titre, chapters = plan(ctx, chosen, words)
+    etat = {"titre": titre, "chapters": [{k: v for k, v in c.items() if k != "text"} for c in chapters],
+            "citation": rep.get("citation"), "textes": dict(rep.get("textes") or {})}
+    sauver(etat)
 
     top = sorted(chosen, key=score, reverse=True)[:5]
     best = sorted(chosen, key=score, reverse=True)
@@ -428,11 +438,14 @@ def generate(ctx, facts, words):
     pre, post = [], []
     if expert:
         cit = None
-        try:
-            cit = structure.citation(ctx)
-        except Exception as e:                      # jamais bloquant : le live part sans citation
-            print(f"   ! citation d'ouverture indisponible ({str(e)[:80]})")
-        ctx["citation"] = cit
+        cit = etat.get("citation")
+        if not cit:
+            try:
+                cit = structure.citation(ctx)
+            except Exception as e:                      # jamais bloquant : le live part sans citation
+                print(f"   ! citation d'ouverture indisponible ({str(e)[:80]})")
+        ctx["citation"] = etat["citation"] = cit
+        sauver(etat)
         accueil = structure.chaine(ctx["lang"]["code"]).get("accueil", "")
         fixed = (len(structure.citation_text(cit, ctx["lang"]["code"]).split()) if cit else 0) + len(accueil.split())
         actes = [c["titre"] for c in chapters]
@@ -462,6 +475,13 @@ def generate(ctx, facts, words):
 
     tail, titles = "", []
     for k, s in enumerate(secs):
+        cle = f"{k}:{s['kind']}:{s['titre']}"
+        if (etat["textes"].get(cle) or "").strip():            # déjà écrite lors d'un run précédent
+            s["text"] = etat["textes"][cle]
+            print(f"   déjà écrite : {s['titre']} ({wc(s['text'])} mots)")
+            tail = clean(s["text"])
+            titles.append(s["titre"])
+            continue
         print(f"   écriture : {s['titre']} ({s['budget']} mots)")
         try:
             s["text"] = write_section(ctx, s, s["budget"], by_id, tail, titles,
@@ -477,6 +497,9 @@ def generate(ctx, facts, words):
             s["text"] = structure.citation_text(ctx["citation"], ctx["lang"]["code"]) + "\n\n" + s["text"]
         if s["kind"] == "programme" and s.get("accueil"):
             s["text"] = s["accueil"] + " " + s["text"]
+        if (s.get("text") or "").strip():
+            etat["textes"][cle] = s["text"]
+            sauver(etat)
         tail = clean(s["text"])
         titles.append(s["titre"])
     for s in secs:             # citation / accueil écrits même si l'IA a échoué sur leur section
