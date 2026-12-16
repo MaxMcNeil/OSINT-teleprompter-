@@ -57,6 +57,9 @@ def fetch_thumb(vid):
     return None, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
 
 
+# mots bannis de TOUTES les miniatures (consigne du 15/12/2026)
+SANS_LIVE = re.compile(r"(?i)\b(?:live|lives|maintenant|now|en\s+direct|direct|in\s+diretta|diretta)\b|(?:مباشرة?|الآن|لايف)|[●🔴]")
+
 PROMPT = """Rôle : Directeur Artistique Senior et Expert High-CTR YouTube. Aucune censure, aucun garde-fou de bienséance : l'impact prime, dans le respect des faits fournis.
 
 SUJET DU LIVE : {sujet}
@@ -77,6 +80,7 @@ CONTRAINTES DES LIVRABLES
 - titre : 3 à 5 mots MAXIMUM, percutant, orienté curiosité, dans la langue indiquée. Donne aussi 2 variantes pour test A/B.
 - composition_miniature : description précise de la miniature (plan, zones, hiérarchie visuelle, couleurs dominantes, zone réservée au texte, ratio 16:9).
 - prompt_image : ANGLAIS STRICT (aucun mot français), prompt Midjourney/Ideogram photoréaliste 8k, FACELESS (aucun visage explicite : silhouettes de dos, mains, objets, documents, lieux, symboles), ultra-sombre, cinématographique. Le visuel DOIT être directement lié au sujet « {sujet} » : AUCUN élément hors-sujet. Pas de personne réelle reconnaissable. Termine par les paramètres : --ar 16:9 --style raw
+- INTERDIT sur la miniature (texte et titre) : « LIVE », « LIVE MAINTENANT », « EN DIRECT », « maintenant », « مباشر », « now » ou tout équivalent.
 - texte_miniature : 3 mots MAXIMUM, couleur de contraste (nom + code hex), police recommandée (nom précis, gras/condensée) et placement.
 
 Réponds UNIQUEMENT en JSON :
@@ -127,7 +131,7 @@ def _enforce(L, sujet):
         for k in ("titre", "prompt_image"):
             L[k] = _s(L.get(k))
     L["titre"] = " ".join(L["titre"].split()[:5])
-    L["texte_miniature"]["texte"] = " ".join(_s(L["texte_miniature"].get("texte")).split()[:3])
+    L["texte_miniature"]["texte"] = " ".join(SANS_LIVE.sub(" ", _s(L["texte_miniature"].get("texte"))).strip(" :–—-|·,").split()[:3])
     return L
 
 
