@@ -206,7 +206,7 @@ META = re.compile(
     r"\bLONGUEUR\s*:|tolérance ±|\b(?:FAITS À UTILISER|DÉJÀ TRAITÉ|RAPPEL FINAL)\b", re.I | re.M)
 
 
-def garde_fou(out, budget, titre=""):
+def garde_fou(out, budget, titre="", court=False):
     """Retire les paragraphes de raisonnement / consignes / refus, puis ramène une réponse démesurée à sa longueur
     (au-delà de 2× la demande, ce n'est plus le texte demandé : on garde les premières phrases)."""
     paras = [x for x in re.split(r"\n\s*\n", out or "") if x.strip()]
@@ -225,7 +225,9 @@ def garde_fou(out, budget, titre=""):
         print(f"   ! {titre} : {n_rm} paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)")
     out = "\n\n".join(bons)
     n = wc(out)
-    if budget and n > max(budget * 2, budget + 150):
+    # au-delà de 2× (sections fixes courtes : citation, accueil) ou de 3× (chapitres : un texte riche peut déborder,
+    # c'est voulu) ce n'est plus le texte demandé mais une IA qui boucle
+    if budget and n > (max(budget * 2, budget + 150) if court else max(budget * 3, budget + 400)):
         garde, cpt = [], 0
         for para in re.split(r"\n\s*\n", out):
             phr = []
@@ -288,7 +290,9 @@ LANGUE DU LIVE : {ctx['lang']['nom']} — écris TOUT le texte en {ctx['lang']['
 {role}
 {' '.join(extras)}
 
-LONGUEUR : {budget} mots (tolérance ±5 %). Texte parlé continu à lire au téléprompteur, paragraphes courts,
+LONGUEUR : environ {budget} mots. C'est un repère, pas un couperet : si le sujet l'exige vraiment pour être compris
+(mécanisme, précédent, démonstration), tu peux aller jusqu'à {round(budget * 1.3)} mots ; jamais de remplissage pour atteindre
+le chiffre, jamais une idée amputée pour tenir dedans. Texte parlé continu à lire au téléprompteur, paragraphes courts,
 sans titre, sans liste, sans indication de scène.
 DÉJÀ TRAITÉ (ne pas répéter) : {', '.join(done_titles) or 'rien'}
 FIN DU PASSAGE PRÉCÉDENT (enchaîne naturellement) : {prev_tail[-350:] or '(début du live)'}
@@ -298,12 +302,12 @@ FAITS À UTILISER :
 {mode}
 RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUEMENT en {ctx['lang']['nom']} (consignes et exemples ci-dessus = registre, pas langue).
 Écris maintenant le texte, rien d'autre."""
-    out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""))
+    out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
     if not current and len(out.split()) < max(8, budget * 0.25):      # réponse vide / bloquée / tronquée : un second essai
-        out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""))
+        out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
         if len(out2.split()) > len(out.split()):
             out = out2
-    return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""))
+    return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
 
 
 def _traducteur(ctx):
@@ -525,6 +529,12 @@ def _sentence_value(sent, by_id):
     return max(vals) if vals else 4        # phrase sans fait (humour, transition) : valeur moyenne
 
 
+# début de phrase qui s'appuie sur la précédente (la retirer rendrait la suivante incompréhensible)
+SUITE = re.compile(r"\s*(?:\[F\d+\]\s*)*[«\"“]?\s*(?:Et|Mais|Donc|Or|Pourtant|Puis|Ensuite|Alors|Ainsi|Ce|Cet|Cette|Ces|Cela|Ça|C['’]est|"
+                   r"Il|Elle|Ils|Elles|Lui|Leur|Leurs|Celui|Celle|Ceux|Autrement dit|En clair|Résultat|Conséquence|Bref|Même|Sauf|"
+                   r"And|But|So|This|That|These|It|They|He|She|Ma|E|Quindi|Questo|Questa|Così|و|لكن|هذا|هذه|ف)\b", re.I)
+
+
 def _trim(secs, target, by_id, tol):
     """Raccourcit SANS appel LLM : retire d'abord les phrases de moindre valeur (jamais l'ouverture ni la conclusion)."""
     floor = target * (1 - tol)
@@ -546,6 +556,14 @@ def _trim(secs, target, by_id, tol):
     for val, negw, si, pi, k in sorted(cands):
         w = -negw
         if total - w < floor:
+            continue
+        # couper intelligemment, jamais au prix du sens : on ne retire que l'accessoire (valeur ≤ 6 sur 16 : fait secondaire,
+        # transition, redite ; jamais un fait important ou choc) et jamais une
+        # phrase dont la suivante dépend (« Et… », « Ce… », « Donc… ») ; si ça ne suffit pas, le podcast / live dure plus longtemps
+        if val > 6:
+            continue
+        para = secs[si]["_paras"][pi]
+        if k + 1 < len(para) and SUITE.match(para[k + 1]):
             continue
         if total <= target * (1 + tol / 2):
             break
@@ -572,7 +590,11 @@ def fit(ctx, secs, target, by_id, unused, tol=0.03, rounds=5):
         body = [s for s in secs if s["kind"] == "chapter"] or secs
         if diff < 0:
             now = _trim(secs, target, by_id, tol)
-            print(f"   coupe des phrases les moins utiles : {total} -> {sum(wc(s['text']) for s in secs)} mots")
+            reste = sum(wc(s['text']) for s in secs)
+            print(f"   coupe de l'accessoire seulement : {total} -> {reste} mots")
+            if reste > target * (1 + tol):
+                print(f"   le fond demande plus de temps : {reste - target} mots de plus que prévu "
+                      f"(≈ +{(reste - target) / config.WPM:.0f} min) gardés plutôt que de couper dans le sens")
             return
         tw = sum(s.get("weight", 1) for s in body)
         for s in body:
