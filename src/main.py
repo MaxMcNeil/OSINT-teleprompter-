@@ -390,7 +390,12 @@ def main():
     ap.add_argument("--out", default=os.getenv("OUT_DIR", "prompter"))
     a = ap.parse_args()
     a.sujet = " ".join(a.sujet.split())
+    podcast = a.style.strip().lower().startswith("pod")   # 🎙️ podcast « grand dossier » : style expert écrit pour l'écoute
     a.style = "satirique" if a.style.strip().lower().startswith("sat") else "expert"
+    if podcast:
+        a.no_interactions = True                            # pas de chat dans un podcast
+        if a.duree < 45:
+            print(f"  podcast : {a.duree} min, c'est court pour un grand dossier (60 à 120 min conseillées)")
     if not (1 <= a.duree <= 360):
         print(f"  ! durée {a.duree} min hors limites : ramenée entre 1 et 360 min")
         a.duree = min(360.0, max(1.0, a.duree))
@@ -437,8 +442,8 @@ def main():
     lang = config.lang_cfg(a.langue, a.sujet)
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
-           "defense": not a.no_defense, "interactions": not a.no_interactions}
-    print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {a.style}"
+           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast}
+    print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {'podcast — grand dossier' if podcast else a.style}"
           + (f", revue de presse ({len(titres)} titres)" if titres else ""))
 
     # Budget de temps : la recherche ne doit jamais manger le temps d'écriture (≈ 8 min + 1 min / 1000 mots, à réserver).
@@ -506,6 +511,12 @@ def main():
     # le script d'abord : plus rien d'après (liens, miniature, réseau lent) ne peut le faire perdre
     _w(os.path.join(d, "script_teleprompter.txt"), clean_txt + "\n")
     _w(os.path.join(d, "script_annote.md"), annot + "\n")
+    if ctx.get("podcast"):   # 🎙️ chapitres YouTube estimés (recalés sur ta vraie voix au montage)
+        t, rows = 0.0, []
+        for s_ in secs:
+            rows.append(f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{int(t % 60):02d} {s_['titre']}" if t >= 3600 else f"{int(t // 60):02d}:{int(t % 60):02d} {s_['titre']}")
+            t += len(script.clean(s_["text"]).split()) / a.wpm * 60
+        _w(os.path.join(d, "chapitres.txt"), "\n".join(rows) + "\n")
     print(f"   script enregistré : {final_words} mots")
     try:        # liens du commentaire épinglé : on décode les liens Google News des sources citées, en temps limité
         budget = time.monotonic() + float(os.getenv("GNEWS_BUDGET_S", "150"))

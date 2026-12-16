@@ -224,6 +224,7 @@ def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), e
                + (f" ; ce chapitre porte surtout sur : {', '.join(sec['points'])}" if sec.get("points") else "") + ") :\n"
                + points_text(ctx) + "\n")
     p = f"""{structure.STYLE_EXPERT if expert else STYLE}
+{structure.PODCAST if ctx.get("podcast") else ""}
 {structure.regles_public(ctx["lang"]["code"])}
 {TRUTH}
 

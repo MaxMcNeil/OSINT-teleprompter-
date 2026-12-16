@@ -102,6 +102,20 @@ ATTRIB = {
 }
 
 
+PODCAST = """FORMAT : PODCAST « GRAND DOSSIER » (épisode long de 1 à 2 h, écouté en voiture, en marchant, au travail). Partout où ces consignes
+disent « live », comprends « épisode » : n'écris JAMAIS « live », « direct », « ce soir » ni « je vous lis », et aucun appel au chat.
+- ÉCRIT POUR L'OREILLE : phrases courtes, une idée par phrase, chiffres arrondis et répétés une fois (« trois cent cinquante mille, oui,
+  trois cent cinquante mille »), noms rappelés plutôt que des pronoms ambigus. Aucun « comme vous le voyez à l'écran ».
+- RÉCIT : chaque chapitre est une enquête — ouvre sur le fait le plus choquant en une phrase, monte en tension, et termine sur un suspense
+  ou une question qui donne envie d'écouter le chapitre suivant (« Et c'est là que tout bascule… »).
+- REPÈRES : au début de chaque chapitre, une phrase qui situe l'auditeur (où on en est, ce qu'on va découvrir) ; toutes les 10 minutes
+  environ, un rappel du fil en une ou deux phrases — sans jamais répéter mot pour mot.
+- VALEUR AJOUTÉE MAXIMALE : histoire (comment on en est arrivé là), mécanismes (pourquoi, comment, à qui ça profite), parallèles
+  historiques récents ou anciens, corrélations, projection rationnelle. L'auditeur doit apprendre ce qu'aucun média ne lui a raconté.
+- AUDITEUR : « vous » ; des questions ouvertes à l'auditeur pour qu'il réponde en commentaire (jamais « écrivez X si… »).
+"""
+
+
 def _norm(t):
     """Normalisation valable pour TOUTES les écritures (latin, arabe…) : minuscules, sans accents ni signes diacritiques
     arabes, sans tatweel, variantes de lettres arabes unifiées."""

@@ -27,14 +27,15 @@ on:
         required: false
         default: ""
       style:
-        description: "Style du script"
+        description: "Style du script — 🎙️ podcast (grand dossier) = épisode long écrit pour l'écoute, en chapitres (mets la durée à 60–120 min, toutes langues)"
         type: choice
         options:
           - expert
           - satirique
+          - podcast (grand dossier)
         default: expert
       duree:
-        description: "Durée du live en minutes"
+        description: "Durée en minutes (live ≈ 35 ; podcast 60 à 120)"
         required: true
         default: "20"
       these:
