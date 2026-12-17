@@ -1,114 +1,328 @@
 [  0.0 min]    délai du run : 110 min (arrêt de sécurité à 115 min)
 [  0.0 min] [1/5] Cible : 90.0 min = 13050 mots (145 mots/min), langue français, style podcast — grand dossier
-[  0.0 min] [2/5] Collecte multi-sources…
+[  0.0 min] [2/5] REPRISE de prompter/2026-12-16_08h39_euro-numerique-controle : 432 sources et 160 faits déjà vérifiés, recherche sautée
+[  0.0 min] [3/5] Faits repris tels quels (déjà extraits et vérifiés)
+[  0.0 min] [4/5] Écriture du script…
+[  0.0 min]    160 faits retenus pour 13050 mots (0 en réserve) — style expert
 [  0.0 min]   relais Groq : openai/gpt-oss-120b
-[  0.0 min]    raisonnement : Le 9-10 décembre 2026, les dirigeants européens ont scellé un accord politique pour lancer l'euro numérique. -> Cet accord fixe un plafond de détention non chiffré, permettant de surveiller les avoirs individuels. -> La première émission prévue en 2029 introduira la monnaie programmable, facilitant la restriction d'usage par les autorités. -> Le projet s'inscrit dans une logique de réduction progressive de l'argent liquide, renforçant le contrôle des flux monétaires. -> Des précédents historiques (décret 6102 de 1933, gel des comptes au Canada 2022, yuan numérique) montrent que les monnaies numériques servent à contrôler les po
-[  0.0 min]    requête décomposée en 8 point(s) ; recherche courte : « Euro numérique contrôle »
-[  0.0 min]      P1 : Accord politique du 9-10 décembre 2026 sur l'euro numérique
-[  0.0 min]      P2 : Plafond de détention non chiffré et ses implications de surveillance
-[  0.0 min]      P3 : Programmabilité de l'euro numérique et possibilités de restriction d'usage
-[  0.0 min]      P4 : Fin programmée de l'argent liquide en Europe et ses conséquences
-[  0.0 min]      P5 : Décret 6102 de 1933 sur l'or comme précédent de contrôle monétaire
-[  0.0 min]      P6 : Gel des comptes au Canada en 2022 comme exemple de contrôle numérique
-[  0.0 min]      P7 : Le yuan numérique chinois comme modèle de surveillance étatique
-[  0.0 min]      P8 : Bénéficiaires réels du euro numérique : banques, gouvernements, tech
-[  0.0 min]    requêtes : accord euro numérique 9 décembre 2026 | plafond détention euro numérique montant | monnaie programmable euro numérique | fin argent liquide euro numérique | décret 6102 1933 or contrôle | gel comptes Canada 2022 | yuan numérique surveillance | qui profite euro numérique | déclaration politique euro digital 10 décembre 2026 | EU digital euro agreement December 2026 | accord euro numérique 9 ديسمبر 2026 | surveillance plafond euro digital | digital euro holding limit surveillance | حد الاحتفاظ باليورو الرقمي | restriction usage euro digital | programmable digital euro control | العملة الرقمية القابلة للبرمجة | cash abolition Europe timeline | cashless Europe plan 2029 | إلغاء النقود الورقية في أوروبا | 1933 gold confiscation decree | décret or 1933 États-Unis | قانون الذهب 1933 | Canada account freeze digital | gel des comptes canadiens 2022 | تجميد الحسابات في كندا 2022 | digital yuan control mechanisms | yuan digital Chine contrôle | اليوان الرقمي الصيني | digital euro beneficiaries | bénéficiaires euro digital | من يستفيد من اليورو الرقمي | Euro numérique 2026 accord politique | plafond détention euro digital | first issuance euro digital 2029 | digital euro programmable | fin argent liquide Europe | décret 6102 or 1933 historique
-[  0.1 min]   1 clé(s) Gemini chargée(s)
-[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
-[  0.1 min]   > clé n°1 / gemini-3.8-flash
-[  0.1 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
-[  0.3 min]    flux hors grands médias : 2121 articles de 162 sources
-[  0.3 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
-[  0.3 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
-[  0.3 min]   ! collecte: Remote end closed connection without response
-[  2.8 min]    collecte brute : presse 184, bing 156, web 44, flux-monde 25, youtube 14
-[  2.8 min]    297 sources uniques ; récupération des textes…
-[  2.9 min]    textes complets récupérés : 129/297 sources
-[  2.9 min] [3/5] Extraction et vérification des faits…
-[  2.9 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
-[  2.9 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
-[  4.5 min]   ! Groq openai/gpt-oss-120b : quota du jour épuisé : écarté pour ce run
-[  5.0 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : quota du jour épuisé : écarté pour ce run
-[  5.0 min]   ! OpenRouter z-ai/glm-5.3:free : quota du jour épuisé : écarté pour ce run
-[  5.0 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
-[  5.4 min]   ! OVHcloud gpt-oss-120b : limite par minute (1351053s) : modèle suivant
-[  6.2 min]   ! OVHcloud Qwen3.5-397B-A17B : limite par minute (1351010s) : modèle suivant
-[  6.9 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
-[  6.9 min]   ! JSON invalide (Extra data: line 1 column 313 (char 312)), nouvel essai
-[  6.9 min]   ! OVHcloud Meta-Llama-3_3-70B-Instruct : limite par minute (1350964s) : modèle suivant
-[  7.1 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
-[  7.3 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[  7.7 min]   > clé n°1 / gemini-3.7-flash
-[  8.8 min]    87 faits retenus (4 chiffres corrigés d'après la source, 6 écartés car introuvables)
-[  8.8 min]    points sous-documentés : P5, P6 -> recherche ciblée
-[  8.8 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
-[  8.8 min]   ! collecte: IncompleteRead(288 bytes read)
-[ 11.2 min]    collecte brute : web 6, bing 1, presse 1
-[ 11.2 min]    textes complets récupérés : 6/6 sources
-[ 12.6 min]    2 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
-[ 12.6 min]    matière insuffisante (89/343) -> recherche approfondie 1/2
-[ 12.6 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
-[ 12.6 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
-[ 15.5 min]    collecte brute : web 21, presse 17, bing 15
-[ 15.8 min]    liens Google News décodés : 13 réussis, 0 échecs
-[ 15.8 min]    textes complets récupérés : 30/35 sources
-[ 15.9 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 16.1 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 16.4 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 16.6 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 16.8 min]   > clé n°1 / gemini-3.6-flash
-[ 18.1 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 18.4 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 18.7 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 20.3 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
-[ 20.5 min]   ! quota journalier épuisé : clé n°1 / gemini-3.7-flash
-[ 20.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.6-flash
-[ 21.0 min]   > clé n°1 / gemini-3.5-flash
-[ 22.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
-[ 23.0 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
-[ 23.3 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
-[ 23.5 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
-[ 23.8 min]   > clé n°1 / gemini-2.5-flash
-[ 23.8 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
-[ 24.0 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
-[ 24.0 min]    70 faits retenus (2 chiffres corrigés d'après la source, 5 écartés car introuvables)
-[ 24.0 min]    matière insuffisante (159/343) -> recherche approfondie 2/2
-[ 24.1 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
-[ 24.1 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
-[ 26.8 min]    collecte brute : bing 14, presse 13, web 10
-[ 27.0 min]    liens Google News décodés : 23 réussis, 0 échecs
-[ 27.0 min]    textes complets récupérés : 28/30 sources
-[ 27.0 min]    ! lot de 5 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
-[ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
-[ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
-   ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles [ 27.0 min]    ! lot de 3 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
-
-[ 27.0 min]    ! lot de 5 sources ignoré : Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles 
-[ 27.0 min]    1 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
-[ 27.0 min]    ! matière limitée : 160 faits pour 343 idéalement ; le script approfondira l'analyse au lieu de broder.
-[ 27.0 min]    Vérification croisée des faits fragiles (source faible, allégation)…
-[ 27.7 min]    liens Google News décodés : 58 réussis, 0 échecs
-[ 27.7 min]    textes complets récupérés : 38/64 sources
-[ 27.8 min]    14 faits fragiles vérifiés : 0 confirmés par une autre source, 0 contredits, 5 non corroborés, 9 non vérifiés
-[ 27.8 min]    faits et sources sauvegardés dans prompter/2026-12-16_08h39_euro-numerique-controle/donnees.json (récupérables même si la suite échoue)
-[ 27.8 min] [4/5] Écriture du script…
-[ 27.8 min]    160 faits retenus pour 13050 mots (0 en réserve) — style expert
-[ 27.8 min] Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles et toutes les clés (gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash). Réessaie après 9h (Paris), ou active la fact
-[ 27.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
-[ 27.8 min] 
-[ 27.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
-[ 27.8 min] |---|---|---:|---:|---:|
-[ 27.8 min] | Groq | openai/gpt-oss-120b | 33 | 29 929 | 8 453 |
-[ 27.8 min] | Gemini | gemini-3.6-flash | 5 | 20 380 | 23 877 |
-[ 27.8 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 5 | 19 709 | 12 162 |
-[ 27.8 min] | Gemini | gemini-3.7-flash | 6 | 10 164 | 12 583 |
-[ 27.8 min] | Gemini | gemini-3.8-flash | 5 | 9 521 | 10 259 |
-[ 27.8 min] | OVHcloud | Meta-Llama-3_3-70B-Instruct | 1 | 4 260 | 1 102 |
-[ 27.8 min] | OVHcloud | Qwen3.5-397B-A17B | 1 | 3 817 | 2 850 |
-[ 27.8 min] | OVHcloud | gpt-oss-120b | 1 | 3 801 | 1 686 |
-[ 27.8 min] | Gemini | gemini-3.5-flash | 1 | 1 479 | 3 229 |
-[ 27.8 min] | Total | | 58 | 103 060 | 76 201 |
-[ 27.8 min] 
-[ 27.8 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
-[ 27.8 min] - Si tout passait par Gemini payant : 0.22 $ en 2.5 Flash, 0.84 $ en 3.5 Flash
-[ 27.8 min] 
+[  0.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.0 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  4.1 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse vide (length) : écarté pour ce run
+[  4.9 min]   1 clé(s) Gemini chargée(s)
+[  4.9 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  4.9 min]   > clé n°1 / gemini-3.8-flash
+[  4.9 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  4.9 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[  5.0 min]    citation vérifiée par recherche web gratuite : rien de clair
+[  5.0 min]    citation (liste sûre) : « Mais qui gardera les gardiens ? » — Juvénal
+[  5.0 min]    écriture : Hook (457 mots)
+[  5.0 min]    écriture : Citation (45 mots)
+[  5.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  5.0 min]   relais Cohere : command-a-plus-05-2026, command-a-03-2025
+[  5.2 min]    écriture : Accueil et programme (30 mots)
+[  5.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  6.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[  6.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[  7.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[  7.8 min]    ! Accueil et programme : 121 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[  7.8 min]    ! Accueil et programme : 27918 mots pour 30 demandés (réponse hors de contrôle) → ramenée à 45 mots
+[  7.8 min]    ! langue : 1 paragraphe(s) hors français -> réécriture (1/2)
+[  8.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[  8.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[  9.1 min]    ! langue : 1 paragraphe(s) hors français -> réécriture (2/2)
+[  9.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 10.1 min]    ! Accueil et programme : 11 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 10.1 min]    ! Accueil et programme : 4624 mots pour 30 demandés (réponse hors de contrôle) → ramenée à 35 mots
+[ 10.1 min]    écriture : 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez (928 mots)
+[ 10.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 11.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 11.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 12.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 13.0 min]    ! 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez : 4 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 13.0 min]    ! 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez : 30164 mots pour 928 demandés (réponse hors de contrôle) → ramenée à 1085 mots
+[ 13.0 min]    écriture : Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien (836 mots)
+[ 13.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 14.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 15.2 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 51 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 15.2 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 10238 mots pour 836 demandés (réponse hors de contrôle) → ramenée à 1038 mots
+[ 15.2 min]    écriture : 2029 : la date où votre argent change de nature (987 mots)
+[ 16.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 16.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 17.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 18.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 18.5 min]    ! 2029 : la date où votre argent change de nature : 289 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 18.5 min]    ! 2029 : la date où votre argent change de nature : 21033 mots pour 987 demandés (réponse hors de contrôle) → ramenée à 1150 mots
+[ 18.5 min]    ! langue : 8 paragraphe(s) hors français -> réécriture (1/2)
+[ 19.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 19.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 20.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 20.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 21.5 min]    ! 2029 : la date où votre argent change de nature : 86 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 21.5 min]    ! 2029 : la date où votre argent change de nature : 21180 mots pour 987 demandés (réponse hors de contrôle) → ramenée à 1139 mots
+[ 21.5 min]    écriture : La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité (487 mots)
+[ 22.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 22.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 23.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 24.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 24.6 min]    ! La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité : 43 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 24.6 min]    ! La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité : 24571 mots pour 487 demandés (réponse hors de contrôle) → ramenée à 580 mots
+[ 24.6 min]    écriture : « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 (329 mots)
+[ 25.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 25.7 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 29 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 25.7 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 2454 mots pour 329 demandés (réponse hors de contrôle) → ramenée à 388 mots
+[ 25.7 min]    écriture : Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une (698 mots)
+[ 26.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 27.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 27.6 min]    ! Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une : 36 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 27.6 min]    ! Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une : 9229 mots pour 698 demandés (réponse hors de contrôle) → ramenée à 812 mots
+[ 27.6 min]    écriture : 10 000 euros et votre pièce d'identité : la loi qui criminalise le billet (217 mots)
+[ 27.6 min]   ! Cohere command-a-plus-05-2026 : erreur 500 ({"error":{"message":"internal server error, this has been reported to our developers. id 0c98b87d75b34b731c4e5c15b7482f4) : modèle suivant
+[ 27.8 min]    écriture : « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît (1033 mots)
+[ 28.4 min]    écriture : 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir (276 mots)
+[ 28.6 min]    écriture : Chypre 2013 : la répétition générale du gel des dépôts (244 mots)
+[ 28.8 min]    écriture : Canada 2022 : le camion qui a fait tomber le mythe du compte inviolable (191 mots)
+[ 29.0 min]    écriture : Le yuan numérique : le modèle que Bruxelles regarde sans le dire (362 mots)
+[ 29.2 min]    écriture : Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre (1073 mots)
+[ 30.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 30.4 min]    ! Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre : 105 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 30.4 min]    ! langue : 17 paragraphe(s) hors français -> réécriture (1/2)
+[ 30.8 min]    ! langue : 17 paragraphe(s) hors français -> réécriture (2/2)
+[ 31.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 32.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 32.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 33.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 34.1 min]    ! Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre : 16 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 34.1 min]    ! Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre : 27810 mots pour 1073 demandés (réponse hors de contrôle) → ramenée à 1234 mots
+[ 34.1 min]    écriture : L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout (810 mots)
+[ 34.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 35.2 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 22 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 35.2 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 5247 mots pour 810 demandés (réponse hors de contrôle) → ramenée à 948 mots
+[ 35.2 min]    écriture : Qui paie l'addition : 18 milliards pour les banques, un milliard pour la BCE, zéro pour vous (619 mots)
+[ 36.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 36.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 37.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 37.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 38.4 min]    ! Qui paie l'addition : 18 milliards pour les banques, un milliard pour la BCE, zéro pour vous : 189 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 38.4 min]    ! Qui paie l'addition : 18 milliards pour les banques, un milliard pour la BCE, zéro pour vous : 20938 mots pour 619 demandés (réponse hors de contrôle) → ramenée à 733 mots
+[ 38.4 min]    écriture : Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public (974 mots)
+[ 39.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 39.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 40.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 40.6 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 20 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 40.6 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 16689 mots pour 974 demandés (réponse hors de contrôle) → ramenée à 1129 mots
+[ 40.6 min]    écriture : L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur (606 mots)
+[ 41.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 41.8 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 54 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 41.8 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 3973 mots pour 606 demandés (réponse hors de contrôle) → ramenée à 698 mots
+[ 41.8 min]    écriture : Je relie les points (1044 mots)
+[ 42.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 43.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 43.4 min]    ! Je relie les points : 108 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 43.4 min]    ! Je relie les points : 6635 mots pour 1044 demandés (réponse hors de contrôle) → ramenée à 1362 mots
+[ 43.4 min]    écriture : Conclusion (783 mots)
+[ 44.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 44.5 min]    ! Conclusion : 65 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 44.5 min]    ! Conclusion : 3017 mots pour 783 demandés (réponse hors de contrôle) → ramenée à 901 mots
+[ 44.5 min]    ! langue : 7 paragraphe(s) hors français -> réécriture (1/2)
+[ 45.3 min]   ! Cohere command-a-plus-05-2026 : erreur 500 ({"error":{"message":"internal server error, this has been reported to our developers. id ec7c02f55fa17a5dcea0e89de212f66) : modèle suivant
+[ 45.9 min]    ! langue : 7 paragraphe(s) hors français -> réécriture (2/2)
+[ 46.7 min]    anti-répétition : 461 formule(s) déjà dite(s) supprimée(s)
+[ 46.7 min]    calage 1: 9414/13050 mots
+[ 48.1 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 48.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 49.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 49.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 50.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 50.8 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 49 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 50.8 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 26310 mots pour 649 demandés (réponse hors de contrôle) → ramenée à 761 mots
+[ 51.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 52.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 52.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 53.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 53.6 min]    ! 2029 : la date où votre argent change de nature : 1 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 53.6 min]    ! 2029 : la date où votre argent change de nature : 27778 mots pour 869 demandés (réponse hors de contrôle) → ramenée à 1008 mots
+[ 54.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 54.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 55.0 min]    ! La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité : 85 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 55.0 min]    ! La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité : 6511 mots pour 509 demandés (réponse hors de contrôle) → ramenée à 597 mots
+[ 55.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 56.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 56.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 56.6 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 48 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 56.6 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 14775 mots pour 361 demandés (réponse hors de contrôle) → ramenée à 425 mots
+[ 57.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 57.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 58.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 58.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 59.0 min]    ! Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une : 23 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 59.0 min]    ! Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une : 27384 mots pour 685 demandés (réponse hors de contrôle) → ramenée à 793 mots
+[ 60.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 60.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 61.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 61.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 61.9 min]    ! « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît : 956 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 61.9 min]    ! « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît : 8415 mots pour 830 demandés (réponse hors de contrôle) → ramenée à 957 mots
+[ 61.9 min]    ! langue : 9 paragraphe(s) hors français -> réécriture (1/2)
+[ 62.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 63.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 63.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 63.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 64.2 min]    ! « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît : 14 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 64.2 min]    ! « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît : 29038 mots pour 830 demandés (réponse hors de contrôle) → ramenée à 969 mots
+[ 64.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 65.5 min]    ! 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir : 65 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 65.5 min]    ! 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir : 2391 mots pour 291 demandés (réponse hors de contrôle) → ramenée à 335 mots
+[ 65.5 min]    ! langue : 3 paragraphe(s) hors français -> réécriture (1/2)
+[ 66.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 66.4 min]    ! 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir : 20 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 66.4 min]    ! 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir : 4878 mots pour 291 demandés (réponse hors de contrôle) → ramenée à 343 mots
+[ 66.9 min]   ! Cohere command-a-plus-05-2026 : erreur 500 ({"error":{"message":"internal server error, this has been reported to our developers. id ae0aa2b51584fcc87a0c5dc36d875db) : modèle suivant
+[ 67.4 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 67.7 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 69.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 70.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 71.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 71.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 72.4 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 181 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 72.4 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 23733 mots pour 905 demandés (réponse hors de contrôle) → ramenée à 1066 mots
+[ 73.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 74.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 74.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 75.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 75.6 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 354 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 75.6 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 16235 mots pour 610 demandés (réponse hors de contrôle) → ramenée à 707 mots
+[ 75.6 min]    calage 2: 12942/13050 mots
+[ 75.6 min]    anti-répétition : 317 formule(s) déjà dite(s) supprimée(s)
+[ 75.6 min]    calage 1: 9518/13050 mots
+[ 76.5 min]   ! Cohere command-a-plus-05-2026 : erreur 500 ({"error":{"message":"internal server error, this has been reported to our developers. id 171eb0d64fcb3ea0f0fe3603ccabdd3) : modèle suivant
+[ 76.7 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 77.0 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 78.0 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 78.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 79.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 80.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 80.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 81.0 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 20 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 81.0 min]    ! « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022 : 23280 mots pour 335 demandés (réponse hors de contrôle) → ramenée à 414 mots
+[ 81.3 min]   ! Cohere command-a-plus-05-2026 : erreur 500 ({"error":{"message":"internal server error, this has been reported to our developers. id 27e8e789b7d6291756d19959ad71bfd) : modèle suivant
+[ 81.4 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 82.9 min]    réécriture écartée (elle s'éloignait de la cible)
+[ 83.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 84.5 min]    ! Le yuan numérique : le modèle que Bruxelles regarde sans le dire : 27 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 84.5 min]    ! Le yuan numérique : le modèle que Bruxelles regarde sans le dire : 4308 mots pour 402 demandés (réponse hors de contrôle) → ramenée à 463 mots
+[ 85.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 86.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 86.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 87.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 87.7 min]    ! Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre : 12 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 87.7 min]    ! Visa, Mastercard, Washington : la vraie peur de la BCE n'est pas la vôtre : 28685 mots pour 1218 demandés (réponse hors de contrôle) → ramenée à 1416 mots
+[ 88.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 89.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 89.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 89.9 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 227 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 89.9 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 7680 mots pour 740 demandés (réponse hors de contrôle) → ramenée à 864 mots
+[ 89.9 min]    ! langue : 6 paragraphe(s) hors français -> réécriture (1/2)
+[ 90.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 91.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 91.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 92.3 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 39 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 92.3 min]    ! L'argument massue et ses trous : pourquoi « l'autonomie stratégique » justifie tout : 15029 mots pour 740 demandés (réponse hors de contrôle) → ramenée à 855 mots
+[ 92.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 93.3 min]    ! Qui paie l'addition : 18 milliards pour les banques, un milliard pour la BCE, zéro pour vous : 134 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[ 93.3 min]    ! Qui paie l'addition : 18 milliards pour les banques, un milliard pour la BCE, zéro pour vous : 2908 mots pour 633 demandés (réponse hors de contrôle) → ramenée à 740 mots
+[ 93.3 min]    ! langue : 3 paragraphe(s) hors français -> réécriture (1/2)
+[ 94.2 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 95.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 95.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 96.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 96.7 min]    ! langue : 3 paragraphe(s) hors français -> réécriture (2/2)
+[ 97.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[ 98.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[ 98.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[ 99.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[ 99.7 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais je ne peux pas répondre à cette demande… ») : modèle suivant
+[100.3 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[100.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[101.2 min]   ! Groq openai/gpt-oss-120b : refus du modèle (« Je suis désolé, mais il manque le paragraphe à traduire. Veu… ») : modèle suivant
+[101.2 min]    langue : 1 paragraphe(s) traduit(s), 2 retiré(s)
+[101.2 min]    réécriture écartée (elle s'éloignait de la cible)
+[101.8 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[102.1 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 48 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[102.1 min]    ! Le puzzle législatif : comment on a construit la machine depuis 2021 sans jamais demander son avis au public : 4598 mots pour 949 demandés (réponse hors de contrôle) → ramenée à 1093 mots
+[102.7 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[103.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[104.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[104.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[105.2 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 123 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[105.2 min]    ! L'infrastructure de la confiance : sous la banlieue de Rome, l'usine à monnaie du futur : 25659 mots pour 612 demandés (réponse hors de contrôle) → ramenée à 706 mots
+[105.2 min]    calage 2: 11969/13050 mots
+[106.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[106.9 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[107.6 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[108.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[108.8 min]    ! 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez : 103 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[108.8 min]    ! 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez : 23076 mots pour 718 demandés (réponse hors de contrôle) → ramenée à 834 mots
+[108.8 min]    réécriture écartée (elle s'éloignait de la cible)
+[109.4 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (1/4)
+[110.1 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (2/4)
+[110.5 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (3/4)
+[111.0 min]   ! Cohere command-a-plus-05-2026 : réponse coupée → demande de la suite seulement (4/4)
+[111.7 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 30 paragraphe(s) avec raisonnement / consigne de l'IA nettoyé(s)
+[111.7 min]    ! Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien : 25450 mots pour 675 demandés (réponse hors de contrôle) → ramenée à 786 mots
+[111.7 min]    réécriture écartée (elle s'éloignait de la cible)
+[111.7 min]    ! calage final interrompu (délai global de 110 min atteint : on garde ce qui est déjà produit) : on garde le texte déjà écrit
+[111.7 min]    précédents historiques : 95 phrase(s) contrôlée(s), 40 retirée(s) (IA indisponible (délai global de 110 min atteint : on garde ce qui est déjà p), seuls les chiffres précis retirés)
+[111.7 min]    ! 185 « nous / notre / nos » restant(s) (réécriture IA refusée) — relis ces phrases
+[111.7 min] [5/5] Documents de sortie…
+[111.7 min]    script enregistré : 11028 mots
+[111.7 min]    liens des sources ajoutés à la fin du script
+[111.7 min]    Titre + miniature (analyse du top 3 YouTube)…
+[111.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[112.0 min]   > clé n°1 / gemini-3.7-flash
+[112.8 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[112.8 min]   > clé n°1 / gemini-3.6-flash
+[112.9 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[113.1 min]   > clé n°1 / gemini-3.5-flash
+[113.1 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
+[113.3 min]   > clé n°1 / gemini-2.5-flash
+[113.3 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
+[113.5 min]    ! titre/miniature : essai échoué (délai global de 114 min atteint : on garde ce qui est déjà produit)
+[113.5 min]    ! titre/miniature : essai échoué (délai global de 114 min atteint : on garde ce qui est déjà produit)
+[113.5 min]    ! titre/miniature non générés : RuntimeError: le modèle n'a pas renvoyé de livrables exploitables
+[113.5 min]    Titres + description YouTube…
+[113.5 min]    ! description par IA indisponible (délai global de 114 min atteint : on garde ce qui est déjà produit) : version simple
+[113.5 min]    description.txt écrit
+[113.5 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[113.5 min] 
+[113.5 min] Euro numérique : l'accord scellé dans la nuit du 9-10 décembre 2026 — l'outil de contrôle déguisé en innovation de paiement
+[113.5 min] 
+[113.5 min] Script : 11028 mots ≈ 76.1 min (cible 90.0) · 432 sources · 160 faits vérifiés · 6810 s
+[113.5 min] 
+[113.5 min] IA utilisées : Cohere command-a-plus-05-2026 ×46, Cohere command-a-03-2025 ×25, Groq gpt-oss-120b ×5, refus gpt-oss-120b ×2, OpenRouter glm-5.3:free ×1
+[113.5 min] 
+[113.5 min] ⚠ Matière limitée sur ce sujet.
+[113.5 min] 
+[113.5 min] ⚠ Point P6 de ta requête (« Gel des comptes au Canada en 2022 comme exemple de contrôle numérique ») : AUCUN fait cité dans le script (0 fait(s) trouvé(s)). Source introuvable ou trop faible : précise-le dans le champ thèse ou relance.
+[113.5 min] 
+[113.5 min] ⚠ Point P7 de ta requête (« Le yuan numérique chinois comme modèle de surveillance étatique ») : AUCUN fait cité dans le script (6 fait(s) trouvé(s)). Source introuvable ou trop faible : précise-le dans le champ thèse ou relance.
+[113.5 min] 
+[113.5 min] ⚠ Titre / miniature NON générés : RuntimeError: le modèle n'a pas renvoyé de livrables exploitables. Relance le workflow plus tard (quota Gemini) : le script, lui, est complet.
+[113.5 min] 
+[113.5 min] ⚠ Langue : l'IA avait écrit des passages hors français : 1 paragraphe(s) traduit(s), 2 retiré(s) faute de traduction fiable. Le script final est entièrement en français.
+[113.5 min] 
+[113.5 min] ⚠ Script plus court que la cible : 11028 mots au lieu de 13050 (quota ou délai atteint pendant l'écriture, ou matière insuffisante).
+[113.5 min] Fichiers : prompter/2026-12-16_08h39_euro-numerique-controle
+[113.5 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[113.5 min] 
+[113.5 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[113.5 min] |---|---|---:|---:|---:|
+[113.5 min] | Cohere | command-a-plus-05-2026 | 163 | 2 957 133 | 1 196 436 |
+[113.5 min] | Cohere | command-a-03-2025 | 25 | 143 699 | 18 970 |
+[113.5 min] | Groq | openai/gpt-oss-120b | 7 | 10 808 | 1 820 |
+[113.5 min] | OpenRouter | z-ai/glm-5.3:free | 1 | 9 852 | 2 771 |
+[113.5 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 1 | 9 613 | 8 000 |
+[113.5 min] | Total | | 197 | 3 131 105 | 1 227 997 |
+[113.5 min] 
+[113.5 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[113.5 min] - Si tout passait par Gemini payant : 4.01 $ en 2.5 Flash, 15.75 $ en 3.5 Flash
+[113.5 min] 
