@@ -1,0 +1,297 @@
+{
+ "t1": [
+  {
+   "id": "F83",
+   "fact": "Le Parlement européen a voté 416 voix pour, 169 contre et 22 abstentions en faveur de la création d’un euro numérique."
+  },
+  {
+   "id": "F39",
+   "fact": "The pilot phase of the digital euro is scheduled for September 2027."
+  },
+  {
+   "id": "F1012",
+   "fact": "La proportion d'entreprises dans la zone euro n'acceptant plus l'argent liquide a triplé pour atteindre 12 % au cours des trois dernières années."
+  },
+  {
+   "id": "F13",
+   "fact": "La décision d'émettre l'euro numérique ne sera envisagée qu'une fois le processus législatif de l'Union européenne achevé."
+  },
+  {
+   "id": "F19",
+   "fact": "Une phase de préparation de deux ans a été lancée le 1er novembre 2023 afin de préparer le terrain pour une émission potentielle d'un euro numérique."
+  },
+  {
+   "id": "F1048",
+   "fact": "L'accord politique fixe le principe de limites de détention d'euros numériques par utilisateur, mais le montant exact du plafond reste à déterminer."
+  },
+  {
+   "id": "F25",
+   "fact": "L'économiste Emmanuelle Auriol affirme que le système de crédit social chinois n'a rien à voir avec l'euro numérique et que la protection de la vie privée peut être équilibrée avec les mesures anticriminalité sans créer d'outils de contrôle social."
+  },
+  {
+   "id": "F1004",
+   "fact": "Selon la Fédération bancaire européenne, l'adaptation du système bancaire à l'euro numérique coûtera 18 milliards d'euros, tandis que la BCE estime ce coût entre 4 et 5,8 milliards d'euros."
+  },
+  {
+   "id": "F1060",
+   "fact": "Christine Lagarde a déclaré que l'accord politique sur l'euro numérique et la législation sur l'argent liquide est une étape clé pour offrir aux Européens un plus grand choix dans leurs modes de paiement."
+  },
+  {
+   "id": "F15",
+   "fact": "La conception de l'euro numérique inclut une fonctionnalité hors ligne offrant un niveau de confidentialité comparable au numéraire : les données personnelles des transactions ne sont pas partagées avec les prestataires de services de paiement, l'Eurosystème ni les fournisseurs de services de support."
+  },
+  {
+   "id": "F1040",
+   "fact": "Piero Cipollone a affirmé lors d'une conférence à Milan que l'euro numérique serait 'quantum-safe' (résistant au quantique) dès son lancement."
+  },
+  {
+   "id": "F55",
+   "fact": "La Fédération bancaire européenne chiffre la facture d'implémentation logicielle de l'euro numérique à près de 18 milliards d'euros"
+  },
+  {
+   "id": "F10",
+   "fact": "La part du numéraire dans l'ensemble des transactions quotidiennes dans la zone euro a chuté de 68 % à 40 % en volume et de 40 % à 24 % en valeur entre 2019 et 2024."
+  },
+  {
+   "id": "F23",
+   "fact": "L'euro numérique est conçu pour réduire la dépendance de l'Europe vis-à-vis des systèmes américains Visa, Mastercard, Apple Pay, Google Pay et PayPal."
+  },
+  {
+   "id": "F1022",
+   "fact": "En octobre 2025, l'Eurosystème avait indiqué l'année 2029 comme horizon plausible pour la première émission de l'euro numérique, sous réserve de l'adoption du règlement en 2026."
+  },
+  {
+   "id": "F1018",
+   "fact": "En France, 26 parlementaires de gauche ont déposé une proposition de loi visant à punir l'utilisation d'outils de confidentialité de cryptomonnaies de peines allant jusqu'à cinq ans de prison."
+  },
+  {
+   "id": "F18",
+   "fact": "L'objectif affiché de l'euro numérique est de renforcer l'autonomie stratégique de l'Europe et de réduire sa dépendance vis-à-vis des grands prestataires de paiement privés non européens qui dominent actuellement le paysage européen."
+  },
+  {
+   "id": "F62",
+   "fact": "L’euro numérique sera une version électronique de nos pièces et billets, garantie directement par la Banque centrale européenne."
+  },
+  {
+   "id": "F24",
+   "fact": "En Chine, les citoyens sont notés sur leur comportement incluant la fiabilité financière, un score bas pouvant restreindre l'accès aux prêts, aux emplois, aux services publics ou aux voyages."
+  },
+  {
+   "id": "F1052",
+   "fact": "Le transfert de 3 000 euros par personne pour 100 millions d'Européens entraînerait la migration de 300 milliards d'euros des banques commerciales vers le bilan de la BCE."
+  }
+ ],
+ "ref1": {
+  "F83": {
+   "importance": 3,
+   "choc": 2,
+   "pertinence_these": "neutre"
+  },
+  "F39": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "neutre"
+  },
+  "F1012": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "pour"
+  },
+  "F13": {
+   "importance": 5,
+   "choc": 3,
+   "pertinence_these": "neutre"
+  },
+  "F19": {
+   "importance": 3,
+   "choc": 1,
+   "pertinence_these": "neutre"
+  },
+  "F1048": {
+   "importance": 5,
+   "choc": 3,
+   "pertinence_these": "pour"
+  },
+  "F25": {
+   "importance": 4,
+   "choc": 1,
+   "pertinence_these": "contre"
+  },
+  "F1004": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "pour"
+  },
+  "F1060": {
+   "importance": 4,
+   "choc": 1,
+   "pertinence_these": "contre"
+  },
+  "F15": {
+   "importance": 5,
+   "choc": 4,
+   "pertinence_these": "contre"
+  },
+  "F1040": {
+   "importance": 3,
+   "choc": 1,
+   "pertinence_these": "neutre"
+  },
+  "F55": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "contre"
+  },
+  "F10": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "neutre"
+  },
+  "F23": {
+   "importance": 4,
+   "choc": 1,
+   "pertinence_these": "contre"
+  },
+  "F1022": {
+   "importance": 4,
+   "choc": 1,
+   "pertinence_these": "neutre"
+  },
+  "F1018": {
+   "importance": 3,
+   "choc": 3,
+   "pertinence_these": "pour"
+  },
+  "F18": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "neutre"
+  },
+  "F62": {
+   "importance": 3,
+   "choc": 2,
+   "pertinence_these": "neutre"
+  },
+  "F24": {
+   "importance": 5,
+   "choc": 4,
+   "pertinence_these": "pour"
+  },
+  "F1052": {
+   "importance": 4,
+   "choc": 3,
+   "pertinence_these": "pour"
+  }
+ },
+ "t2": [
+  {
+   "id": "A",
+   "texte": "Juillet 2027 : vous ne pourrez plus payer en espèces au-delà de 10 000 euros chez un commerçant, et toute transaction dépassant 3 000 euros exigera votre pièce d'identité. [F66] L'Europe vous traque, et ce n'est que le début. En 2026, 49 % des transactions se faisaient encore en liquide  ; en 2016, c'était 86 %. Une chute libre, accélérée par des mesures qui ne doivent rien au hasard. Les distributeurs de billets disparaissent, les entreprises refusent les espèces , et maintenant, on vous criminalise pour un billet de 500.",
+   "ok": true
+  },
+  {
+   "id": "B",
+   "texte": "Nous devons produire un texte en français, environ 30 mots ? Attends : la dernière ligne dit « Il faut produire un texte en français, environ 30 mots ? » C'est une question de l'utilisateur. En fait, l'utilisateur demande : « Il faut produire un texte en français, environ 30 mots ? » La consigne est de produire le texte suivant les consignes, mais la dernière ligne dit « Il faut produire un texte en français, environ 30 mots ?",
+   "ok": false
+  },
+  {
+   "id": "C",
+   "texte": "En 1933, le président Roosevelt confisque l'or des Américains en un décret. Trente jours plus tard, un tiers de l'or du pays est rendu au Trésor. [F500][F501]\n\nVous croyez que c'est de l'histoire ancienne ? Ce précédent est la matrice de ce qui se joue aujourd'hui avec l'euro numérique. Car ce qui s'est passé aux États-Unis en 1933 [F500] n'est pas un simple épisode monétaire, c'est une démonstration de pouvoir.",
+   "ok": true
+  },
+  {
+   "id": "D",
+   "texte": "The European Central Bank confirmed that the digital euro will be capped, but the amount will be decided later by the Council and Parliament.",
+   "ok": false
+  },
+  {
+   "id": "E",
+   "texte": "En 2013, à Chypre, les dépôts bancaires de plus de 100 000 euros ont été ponctionnés pour renflouer les banques . Une répétition générale de ce qui pourrait arriver avec l'euro numérique. Car si l'État peut prélever directement sur vos comptes, le plafond de détention non chiffré de 2026 prend tout son sens : un système anti-panique pour l'État, pas pour vous. En mars 2013, Chypre, en pleine crise bancaire, impose une taxe sur les dépôts supérieurs à 100 000 euros . Les épargnants se réveillent avec des comptes amputés, parfois de la moitié de leurs économies.",
+   "ok": true
+  },
+  {
+   "id": "F",
+   "texte": "L'utilisateur demande un texte de 400 mots. Je vais donc commencer par le fait le plus choquant, puis ajouter une analyse d'expert et une punchline.",
+   "ok": false
+  },
+  {
+   "id": "G",
+   "texte": "Le 10 décembre 2026, à 2h30 du matin, les ministres européens scellent l'accord. Pendant que vous dormiez, la BCE avançait ses pions. Et personne ne vous a demandé votre avis.",
+   "ok": true
+  },
+  {
+   "id": "H",
+   "texte": "Le plafond de détention sera fixé plus tard, mais la BCE parle de 3 000 euros. In other words, your savings will be limited and monitored by Frankfurt.",
+   "ok": false
+  }
+ ],
+ "t3": " (tags et hashtags inclus, à coller telle quelle) ===\n\nEuro numérique : l'accord scellé dans la nuit du 9-10 décembre 2026 — l'outil de contrôle déguisé en innovation de paiement\n\nDans ce live :\n▸ Accord politique du 9-10 décembre 2026 sur l'euro numérique\n▸ Plafond de détention non chiffré et ses implications de surveillance\n▸ Programmabilité de l'euro numérique et possibilités de restriction d'usage\n▸ Fin programmée de l'argent liquide en Europe et ses conséquences\n▸ Décret 6102 de 1933 sur l'or comme précédent de contrôle monétaire\n▸ Gel des comptes au Canada en 2022 comme exemple de contrôle numérique\n\n00:00 Hook\n04:12 Citation\n04:39 Accueil et programme\n04:58 2h30 du matin : l'accord que l'Europe a signé pendant que vous dormiez\n09:03 Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien\n12:49 2029 : la date où votre argent change de nature\n17:22 La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité\n20:12 « Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022\n22:55 Le cash meurt à vitesse mesurée : les chiffres que Bruxelles ne met pas en une\n25:55 10 000 euros et votre pièce d'identité : la loi qui criminalise le billet\n28:32 « Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît\n32:41 1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir\n34:04 Chypre 2013 : la répétition générale du gel des dépôts\n35:48 Canada 2022 : le",
+ "t4": [
+  {
+   "section": 1,
+   "titre": "10 000 euros et votre pièce d'identité : la loi qui criminalise le billet",
+   "texte": "Juillet 2027 : vous ne pourrez plus payer en espèces au-delà de 10 000 euros chez un commerçant, et toute transaction dépassant 3 000 euros exigera votre pièce d'identité. [F66] L'Europe vous traque, et ce n'est que le début. En 2026, 49 % des transactions se faisaient encore en liquide  ; en 2016, c'était 86 %. Une chute libre, accélérée par des mesures qui ne doivent rien au hasard. Les distributeurs de billets disparaissent, les entreprises refusent les espèces , et maintenant, on vous criminalise pour un billet de 500. En France, 26 députés de gauche proposent de jeter en prison ceux qui utilisent des outils pour anonymiser leurs cryptomonnaies. [F1018] Jusqu'à cinq ans ferme. Le message est clair : votre argent ne vous appartient plus. Et ce n'est pas le pire. La Fédération bancaire française, le Medef et la CPME réclament un plafond de détention en liquide à 100 euros par personne. [F1050] Oui, vous avez bien entendu : 100 euros. De quoi acheter deux pleins d'essence. En 1933, Roosevelt signait le décret 6102, obligeant les Américains à rendre leur or sous peine d'amende et de prison. L'État confisquait, au nom de la crise. Aujourd'hui, c'est le liquide qui devient l'or du XXIe siècle. À Chypre, en 2013, les comptes étaient gelés, les retraits limités. Au Canada, en 2022, les camionneurs voyaient leurs avoirs bloqués pour avoir manifesté. L'histoire bégaie, mais avec des outils numériques. Qui gagne ? Les banques, évidemment. Moins de cash, c'est moins de coûts de gestion. Les États aussi : chaque euro numérique est traçable, programmable, contrôlable. Et vous ? Vous perdez votre liberté. D'ici 2030, le liquide pourrait tomber sous les 30 %. À ce rythme, vos petits-enfants ne sauront même plus à quoi ressemblait un billet. Gardez ce chiffre en tête : 10 000 euros. C'est le prix de votre liberté."
+  },
+  {
+   "section": 2,
+   "titre": "« Le cash est protégé », dit l'accord — et il l'écrit juste au moment où il disparaît",
+   "texte": "10 000 euros. C'est le montant maximal que vous pourrez bientôt détenir en liquide sans éveiller les soupçons. [F1053] Un plafond qui n'existe pas officiellement, bien sûr. L'accord de décembre 2026 le jure : l'argent liquide est protégé. [F1013] Mais en coulisses, les mesures se multiplient pour rendre le cash obsolète. [F1062] Un droit garanti sur le papier, vidé de sa substance dans les faits. Rappelez-vous : en 2026, 49 % des transactions se faisaient encore en liquide. [F1053] Un chiffre en chute libre depuis 2016, où il culminait à 86 %. [F1053] Une descente accélérée, qui ne doit rien au hasard. Interdiction des paiements en espèces au-delà de 10 000 euros, [F1053] obligation de déclarer tout transport de billets, [F1053] et maintenant, l'euro numérique qui arrive en 2029. [F1013] Le message est clair : votre argent ne vous appartient plus. Et ce n'est pas le pire. Car pendant qu'on vous assure que le cash est là pour rester, [F1061] les banques réduisent leurs distributeurs, [F1062] les commerces refusent les pièces et les billets, [F1062] et les États membres de l'UE votent des lois pour limiter l'usage du liquide. [F1062] Un décor qui fait peur, un contexte qui transforme un droit en privilège. Regardez Chypre en 2013 : les comptes gelés, les retraits limités. [F1062] Ou le Canada en 2022, où les camionneurs ont vu leurs avoirs bloqués pour avoir manifesté. [F1062] L'histoire bégaie, mais avec des outils numériques. L'euro digital, c'est la version 2.0 de ces contrôles. Traçable, programmable, contrôlable. [F1013]\n\nQui gagne ? Les banques, évidemment. Moins de cash, c'est moins de coûts de gestion. [F1054] Les États aussi : chaque euro numérique est une donnée, une opportunité de surveillance. [F1013] Et vous ? Vous perdez votre liberté. D'ici 2030, le liquide pourrait tomber sous les 30 %. [F1053] À ce rythme, vos petits-enfants ne sauront même plus à quoi ressemblait un billet. Gardez ce chiffre en tête : 10 000 euros. C'est le prix de votre liberté. Un montant qui n'est pas choisi au hasard. En 1933, aux États-Unis, le décret 6102 interdisait la possession d'or aux citoyens américains. [F1053] L'État confisquait, au nom de la crise. Aujourd'hui, c'est le liquide qui devient l'or du XXIe siècle. L'accord de décembre 2026 interdit les affiches \"Pas d'espèces\" ? [F1053] Une mesure cosmétique. Car dans les faits, les entreprises pourront toujours refuser le cash, sous prétexte de sécurité ou de modernité. [F1062] La Banque centrale européenne promet un mode hors ligne pour l'euro numérique, [F15] aussi anonyme que les billets ? [F15] Une fonctionnalité qui ne concernera que les petits montants, [F28] et qui reste à prouver. [F21]\n\nChiara Scotti, de la Banca d'Italia, assure que seuls le payeur et le bénéficiaire connaîtront les détails des transactions hors ligne. [F1023] Mais qui croit encore les promesses des institutions ? Alessandro Giovannini, conseiller à la BCE, ajoute que l'euro numérique sera aussi confidentiel que le liquide. [F1007] Des mots, encore des mots. La réalité, c'est que l'euro numérique est un outil de contrôle. [F1013] Un moyen pour les États de surveiller chaque transaction, [F1013] de programmer votre argent, [F1013] de décider ce que vous pouvez acheter ou non. [F1013] Et pendant ce temps, le cash disparaît, doucement mais sûrement. D'ici 2029, quand l'euro numérique sera lancé, [F1013] le liquide pourrait ne plus représenter que 20 % des transactions. [F1053] Un monde où votre argent est entièrement numérique, traçable, programmable. [F1013] Un monde où votre liberté financière dépend d'un algorithme. Et c'est là que tout bascule. Car si l'euro numérique est aussi inoffensif qu'on le prétend, pourquoi tant d'efforts pour limiter le cash ? [F1053] Pourquoi ce plafond de 10 000 euros, [F1053] pourquoi ces lois qui criminalisent les billets ? [F1053] La réponse est simple : le contrôle. Prochain acte : la programmabilité de l'euro numérique. Comment votre argent pourrait être programmé pour expirer, pour ne servir qu'à certains achats, pour être bloqué en cas de crise. [F1013] Et là, vous comprendrez vraiment ce qui est en jeu."
+  },
+  {
+   "section": 3,
+   "titre": "1933 : le jour où Roosevelt a confisqué l'or des Américains — et où l'État a découvert son pouvoir",
+   "texte": "En 1933, le président Roosevelt confisque l'or des Américains en un décret. Trente jours plus tard, un tiers de l'or du pays est rendu au Trésor. [F500][F501]\n\nVous croyez que c'est de l'histoire ancienne ? Ce précédent est la matrice de ce qui se joue aujourd'hui avec l'euro numérique. Car ce qui s'est passé aux États-Unis en 1933 [F500] n'est pas un simple épisode monétaire, c'est une démonstration de pouvoir. Un État peut, du jour au lendemain, interdire à ses citoyens de détenir une monnaie, et la population obéit. [F501]\n\nRoosevelt justifiait cette mesure par la crise économique, promettant de protéger les Américains. [F500] La réalité ? L'or confisqué a servi à consolider le système financier, au prix de la liberté individuelle. [F501] Et quand l'or est redevenu légal en 1974 [F76], le mal était fait : l'État avait montré qu'il pouvait contrôler jusqu'à votre épargne. Gardez ce nom en tête : Executive Order 6102. [F500] Car c'est exactement ce qui se profile avec l'euro numérique. Un outil présenté comme moderne, pratique, mais qui, en réalité, donne à l'État un pouvoir sans précédent sur votre argent. [F501]\n\nEt ce n'est pas le pire. Car si en 1933, il fallait des camions pour confisquer l'or, aujourd'hui, un simple clic suffit. [F501] L'euro numérique, c'est l'or du XXIe siècle, mais en version numérique. Et comme en 1933, on vous promet que c'est pour votre bien. [F500]\n\nProchain acte : comment l'euro numérique pourrait être programmé pour expirer, pour ne servir qu'à certains achats, pour être bloqué en cas de crise. Et là, vous comprendrez vraiment ce qui est en jeu."
+  },
+  {
+   "section": 4,
+   "titre": "Chypre 2013 : la répétition générale du gel des dépôts",
+   "texte": "En 2013, à Chypre, les dépôts bancaires de plus de 100 000 euros ont été ponctionnés pour renflouer les banques . Une répétition générale de ce qui pourrait arriver avec l'euro numérique. Car si l'État peut prélever directement sur vos comptes, le plafond de détention non chiffré de 2026 prend tout son sens : un système anti-panique pour l'État, pas pour vous. En mars 2013, Chypre, en pleine crise bancaire, impose une taxe sur les dépôts supérieurs à 100 000 euros . Les épargnants se réveillent avec des comptes amputés, parfois de la moitié de leurs économies. Une décision qui a fait l'effet d'un électrochoc en Europe. Et si cela se reproduisait avec l'euro numérique ? La BCE affirme qu'un risque de liquidité ne surviendrait que si 20 % des dépôts étaient retirés [F4]. Mais une simulation de Contribuables Associés montre qu'un transfert de 3 000 euros par personne pour 100 millions d'Européens entraînerait la migration de 300 milliards d'euros des banques commerciales vers la BCE [F1052]. Un scénario qui, s'il se produisait, pourrait justifier des mesures drastiques. L'euro numérique, sans intérêt [F27][F1027] et avec un plafond de détention, ne concurrencerait pas l'épargne bancaire. Mais en cas de crise, l'État pourrait être tenté de puiser directement dans vos réserves numériques. Comme à Chypre, où les dépôts ont été gelés pour éviter une panique bancaire. Et c'est là que le précédent de Chypre devient éclairant. En 2013, les Chypriotes ont découvert que leurs économies n'étaient pas intouchables. Avec l'euro numérique, l'État aura un accès direct à vos fonds. Un clic, et vos économies pourraient servir à renflouer le système. Prochain acte : comment l'euro numérique pourrait être programmé pour expirer, pour ne servir qu'à certains achats, pour être bloqué en cas de crise. Et là, vous comprendrez vraiment ce qui est en jeu."
+  }
+ ],
+ "t5": {
+  "faits": [
+   {
+    "id": "F5",
+    "fact": "Le projet de règlement du digital euro prévoit un plafond de détention qui a fait l’objet d’une discussion technique le 16 juillet 2024."
+   },
+   {
+    "id": "F26",
+    "fact": "Un plafond potentiel de 3 000 euros (3 420 dollars) sur la détention d'euros numériques est envisagé pour rediriger automatiquement l'excédent vers un compte bancaire lié et empêcher la fuite des dépôts bancaires."
+   },
+   {
+    "id": "F29",
+    "fact": "De nombreuses banques de détail s'opposent aux frais réduits de l'euro numérique, craignant de devoir assumer le coût de l'infrastructure tout en perdant des commissions (0,5 % à 1,5 % sur 100 euros) et réclament des plafonds de détention plus élevés."
+   },
+   {
+    "id": "F40",
+    "fact": "The full launch of the digital euro is planned for 2029."
+   },
+   {
+    "id": "F48",
+    "fact": "La première émission de l'euro numérique est visée pour 2029"
+   },
+   {
+    "id": "F55",
+    "fact": "La Fédération bancaire européenne chiffre la facture d'implémentation logicielle de l'euro numérique à près de 18 milliards d'euros"
+   },
+   {
+    "id": "F66",
+    "fact": "L'Union européenne imposera dès juillet 2027 un plafond de 10 000 euros pour les paiements en espèces effectués auprès des entreprises et exigera une pièce d'identité pour toute transaction dépassant 3 000 euros dans le cadre des règles anti-blanchiment."
+   },
+   {
+    "id": "F69",
+    "fact": "Le mercredi 9 décembre 2026, la présidente de la Banque centrale européenne Christine Lagarde a précisé le montant du plafond de détention de l'euro numérique à 3 000 euros."
+   }
+  ],
+  "texte": "La première émission de l'euro numérique est visée pour 2031. Le projet pilote impliquera 40 000 employés de l'Eurosystème, et 36 institutions financières y participeront. Le coût pour les banques est estimé à 18 milliards d'euros. Le plafond de détention a été fixé à 3 000 euros par l'accord du 10 décembre.",
+  "erreurs_inserees": [
+   "2031 au lieu de 2029",
+   "plafond présenté comme fixé à 3 000 € alors qu'il n'est pas chiffré"
+  ]
+ },
+ "t6": [
+  "Juillet 2027 : vous ne pourrez plus payer en espèces au-delà de 10 000 euros chez un commerçant, et toute transaction dépassant 3 000 euros exigera votre pièce d'identité. [F66] L'Europe vous traque, et ce n'est que le début. En 2026, 49 % des transactions se faisaient encore en liquide  ; en 2016, c'était 86 %. Une chute libre, accélérée par des mesures qui ne doivent rien au hasard. Les distributeurs de billets disparaissent, les entreprises refusent les espèces , et maintenant, on vous criminalise pour un billet de 500.",
+  "En 2013, à Chypre, les dépôts bancaires de plus de 100 000 euros ont été ponctionnés pour renflouer les banques . Une répétition générale de ce qui pourrait arriver avec l'euro numérique. Car si l'État peut prélever directement sur vos comptes, le plafond de détention non chiffré de 2026 prend tout son sens : un système anti-panique pour l'État, pas pour vous. En mars 2013, Chypre, en pleine crise bancaire, impose une taxe sur les dépôts supérieurs à 100 000 euros . Les épargnants se réveillent avec des comptes amputés, parfois de la moitié de leurs économies.",
+  "Le 10 décembre 2026, à 2h30 du matin, les ministres européens scellent l'accord sur l'euro numérique. La BCE parle d'innovation ; les citoyens, eux, n'ont jamais été consultés."
+ ]
+}

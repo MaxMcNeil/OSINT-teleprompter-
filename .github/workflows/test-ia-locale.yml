@@ -1,0 +1,35 @@
+name: Test IA locale (banc d'essai)
+
+# Banc d'essai UNIQUE (branche test-ia-locale-1712, lancé par son push) : modèles IA locaux sur le CPU du runner, sans
+# quota, sur les 6 petites tâches des workflows. Aucune publication, aucun secret.
+on:
+  push:
+    branches: [test-ia-locale-1712]
+    paths: ["tests_ia_locale/**", ".github/workflows/test-ia-locale.yml"]
+
+jobs:
+  banc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        modele: ["qwen2.5:7b-instruct", "dolphin3:8b", "deepseek-r1:7b"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &) ; sleep 5
+          nproc; free -g
+      - name: Modèle ${{ matrix.modele }}
+        run: |
+          t=$(date +%s); ollama pull "${{ matrix.modele }}"; echo "téléchargement : $(( $(date +%s) - t )) s"
+      - name: Les 6 tâches
+        run: python3 tests_ia_locale/banc.py "${{ matrix.modele }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banc-${{ strategy.job-index }}
+          path: resultats/
