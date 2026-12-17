@@ -1,0 +1,48 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-202342.mp4
+[  0.0 min]    transcription Groq : 319 mots
+[  0.0 min]    14 phrases, 1:47, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 3 passages…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    1/3 passage(s) valable(s) (refusés : [7] commence par « Et ils m'ont… »; [12] commence au milieu d'une phrase « et bien au moins… ») : l'IA en propose d'autres
+[  0.1 min]    1/3 passage(s) valable(s) (refusés : [7] commence par « Et ils m'ont… »; [12] commence au milieu d'une phrase « et bien au moins… »; [9] commence au milieu d'une phrase « un peu moins con… »; [12] commence au milieu d'une phrase « et bien au moins… ») : l'IA en propose d'autres
+[  0.1 min]    ouverture 0:00 (18 s) — 1 passage(s) vérifié(s)
+[  0.1 min] [3/4] Écriture de tes annonces et réactions…
+[  0.1 min]    vidéo : « tiktok-202342 » — chaîne inconnue
+[  0.1 min]    sujet retenu : Le redressement fiscal de 50 000 € d'un prêtre sans association et le refus d'exonération par les présidents français
+[  0.1 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.1 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  3.1 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse vide : écarté pour ce run
+[  3.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[  3.1 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
+[  3.1 min]   ! OVHcloud gpt-oss-120b : limite par minute (1225885s) : modèle suivant
+[  3.2 min]   ! OVHcloud Qwen3.5-397B-A17B : limite par minute (1225885s) : modèle suivant
+[  3.2 min]   ! OVHcloud Meta-Llama-3_3-70B-Instruct : limite par minute (1225884s) : modèle suivant
+[  3.2 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[  3.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[  3.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[  3.5 min]   1 clé(s) Gemini chargée(s)
+[  3.5 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  3.5 min]   > clé n°1 / gemini-3.8-flash
+[  3.5 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  3.5 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[  3.6 min]   relais Cohere : command-a-plus-05-2026, command-a-03-2025
+[  3.6 min]    citation vérifiée par recherche web gratuite : confirmée
+[  3.6 min]    citation : « L'hypocrisie est un hommage que le vice rend à la vertu. » — François de La Rochefoucauld (vérifiée)
+[  3.6 min] [4/4] Commentaire de « tiktok-202342.mp4 »
+[  3.6 min] 
+[  3.6 min] Script : 624 mots ≈ 4.3 min de parole + 0.3 min de passages · 1 « écoutez ça » · ouverture choc à 0:00 · 218 s
+[  3.6 min] 
+[  3.6 min] IA utilisées : Groq gpt-oss-120b ×4, OpenRouter glm-5.3:free ×1, Cohere command-a-plus-05-2026 ×1
+[  3.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  3.6 min] 
+[  3.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[  3.6 min] |---|---|---:|---:|---:|
+[  3.6 min] | Groq | openai/gpt-oss-120b | 4 | 6 599 | 1 899 |
+[  3.6 min] | Cohere | command-a-plus-05-2026 | 1 | 2 189 | 733 |
+[  3.6 min] | OpenRouter | z-ai/glm-5.3:free | 1 | 313 | 671 |
+[  3.6 min] | Total | | 6 | 9 101 | 3 303 |
+[  3.6 min] 
+[  3.6 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[  3.6 min] - Si tout passait par Gemini payant : 0.01 $ en 2.5 Flash, 0.04 $ en 3.5 Flash
+[  3.6 min] 
