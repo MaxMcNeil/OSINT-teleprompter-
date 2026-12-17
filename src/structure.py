@@ -223,6 +223,16 @@ def citation_text(c, code):
 
 # ------------------------------------------------------------------ rôles des sections (style expert)
 def role(kind, sec, ctx, device=""):
+    r = _role(kind, sec, ctx, device)
+    if ctx.get("podcast") and r:          # un épisode de podcast n'est pas un live
+        r = re.sub(r"\bdu live\b", "de l'épisode", r)
+        r = re.sub(r"\ble live\b", "l'épisode", r)
+        r = re.sub(r"\bdans le live\b", "dans l'épisode", r)
+        r = re.sub(r"\bce live\b", "cet épisode", r)
+    return r
+
+
+def _role(kind, sec, ctx, device=""):
     cit = ctx.get("citation")
     ch = chaine(ctx["lang"]["code"])
     if kind == "hook":
@@ -260,7 +270,8 @@ def role(kind, sec, ctx, device=""):
                 "lui a fait (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dites-le en commentaire »)"
                 + (f", puis termine EXACTEMENT par la signature : « {ch['signature']} » suivie d'une dernière punchline d'une ligne."
                    if ch.get("signature") else ", puis une dernière punchline d'une ligne.")
-                + " Aucun fait nouveau, aucune source citée.")
+                + " Aucun fait nouveau, aucune source citée. Ne résume PAS les chapitres un par un. Texte lu à voix haute : "
+                "JAMAIS d'étiquette (« La phrase-choc : », « Dernière punchline : », « Chapitre 3 : »), la phrase elle-même seulement.")
     return ""
 
 

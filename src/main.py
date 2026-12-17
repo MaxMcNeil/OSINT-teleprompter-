@@ -411,7 +411,9 @@ def main():
     # Délai adapté à la longueur du live (dépôt public : minutes GitHub gratuites) : 20 min de live → 55 min de run,
     # 30 → 75, 45 → 105, plafonné à 110 (l'étape du workflow est coupée à 118). Sans DEADLINE_AUTO : DEADLINE_MIN tel quel.
     if os.getenv("DEADLINE_AUTO", "").strip().lower() in ("1", "oui", "true") and not os.getenv("MINIATURE_SEULE", "").strip():
-        dl = min(110.0, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, a.duree - 20)))
+        # podcast (1–2 h de texte) : jusqu'à 3 h 40 de run (étape coupée à 4 h) ; live : plafond 110 min inchangé
+        plafond = 220.0 if (os.getenv("STYLE", "").strip().lower().startswith("pod")) else 110.0
+        dl = min(plafond, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, a.duree - 20)))
         llm.DEADLINE = dl * 60
         os.environ["HARD_STOP_MIN"] = f"{dl + 5:.0f}"
         print(f"   délai du run : {dl:.0f} min (arrêt de sécurité à {dl + 5:.0f} min)")

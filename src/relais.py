@@ -55,9 +55,11 @@ FOURNISSEURS = [
     {"nom": "Cohere", "url": "https://api.cohere.ai/compatibility/v1/chat/completions",
      "liste": "https://api.cohere.ai/compatibility/v1/models",
      "cles": ("COHERE_API_KEYS", "COHERE_API_KEY"),
-     "pref": [r"^command-a-plus", r"^command-a-\d"],
+     # command-a-plus (2026) « réfléchit » dans sa réponse (17/12 : 30 000 mots de « Nous devons produire… » au lieu du
+     # texte) → Command A classique seulement
+     "pref": [r"^command-a-\d"],
      "vision": [],
-     "defaut": ["command-a-plus-05-2026", "command-a-03-2025"],
+     "defaut": ["command-a-03-2025"],
      # en JSON, Command A part en boucle jusqu'à la limite (vu le 04/12 : 22 réponses coupées, 0 bloc utilisable) → textes seulement
      "seulement_pref": True, "sans_json": True},
     {"nom": "OpenRouter", "url": "https://openrouter.ai/api/v1/chat/completions",
@@ -273,6 +275,13 @@ def _cle_ok(f, cle):
     return _verif[k]
 
 
+# texte demandé court (section de 45 mots…) : au-delà de ce plafond, une réponse « coupée » est une IA qui boucle
+# (vu le 17/12 : 30 000 mots pour 928 demandés, 4 suites chacune) → jamais de suite demandée, temps et quota épargnés
+PLAFOND_MOTS = 0
+REFLEXION = re.compile(r"^\s*(?:Nous devons|Il (?:me |nous )?faut (?:produire|écrire|rédiger)|L['’]utilisateur|We need to|"
+                       r"Let['’]?s (?:write|craft|produce|think)|Okay,? (?:so|let)|The user|I need to|Je dois (?:produire|écrire|rédiger)|"
+                       r"D['’]accord,? (?:je|nous) (?:dois|devons))", re.I)
+
 SUITE = ("Ta réponse précédente a été coupée par la limite de longueur. Écris UNIQUEMENT la suite, en reprenant exactement "
          "au caractère où elle s'arrête : ne répète rien, n'ajoute ni introduction, ni explication, ni balise.")
 
@@ -319,7 +328,7 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
         except Exception:
             out = ""
         n = 0
-        while out and fin == "length" and n < 4:
+        while out and fin == "length" and n < 4 and not (PLAFOND_MOTS and len(out.split()) > PLAFOND_MOTS):
             # réponse COUPÉE : on rend au modèle ce qu'il a écrit et on demande SEULEMENT LA SUITE (jamais tout le texte)
             n += 1
             print(f"  ! {f['nom']} {m} : réponse coupée → demande de la suite seulement ({n}/4)")
@@ -338,6 +347,12 @@ def _appel(f, cle, m, msgs, temperature, json_mode):
             if not suite:
                 break
             out = _jonction(out, suite)
+        if out and REFLEXION.search(out[:400]):
+            # le modèle écrit son raisonnement au lieu du texte : écarté pour tout le run (jamais dans le script)
+            print(f"  ! {f['nom']} {m} : écrit son raisonnement au lieu du texte (« {out[:60].strip()}… ») : écarté pour ce run")
+            for k in _cf(f):
+                _morts.add((f["nom"], k, m))
+            return "modele_ko"
         if out:
             return Reponse(out, f"{f['nom']} {m}")
         # réponse vide : ce modèle ne sait pas faire ce travail (réflexion sans fin, sortie bloquée) → écarté pour le

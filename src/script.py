@@ -206,18 +206,31 @@ META = re.compile(
     r"\bLONGUEUR\s*:|tolérance ±|\b(?:FAITS À UTILISER|DÉJÀ TRAITÉ|RAPPEL FINAL)\b", re.I | re.M)
 
 
+# raisonnement EN FRANÇAIS (vu le 17/12 : « Nous devons produire un texte… », « L'utilisateur demande… », « F79 dit… »)
+META_FR = re.compile(
+    r"\bNous devons (?:produire|écrire|rédiger|inclure|éviter|traiter|nous limiter|respecter|suivre|utiliser|ajouter)\b|"
+    r"\bL['’]utilisateur (?:demande|veut|souhaite|a demandé)\b|\bune question de l['’]utilisateur\b|"
+    r"\b(?:les|des|aux) consignes\b.{0,40}\b(?:demandent|disent|suivre|imposent)|\bDoit suivre les consignes\b|"
+    r"\bmarqueurs?\b.{0,30}\b(?:fait|faits|\[F)|\b(?:F\d{1,3}|P\d)\s+(?:dit|indique|mentionne|parle|précise)\b|"
+    r"\benviron \d+ mots\b|\b\d+ mots (?:max|maximum|environ)\b|\bfait dur\b.{0,20}->|->\s*analyse d['’]expert|"
+    r"\bpodcast \W?Grand Dossier\W?\s*(?:,|:|acte)|\bl['’]acte [«\"]", re.I)
+
+
 def garde_fou(out, budget, titre="", court=False):
     """Retire les paragraphes de raisonnement / consignes / refus, puis ramène une réponse démesurée à sa longueur
     (au-delà de 2× la demande, ce n'est plus le texte demandé : on garde les premières phrases)."""
     paras = [x for x in re.split(r"\n\s*\n", out or "") if x.strip()]
     bons, n_rm = [], 0
     for x in paras:
-        if not META.search(x):
+        if not META.search(x) and not META_FR.search(x):
             bons.append(x)
         elif wc(x) <= 80:            # paragraphe court qui fuit : retiré entier
             n_rm += 1
         else:                        # long paragraphe : seules les phrases fautives partent
-            ph = [y for y in SENT_SPLIT.split(x.strip()) if y and not META.search(y)]
+            if len(META_FR.findall(x)) >= 2:     # paragraphe de raisonnement : entier
+                n_rm += 1
+                continue
+            ph = [y for y in SENT_SPLIT.split(x.strip()) if y and not META.search(y) and not META_FR.search(y)]
             n_rm += 1
             if ph:
                 bons.append(" ".join(ph))
@@ -302,7 +315,12 @@ FAITS À UTILISER :
 {mode}
 RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUEMENT en {ctx['lang']['nom']} (consignes et exemples ci-dessus = registre, pas langue).
 Écris maintenant le texte, rien d'autre."""
-    out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
+    from . import relais
+    relais.PLAFOND_MOTS = int(budget * 2.5) + 150 if budget else 0
+    try:
+        out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
+    finally:
+        relais.PLAFOND_MOTS = 0
     if not current and len(out.split()) < max(8, budget * 0.25):      # réponse vide / bloquée / tronquée : un second essai
         out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
         if len(out2.split()) > len(out.split()):
@@ -449,19 +467,21 @@ def generate(ctx, facts, words):
         accueil = structure.chaine(ctx["lang"]["code"]).get("accueil", "")
         fixed = (len(structure.citation_text(cit, ctx["lang"]["code"]).split()) if cit else 0) + len(accueil.split())
         actes = [c["titre"] for c in chapters]
-        pre = [{"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": max(35, round(words * 0.035))}]
+        # sections fixes plafonnées en mots : sur un long format (podcast 1 h 30), 6 % de conclusion = 800 mots → l'IA
+        # remplissait en résumant tous les chapitres ; les mots libérés vont aux chapitres (le fond)
+        pre = [{"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": min(350, max(35, round(words * 0.035)))}]
         if cit:
             pre.append({"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 45})
         pre.append({"kind": "programme", "titre": "Accueil et programme", "fact_ids": [], "budget": 30,   # 1 phrase (mesuré : le public swipe)
                     "actes": actes, "teaser": ctx.get("teaser", ""), "accueil": accueil})
         if len(chapters) > 1 or ctx.get("titres"):
             post.append({"kind": "liens", "titre": "Je relie les points", "fact_ids": per_point or [f["id"] for f in top[:4]],
-                         "budget": max(70, round(words * 0.08)), "actes": actes})
+                         "budget": min(600, max(70, round(words * 0.08))), "actes": actes})
         fin = "Le mot de la fin" if any(re.match(r"\s*conclu", c["titre"], re.I) for c in chapters) else "Conclusion"
-        post.append({"kind": "outro", "titre": fin, "fact_ids": [], "budget": max(60, round(words * 0.06))})
+        post.append({"kind": "outro", "titre": fin, "fact_ids": [], "budget": min(300, max(60, round(words * 0.06)))})
     else:
-        pre = [{"kind": "hook", "titre": "Ouverture", "fact_ids": hook_ids, "budget": max(45, round(words * 0.05))}]
-        post = [{"kind": "outro", "titre": "Conclusion", "fact_ids": outro_ids, "budget": max(55, round(words * 0.07))}]
+        pre = [{"kind": "hook", "titre": "Ouverture", "fact_ids": hook_ids, "budget": min(350, max(45, round(words * 0.05)))}]
+        post = [{"kind": "outro", "titre": "Conclusion", "fact_ids": outro_ids, "budget": min(300, max(55, round(words * 0.07)))}]
 
     body = max(80, words - fixed - sum(x["budget"] for x in pre + post))
     for c in chapters:
@@ -476,8 +496,15 @@ def generate(ctx, facts, words):
     tail, titles = "", []
     for k, s in enumerate(secs):
         cle = f"{k}:{s['kind']}:{s['titre']}"
-        if (etat["textes"].get(cle) or "").strip():            # déjà écrite lors d'un run précédent
-            s["text"] = etat["textes"][cle]
+        deja = garde_fou(etat["textes"].get(cle) or "", 0, s["titre"]) if (etat["textes"].get(cle) or "").strip() else ""
+        if deja and s["kind"] != "chapter" and wc(deja) > s["budget"] * 2.5 + 100:
+            print(f"   à réécrire : {s['titre']} ({wc(deja)} mots pour {s['budget']} : hors format)")
+            deja = ""
+        if deja and s["kind"] == "chapter" and wc(deja) < s["budget"] * 0.5:
+            print(f"   à réécrire : {s['titre']} ({wc(deja)} mots propres sur {s['budget']} : le reste était du brouillon d'IA)")
+            deja = ""
+        if deja:                                                # déjà écrite (et propre) lors d'un run précédent
+            s["text"] = etat["textes"][cle] = deja
             print(f"   déjà écrite : {s['titre']} ({wc(s['text'])} mots)")
             tail = clean(s["text"])
             titles.append(s["titre"])

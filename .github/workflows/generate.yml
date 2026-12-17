@@ -65,7 +65,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 135
+    timeout-minutes: 250
     env:
       COUT_IA_JSON: /tmp/cout-ia.json
       # clés communes à la génération et au ciblage du Finder
@@ -338,7 +338,7 @@ jobs:
           n=$(find "$RUNNER_TEMP/captures" -type f | wc -l)
           if [ "$n" -eq 0 ]; then echo "::warning::Aucune image trouvée dans la Release « $TAG » : le script se base sur les titres/sujet tapés"; fi
       - name: Générer
-        timeout-minutes: 118
+        timeout-minutes: 235
         env:
           PYTHONUTF8: "1"
           DEADLINE_MIN: "55"
