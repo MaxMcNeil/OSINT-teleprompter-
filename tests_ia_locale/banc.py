@@ -85,4 +85,5 @@ for lg, nom, regle in [("ar", "arabe", "Écris les noms propres et sigles en let
     out6[lg] = {"temps_s": s, "tok_s": v, "mots_latins_dans_l_arabe": lat, "reponse": t[:2500]}
 R["taches"]["6_traduction"] = out6
 json.dump(R, open(f"resultats/{M.replace(':', '_').replace('/', '_')}.json", "w"), ensure_ascii=False, indent=1)
-print(json.dumps({k: {kk: vv for kk, vv in x.items() if kk != "reponse"} if "reponse" in x else x for k, x in R["taches"].items()}, ensure_ascii=False, indent=1)[:3000])
+print("=====REPONSES=====")
+print(json.dumps(R, ensure_ascii=False, indent=1))

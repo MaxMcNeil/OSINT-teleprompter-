@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        modele: ["qwen2.5:7b-instruct", "dolphin3:8b", "deepseek-r1:7b"]
+        modele: ["qwen2.5:7b-instruct", "dolphin3:8b"]
     steps:
       - uses: actions/checkout@v5
       - name: Ollama
