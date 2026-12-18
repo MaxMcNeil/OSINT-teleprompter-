@@ -1,0 +1,286 @@
+[  0.0 min]    délai du run : 195 min (arrêt de sécurité à 200 min)
+[  0.0 min] [1/5] Cible : 90.0 min = 13050 mots (145 mots/min), langue français, style podcast — grand dossier
+[  0.0 min] [2/5] Collecte multi-sources…
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]    raisonnement : Le 9-10 décembre 2026, les dirigeants européens ont scellé un accord politique pour lancer l'euro numérique. -> Le plafond de détention non chiffré et la programmation de la monnaie permettent de surveiller et restreindre les transactions. -> Cette technologie sera déployée dès 2029, avec la fin programmée de l'argent liquide en Europe. -> Des précédents historiques (décret 6102 de 1933, Chypre 2013, gel des comptes au Canada 2022, yuan numérique) montrent que les États utilisent les monnaies numé -> Les bénéficiaires réels sont les institutions financières et les gouvernements, qui gagnent en pouvoir de surveillance et de fiscalité, au détriment des citoyen
+[  0.0 min]    requête décomposée en 8 point(s) ; recherche courte : « Euro numérique contrôle politique »
+[  0.0 min]      P1 : Accord politique du 9-10 décembre 2026 sur l'euro numérique
+[  0.0 min]      P2 : Plafond de détention non chiffré et ses implications de surveillance
+[  0.0 min]      P3 : Programmation de la monnaie et fin prévue de l'argent liquide
+[  0.0 min]      P4 : Précédents historiques de contrôle monétaire (décret 6102, Chypre 2013, Canada 2022, yuan numérique)
+[  0.0 min]      P5 : Bénéficiaires réels : institutions financières et gouvernements
+[  0.0 min]      P6 : Risques pour les libertés individuelles et la vie privée
+[  0.0 min]      P7 : Comparaison avec le yuan numérique chinois et ses usages de contrôle
+[  0.0 min]      P8 : Réactions et oppositions des citoyens et organisations de défense
+[  0.0 min]    requêtes : accord euro numérique 9 décembre 2026 | plafond détention euro numérique montant | fin argent liquide euro 2029 | décret 6102 or 1933 contrôle | qui profite euro numérique | vie privée euro numérique risques | yuan numérique contrôle social | opposition euro numérique citoyens | déclaration politique euro digital 10 décembre 2026 | EU digital euro agreement December 2026 | accord euro numérique décembre 2026 France | surveillance transactions euro digital | digital euro holding limit monitoring | حد التخزين الرقمي يورو | programmation monnaie digitale européenne | cashless Europe timeline 2029 | إلغاء النقود الورقية في أوروبا | gel comptes Canada 2022 raisons | yuan numérique contrôle financier | historical monetary control precedents | gouvernements gains digital euro | financial institutions digital euro advantage | من يستفيد من اليورو الرقمي | digital euro privacy concerns | privacy impact digital euro Europe | الخصوصية في اليورو الرقمي | comparaison euro digital yuan | digital yuan surveillance mechanisms | المقارنة بين اليورو الرقمي واليوان الرقمي | digital euro protest groups | groupes anti euro digital Europe | معارضة اليورو الرقمي | euro numérique plafond détention 2026 décision | ECB digital euro 2029 emission plan | digital euro control mechanisms | Euro digital cash limit legal challenge | Euro digitales Geldprogrammierung Deutschland | historique monnaie programmable Europe
+[  0.1 min]   1 clé(s) Gemini chargée(s)
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  0.2 min]    flux hors grands médias : 2181 articles de 177 sources
+[  0.3 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  2.2 min]    collecte brute : presse 188, bing 157, youtube 38, web 38, flux-monde 25
+[  2.2 min]    335 sources uniques ; récupération des textes…
+[  2.3 min]    textes complets récupérés : 161/335 sources
+[  2.3 min] [3/5] Extraction et vérification des faits…
+[  2.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  2.4 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  2.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  4.6 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  5.5 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  7.4 min]   ! JSON invalide (Expecting value: line 183 column 13 (char 6480)), nouvel essai
+[ 11.3 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[ 14.6 min]    154 faits retenus (3 chiffres corrigés d'après la source, 4 écartés car introuvables)
+[ 14.6 min]    points sous-documentés : P4 -> recherche ciblée
+[ 15.6 min]    collecte brute : 
+[ 15.6 min]    textes complets récupérés : 0/0 sources
+[ 15.6 min]    0 faits retenus (0 chiffres corrigés d'après la source, 0 écartés car introuvables)
+[ 15.6 min]    matière insuffisante (154/343) -> recherche approfondie 1/2
+[ 15.6 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 17.8 min]    collecte brute : web 26, presse 14, bing 10, youtube 9
+[ 18.2 min]    liens Google News décodés : 11 réussis, 0 échecs
+[ 18.2 min]    textes complets récupérés : 29/40 sources
+[ 23.0 min]   ! JSON invalide (Expecting ',' delimiter: line 27 column 157 (char 1269)), nouvel essai
+[ 23.7 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse vide (length) : écarté pour ce run
+[ 23.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 23.8 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
+[ 23.8 min]   ! OVHcloud gpt-oss-120b : limite par minute (1170004s) : modèle suivant
+[ 23.8 min]   ! OVHcloud Qwen3.5-397B-A17B : limite par minute (1170003s) : modèle suivant
+[ 23.8 min]   ! OVHcloud Meta-Llama-3_3-70B-Instruct : limite par minute (1170003s) : modèle suivant
+[ 23.8 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 23.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 23.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 23.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 23.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 24.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 24.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 24.2 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 24.4 min]   > clé n°1 / gemini-3.7-flash
+[ 28.4 min]   ! LLM: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': -> nouvel essai dans 3s
+[ 29.3 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse coupée → demande de la suite seulement (1/4)
+[ 31.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 31.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 31.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 31.8 min]   relais : tous les modèles saturés pour l'instant, pause 3s
+[ 31.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 31.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 31.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 31.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 32.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 32.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 32.2 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[ 32.4 min]   ! quota journalier épuisé : clé n°1 / gemini-3.7-flash
+[ 32.7 min]   > clé n°1 / gemini-3.6-flash
+[ 32.7 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 32.9 min]   > clé n°1 / gemini-3.5-flash
+[ 33.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 33.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 33.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 33.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 33.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 33.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 33.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 33.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 34.4 min]   ! gemini-3.5-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 35.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 35.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 35.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 35.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 35.9 min]    117 faits retenus (1 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 35.9 min]    matière insuffisante (271/343) -> recherche approfondie 2/2
+[ 36.0 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 36.0 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 38.5 min]    collecte brute : bing 31, web 30, presse 17
+[ 38.7 min]    liens Google News décodés : 19 réussis, 0 échecs
+[ 38.7 min]    textes complets récupérés : 33/38 sources
+[ 38.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 38.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 38.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 38.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 38.8 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 38.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 38.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 38.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 38.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 38.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 38.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 38.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 39.0 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 39.0 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 40.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 40.5 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 40.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 40.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 41.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 41.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 41.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 41.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 42.0 min]   relais : tous les modèles saturés pour l'instant, pause 1s
+[ 42.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 42.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 42.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 42.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 42.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 42.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 42.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 42.2 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 43.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 43.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 43.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 44.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 44.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 45.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 45.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 45.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 45.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 45.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 45.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 45.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 45.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 47.6 min]   ! LLM: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': -> nouvel essai dans 3s
+[ 47.8 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 49.5 min]   ! gemini-3.5-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 50.3 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 50.3 min]   > clé n°1 / gemini-2.5-flash
+[ 50.3 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
+[ 52.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 52.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 52.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 52.7 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 52.9 min]   ! quota journalier épuisé : clé n°1 / gemini-3.6-flash
+[ 53.2 min]   ! quota journalier épuisé : clé n°1 / gemini-3.6-flash
+[ 53.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 53.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 53.4 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
+[ 53.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 53.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 53.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 53.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 53.7 min]   ! quota journalier épuisé : clé n°1 / gemini-3.5-flash
+[ 54.8 min]    104 faits retenus (5 chiffres corrigés d'après la source, 8 écartés car introuvables)
+[ 54.8 min]    Vérification croisée des faits fragiles (source faible, allégation)…
+[ 55.1 min]    liens Google News décodés : 29 réussis, 3 échecs (Failed to fetch data attributes from Google News.)
+[ 55.1 min]    textes complets récupérés : 37/64 sources
+[ 55.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.2 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 55.2 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 55.2 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.2 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.5 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 55.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.6 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 55.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.7 min]   relais : tous les modèles saturés pour l'instant, pause 0s
+[ 55.7 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.7 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.8 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.8 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 55.9 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 55.9 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.0 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 56.1 min]    14 faits fragiles vérifiés : 0 confirmés par une autre source, 0 contredits, 7 non corroborés, 7 non vérifiés
+[ 56.1 min]    faits et sources sauvegardés dans prompter/2026-12-18_10h38_euro-numerique-controle-politique/donnees.json (récupérables même si la suite échoue)
+[ 56.1 min] [4/5] Écriture du script…
+[ 56.1 min]    343 faits retenus pour 13050 mots (32 en réserve) — style expert
+[ 56.1 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 56.1 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.3 min]   ! JSON invalide (Expecting ',' delimiter: line 2 column 102 (char 103)), nouvel essai
+[ 57.3 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.3 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.4 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.5 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.5 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.6 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 57.6 min]   relais : tous les modèles saturés pour l'instant, pause 5s
+[ 57.7 min] Aucune IA disponible : relais gratuits épuisés ou indisponibles ; Gemini : Quota JOURNALIER épuisé sur tous les modèles et toutes les clés (gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash). Réessaie après 9h (Paris), ou active la fact
+[ 57.7 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 57.7 min] 
+[ 57.7 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 57.7 min] |---|---|---:|---:|---:|
+[ 57.7 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 22 | 64 817 | 82 422 |
+[ 57.7 min] | Groq | openai/gpt-oss-120b | 32 | 31 667 | 9 816 |
+[ 57.7 min] | Gemini | gemini-3.6-flash | 9 | 24 444 | 35 154 |
+[ 57.7 min] | OpenRouter | z-ai/glm-5.3:free | 4 | 22 362 | 5 153 |
+[ 57.7 min] | Gemini | gemini-3.5-flash | 4 | 13 007 | 16 016 |
+[ 57.7 min] | Gemini | gemini-3.8-flash | 2 | 3 843 | 4 746 |
+[ 57.7 min] | Total | | 73 | 160 140 | 153 307 |
+[ 57.7 min] 
+[ 57.7 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[ 57.7 min] - Si tout passait par Gemini payant : 0.43 $ en 2.5 Flash, 1.62 $ en 3.5 Flash
+[ 57.7 min] 
