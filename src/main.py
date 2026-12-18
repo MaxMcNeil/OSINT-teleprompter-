@@ -116,8 +116,11 @@ def _trouver_reprise(a, mode="auto", jours=4):
             except ValueError:
                 continue
             if os.path.exists(os.path.join(d, "script_teleprompter.txt")) and \
-                    not os.path.exists(os.path.join(d, "ECRITURE_INCOMPLETE.txt")):
-                continue            # script complet : rien à reprendre (un script coupé, lui, est repris)
+                    not os.path.exists(os.path.join(d, "ECRITURE_INCOMPLETE.txt")) and \
+                    not os.path.exists(os.path.join(d, "sections.json")):
+                continue            # script complet sans sections sauvées : rien à reprendre
+            # (avec sections.json : on relance pour CORRIGER — les sections propres sont gardées, les ratées réécrites,
+            #  et la recherche n'est pas refaite : quota épargné)
             try:
                 with open(os.path.join(d, "requete.json"), encoding="utf-8") as fh:
                     if _norm_sujet(json.load(fh).get("sujet")) != _norm_sujet(a.sujet):
