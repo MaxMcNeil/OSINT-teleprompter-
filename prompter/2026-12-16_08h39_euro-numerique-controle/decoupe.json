@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "source": "osint",
+ "lang": "fr",
+ "titre": "Euro numérique : l'accord scellé dans la nuit du 9-10 décembre 2026 — l'outil de contrôle déguisé en innovation de paiement",
+ "chaine": "Le Journal du NON",
+ "run": {
+  "depot": "MaxMcNeil/OSINT-teleprompter-",
+  "id": "50468850321"
+ },
+ "date": "2026-12-19T10:01:25.431806+00:00",
+ "shorts": [
+  {
+   "id": "S1",
+   "section": 5,
+   "titre_section": "Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien",
+   "texte": "La BCE teste des plafonds jusqu’à 3 000 euros, mais le montant exact reste son secret. Pourquoi ? Parce que l’incertitude, c’est le pouvoir. Si vous ne savez pas où est la limite, vous vous auto-censurerez. Et si demain, la BCE décide que 2 000 euros, c’est déjà trop ? Ou 1 000 ? Rien ne l’empêche. L’accord politique lui donne les clés, sans garde-fou.",
+   "titre": "Le plafond secret de la BCE : l'incertitude comme arme de contrôle",
+   "description": "La BCE teste des plafonds à 3 000 € mais garde le montant final secret pour vous forcer à l'autocensure. Si vous ne savez pas où est la limite, vous vous autocensurez. Et si demain la BCE décide que 1 000 €, c'est déjà trop ? Rien ne l'en empêche.",
+   "hashtags": [
+    "#France",
+    "#EuroNumerique",
+    "#BCE",
+    "#SurveillanceFinanciere",
+    "#LiberteFinanciere"
+   ],
+   "tags": [
+    "euro numerique",
+    "BCE",
+    "plafond detention",
+    "controle financier",
+    "autocensure",
+    "Christine Lagarde",
+    "monnaie programmable",
+    "liberte financiere"
+   ]
+  },
+  {
+   "id": "S2",
+   "section": 7,
+   "titre_section": "La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité",
+   "texte": "Imaginez un euro qui ne peut servir qu'à acheter du pain, mais pas de l'essence. Ou qui expire après une date fixe, comme un yaourt. En 2027, la BCE prévoit des ateliers pour intégrer l'IA dans les paiements et explorer les cas d'usage dans le secteur public. Objectif : automatiser les restrictions. Sauf que le coffre-fort, c'est votre porte-monnaie. Et la clé est entre leurs mains. L'architecture sera \"cryptoagile\" : les algorithmes pourront être modifiés à la volée. Un jour, votre euro sert à acheter des livres ; le lendemain, plus de livres. Sans débat, sans vote. Parce que la programmabilité, c'est le pouvoir de décider à votre place.",
+   "titre": "Votre argent programmé : pain oui, essence non, livres interdits",
+   "description": "L'euro numérique permet de restreindre vos achats à certains produits ou de faire expirer votre argent comme un yaourt. La BCE prévoit d'automatiser ces restrictions via l'IA dès 2027.",
+   "hashtags": [
+    "#France",
+    "#EuroNumerique",
+    "#Programmabilite",
+    "#ControleSocial",
+    "#IA"
+   ],
+   "tags": [
+    "monnaie programmable",
+    "euro numerique",
+    "restriction achats",
+    "date expiration",
+    "intelligence artificielle",
+    "BCE",
+    "controle etatique",
+    "liberte depense"
+   ]
+  },
+  {
+   "id": "S3",
+   "section": 8,
+   "titre_section": "« Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022",
+   "texte": "Les appels d’offres de 2023 révèlent une API d’arrêt de transaction, activable par les États en cas de « menace à la sécurité ». Vous avez bien lu : votre argent pourrait être gelé sur simple décision administrative, sans recours. Le système intègre une balise d’identification de l’âge, capable de refuser un achat si vous ne correspondez pas aux critères légaux. Acheter une bière à 20 ans ? Refusé. Un paquet de cigarettes à 19 ans ? Impossible. Le commerçant n’a même pas besoin de vérifier : l’euro numérique le fait pour lui. Big Brother n’aurait pas fait mieux.",
+   "titre": "Visa refusée à 20 ans : l'euro numérique décide pour vous",
+   "description": "La BCE a signé un contrat pour une 'couche de contrôle d'usage dynamique' avec balise d'âge intégrée. Acheter une bière à 20 ans ? Refusé automatiquement par l'algorithme, sans intervention du commerçant.",
+   "hashtags": [
+    "#France",
+    "#EuroNumerique",
+    "#Surveillance",
+    "#ControleAlgorithme",
+    "#ViePrivee"
+   ],
+   "tags": [
+    "euro numerique",
+    "controle transaction",
+    "verification age",
+    "algorithme",
+    "BCE",
+    "CyberSecure",
+    "vie privee",
+    "paiement numerique"
+   ]
+  },
+  {
+   "id": "S4",
+   "section": 14,
+   "titre_section": "Canada 2022 : le camion qui a fait tomber le mythe du compte inviolable",
+   "texte": "Un juge français, Nicolas Guillou, subit le même sort en 2025 : sa carte Visa est bloquée sur ordre de Washington, pour avoir déplu à la Cour pénale internationale. Et ce n’est pas le pire : contrairement aux espèces, chaque euro numérique laisse une trace informatique indélébile. Vous croyez que c’est un accident ? Le précédent canadien prouve que le contrôle monétaire est devenu une arme politique. Et l’Europe s’apprête à suivre, avec un euro numérique programmable dès 2029. Imaginez : la BCE pourrait « mettre en pause » votre compte, sans juge, comme à Ottawa. Et si un juge perd sa carte pour avoir déplu à Washington, qui garantit que demain, ce ne sera pas vous pour avoir déplu à Bruxelles ? La question n’est plus technique, elle est existentielle : dans un monde où l’argent est programmable, qui programmera les programmeurs ?",
+   "titre": "Compte gelé sans juge : le précédent canadien arrive en Europe",
+   "description": "En 2022, le Canada a gelé les comptes de manifestants en 24h. Un juge français a vu sa carte Visa bloquée sur ordre US en 2025. L'euro numérique programmable permettra ce contrôle direct par la BCE dès 2029.",
+   "hashtags": [
+    "#France",
+    "#Canada",
+    "#EuroNumerique",
+    "#GelComptes",
+    "#Souverainete"
+   ],
+   "tags": [
+    "gel comptes",
+    "manifestants",
+    "Canada 2022",
+    "Visa",
+    "Mastercard",
+    "sanctions",
+    "euro numerique",
+    "controle politique"
+   ]
+  }
+ ],
+ "videos": []
+}
