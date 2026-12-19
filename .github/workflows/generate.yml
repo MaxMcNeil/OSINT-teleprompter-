@@ -36,9 +36,9 @@ on:
           - podcast (grand dossier)
         default: expert
       duree:
-        description: "Durée en minutes (live ≈ 35 ; podcast 60 à 120)"
+        description: "Durée en minutes (live ≈ 60 : mesuré le 19/12, l'audience monte encore après 40 min → le plus fort au début, 2e VAGUE de choc vers 45 min, dernier chapitre RÉSERVE ; podcast 60 à 120)"
         required: true
-        default: "20"
+        default: "60"
       these:
         description: "Thèse / angle à étayer (optionnel)"
         required: false

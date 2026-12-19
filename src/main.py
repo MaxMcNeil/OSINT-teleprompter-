@@ -473,7 +473,8 @@ def main():
     lang = config.lang_cfg(a.langue, a.sujet)
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
-           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast, "darknet": darknet_info}
+           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast, "darknet": darknet_info,
+           "duree": a.duree}
     print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {'podcast — grand dossier' if podcast else a.style}"
           + (f", revue de presse ({len(titres)} titres)" if titres else ""))
 
@@ -554,6 +555,9 @@ def main():
             prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
             print(f"   ! découpage Shorts/vidéos ignoré ({str(e)[:80]}) → script sans passages marqués")
 
+    # repères des lives longs : 🌊 2e VAGUE et 🔋 RÉSERVE (lignes ▶ : affichées au prompteur, jamais lues)
+    if len(prompteur) == len(secs):
+        prompteur = [f"{s['marque']}\n\n{t}" if s.get("marque") else t for s, t in zip(secs, prompteur)]
     print("[5/5] Documents de sortie…")
     _STOP["protege"] = True        # le script est écrit : un arrêt de sécurité ne doit plus interrompre l'enregistrement
     clean_txt = "\n\n".join(prompteur)

@@ -129,6 +129,13 @@ ORDRE = ("ORDRE DE RÉTENTION : le premier acte est le plus explosif ; les actes
          "s'ils s'ouvrent sur un fait humain ou chiffré qui choque à lui seul (mesuré sur la chaîne : ils ne gardent que 6 % du public).")
 
 
+# LIVES LONGS (mesuré le 19/12/2026 : l'audience montait encore à 40 min ; YouTube pousse le live tant qu'il dure)
+VAGUES = """DEUX VAGUES (live d'environ une heure) : le chapitre le plus CHOC ouvre le live (les 45 premières minutes portent les deux plus
+forts) ; puis une 2e VAGUE : le 3e chapitre le plus choc, une révélation NOUVELLE et non une redite, placé vers les deux tiers du live ;
+le DERNIER chapitre est une RÉSERVE : un vrai dossier complet et autonome, que le présentateur ne lira que si l'audience monte encore.
+Ajoute au JSON : "vague": index (0 = premier) du chapitre de la 2e vague, "reserve": true si le dernier chapitre est la réserve."""
+
+
 def plan(ctx, chosen, words):
     expert = ctx.get("style", "expert") != "satirique"
     n_ch = max(1, min(40, round(words / 700)))
@@ -145,7 +152,7 @@ dans un ordre qui SUIT LE RAISONNEMENT de la requête (cause -> mécanisme -> co
 Chaque angle doit être une idée-force {'d\'analyste (« Pékin n\'a même pas besoin de gagner : il attend que l\'Occident se paralyse »)' if expert else 'satirique (« Bruxelles organise la pénurie avec un tableur »)'}, pas une simple rubrique (pas « Les importations »). Répartis TOUS les faits ci-dessous (chacun dans un seul chapitre),
 en regroupant ceux qui se répondent.{chr(10) + REVUE if ctx.get('titres') else ''}{chr(10) + ORDRE if expert else ''}
 Réponds en JSON : {{"titre_live": str, "teaser": str, "chapitres": [{{"titre": str, "angle": str, "points": ["P1"], "fact_ids": ["F1","F2"]}}]}}
-("teaser" : une phrase qui annonce, sans la dévoiler, la révélation du DERNIER chapitre, pour garder le public jusqu'au bout.)
+("teaser" : une phrase qui annonce, sans la dévoiler, la révélation du DERNIER chapitre, pour garder le public jusqu'au bout.){chr(10) + VAGUES if (not ctx.get('podcast') and float(ctx.get('duree') or 0) >= 45 and n_ch >= 5) else ''}
 
 FAITS :
 {listing}"""
@@ -171,6 +178,12 @@ FAITS :
     for k, i in enumerate(leftovers):
         chapters[k % len(chapters)]["fact_ids"].append(i)
     ctx["teaser"] = " ".join(str(j.get("teaser") or "").split())[:300]
+    if not ctx.get("podcast") and float(ctx.get("duree") or 0) >= 45 and len(chapters) >= 5:
+        v = j.get("vague")
+        if isinstance(v, int) and 1 <= v < len(chapters):
+            chapters[v]["marque"] = "▶ 🌊 2e VAGUE : le gros dossier de la 2e partie — monte le ton, c'est là que YouTube amène le plus de monde"
+        if j.get("reserve") is True:
+            chapters[-1]["marque"] = "▶ 🔋 RÉSERVE : lis ce chapitre SEULEMENT si le nombre de spectateurs monte encore — sinon passe à la conclusion"
     titre = j.get("titre_live")
     return (titre.strip() if isinstance(titre, str) and titre.strip() else ctx["sujet"]), chapters
 
