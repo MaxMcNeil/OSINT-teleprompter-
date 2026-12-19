@@ -115,6 +115,22 @@ disent « live », comprends « épisode » : n'écris JAMAIS « live », « dir
 - AUDITEUR : « vous » ; des questions ouvertes à l'auditeur pour qu'il réponde en commentaire (jamais « écrivez X si… »).
 """
 
+RECIT = """TECHNIQUE DE RÉCIT (celle des grands podcasts d'enquête qui tiennent l'auditeur une heure) — UNIQUEMENT avec les faits fournis :
+- OUVERTURE À FROID : on entre au milieu de l'action — un moment précis, un lieu, une heure, une personne qui ne sait pas encore ce qui
+  l'attend (« Le 12 mai, à 6 h du matin, dans un hôpital de… »). Pas de « aujourd'hui nous allons parler de ». La scène, puis la question.
+- UN PERSONNAGE CENTRAL par chapitre (victime, enquêteur, lanceur d'alerte, hacker, ministre) : ce qu'il veut, ce qui l'en empêche,
+  ce qu'il risque. L'auditeur suit une personne, pas un dossier.
+- L'INFORMATION RETENUE : dire ce que le personnage ignore encore (« Ce qu'il ne sait pas, c'est que… »), annoncer qu'une pièce manque
+  et ne la donner que plus loin. Une révélation forte au milieu de chaque chapitre, une autre à la fin.
+- ALTERNANCE scène / décryptage : une scène datée et concrète, puis le pourquoi et le comment (à qui ça profite, ce que ça révèle),
+  puis la scène suivante. Jamais deux paragraphes d'explication d'affilée.
+- CHRONOLOGIE SENSIBLE : dates et heures quand les faits les donnent ; le temps qui presse ; « trois semaines plus tard… ».
+- FIN DE CHAPITRE EN SUSPENSION : une question ou une révélation inachevée qui oblige à écouter la suite.
+- DERNIER CHAPITRE : le dénouement, puis ce que l'affaire dit de nous — et ce qui pourrait arriver ici, en France.
+- INTERDIT : inventer un détail de scène, un dialogue, une pensée, un lieu ou une heure absents des faits. Une scène sans détail
+  disponible se raconte sobrement ; le suspense vient de l'ordre des révélations, pas de l'invention.
+"""
+
 
 def _norm(t):
     """Normalisation valable pour TOUTES les écritures (latin, arabe…) : minuscules, sans accents ni signes diacritiques
@@ -224,6 +240,11 @@ def citation_text(c, code):
 # ------------------------------------------------------------------ rôles des sections (style expert)
 def role(kind, sec, ctx, device=""):
     r = _role(kind, sec, ctx, device)
+    if kind == "hook" and (ctx.get("podcast") or ctx.get("darknet")):
+        r = ("OUVERTURE À FROID (avant tout le reste) : 5 à 9 phrases courtes. On entre au milieu de l'action : LE moment le plus fort de "
+             "l'affaire (date, lieu, personne — seulement s'ils sont dans les faits), raconté au présent comme une scène, ce que la personne "
+             "ignore encore, puis LA question qui va hanter tout l'épisode. AUCUNE source citée, aucune salutation, aucun « aujourd'hui "
+             "nous allons parler de ». Dernière phrase : une promesse de révélation (« et ce qu'on va découvrir est bien pire »).")
     if ctx.get("podcast") and r:          # un épisode de podcast n'est pas un live
         r = re.sub(r"\bdu live\b", "de l'épisode", r)
         r = re.sub(r"\ble live\b", "l'épisode", r)

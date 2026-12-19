@@ -168,7 +168,7 @@ def _reprendre(a, lang, ctx, words, d):
     try:
         json.dump({"sujet": a.sujet, "these": a.these, "langue": lang["code"], "court": court,
                    "demontrer": br.get("demontrer", ""), "raisonnement": br.get("raisonnement", []),
-                   "cibles": br.get("cibles", []), "points": pts},
+                   "cibles": br.get("cibles", []), "points": pts, "darknet": ctx.get("darknet")},
                   open(os.path.join(d, "requete.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
         print(f"   ! requete.json non écrit ({str(e)[:80]})")
@@ -212,6 +212,12 @@ def _rechercher(a, lang, ctx, words, late):
     nxt = collect.assign_ids(sources)
     print(f"   {len(sources)} sources uniques ; récupération des textes…")
     collect.enrich(sources, lang)
+    if ctx.get("darknet"):          # 🕵️ la transcription de l'épisode = source principale (faits et chronologie, jamais recopiée)
+        from . import darknet
+        dn = darknet.sources(ctx["darknet"])
+        nxt = collect.assign_ids(dn, nxt)
+        sources = dn + sources
+        print(f"   + {len(dn)} partie(s) de la transcription Darknet Diaries EP {ctx['darknet']['n']}")
 
     _D = d = os.path.join(a.out, f"{datetime.datetime.now():%Y-%m-%d_%Hh%M}_{slug(court)}")
     os.makedirs(d, exist_ok=True)
@@ -326,7 +332,12 @@ def _description(ctx, titre, secs, facts, sources, d, problems):
     """Titres provocateurs + description YouTube (tags et hashtags inclus). Ne fait jamais échouer le run."""
     print("   Titres + description YouTube…")
     try:
-        _w(os.path.join(d, "description.txt"), youtube.build(ctx, titre, secs, facts, sources))
+        desc = youtube.build(ctx, titre, secs, facts, sources)
+        if ctx.get("darknet"):      # crédit obligatoire de la source d'origine
+            dn = ctx["darknet"]
+            desc = desc.rstrip() + (f"\n\nRécit d'origine : podcast Darknet Diaries de Jack Rhysider, épisode {dn['n']} « {dn['titre']} » "
+                                    f"({dn['url']}, en anglais). Faits recoupés et mis en perspective par Le Journal du NON.\n")
+        _w(os.path.join(d, "description.txt"), desc)
         print("   description.txt écrit")
         try:    # post Communauté (à publier ~1 h avant le live) — facultatif
             pc = youtube.post_avant()
@@ -429,6 +440,21 @@ def main():
         commentaire.run(a, v, os.getenv("VIDEO_COMMENTEE_NOM") or os.path.basename(v), a.out)
         return
     titres = []
+    darknet_info = None
+    if os.getenv("MODE", "").strip().lower().startswith(("dossier noir", "darknet", "🕵")) and not os.getenv("MINIATURE_SEULE", "").strip():
+        from . import darknet
+        print("[0/5] Dossier noir du Net : choix de l'épisode Darknet Diaries le plus porteur pour la chaîne…")
+        ch = darknet.choisir(a.out, a.langue if (a.langue or "auto") != "auto" else "fr")
+        if not ch:
+            raise SystemExit("Dossier noir : impossible de lire la liste des épisodes Darknet Diaries (site injoignable). Relance plus tard.")
+        darknet_info = ch["darknet"]
+        if not a.sujet:
+            a.sujet = ch["sujet"]
+        if not a.these and ch.get("these"):
+            a.these = ch["these"]
+        if (a.langue or "auto").lower() == "auto":
+            a.langue = "fr"
+        print(f"   sujet : {a.sujet}\n   angle : {a.these or '(à comprendre)'}")
     if (a.titres.strip() or a.captures.strip()) and not os.getenv("MINIATURE_SEULE", "").strip():
         print("[0/5] Revue de presse : lecture des titres…")
         titres = revue.assembler(a.titres, a.captures)
@@ -447,7 +473,7 @@ def main():
     lang = config.lang_cfg(a.langue, a.sujet)
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
-           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast}
+           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast, "darknet": darknet_info}
     print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {'podcast — grand dossier' if podcast else a.style}"
           + (f", revue de presse ({len(titres)} titres)" if titres else ""))
 
