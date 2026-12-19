@@ -1,6 +1,7 @@
 """Planification, écriture par chapitres et calage exact sur la durée du live."""
 from __future__ import annotations
 
+import os
 import re
 
 from . import config, histoire, langue, llm, oral, structure
@@ -258,7 +259,7 @@ def garde_fou(out, budget, titre="", court=False):
     return out
 
 
-def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), extra_ids=(), device="", said=()):
+def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), extra_ids=(), device="", said=(), prio_gemini=False):
     ids = list(sec["fact_ids"]) + list(extra_ids)
     sel = [facts_by_id[i] for i in ids if i in facts_by_id]
     kind = sec["kind"]
@@ -318,7 +319,9 @@ RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUE
     from . import relais
     relais.PLAFOND_MOTS = int(budget * 2.5) + 150 if budget else 0
     try:
-        out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
+        # écriture des chapitres : Gemini d'abord (les relais gratuits inventent des faits sur les longs textes) —
+        # relais seulement si Gemini est épuisé ; variable ECRITURE_GEMINI=non pour revenir aux relais d'abord
+        out = garde_fou(_tidy(llm.text(llm.ask(p, temperature=0.95, gemini_d_abord=prio_gemini and os.getenv("ECRITURE_GEMINI", "oui") != "non")), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
     finally:
         relais.PLAFOND_MOTS = 0
     if not current and len(out.split()) < max(8, budget * 0.25):      # réponse vide / bloquée / tronquée : un second essai
@@ -512,7 +515,7 @@ def generate(ctx, facts, words):
         print(f"   écriture : {s['titre']} ({s['budget']} mots)")
         try:
             s["text"] = write_section(ctx, s, s["budget"], by_id, tail, titles,
-                                      device=devices[k % len(devices)], said=structure.deja_dit(secs[:k]))
+                                      device=devices[k % len(devices)], said=structure.deja_dit(secs[:k]), prio_gemini=True)
             if s.get("kind") in ("chapter", "hook", "liens"):
                 s["text"] = oral.finition_orale(oral.phrases_courtes(s["text"]), max_tics=2)
         except (SystemExit, RuntimeError) as e:     # quota/délai : on garde ce qui est déjà écrit
@@ -646,9 +649,17 @@ def fit(ctx, secs, target, by_id, unused, tol=0.03, rounds=5):
                 print(f"   le fond demande plus de temps : {reste - target} mots de plus que prévu "
                       f"(≈ +{(reste - target) / config.WPM:.0f} min) gardés plutôt que de couper dans le sens")
             return
+        if not unused:
+            # plus aucun fait inutilisé : on N'ÉTIRE PAS le texte (étirer sans matière = remplissage, et les IA inventent
+            # alors des faits) — le podcast / live dure simplement moins que prévu
+            print(f"   matière épuisée : {total} mots gardés tels quels (≈ {total / config.WPM:.0f} min), sans remplissage")
+            return
         tw = sum(s.get("weight", 1) for s in body)
         for s in body:
+            if not unused:
+                break
             share = round(diff * s.get("weight", 1) / tw)
+            share = min(share, len(unused) * config.WORDS_PER_FACT)   # on n'ajoute que ce que de NOUVEAUX faits justifient
             if share < 20:
                 continue
             want = wc(s["text"]) + share
