@@ -2,11 +2,13 @@
 
 ## Hook
 
-Le débat autour de la mise en place d'un euro numérique oppose les institutions européennes, qui le présentent comme une modernisation nécessaire des paiements souverains, à des observateurs et défenseurs des libertés publiques, qui s'inquiètent de possibles dérives en matière de contrôle financier et de protection de la vie privée. Selon les déclarations des institutions de l'Union européenne, un accord politique a été conclu entre le Parlement européen et les États membres afin de définir le cadre juridique de cette future monnaie numérique de banque centrale (MNBC). D'après le Conseil de l'Union européenne, cité notamment par Reuters, le projet prévoit que la Banque centrale européenne (BCE) fixera des plafonds de détention pour les particuliers et les entreprises, bien que le montant exact de cette limite n'ait pas encore été arrêté. Les critiques du projet perçoivent l'euro numérique comme un potentiel instrument de contrôle étatique des flux économiques. Leurs arguments s'articulent principalement autour de plusieurs risques :
+Le 10 décembre 2026, à deux heures et demie du matin, pendant que l'Europe dormait, Bruxelles a scellé l'accord qui va changer la nature de votre argent.
 
-1. La surveillance et les limites de détention : L'instauration d'un plafond non chiffré soulève des craintes quant à la capacité des autorités à restreindre arbitrairement l'épargne individuelle ou à orienter les flux monétaires, limitant ainsi la souveraineté financière des citoyens. Des précédents historiques de restrictions sur les actifs privés, tels que l'ordre exécutif 6102 sur l'or aux États-Unis en 1933, sont régulièrement cités pour illustrer la capacité d'intervention étatique sur les moyens de paiement et les réserves de valeur. Le déclin de l'argent liquide : Une partie des usagers craint que le déploiement d'un substitut numérique n'accélère la disparition progressive des espèces physiques, qui demeurent le garant d'un anonymat complet. À l'inverse, la Banque centrale européenne et la Commission européenne défendent le projet sous l'angle de la souveraineté économique et de l'innovation face aux géants privés de la tech et aux systèmes de cartes internationaux :
+L'euro numérique. Une monnaie émise directement par la Banque centrale européenne. Avec un plafond de détention… dont le montant n'est écrit nulle part dans l'accord. Christine Lagarde a parlé d'environ 3 000 euros. Mais qui décidera du chiffre définitif ? Pas vous.
 
-1. Protection de la vie privée : Dans ses rapports d'avancement, la BCE affirme que la conception de l'euro numérique intègre une fonctionnalité hors ligne visant un niveau de confidentialité similaire à celui du numéraire. Dans ce mode hors ligne, les données personnelles de transaction ne sont partagées ni avec les prestataires de services de paiement, ni avec l'Eurosystème, ni avec les fournisseurs techniques tiers. Préservation du rôle des banques commerciales : L'existence de limites de détention est justifiée par les autorités non pas comme un outil de surveillance, mais comme une mesure prudentielle pour éviter une fuite massive des dépôts des banques commerciales vers les comptes de la banque centrale en période de crise financière. Refus de la monnaie programmable : Les représentants de l'Eurosystème précisent régulièrement que l'euro numérique n'a pas vocation à devenir une monnaie programmable, c'est-à-dire une monnaie assortie de conditions restrictives d'utilisation ou de dates d'expiration, et qu'il n'est pas conçu pour remplacer l'argent liquide, dont le cours légal et la disponibilité sont réaffirmés dans les textes législatifs européens.
+Et pendant qu'on vous promet que le cash est « protégé », l'Union européenne interdira dès juillet 2027 tout paiement en liquide supérieur à 10 000 euros auprès d'une entreprise, avec un contrôle d'identité systématique dès 3 000 euros.
+
+Ce soir, une seule question : quand votre argent devient un logiciel, qui tient la télécommande ?
 
 ## Citation
 
@@ -16,10 +18,9 @@ Au premier siècle, le satiriste romain dénonçait déjà l'illusion d'une auto
 
 ## Accueil et programme
 
-Bienvenue dans le Journal du NON, et la réponse est Non. Le projet d'euro numérique porté par l'Union européenne fait l'objet d'un débat politique et économique intense opposant les objectifs institutionnels de souveraineté financière aux craintes relatives à la vie privée et au contrôle étatique.
+Bienvenue dans le Journal du NON, et la réponse est non.
 
-Selon la Banque centrale européenne (BCE) et la Commission européenne, l'euro numérique a pour vocation d'adapter la monnaie publique à l'ère numérique tout en complétant les espèces physiques :
-Souveraineté des paiements : Les institutions européennes soulignent la forte dépendance de la zone euro vis-à-vis des systèmes de paiement internationaux privés (notamment Visa et Mastercard).
+Pendant plus d'une heure, je vais vous montrer comment cet accord a été bouclé dans la nuit, ce que cache ce plafond sans chiffre, ce que veut dire une monnaie « programmable », et pourquoi l'argent liquide recule à une vitesse que Bruxelles ne met jamais en une. Puis l'Histoire : l'or confisqué aux Américains en 1933, les comptes gelés à Chypre en 2013, le yuan numérique chinois. Et enfin, à qui tout cela profite vraiment.
 
 ## 1️⃣ L’accord qui s’est signé dans le noir
 
