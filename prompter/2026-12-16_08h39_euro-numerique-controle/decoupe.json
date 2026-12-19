@@ -2,112 +2,116 @@
  "version": 1,
  "source": "osint",
  "lang": "fr",
- "titre": "Euro numérique : l'accord scellé dans la nuit du 9-10 décembre 2026 — l'outil de contrôle déguisé en innovation de paiement",
+ "titre": "Euro numérique : l’accord secret du 9‑10 dec 2026, le plafond invisible, la monnaie programmable et la mort annoncée du cash – l’outil de contrôle avant l’innovation",
  "chaine": "Le Journal du NON",
  "run": {
   "depot": "MaxMcNeil/OSINT-teleprompter-",
-  "id": "50468850321"
+  "id": "50476479900"
  },
- "date": "2026-12-19T10:01:25.431806+00:00",
+ "date": "2026-12-19T11:12:32.144730+00:00",
  "shorts": [
   {
    "id": "S1",
    "section": 5,
-   "titre_section": "Le plafond fantôme : on vous interdit de détenir trop... sans vous dire combien",
-   "texte": "La BCE teste des plafonds jusqu’à 3 000 euros, mais le montant exact reste son secret. Pourquoi ? Parce que l’incertitude, c’est le pouvoir. Si vous ne savez pas où est la limite, vous vous auto-censurerez. Et si demain, la BCE décide que 2 000 euros, c’est déjà trop ? Ou 1 000 ? Rien ne l’empêche. L’accord politique lui donne les clés, sans garde-fou.",
-   "titre": "Le plafond secret de la BCE : l'incertitude comme arme de contrôle",
-   "description": "La BCE teste des plafonds à 3 000 € mais garde le montant final secret pour vous forcer à l'autocensure. Si vous ne savez pas où est la limite, vous vous autocensurez. Et si demain la BCE décide que 1 000 €, c'est déjà trop ? Rien ne l'en empêche.",
+   "titre_section": "2️⃣ Le plafond de détention : un chiffre caché, un pouvoir visible",
+   "texte": "La Banque centrale européenne s’est officiellement arrogé le droit de plafonner le montant d’euros numériques qu’un citoyen peut détenir, tout en refusant d’inscrire le chiffre exact dans le texte d’accord. Vous avez bien entendu. Les institutions européennes créent un portefeuille souverain, mais la jauge reste vide dans la loi. Vous devez accepter l’outil avant même de savoir quelle somme vous aurez le droit d’y stocker. C’est exactement comme signer un bail où le propriétaire se réserve le droit de décider, après emménagement, de la superficie exacte de votre salon.",
+   "titre": "Un plafond caché dans la loi : l'euro numérique vous l'interdit",
+   "description": "La BCE s'arroge le droit de plafonner vos euros numériques sans inscrire le montant dans la loi. Vous devez accepter l'outil avant même de connaître la limite.",
    "hashtags": [
-    "#France",
-    "#EuroNumerique",
+    "#EuroNumérique",
     "#BCE",
-    "#SurveillanceFinanciere",
-    "#LiberteFinanciere"
+    "#LibertéFinancière",
+    "#Contrôle"
    ],
    "tags": [
-    "euro numerique",
+    "euro numérique",
     "BCE",
-    "plafond detention",
-    "controle financier",
-    "autocensure",
+    "plafond de détention",
     "Christine Lagarde",
-    "monnaie programmable",
-    "liberte financiere"
+    "monnaie centrale",
+    "épargne",
+    "contrôle financier",
+    "Europe",
+    "libertés publiques",
+    "surveillance"
    ]
   },
   {
    "id": "S2",
    "section": 7,
-   "titre_section": "La monnaie qui obéit : la programmabilité n'est pas un bug, c'est la fonctionnalité",
-   "texte": "Imaginez un euro qui ne peut servir qu'à acheter du pain, mais pas de l'essence. Ou qui expire après une date fixe, comme un yaourt. En 2027, la BCE prévoit des ateliers pour intégrer l'IA dans les paiements et explorer les cas d'usage dans le secteur public. Objectif : automatiser les restrictions. Sauf que le coffre-fort, c'est votre porte-monnaie. Et la clé est entre leurs mains. L'architecture sera \"cryptoagile\" : les algorithmes pourront être modifiés à la volée. Un jour, votre euro sert à acheter des livres ; le lendemain, plus de livres. Sans débat, sans vote. Parce que la programmabilité, c'est le pouvoir de décider à votre place.",
-   "titre": "Votre argent programmé : pain oui, essence non, livres interdits",
-   "description": "L'euro numérique permet de restreindre vos achats à certains produits ou de faire expirer votre argent comme un yaourt. La BCE prévoit d'automatiser ces restrictions via l'IA dès 2027.",
+   "titre_section": "4️⃣ La fin annoncée du cash : un plan à 10 ans",
+   "texte": "Dès juillet 2027, l’Union européenne interdira tout paiement en liquide supérieur à 10 000 euros auprès d'une entreprise et imposera un contrôle d’identité systématique dès 3 000 euros. À partir de ce montant, sortir vos propres billets de banque fera de vous un individu suspect soumis à vérification d’identité. Ce n’est pas un ajustement technique. C’est le début du grand rétrécissement. Observez le calendrier que Bruxelles a méticuleusement assemblé. Ce verrou de juillet 2027 sur les espèces arrive pile au moment où le projet pilote de l'euro numérique démarre sur le terrain. Ensuite, d'ici 2029, chaque commerçant de la zone euro sera obligé d’accepter l’euro numérique dans sa boutique et sur internet. Et 2029, c'est justement l'échéance fixée par l'Eurosystème pour lancer sa première émission officielle. Voyez-vous la manœuvre de tenaille ?",
+   "titre": "Cash fiché dès 3 000 € : le plan à 10 ans de Bruxelles",
+   "description": "Dès juillet 2027, l'UE interdit les paiements en liquide au-delà de 10 000 € et fiche les acheteurs dès 3 000 €. Le calendrier coïncide pile avec le pilote de l'euro numérique.",
    "hashtags": [
-    "#France",
-    "#EuroNumerique",
-    "#Programmabilite",
-    "#ControleSocial",
-    "#IA"
+    "#ArgentLiquide",
+    "#EuroNumérique",
+    "#UnionEuropéenne",
+    "#Cash"
    ],
    "tags": [
-    "monnaie programmable",
-    "euro numerique",
-    "restriction achats",
-    "date expiration",
-    "intelligence artificielle",
-    "BCE",
-    "controle etatique",
-    "liberte depense"
+    "argent liquide",
+    "cash",
+    "contrôle d'identité",
+    "plafond espèces",
+    "euro numérique",
+    "Bruxelles",
+    "commerçants",
+    "anonymat",
+    "2027",
+    "surveillance"
    ]
   },
   {
    "id": "S3",
-   "section": 8,
-   "titre_section": "« Pas programmable », dit Panetta — les tests disent l'inverse depuis 2022",
-   "texte": "Les appels d’offres de 2023 révèlent une API d’arrêt de transaction, activable par les États en cas de « menace à la sécurité ». Vous avez bien lu : votre argent pourrait être gelé sur simple décision administrative, sans recours. Le système intègre une balise d’identification de l’âge, capable de refuser un achat si vous ne correspondez pas aux critères légaux. Acheter une bière à 20 ans ? Refusé. Un paquet de cigarettes à 19 ans ? Impossible. Le commerçant n’a même pas besoin de vérifier : l’euro numérique le fait pour lui. Big Brother n’aurait pas fait mieux.",
-   "titre": "Visa refusée à 20 ans : l'euro numérique décide pour vous",
-   "description": "La BCE a signé un contrat pour une 'couche de contrôle d'usage dynamique' avec balise d'âge intégrée. Acheter une bière à 20 ans ? Refusé automatiquement par l'algorithme, sans intervention du commerçant.",
+   "section": 9,
+   "titre_section": "6️⃣ Le gel des comptes au Canada 2022 : le test du contrôle numérique",
+   "texte": "Ce n’était pas une dictature militaire. C’était une démocratie libérale du G7 appliquant la loi sur les mesures d’urgence face au mouvement des camionneurs à Ottawa. Du jour au lendemain, des cartes de crédit ont cessé de fonctionner. Des comptes courants ont été verrouillés. Des dons participatifs de vingt dollars ont suffi pour transformer des particuliers en cibles financières du pouvoir exécutif. On vous répète souvent que la numérisation des paiements apporte confort, fluidité et modernité. Mais quand l’argent n’est qu’une ligne de code hébergée par des serveurs sous tutelle, votre subsistance dépend directement de votre docilité politique. Dans un monde sans espèces, couper les vivres d’un opposant ne demande ni procès, ni policiers au pied de sa porte. Il suffit d’une pression sur une touche de clavier.",
+   "titre": "Canada 2022 : une démocratie a coupé les comptes en un clic",
+   "description": "Face aux camionneurs d'Ottawa, des cartes ont cessé de fonctionner et des dons de 20 $ ont suffi à transformer des citoyens en cibles financières. Sans espèces, couper les vivres d'un opposant ne demande qu'une touche.",
    "hashtags": [
-    "#France",
-    "#EuroNumerique",
-    "#Surveillance",
-    "#ControleAlgorithme",
-    "#ViePrivee"
+    "#Canada",
+    "#Camionneurs",
+    "#GelDesComptes",
+    "#Libertés"
    ],
    "tags": [
-    "euro numerique",
-    "controle transaction",
-    "verification age",
-    "algorithme",
-    "BCE",
-    "CyberSecure",
-    "vie privee",
-    "paiement numerique"
+    "Canada",
+    "mouvement des camionneurs",
+    "Ottawa",
+    "gel des comptes",
+    "loi mesures d'urgence",
+    "paiements",
+    "opposants",
+    "démocratie",
+    "espèces",
+    "contrôle"
    ]
   },
   {
    "id": "S4",
-   "section": 14,
-   "titre_section": "Canada 2022 : le camion qui a fait tomber le mythe du compte inviolable",
-   "texte": "Un juge français, Nicolas Guillou, subit le même sort en 2025 : sa carte Visa est bloquée sur ordre de Washington, pour avoir déplu à la Cour pénale internationale. Et ce n’est pas le pire : contrairement aux espèces, chaque euro numérique laisse une trace informatique indélébile. Vous croyez que c’est un accident ? Le précédent canadien prouve que le contrôle monétaire est devenu une arme politique. Et l’Europe s’apprête à suivre, avec un euro numérique programmable dès 2029. Imaginez : la BCE pourrait « mettre en pause » votre compte, sans juge, comme à Ottawa. Et si un juge perd sa carte pour avoir déplu à Washington, qui garantit que demain, ce ne sera pas vous pour avoir déplu à Bruxelles ? La question n’est plus technique, elle est existentielle : dans un monde où l’argent est programmable, qui programmera les programmeurs ?",
-   "titre": "Compte gelé sans juge : le précédent canadien arrive en Europe",
-   "description": "En 2022, le Canada a gelé les comptes de manifestants en 24h. Un juge français a vu sa carte Visa bloquée sur ordre US en 2025. L'euro numérique programmable permettra ce contrôle direct par la BCE dès 2029.",
+   "section": 10,
+   "titre_section": "7️⃣ Le yuan numérique : le modèle de surveillance étatique",
+   "texte": "Deux mille cent milliards d'euros : c’est le montant colossal de transactions déjà absorbées par le yuan numérique chinois sur plus de deux cent trente millions de portefeuilles individuels. Deux mille cent milliards, oui. Pendant que Bruxelles présente encore son projet comme une simple modernisation technique, Pékin fournit la démonstration concrète de l’outil en conditions réelles. Tout a commencé lorsque les géants technologiques privés ont bouleversé le paysage national des paiements. Face à cette autonomie financière échappant à son emprise, l’État chinois a immédiatement réagi en lançant son projet pilote en 2020. Le résultat ? Plus de dix‑huit millions de portefeuilles d’entreprises ouverts et près de trois milliards et demi de transactions de détail enregistrées sous le regard direct de la banque centrale.",
+   "titre": "2 100 milliards : le yuan numérique, l'arme de surveillance parfaite",
+   "description": "Le yuan numérique chinois a déjà absorbé 2 100 milliards d'euros sur 230 millions de portefeuilles. La démonstration concrète de l'outil de surveillance que Bruxelles présente encore comme une simple modernisation.",
    "hashtags": [
-    "#France",
-    "#Canada",
-    "#EuroNumerique",
-    "#GelComptes",
-    "#Souverainete"
+    "#Chine",
+    "#YuanNumérique",
+    "#Surveillance",
+    "#CréditSocial"
    ],
    "tags": [
-    "gel comptes",
-    "manifestants",
-    "Canada 2022",
-    "Visa",
-    "Mastercard",
-    "sanctions",
-    "euro numerique",
-    "controle politique"
+    "yuan numérique",
+    "Chine",
+    "crédit social",
+    "surveillance étatique",
+    "portefeuille numérique",
+    "banque centrale",
+    "Pékin",
+    "score social",
+    "transactions",
+    "contrôle"
    ]
   }
  ],

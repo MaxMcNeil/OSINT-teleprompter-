@@ -2,26 +2,26 @@
 
 Les passages ci-dessous sont marqués 🎬 / 📼 au prompteur : les lire MOT POUR MOT pour que le découpage automatique les retrouve.
 
-## 🎬 S1 — Le plafond secret de la BCE : l'incertitude comme arme de contrôle
-La BCE teste des plafonds à 3 000 € mais garde le montant final secret pour vous forcer à l'autocensure. Si vous ne savez pas où est la limite, vous vous autocensurez. Et si demain la BCE décide que 1 000 €, c'est déjà trop ? Rien ne l'en empêche.
-#France #EuroNumerique #BCE #SurveillanceFinanciere #LiberteFinanciere
+## 🎬 S1 — Un plafond caché dans la loi : l'euro numérique vous l'interdit
+La BCE s'arroge le droit de plafonner vos euros numériques sans inscrire le montant dans la loi. Vous devez accepter l'outil avant même de connaître la limite.
+#EuroNumérique #BCE #LibertéFinancière #Contrôle
 
-> La BCE teste des plafonds jusqu’à 3 000 euros, mais le montant exact reste son secret. Pourquoi ? Parce que l’incertitude, c’est le pouvoir. Si vous ne savez pas où est la limite, vous vous auto-censurerez. Et si demain, la BCE décide que 2 000 euros, c’est déjà trop ? Ou 1 000 ? Rien ne l’empêche. L’accord politique lui donne les clés, sans garde-fou.
+> La Banque centrale européenne s’est officiellement arrogé le droit de plafonner le montant d’euros numériques qu’un citoyen peut détenir, tout en refusant d’inscrire le chiffre exact dans le texte d’accord. Vous avez bien entendu. Les institutions européennes créent un portefeuille souverain, mais la jauge reste vide dans la loi. Vous devez accepter l’outil avant même de savoir quelle somme vous aurez le droit d’y stocker. C’est exactement comme signer un bail où le propriétaire se réserve le droit de décider, après emménagement, de la superficie exacte de votre salon.
 
-## 🎬 S2 — Votre argent programmé : pain oui, essence non, livres interdits
-L'euro numérique permet de restreindre vos achats à certains produits ou de faire expirer votre argent comme un yaourt. La BCE prévoit d'automatiser ces restrictions via l'IA dès 2027.
-#France #EuroNumerique #Programmabilite #ControleSocial #IA
+## 🎬 S2 — Cash fiché dès 3 000 € : le plan à 10 ans de Bruxelles
+Dès juillet 2027, l'UE interdit les paiements en liquide au-delà de 10 000 € et fiche les acheteurs dès 3 000 €. Le calendrier coïncide pile avec le pilote de l'euro numérique.
+#ArgentLiquide #EuroNumérique #UnionEuropéenne #Cash
 
-> Imaginez un euro qui ne peut servir qu'à acheter du pain, mais pas de l'essence. Ou qui expire après une date fixe, comme un yaourt. En 2027, la BCE prévoit des ateliers pour intégrer l'IA dans les paiements et explorer les cas d'usage dans le secteur public. Objectif : automatiser les restrictions. Sauf que le coffre-fort, c'est votre porte-monnaie. Et la clé est entre leurs mains. L'architecture sera "cryptoagile" : les algorithmes pourront être modifiés à la volée. Un jour, votre euro sert à acheter des livres ; le lendemain, plus de livres. Sans débat, sans vote. Parce que la programmabilité, c'est le pouvoir de décider à votre place.
+> Dès juillet 2027, l’Union européenne interdira tout paiement en liquide supérieur à 10 000 euros auprès d'une entreprise et imposera un contrôle d’identité systématique dès 3 000 euros. À partir de ce montant, sortir vos propres billets de banque fera de vous un individu suspect soumis à vérification d’identité. Ce n’est pas un ajustement technique. C’est le début du grand rétrécissement. Observez le calendrier que Bruxelles a méticuleusement assemblé. Ce verrou de juillet 2027 sur les espèces arrive pile au moment où le projet pilote de l'euro numérique démarre sur le terrain. Ensuite, d'ici 2029, chaque commerçant de la zone euro sera obligé d’accepter l’euro numérique dans sa boutique et sur internet. Et 2029, c'est justement l'échéance fixée par l'Eurosystème pour lancer sa première émission officielle. Voyez-vous la manœuvre de tenaille ?
 
-## 🎬 S3 — Visa refusée à 20 ans : l'euro numérique décide pour vous
-La BCE a signé un contrat pour une 'couche de contrôle d'usage dynamique' avec balise d'âge intégrée. Acheter une bière à 20 ans ? Refusé automatiquement par l'algorithme, sans intervention du commerçant.
-#France #EuroNumerique #Surveillance #ControleAlgorithme #ViePrivee
+## 🎬 S3 — Canada 2022 : une démocratie a coupé les comptes en un clic
+Face aux camionneurs d'Ottawa, des cartes ont cessé de fonctionner et des dons de 20 $ ont suffi à transformer des citoyens en cibles financières. Sans espèces, couper les vivres d'un opposant ne demande qu'une touche.
+#Canada #Camionneurs #GelDesComptes #Libertés
 
-> Les appels d’offres de 2023 révèlent une API d’arrêt de transaction, activable par les États en cas de « menace à la sécurité ». Vous avez bien lu : votre argent pourrait être gelé sur simple décision administrative, sans recours. Le système intègre une balise d’identification de l’âge, capable de refuser un achat si vous ne correspondez pas aux critères légaux. Acheter une bière à 20 ans ? Refusé. Un paquet de cigarettes à 19 ans ? Impossible. Le commerçant n’a même pas besoin de vérifier : l’euro numérique le fait pour lui. Big Brother n’aurait pas fait mieux.
+> Ce n’était pas une dictature militaire. C’était une démocratie libérale du G7 appliquant la loi sur les mesures d’urgence face au mouvement des camionneurs à Ottawa. Du jour au lendemain, des cartes de crédit ont cessé de fonctionner. Des comptes courants ont été verrouillés. Des dons participatifs de vingt dollars ont suffi pour transformer des particuliers en cibles financières du pouvoir exécutif. On vous répète souvent que la numérisation des paiements apporte confort, fluidité et modernité. Mais quand l’argent n’est qu’une ligne de code hébergée par des serveurs sous tutelle, votre subsistance dépend directement de votre docilité politique. Dans un monde sans espèces, couper les vivres d’un opposant ne demande ni procès, ni policiers au pied de sa porte. Il suffit d’une pression sur une touche de clavier.
 
-## 🎬 S4 — Compte gelé sans juge : le précédent canadien arrive en Europe
-En 2022, le Canada a gelé les comptes de manifestants en 24h. Un juge français a vu sa carte Visa bloquée sur ordre US en 2025. L'euro numérique programmable permettra ce contrôle direct par la BCE dès 2029.
-#France #Canada #EuroNumerique #GelComptes #Souverainete
+## 🎬 S4 — 2 100 milliards : le yuan numérique, l'arme de surveillance parfaite
+Le yuan numérique chinois a déjà absorbé 2 100 milliards d'euros sur 230 millions de portefeuilles. La démonstration concrète de l'outil de surveillance que Bruxelles présente encore comme une simple modernisation.
+#Chine #YuanNumérique #Surveillance #CréditSocial
 
-> Un juge français, Nicolas Guillou, subit le même sort en 2025 : sa carte Visa est bloquée sur ordre de Washington, pour avoir déplu à la Cour pénale internationale. Et ce n’est pas le pire : contrairement aux espèces, chaque euro numérique laisse une trace informatique indélébile. Vous croyez que c’est un accident ? Le précédent canadien prouve que le contrôle monétaire est devenu une arme politique. Et l’Europe s’apprête à suivre, avec un euro numérique programmable dès 2029. Imaginez : la BCE pourrait « mettre en pause » votre compte, sans juge, comme à Ottawa. Et si un juge perd sa carte pour avoir déplu à Washington, qui garantit que demain, ce ne sera pas vous pour avoir déplu à Bruxelles ? La question n’est plus technique, elle est existentielle : dans un monde où l’argent est programmable, qui programmera les programmeurs ?
+> Deux mille cent milliards d'euros : c’est le montant colossal de transactions déjà absorbées par le yuan numérique chinois sur plus de deux cent trente millions de portefeuilles individuels. Deux mille cent milliards, oui. Pendant que Bruxelles présente encore son projet comme une simple modernisation technique, Pékin fournit la démonstration concrète de l’outil en conditions réelles. Tout a commencé lorsque les géants technologiques privés ont bouleversé le paysage national des paiements. Face à cette autonomie financière échappant à son emprise, l’État chinois a immédiatement réagi en lançant son projet pilote en 2020. Le résultat ? Plus de dix‑huit millions de portefeuilles d’entreprises ouverts et près de trois milliards et demi de transactions de détail enregistrées sous le regard direct de la banque centrale.
