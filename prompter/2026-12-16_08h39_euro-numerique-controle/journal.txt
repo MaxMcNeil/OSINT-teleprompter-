@@ -1,0 +1,106 @@
+[  0.0 min]    délai du run : 195 min (arrêt de sécurité à 200 min)
+[  0.0 min] [1/5] Cible : 90.0 min = 13050 mots (145 mots/min), langue français, style podcast — grand dossier
+[  0.0 min] [2/5] REPRISE de prompter/2026-12-16_08h39_euro-numerique-controle : 432 sources et 160 faits déjà vérifiés, recherche sautée
+[  0.0 min] [3/5] Faits repris tels quels (déjà extraits et vérifiés)
+[  0.0 min] [4/5] Écriture du script…
+[  0.0 min]    160 faits retenus pour 13050 mots (0 en réserve) — style expert
+[  0.0 min]   relais Groq : openai/gpt-oss-120b
+[  0.0 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[  0.0 min]   relais OpenRouter : nvidia/nemotron-3-ultra-550b-a55b:free, z-ai/glm-5.3:free
+[  3.4 min]   ! OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free : réponse vide (length) : écarté pour ce run
+[  3.4 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[  3.4 min]   relais OVHcloud : gpt-oss-120b, Qwen3.5-397B-A17B, Meta-Llama-3_3-70B-Instruct
+[  3.8 min]   1 clé(s) Gemini chargée(s)
+[  3.8 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  3.8 min]   > clé n°1 / gemini-3.8-flash
+[  3.8 min]   ! recherche Google intégrée sans quota sur cette clé : désactivée pour ce run (la collecte presse continue)
+[  3.8 min]    ! recherche Google intégrée indisponible pour vérifier la citation (Recherche Google intégrée indisponible (pas de quota de rech) → recherche web gratuite
+[  3.8 min]    citation vérifiée par recherche web gratuite : rien de clair
+[  3.8 min]    citation (liste sûre) : « Mais qui gardera les gardiens ? » — Juvénal
+[  3.8 min]    écriture : Hook (350 mots)
+[  5.0 min]    écriture : Citation (45 mots)
+[  6.6 min]    écriture : Accueil et programme (30 mots)
+[  8.0 min]    ! Accueil et programme : 534 mots pour 30 demandés (réponse hors de contrôle) → ramenée à 89 mots
+[  8.0 min]    écriture : 1️⃣ L’accord qui s’est signé dans le noir (1032 mots)
+[  9.4 min]    écriture : 2️⃣ Le plafond de détention : un chiffre caché, un pouvoir visible (851 mots)
+[  9.4 min]   ! gemini-3.8-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[  9.6 min]   > clé n°1 / gemini-3.7-flash
+[ 10.8 min]    écriture : 3️⃣ Programmabilité : la monnaie qui obéit aux ordres (794 mots)
+[ 12.6 min]    écriture : 4️⃣ La fin annoncée du cash : un plan à 10 ans (779 mots)
+[ 14.8 min]    écriture : 5️⃣ Le décret 6102 de 1933 : le premier prélude du contrôle monétaire moderne (657 mots)
+[ 16.0 min]    écriture : 6️⃣ Le gel des comptes au Canada 2022 : le test du contrôle numérique (584 mots)
+[ 16.2 min]    écriture : 7️⃣ Le yuan numérique : le modèle de surveillance étatique (722 mots)
+[ 16.7 min]    écriture : 8️⃣ Qui profite réellement ? Banques, États, Big Tech (750 mots)
+[ 17.1 min]    écriture : 9️⃣ Le mécanisme du plafond : du 3 000 € à la fuite massive vers la BCE (584 mots)
+[ 17.4 min]    écriture : 🔟 La traçabilité totale : pourquoi chaque paiement en ligne laisse une empreinte (613 mots)
+[ 17.8 min]    écriture : 1️⃣1️⃣ La dépendance aux cartes étrangères : le vrai moteur du projet (599 mots)
+[ 18.1 min]    écriture : 1️⃣2️⃣ Le coût caché : 18 milliards d’euros pour le secteur bancaire (469 mots)
+[ 18.6 min]    écriture : 1️⃣3️⃣ Le scénario de la « monnaie de contrôle » – tout peut être bloqué (483 mots)
+[ 20.3 min]    écriture : 1️⃣4️⃣ Scénario 1 : Adoption massive, cash quasi disparu (563 mots)
+[ 20.3 min]   ! quota journalier épuisé : clé n°1 / gemini-3.8-flash
+[ 20.6 min]   ! gemini-3.7-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 20.8 min]   > clé n°1 / gemini-3.6-flash
+[ 24.7 min]   ! LLM: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': -> nouvel essai dans 3s
+[ 24.8 min]   ! quota journalier épuisé : clé n°1 / gemini-3.7-flash
+[ 26.7 min]    écriture : 1️⃣5️⃣ Scénario 2 : Résistance citoyenne et retour du cash underground (534 mots)
+[ 30.4 min]    écriture : 1️⃣6️⃣ Scénario 3 : Utilisation comme arme géopolitique (584 mots)
+[ 30.8 min]    écriture : 1️⃣7️⃣ Le signal d’alerte à surveiller : le texte final du règlement publié (556 mots)
+[ 30.9 min]   ! gemini-3.6-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 31.1 min]   > clé n°1 / gemini-3.5-flash
+[ 31.1 min]   ! gemini-3.5-flash surchargé (clé n°1) : on passe au modèle suivant pendant 90s
+[ 31.3 min]   > clé n°1 / gemini-2.5-flash
+[ 31.3 min]   ! gemini-2.5-flash introuvable (clé n°1), suivant
+[ 34.9 min]    écriture : 1️⃣8️⃣ L’indignation légitime : la perte de liberté financière (548 mots)
+[ 36.1 min]    écriture : Je relie les points (600 mots)
+[ 36.7 min]    écriture : Conclusion (300 mots)
+[ 40.7 min]   ! LLM: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': -> nouvel essai dans 3s
+[ 41.3 min]    anti-répétition : 21 formule(s) déjà dite(s) supprimée(s)
+[ 41.3 min]    calage 1: 11139/13050 mots
+[ 41.3 min]    matière épuisée : 11139 mots gardés tels quels (≈ 77 min), sans remplissage
+[ 41.3 min]    calage 1: 11139/13050 mots
+[ 41.3 min]    matière épuisée : 11139 mots gardés tels quels (≈ 77 min), sans remplissage
+[ 41.3 min]    précédents historiques : 28 phrase(s) contrôlée(s), 23 retirée(s) (jugé)
+[ 41.4 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[ 41.6 min]   ! Groq openai/gpt-oss-120b : requête trop grosse pour ce modèle : modèle suivant
+[ 42.0 min]    découpage préparé : 4 short(s), 0 vidéo(s) marqués au prompteur
+[ 42.0 min] [5/5] Documents de sortie…
+[ 42.0 min]    script enregistré : 10658 mots
+[ 42.0 min]    liens des sources ajoutés à la fin du script
+[ 42.0 min]    Titre + miniature (analyse du top 3 YouTube)…
+[ 42.0 min]   ! OpenRouter z-ai/glm-5.3:free : limite par minute (5s) : modèle suivant
+[ 42.0 min]   ! OVHcloud gpt-oss-120b : limite par minute (1082845s) : modèle suivant
+[ 43.1 min]    titre : Euro Numérique : Le Piège | ok
+[ 43.1 min]    Titres + description YouTube…
+[ 43.3 min]   ! JSON invalide (Expecting ',' delimiter: line 1 column 2000 (char 1999)), nouvel essai
+[ 43.4 min]    description.txt écrit
+[ 43.4 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[ 43.4 min] 
+[ 43.4 min] Euro numérique : l’accord secret du 9‑10 dec 2026, le plafond invisible, la monnaie programmable et la mort annoncée du cash – l’outil de contrôle avant l’innovation
+[ 43.4 min] 
+[ 43.4 min] Script : 10658 mots ≈ 73.5 min (cible 90.0) · 432 sources · 160 faits vérifiés · 2605 s
+[ 43.4 min] 
+[ 43.4 min] IA utilisées : Groq gpt-oss-120b ×8, OpenRouter glm-5.3:free ×5, OVHcloud gpt-oss-120b ×1, OVHcloud Qwen3.5-397B-A17B ×1, Gemini ×24
+[ 43.4 min] 
+[ 43.4 min] ⚠ Matière limitée sur ce sujet.
+[ 43.4 min] 
+[ 43.4 min] ⚠ Point P6 de ta requête (« Gel des comptes au Canada en 2022 comme exemple de contrôle numérique ») : AUCUN fait cité dans le script (0 fait(s) trouvé(s)). Source introuvable ou trop faible : précise-le dans le champ thèse ou relance.
+[ 43.4 min] 
+[ 43.4 min] ⚠ Script plus court que la cible : 10658 mots au lieu de 13050 (quota ou délai atteint pendant l'écriture, ou matière insuffisante).
+[ 43.4 min] Fichiers : prompter/2026-12-16_08h39_euro-numerique-controle
+[ 43.4 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 43.4 min] 
+[ 43.4 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 43.4 min] |---|---|---:|---:|---:|
+[ 43.4 min] | Gemini | gemini-3.8-flash | 14 | 72 883 | 26 201 |
+[ 43.4 min] | Gemini | gemini-3.6-flash | 8 | 43 760 | 31 570 |
+[ 43.4 min] | OpenRouter | z-ai/glm-5.3:free | 5 | 25 641 | 4 337 |
+[ 43.4 min] | Gemini | gemini-3.7-flash | 2 | 10 832 | 3 573 |
+[ 43.4 min] | OpenRouter | nvidia/nemotron-3-ultra-550b-a55b:free | 1 | 9 613 | 8 000 |
+[ 43.4 min] | Groq | openai/gpt-oss-120b | 8 | 9 409 | 4 942 |
+[ 43.4 min] | OVHcloud | gpt-oss-120b | 1 | 9 072 | 1 785 |
+[ 43.4 min] | OVHcloud | Qwen3.5-397B-A17B | 1 | 2 185 | 5 663 |
+[ 43.4 min] | Total | | 40 | 183 395 | 86 071 |
+[ 43.4 min] 
+[ 43.4 min] - Coût réel de ce run : 0.0000 $ (tout gratuit)
+[ 43.4 min] - Si tout passait par Gemini payant : 0.27 $ en 2.5 Flash, 1.05 $ en 3.5 Flash
+[ 43.4 min] 

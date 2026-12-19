@@ -116,8 +116,11 @@ def _trouver_reprise(a, mode="auto", jours=4):
             except ValueError:
                 continue
             if os.path.exists(os.path.join(d, "script_teleprompter.txt")) and \
-                    not os.path.exists(os.path.join(d, "ECRITURE_INCOMPLETE.txt")):
-                continue            # script complet : rien à reprendre (un script coupé, lui, est repris)
+                    not os.path.exists(os.path.join(d, "ECRITURE_INCOMPLETE.txt")) and \
+                    not os.path.exists(os.path.join(d, "sections.json")):
+                continue            # script complet sans sections sauvées : rien à reprendre
+            # (avec sections.json : on relance pour CORRIGER — les sections propres sont gardées, les ratées réécrites,
+            #  et la recherche n'est pas refaite : quota épargné)
             try:
                 with open(os.path.join(d, "requete.json"), encoding="utf-8") as fh:
                     if _norm_sujet(json.load(fh).get("sujet")) != _norm_sujet(a.sujet):
@@ -390,7 +393,12 @@ def main():
     ap.add_argument("--out", default=os.getenv("OUT_DIR", "prompter"))
     a = ap.parse_args()
     a.sujet = " ".join(a.sujet.split())
+    podcast = a.style.strip().lower().startswith("pod")   # 🎙️ podcast « grand dossier » : style expert écrit pour l'écoute
     a.style = "satirique" if a.style.strip().lower().startswith("sat") else "expert"
+    if podcast:
+        a.no_interactions = True                            # pas de chat dans un podcast
+        if a.duree < 45:
+            print(f"  podcast : {a.duree} min, c'est court pour un grand dossier (60 à 120 min conseillées)")
     if not (1 <= a.duree <= 360):
         print(f"  ! durée {a.duree} min hors limites : ramenée entre 1 et 360 min")
         a.duree = min(360.0, max(1.0, a.duree))
@@ -406,7 +414,9 @@ def main():
     # Délai adapté à la longueur du live (dépôt public : minutes GitHub gratuites) : 20 min de live → 55 min de run,
     # 30 → 75, 45 → 105, plafonné à 110 (l'étape du workflow est coupée à 118). Sans DEADLINE_AUTO : DEADLINE_MIN tel quel.
     if os.getenv("DEADLINE_AUTO", "").strip().lower() in ("1", "oui", "true") and not os.getenv("MINIATURE_SEULE", "").strip():
-        dl = min(110.0, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, a.duree - 20)))
+        # podcast (1–2 h de texte) : jusqu'à 3 h 40 de run (étape coupée à 4 h) ; live : plafond 110 min inchangé
+        plafond = 220.0 if (os.getenv("STYLE", "").strip().lower().startswith("pod")) else 110.0
+        dl = min(plafond, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, a.duree - 20)))
         llm.DEADLINE = dl * 60
         os.environ["HARD_STOP_MIN"] = f"{dl + 5:.0f}"
         print(f"   délai du run : {dl:.0f} min (arrêt de sécurité à {dl + 5:.0f} min)")
@@ -437,8 +447,8 @@ def main():
     lang = config.lang_cfg(a.langue, a.sujet)
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
-           "defense": not a.no_defense, "interactions": not a.no_interactions}
-    print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {a.style}"
+           "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast}
+    print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {'podcast — grand dossier' if podcast else a.style}"
           + (f", revue de presse ({len(titres)} titres)" if titres else ""))
 
     # Budget de temps : la recherche ne doit jamais manger le temps d'écriture (≈ 8 min + 1 min / 1000 mots, à réserver).
@@ -457,6 +467,26 @@ def main():
         d, sources, facts, pts, court, queries, short = _rechercher(a, lang, ctx, words, late)
 
     print("[4/5] Écriture du script…")
+    # écriture SAUVÉE SECTION PAR SECTION (sections.json) : si le quota coupe, la relance (mêmes champs, reprendre = auto)
+    # repart de la première section manquante — un podcast de 1–2 h peut s'écrire sur plusieurs jours de quota gratuit
+    f_sec = os.path.join(d, "sections.json")
+    try:
+        with open(f_sec, encoding="utf-8") as fh:
+            ctx["reprise_sections"] = json.load(fh)
+        if int(ctx["reprise_sections"].get("mots", 0)) != int(words):
+            ctx["reprise_sections"] = None          # autre durée demandée : plan à refaire
+        else:
+            print(f"   reprise de l'écriture : {len(ctx['reprise_sections'].get('textes') or {})} section(s) déjà écrite(s) gardée(s)")
+    except (OSError, ValueError):
+        ctx["reprise_sections"] = None
+
+    def _sauver(etat):
+        try:
+            with open(f_sec, "w", encoding="utf-8") as fh:
+                json.dump({**etat, "mots": words}, fh, ensure_ascii=False, indent=1)
+        except OSError:
+            pass
+    ctx["sauver_sections"] = _sauver
     titre, secs = script.generate(ctx, facts, words)
     titre = " ".join(str(titre).split()) or a.sujet
     reste = 0                          # présentateur HORS DU CONTEXTE : jamais « nous / notre / nos »
@@ -482,12 +512,13 @@ def main():
 
     # LE LIVE PENSÉ POUR ÊTRE RECOUPÉ : passages 🎬 SHORT et 📼 VIDÉO marqués au prompteur (à lire mot pour mot) + decoupe.json
     prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
-    if not manquent and not late():
+    # podcast : les Shorts de l'épisode en dépendent → fait même tard dans le run (1 seul appel), s'il reste 3 min
+    if not manquent and (not late() or (ctx.get("podcast") and llm.elapsed() < llm.DEADLINE - 180)):
         try:
             from . import decoupe, structure
             propres = [{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs]
             nom_chaine = structure.chaine(lang["code"]).get("nom", "")
-            choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json)
+            choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json, podcast=bool(ctx.get("podcast")))
             prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
             for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
                 secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]
@@ -506,6 +537,12 @@ def main():
     # le script d'abord : plus rien d'après (liens, miniature, réseau lent) ne peut le faire perdre
     _w(os.path.join(d, "script_teleprompter.txt"), clean_txt + "\n")
     _w(os.path.join(d, "script_annote.md"), annot + "\n")
+    if ctx.get("podcast"):   # 🎙️ chapitres YouTube estimés (recalés sur ta vraie voix au montage)
+        t, rows = 0.0, []
+        for s_ in secs:
+            rows.append(f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{int(t % 60):02d} {s_['titre']}" if t >= 3600 else f"{int(t // 60):02d}:{int(t % 60):02d} {s_['titre']}")
+            t += len(script.clean(s_["text"]).split()) / a.wpm * 60
+        _w(os.path.join(d, "chapitres.txt"), "\n".join(rows) + "\n")
     print(f"   script enregistré : {final_words} mots")
     try:        # liens du commentaire épinglé : on décode les liens Google News des sources citées, en temps limité
         budget = time.monotonic() + float(os.getenv("GNEWS_BUDGET_S", "150"))

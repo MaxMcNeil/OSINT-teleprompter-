@@ -2,6 +2,7 @@
 Une seule requête IA ; en cas d'échec, une version sans IA est écrite quand même (jamais de run cassé)."""
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter
 
@@ -38,11 +39,21 @@ AVANT = {
 }
 
 
+POST_PODCAST = [False]
+AVANT_PODCAST = {"fr": "🎙️ NOUVEL ÉPISODE DANS 1 HEURE", "en": "🎙️ NEW EPISODE IN 1 HOUR", "it": "🎙️ NUOVO EPISODIO TRA 1 ORA",
+                 "ar": "🎙️ حلقة جديدة بعد ساعة"}
+
+
 def post_avant():
     """post-communaute.txt : à publier ~1 h avant le live (l'API YouTube ne permet pas de publier un post Communauté)."""
     if not POST:
         return ""
     h, fait, soir, cloche = AVANT.get(POST["code"], AVANT["en"])
+    if POST_PODCAST[0]:
+        h = AVANT_PODCAST.get(POST["code"], AVANT_PODCAST["en"])
+        soir = {"fr": "Au programme :", "en": "In this episode:", "it": "In questo episodio:", "ar": "في هذه الحلقة:"}.get(POST["code"], "In this episode:")
+        cloche = {"fr": "Activez la cloche 🔔 pour être prévenu à la sortie.", "en": "Turn on the bell 🔔 to be notified when it drops.",
+                  "it": "Attivate la campanella 🔔 per essere avvisati all'uscita.", "ar": "فعّلوا الجرس 🔔 ليصلكم إشعار عند النشر."}.get(POST["code"], cloche)
     out = [h, "", POST.get("choc") or POST.get("titre", ""), ""]
     if POST.get("accroche") and POST.get("accroche") != POST.get("titre"):
         out += [POST["accroche"], ""]
@@ -87,7 +98,8 @@ def build(ctx, titre, secs, facts, sources):
     pubs = _publishers(secs, facts, sources)
     debut = script.clean("\n\n".join(s["text"] for s in secs[:3]))[:1500]
     pts = "\n".join(f"- {x['intitule']}" for x in ctx.get("points") or [])
-    p = f"""Tu es expert YouTube (CTR, SEO, rétention). Live : « {titre} ». Langue : {ctx['lang']['nom']} (TOUT en {ctx['lang']['nom']}).
+    p = ("FORMAT : PODCAST « grand dossier » (épisode long publié en Première). N'écris JAMAIS « live », « direct » ni « en ce moment » : "
+         "c'est un épisode. Le titre promet une révélation ou une enquête.\n" if ctx.get("podcast") else "") + f"""Tu es expert YouTube (CTR, SEO, rétention). Live : « {titre} ». Langue : {ctx['lang']['nom']} (TOUT en {ctx['lang']['nom']}).
 Chaîne : {ch.get('nom') or '(sans nom)'}.
 POINTS DU LIVE :
 {pts or '- ' + ctx['sujet'][:300]}
@@ -150,11 +162,18 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
         x = " ".join(str(x or "").split())
         return x if x and len(x) <= 220 and langue.paragraphe_ok(x, code) and not POUCE.search(x) else ""
     POST.clear()
+    POST_PODCAST[0] = bool(ctx.get("podcast"))
     POST.update({"code": code, "titre": titres[0], "accroche": base["accroche"], "decouvrir": base["decouvrir"][:5],
                  "choc": _ok(j.get("choc")) if isinstance(j, dict) else "", "teaser": _ok(j.get("teaser")) if isinstance(j, dict) else ""})
     desc = [base["accroche"], ""]
     if base["decouvrir"]:
         desc += [lib["decouvrir"]] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]
+    if ctx.get("podcast"):   # 🎙️ chapitres YouTube (estimés ; recalés sur ta voix au montage)
+        t, ch_ = 0.0, []
+        for s_ in secs:
+            ch_.append((f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{int(t % 60):02d}" if t >= 3600 else f"{int(t // 60):02d}:{int(t % 60):02d}") + f" {s_['titre']}")
+            t += len(script.clean(s_.get("text") or "").split()) / float(os.getenv("WPM_PODCAST") or 145) * 60
+        desc += ch_ + [""]
     if pubs:
         desc += [f"{lib['sources']} : " + ", ".join(pubs) + "."]
     desc += [MENTION.get(code, MENTION["en"]), "", lib["abonne"] if not ch.get("nom") else

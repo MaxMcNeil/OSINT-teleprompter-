@@ -27,14 +27,15 @@ on:
         required: false
         default: ""
       style:
-        description: "Style du script"
+        description: "Style du script — 🎙️ podcast (grand dossier) = épisode long écrit pour l'écoute, en chapitres (mets la durée à 60–120 min, toutes langues)"
         type: choice
         options:
           - expert
           - satirique
+          - podcast (grand dossier)
         default: expert
       duree:
-        description: "Durée du live en minutes"
+        description: "Durée en minutes (live ≈ 35 ; podcast 60 à 120)"
         required: true
         default: "20"
       these:
@@ -64,7 +65,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 135
+    timeout-minutes: 250
     env:
       COUT_IA_JSON: /tmp/cout-ia.json
       # clés communes à la génération et au ciblage du Finder
@@ -337,7 +338,7 @@ jobs:
           n=$(find "$RUNNER_TEMP/captures" -type f | wc -l)
           if [ "$n" -eq 0 ]; then echo "::warning::Aucune image trouvée dans la Release « $TAG » : le script se base sur les titres/sujet tapés"; fi
       - name: Générer
-        timeout-minutes: 118
+        timeout-minutes: 235
         env:
           PYTHONUTF8: "1"
           DEADLINE_MIN: "55"

@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "source": "osint",
+ "lang": "fr",
+ "titre": "Euro numérique : l’accord secret du 9‑10 dec 2026, le plafond invisible, la monnaie programmable et la mort annoncée du cash – l’outil de contrôle avant l’innovation",
+ "chaine": "Le Journal du NON",
+ "run": {
+  "depot": "MaxMcNeil/OSINT-teleprompter-",
+  "id": "50476479900"
+ },
+ "date": "2026-12-19T11:12:32.144730+00:00",
+ "shorts": [
+  {
+   "id": "S1",
+   "section": 5,
+   "titre_section": "2️⃣ Le plafond de détention : un chiffre caché, un pouvoir visible",
+   "texte": "La Banque centrale européenne s’est officiellement arrogé le droit de plafonner le montant d’euros numériques qu’un citoyen peut détenir, tout en refusant d’inscrire le chiffre exact dans le texte d’accord. Vous avez bien entendu. Les institutions européennes créent un portefeuille souverain, mais la jauge reste vide dans la loi. Vous devez accepter l’outil avant même de savoir quelle somme vous aurez le droit d’y stocker. C’est exactement comme signer un bail où le propriétaire se réserve le droit de décider, après emménagement, de la superficie exacte de votre salon.",
+   "titre": "Un plafond caché dans la loi : l'euro numérique vous l'interdit",
+   "description": "La BCE s'arroge le droit de plafonner vos euros numériques sans inscrire le montant dans la loi. Vous devez accepter l'outil avant même de connaître la limite.",
+   "hashtags": [
+    "#EuroNumérique",
+    "#BCE",
+    "#LibertéFinancière",
+    "#Contrôle"
+   ],
+   "tags": [
+    "euro numérique",
+    "BCE",
+    "plafond de détention",
+    "Christine Lagarde",
+    "monnaie centrale",
+    "épargne",
+    "contrôle financier",
+    "Europe",
+    "libertés publiques",
+    "surveillance"
+   ]
+  },
+  {
+   "id": "S2",
+   "section": 7,
+   "titre_section": "4️⃣ La fin annoncée du cash : un plan à 10 ans",
+   "texte": "Dès juillet 2027, l’Union européenne interdira tout paiement en liquide supérieur à 10 000 euros auprès d'une entreprise et imposera un contrôle d’identité systématique dès 3 000 euros. À partir de ce montant, sortir vos propres billets de banque fera de vous un individu suspect soumis à vérification d’identité. Ce n’est pas un ajustement technique. C’est le début du grand rétrécissement. Observez le calendrier que Bruxelles a méticuleusement assemblé. Ce verrou de juillet 2027 sur les espèces arrive pile au moment où le projet pilote de l'euro numérique démarre sur le terrain. Ensuite, d'ici 2029, chaque commerçant de la zone euro sera obligé d’accepter l’euro numérique dans sa boutique et sur internet. Et 2029, c'est justement l'échéance fixée par l'Eurosystème pour lancer sa première émission officielle. Voyez-vous la manœuvre de tenaille ?",
+   "titre": "Cash fiché dès 3 000 € : le plan à 10 ans de Bruxelles",
+   "description": "Dès juillet 2027, l'UE interdit les paiements en liquide au-delà de 10 000 € et fiche les acheteurs dès 3 000 €. Le calendrier coïncide pile avec le pilote de l'euro numérique.",
+   "hashtags": [
+    "#ArgentLiquide",
+    "#EuroNumérique",
+    "#UnionEuropéenne",
+    "#Cash"
+   ],
+   "tags": [
+    "argent liquide",
+    "cash",
+    "contrôle d'identité",
+    "plafond espèces",
+    "euro numérique",
+    "Bruxelles",
+    "commerçants",
+    "anonymat",
+    "2027",
+    "surveillance"
+   ]
+  },
+  {
+   "id": "S3",
+   "section": 9,
+   "titre_section": "6️⃣ Le gel des comptes au Canada 2022 : le test du contrôle numérique",
+   "texte": "Ce n’était pas une dictature militaire. C’était une démocratie libérale du G7 appliquant la loi sur les mesures d’urgence face au mouvement des camionneurs à Ottawa. Du jour au lendemain, des cartes de crédit ont cessé de fonctionner. Des comptes courants ont été verrouillés. Des dons participatifs de vingt dollars ont suffi pour transformer des particuliers en cibles financières du pouvoir exécutif. On vous répète souvent que la numérisation des paiements apporte confort, fluidité et modernité. Mais quand l’argent n’est qu’une ligne de code hébergée par des serveurs sous tutelle, votre subsistance dépend directement de votre docilité politique. Dans un monde sans espèces, couper les vivres d’un opposant ne demande ni procès, ni policiers au pied de sa porte. Il suffit d’une pression sur une touche de clavier.",
+   "titre": "Canada 2022 : une démocratie a coupé les comptes en un clic",
+   "description": "Face aux camionneurs d'Ottawa, des cartes ont cessé de fonctionner et des dons de 20 $ ont suffi à transformer des citoyens en cibles financières. Sans espèces, couper les vivres d'un opposant ne demande qu'une touche.",
+   "hashtags": [
+    "#Canada",
+    "#Camionneurs",
+    "#GelDesComptes",
+    "#Libertés"
+   ],
+   "tags": [
+    "Canada",
+    "mouvement des camionneurs",
+    "Ottawa",
+    "gel des comptes",
+    "loi mesures d'urgence",
+    "paiements",
+    "opposants",
+    "démocratie",
+    "espèces",
+    "contrôle"
+   ]
+  },
+  {
+   "id": "S4",
+   "section": 10,
+   "titre_section": "7️⃣ Le yuan numérique : le modèle de surveillance étatique",
+   "texte": "Deux mille cent milliards d'euros : c’est le montant colossal de transactions déjà absorbées par le yuan numérique chinois sur plus de deux cent trente millions de portefeuilles individuels. Deux mille cent milliards, oui. Pendant que Bruxelles présente encore son projet comme une simple modernisation technique, Pékin fournit la démonstration concrète de l’outil en conditions réelles. Tout a commencé lorsque les géants technologiques privés ont bouleversé le paysage national des paiements. Face à cette autonomie financière échappant à son emprise, l’État chinois a immédiatement réagi en lançant son projet pilote en 2020. Le résultat ? Plus de dix‑huit millions de portefeuilles d’entreprises ouverts et près de trois milliards et demi de transactions de détail enregistrées sous le regard direct de la banque centrale.",
+   "titre": "2 100 milliards : le yuan numérique, l'arme de surveillance parfaite",
+   "description": "Le yuan numérique chinois a déjà absorbé 2 100 milliards d'euros sur 230 millions de portefeuilles. La démonstration concrète de l'outil de surveillance que Bruxelles présente encore comme une simple modernisation.",
+   "hashtags": [
+    "#Chine",
+    "#YuanNumérique",
+    "#Surveillance",
+    "#CréditSocial"
+   ],
+   "tags": [
+    "yuan numérique",
+    "Chine",
+    "crédit social",
+    "surveillance étatique",
+    "portefeuille numérique",
+    "banque centrale",
+    "Pékin",
+    "score social",
+    "transactions",
+    "contrôle"
+   ]
+  }
+ ],
+ "videos": []
+}
