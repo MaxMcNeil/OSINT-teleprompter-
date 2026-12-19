@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Type de script : live (sujet, titres, capture) · commentaire d'une vidéo = ⚠ la vidéo à commenter va dans GOOGLE DRIVE → dossier « montage-joints » (PAS dans Releases) : la plus lourde du dossier est prise, hors ta vidéo « moi… », jamais supprimée ni déplacée"
+        description: "Type de script : live (sujet, titres, capture) · 🕵️ dossier noir du Net = AUCUN numéro à donner : le workflow choisit lui-même l'épisode Darknet Diaries le plus choc pour la chaîne (jamais deux fois le même), raconte l'affaire en français avec la source citée, + l'écho en France ; laisse « sujet » vide (ou écris-y ton angle), mets le style « podcast » et 60–90 min pour un grand récit, ou « expert » et 35 min pour un live · commentaire d'une vidéo = ⚠ la vidéo à commenter va dans GOOGLE DRIVE → dossier « montage-joints » (PAS dans Releases) : la plus lourde du dossier est prise, hors ta vidéo « moi… », jamais supprimée ni déplacée"
         type: choice
         options:
           - live
           - commentaire d'une vidéo
+          - 🕵️ dossier noir du Net (Darknet Diaries, choix auto)
         default: live
       video_commentee:
         description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (+ facultatif, après un espace : le lien de la SOURCE D'ORIGINE, ex. la vidéo YouTube du média que le TikTok a repris → le script cite ce média, jamais un média deviné) (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
@@ -394,7 +395,7 @@ jobs:
       - name: Enregistrer les fichiers dans prompter/ (branche main)
         if: always()
         env:
-          SUJET: ${{ inputs.sujet || inputs.titres || 'revue de presse (capture)' }}
+          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || 'revue de presse (capture)' }}
           OUT_DIR: prompter
         run: |
           git config user.name "github-actions[bot]"
