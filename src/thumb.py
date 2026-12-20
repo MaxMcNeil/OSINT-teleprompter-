@@ -81,12 +81,12 @@ CONTRAINTES DES LIVRABLES
 - composition_miniature : description précise de la miniature (plan, zones, hiérarchie visuelle, couleurs dominantes, zone réservée au texte, ratio 16:9).
 - prompt_image : ANGLAIS STRICT (aucun mot français), prompt Midjourney/Ideogram photoréaliste 8k, FACELESS (aucun visage explicite : silhouettes de dos, mains, objets, documents, lieux, symboles), ultra-sombre, cinématographique. Le visuel DOIT être directement lié au sujet « {sujet} » : AUCUN élément hors-sujet. Pas de personne réelle reconnaissable. Termine par les paramètres : --ar 16:9 --style raw
 - INTERDIT sur la miniature (texte et titre) : « LIVE », « LIVE MAINTENANT », « EN DIRECT », « maintenant », « مباشر », « now » ou tout équivalent.
-- texte_miniature : 3 mots MAXIMUM, couleur de contraste (nom + code hex), police recommandée (nom précis, gras/condensée) et placement.
+{consigne_drapeau}- texte_miniature : 3 mots MAXIMUM, couleur de contraste (nom + code hex), police recommandée (nom précis, gras/condensée) et placement.
 
 Réponds UNIQUEMENT en JSON :
 {{"analyse_titres": {{"par_video": [{{"rang": 1, "structure": "", "declencheurs": [""]}}], "motifs_communs": [""], "ce_qui_fait_la_difference": ""}},
  "analyse_miniatures": {{"par_video": [{{"rang": 1, "architecture": "", "palette": "", "texte_sur_image": "", "point_focal": ""}}], "motifs_communs": [""], "ce_qui_fait_la_difference": ""}},
- "livrables": {{"titre": "", "titres_alternatifs": ["", ""], "pourquoi_ce_titre": "", "composition_miniature": "", "prompt_image": "",
+ "livrables": {{"titre": "", "titres_alternatifs": ["", ""], "pourquoi_ce_titre": "", "composition_miniature": "", "prompt_image": "", "drapeau_pays": "",
                "texte_miniature": {{"texte": "", "couleur": "", "police": "", "placement": ""}}}}}}"""
 
 
@@ -169,7 +169,12 @@ def build(ctx, sources, queries, titre_live, top_facts):
         bloc = ("AUCUNE VIDÉO CONCURRENTE DISPONIBLE : laisse 'par_video' vide, mets 'indisponible' dans les motifs, "
                 "et conçois les livrables d'après les meilleures pratiques High-CTR et les faits.")
     faits = "\n".join(f"- {f['fact']}" for f in top_facts) or "- (aucun)"
-    prompt = PROMPT.format(sujet=sujet, titre_live=titre_live, langue=ctx["lang"]["nom"], faits=faits, bloc_concurrents=bloc)
+    # chaîne arabe : le drapeau du pays dont parle le live, toujours sur la miniature (règle du 20/12/2026)
+    arabe = str(ctx["lang"].get("code") or hl).lower().startswith("ar")
+    drap = ("- drapeau_pays : OBLIGATOIRE (chaîne arabe) : nom ANGLAIS du pays dont parle le live (ex. « Saudi Arabia », « Oman ») ; "
+            "son drapeau national officiel, exact et non déformé, doit apparaître sur la miniature (coin ou drapeau flottant). "
+            "Deux pays au cœur du sujet : les deux, séparés par « + ».\n") if arabe else "- drapeau_pays : laisse vide.\n"
+    prompt = PROMPT.format(sujet=sujet, titre_live=titre_live, langue=ctx["lang"]["nom"], faits=faits, bloc_concurrents=bloc, consigne_drapeau=drap)
     j = None
     for attempt_parts in ([parts, []] if parts else [[]]):     # si les images posent problème, on réessaie sans
         try:
@@ -185,6 +190,10 @@ def build(ctx, sources, queries, titre_live, top_facts):
     if not parts and top3:
         note = "Les miniatures n'ont pas pu être transmises au modèle : analyse faite sur les titres et les chiffres seulement."
     L = _enforce(j["livrables"], sujet)
+    if not arabe:
+        L.pop("drapeau_pays", None)
+    elif not str(L.get("drapeau_pays") or "").strip():
+        print("   ! miniature arabe : le modèle n'a pas donné le pays du drapeau")
     at, am = j.get("analyse_titres"), j.get("analyse_miniatures")
     return L, at if isinstance(at, dict) else {}, am if isinstance(am, dict) else {}, top3, note
 
@@ -220,6 +229,9 @@ def prompt_complet(L) -> str:
               f"- Font: {police}" + ("" if "condens" in police.lower() else ", extra bold condensed"),
               f"- Placement: {tm.get('placement') or 'top left'}",
               "- Very large, readable on a phone screen", ""]
+    if str(L.get("drapeau_pays") or "").strip():
+        o += [f"FLAG (mandatory): the official national flag of {L['drapeau_pays'].strip()}, exact colors and emblem, not distorted, "
+              "clearly visible in a top corner (or as a waving flag in the scene), never covering the text.", ""]
     o += [f"AVOID: {NEGATIF}."]
     return "\n".join(o)
 
