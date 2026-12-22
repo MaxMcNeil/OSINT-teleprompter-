@@ -47,9 +47,47 @@ _BAD = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "v
         "learnlm", "gemma", "thinking", "omni", "native", "-latest")
 
 
+# MODE CLÉ PAYANTE : si le secret GEMINI_PAYANTE existe, TOUT passe par cette seule clé Gemini (facturée) :
+# ni clés Gemini gratuites, ni relais gratuits (Groq, Mistral, NVIDIA…), qui restent configurés en réserve.
+# Revenir au gratuit : supprimer le secret GEMINI_PAYANTE ou mettre la variable IA_MODE = gratuit.
+# Si Google REFUSE la clé payante (facturation coupée, clé supprimée…), le run repasse tout seul sur le gratuit et le dit.
+_PAYANTE_MORTE = [False]
+
+
+def mode_payant() -> bool:
+    return bool(os.getenv("GEMINI_PAYANTE", "").strip()) and not _PAYANTE_MORTE[0] \
+        and os.getenv("IA_MODE", "").strip().lower() != "gratuit"
+
+
+if mode_payant():
+    os.environ["GEMINI_PAYANT"] = "1"          # compteur de coût : Gemini compté au tarif payant
+    if not os.getenv("LLM_RPM"):
+        RPM = 60.0                             # clé facturée : pas de cadence « palier gratuit »
+    print("IA : clé Gemini PAYANTE uniquement (API gratuites en réserve, non utilisées)")
+
+
+def _payante_refusee():
+    """Clé payante refusée par Google : on repart de zéro avec les clés et relais gratuits."""
+    global _KEYS, RPM
+    _PAYANTE_MORTE[0] = True
+    os.environ["GEMINI_PAYANT"] = "0"
+    RPM = float(os.getenv("LLM_RPM", "4"))
+    with _lock:
+        _KEYS = None
+        for d in (_next, _soft, _clients, _verif, _strikes):
+            d.clear()
+        _dead.clear(); _badkeys.clear(); _announced.clear()
+    print("::warning::Clé Gemini PAYANTE refusée par Google → ce run repasse sur les API GRATUITES. "
+          "Vérifie la facturation ou le secret GEMINI_PAYANTE.")
+
+
 def keys():
     """GEMINI_API_KEY, GEMINI_API_KEY_2 … GEMINI_API_KEY_9 (et/ou GEMINI_API_KEYS séparées par des virgules)."""
     global _KEYS
+    if _KEYS is None and mode_payant():
+        _KEYS = [os.environ["GEMINI_PAYANTE"].strip()]
+        _next[0] = 0.0
+        print("  1 clé Gemini PAYANTE chargée")
     if _KEYS is None:
         found = []
         names = ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 10)]
@@ -182,6 +220,8 @@ USAGE_GEMINI = [0]
 
 def relais_d_abord() -> bool:
     from . import relais
+    if mode_payant():
+        return False
     return PRIORITE != "gemini" and bool(relais.actifs())
 
 
@@ -202,11 +242,14 @@ def ask(prompt, temperature: float = 0.7, json_mode: bool = False,
     # gemini_d_abord : tâches courtes où Gemini fait nettement mieux (lecture des captures, document miniature)
     ordre = ["relais", "gemini"] if (relais_d_abord() and not gemini_d_abord) or (image and not _gemini_dispo()) \
         else ["gemini", "relais"]
+    payant = mode_payant()
     erreurs = []
     for src in ordre:
         if time.monotonic() - T0 > DEADLINE:
             raise Deadline(f"délai global de {DEADLINE / 60:.0f} min atteint : on garde ce qui est déjà produit")
         if src == "relais":
+            if payant and mode_payant():   # clé payante toujours valide : jamais de relais gratuit
+                continue
             r = relais.ask(prompt, temperature, json_mode, deadline=lambda: time.monotonic() - T0 > DEADLINE)
             if r is not None:
                 return r
@@ -297,6 +340,9 @@ def _ask_gemini(prompt, temperature: float = 0.7, json_mode: bool = False,
                     _dead.add((i, model, bool(search)))
                     continue
                 print(f"  ! clé n°{i + 1} refusée par Google ({head[:50]}), vérification faite : écartée pour ce run")
+                if mode_payant():
+                    _payante_refusee()        # même appel, maintenant avec les clés gratuites
+                    continue
                 _badkeys.add(i)
                 for m_ in models():
                     _dead.add((i, m_, False))
