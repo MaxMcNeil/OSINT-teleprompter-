@@ -561,6 +561,7 @@ def main():
             DEC["chapitres"] = [{"titre": re.sub(r"^(chapitre|chapter|الفصل)\s*\d+\s*[:.\-–—]\s*", "", p_["titre"], flags=re.I).strip()[:80],
                                  "debut": " ".join(p_["text"].split()[:45])} for p_ in propres if p_.get("text") and p_.get("titre")
                                  and not re.match(r"^(hook|citation|accueil|intro)", p_["titre"], re.I)]
+            DEC["podcast"] = bool(ctx.get("podcast"))     # 🎙️ lu en live → l'après-live fabrique aussi l'épisode audio
             decoupe.ecrire(d, DEC, lang["code"], nom_chaine, titre)
             print(f"   découpage préparé : {len(DEC['shorts'])} short(s), {len(DEC['videos'])} vidéo(s) marqués au prompteur")
         except Exception as e:
