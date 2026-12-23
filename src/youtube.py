@@ -180,5 +180,13 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
         desc += [f"{lib['sources']} : " + ", ".join(pubs) + "."]
     desc += [MENTION.get(code, MENTION["en"]), "", lib["abonne"] if not ch.get("nom") else
              lib["abonne"].replace(".", "") + f" — {ch['nom']}.", "", ", ".join(tags_ok), "", " ".join(hashtags)]
-    out = [f"=== {lib['titres']} ===", ""] + titres + ["", f"=== {lib['desc']} ===", "", "\n".join(desc).strip(), ""]
+    texte = "\n".join(desc).strip()
+    try:      # référencement commun (seo.py, règle du 23/12/2026) : mots internes retirés, 3 villes du pays, chapitres valides
+        from . import seo
+        texte, _, notes = seo.optimiser(titres[0] if titres else "", texte, tags_ok, code)
+        if notes:
+            print("   référencement : " + " · ".join(notes))
+    except Exception as e:  # noqa: BLE001
+        print(f"   ! référencement ignoré ({str(e)[:60]})")
+    out = [f"=== {lib['titres']} ===", ""] + titres + ["", f"=== {lib['desc']} ===", "", texte, ""]
     return "\n".join(out)
