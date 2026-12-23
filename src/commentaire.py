@@ -472,6 +472,7 @@ def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: 
     liste = "\n".join(f"[{k + 1}] « {p['citation'][:500]} »" for k, p in enumerate(ps))
     prompt = f"""Tu écris le texte de prompteur d'un commentateur YouTube qui RÉAGIT à une vidéo (langue : {lang['nom']}), dans le
 style de sa chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{(', satire mordante' if style == 'satirique' else ', regard d’expert qui démonte')} ;
+LANGAGE COURANT : les mots de tous les jours, comme quelqu'un qui raconte ça, en colère, à des gens chez lui — jamais le phrasé d'un présentateur de JT ni d'un livre (« il convient de », « en effet », « par ailleurs », « en outre » interdits) ; en arabe : فصحى مبسطة قريبة من الكلام اليومي, jamais la langue d'un bulletin d'informations.
 jamais un texte tiède qui répète la version officielle.{structure.regles_public(lang["code"])} Le spectateur vient de voir l'ouverture choc : « {ouv['citation'][:500]} ».
 VIDÉO COMMENTÉE : titre « {info.get('titre') or '?'} »{(', chaîne « ' + info['chaine'] + ' »') if info.get('chaine') else ''}.
 SUJET : déduis-le du titre et de TOUTE la transcription ci-dessous, et écris-le dans "sujet" (une phrase). Tout le script parle de
