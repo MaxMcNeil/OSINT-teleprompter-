@@ -74,7 +74,7 @@ def _publishers(secs, facts, sources, n=7):
         for i in re.findall(r"\[(F\d+)\]", sec.get("text") or ""):
             s = sb.get(fb.get(i, {}).get("source_id"))
             pub = (s.publisher or "").strip() if s else ""
-            if pub and len(pub) < 60 and "google" not in pub.lower():
+            if pub and len(pub) < 60 and not re.search(r"google|wiki|wikimedia", pub, re.I):   # jamais Wikipédia comme « source »
                 c[pub] += 1
     return [p for p, _ in c.most_common(n)]
 
@@ -167,7 +167,9 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
                  "choc": _ok(j.get("choc")) if isinstance(j, dict) else "", "teaser": _ok(j.get("teaser")) if isinstance(j, dict) else ""})
     desc = [base["accroche"], ""]
     if base["decouvrir"]:
-        desc += [lib["decouvrir"]] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]
+        epi = {"fr": "Dans cet épisode :", "en": "In this episode:", "it": "In questo episodio:", "ar": "في هذه الحلقة:"}
+        lab = epi.get(code, lib["decouvrir"]) if ctx.get("podcast") else lib["decouvrir"]   # 🎙️ podcast : jamais « Dans ce live »
+        desc += [lab] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]
     if ctx.get("podcast"):   # 🎙️ chapitres YouTube (estimés ; recalés sur ta voix au montage)
         t, ch_ = 0.0, []
         for s_ in secs:
