@@ -1,5 +1,6 @@
 === TITRES (au choix) ===
 
+Arrêté à Courbevoie, puis à Barcelone : le hacker des dossiers psy
 Dossiers psy volés : le hacker qui a poussé au suicide ?
 Le prédateur du Dark Web arrêté en banlieue parisienne
 Psychiatrie et rançon : l'affaire qui a terrifié l'Europe
@@ -9,19 +10,20 @@ Confessions intimes piratées : l'incroyable traque du hacker
 
 Le 3 février 2023 à Courbevoie, une banale intervention de police met fin à la cavale du cybercriminel le plus recherché d'Europe. Derrière cette arrestation se cache le piratage massif de la clinique Vastaamo, où des milliers de dossiers psychiatriques intimes ont été livrés au chantage sur le Dark Web. Plongée dans une défaillance de sécurité hallucinante aux conséquences humaines dramatiques.
 
-Dans ce live :
+Dans cet épisode :
 ▸ La faille de sécurité grotesque d'une clinique privée : des serveurs sans le moindre mot de passe
 ▸ Le chantage personnalisé infligé à des milliers de patients psychiatriques vulnérables
 ▸ La double vie et la cavale française de Julius Kivimäki sous fausse identité roumaine
 ▸ Le coup de filet inattendu des policiers lors d'une intervention à Courbevoie
 ▸ Le procès hors norme, l'extradition et les peines prononcées contre le cybercriminel
+▸ La nouvelle cavale de 2026 et l'arrestation à Barcelone
 
 00:00 Hook
 02:47 Citation
 03:15 Accueil et programme
 03:29 Chapitre 1 : Le hold-up sur les âmes : quand les secrets les plus intimes d'un pays s'étalent sur le Dark Web
 05:45 Chapitre 2 : La porte ouverte aux prédateurs : un serveur médical sans mot de passe ni pare-feu
-09:57 Chapitre 3 : L'identifiant 'root/root' : l'humiliation technique qui a livré 40 000 patients
+09:57 Chapitre 3 : L'identifiant « root » sans mot de passe : l'humiliation technique qui a livré 33 000 patients
 12:57 Chapitre 4 : Dix-huit mois d'omerta criminelle : comment le PDG Ville Tapio a étouffé l'alerte
 16:18 Chapitre 5 : Faux audits et sous-traitance low-cost : la faillite programmée du système Vastaamo
 18:25 Chapitre 6 : Le premier chantage : 40 bitcoins pour faire taire 'Ransom Man'
@@ -34,16 +36,16 @@ Dans ce live :
 39:14 Chapitre 13 : L'extradition et le méga-procès : 24 000 victimes face au mutisme du pirate
 42:27 Chapitre 14 : La condamnation au rabais et le réseau obscur des complices internationaux
 46:19 Chapitre 15 : Le scandale des indemnisations : faillite organisée et mépris des assurances
-51:54 Chapitre 16 : L'acquittement du PDG et la cavale finale : l'impunité totale des coupables
+51:54 Chapitre 16 : L'acquittement du PDG, la nouvelle cavale et l'arrestation à Barcelone
 56:56 Je relie les points
 59:46 Conclusion
 
-Sources : Wikimedia Foundation, Inc., PaDoogler, fipa.bc.ca, podcast Darknet Diaries (Jack Rhysider), krebsonsecurity.com, Ciberseguridad, Berggren Oy.
+Sources : Yle, MTV Uutiset, Helsingin Sanomat, Helsinki Times, KrebsOnSecurity, BankInfoSecurity, The Record, podcast Darknet Diaries (Jack Rhysider).
 Les accusations évoquées sont rapportées par la presse et n'ont pas valeur de condamnation. Toute personne citée bénéficie de la présomption d'innocence et d'un droit de réponse.
 
 Abonnez-vous pour ne rater aucune analyse — Le Journal du NON.
 
-Vastaamo, Julius Kivimaki, Aleksanteri Kivimaki, Courbevoie hacker, cybercriminalite, dark web, piratage psychiatrie, fuite de donnees, dossiers medicaux hackers, chantage numerique, fait divers cyber, interpol cavale, proces vastaamo, securite informatique faille, racket en ligne, justice finlande, enquete cybercrime, true crime france, podcast faits divers, Le Journal du NON, hacker arrete france, extradition Kivimaki, cyberattaque hopital, donnees de sante volees, recit criminel
+Vastaamo, Julius Kivimaki, Aleksanteri Kivimaki, Courbevoie hacker, Barcelone arrestation, cybercriminalite, dark web, piratage psychiatrie, fuite de donnees, dossiers medicaux hackers, chantage numerique, fait divers cyber, interpol cavale, proces vastaamo, securite informatique faille, racket en ligne, justice finlande, enquete cybercrime, true crime france, podcast faits divers, Le Journal du NON, hacker arrete france, extradition Kivimaki, cyberattaque hopital, donnees de sante volees, recit criminel
 
 #Vastaamo #JuliusKivimaki #Cybercriminalite #DarkWeb #Piratage #FaitsDivers #EnqueteCriminelle #TrueCrimeFrance #Justice #Cybersecurite #LeJournalDuNON
 
