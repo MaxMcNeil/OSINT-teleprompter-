@@ -522,7 +522,7 @@ jobs:
         run: |
           set -euo pipefail
           ls output/warroom/ecrans/wr-*.mp4 >/dev/null
-          (cd output/warroom/ecrans && zip -q -0 "$GITHUB_WORKSPACE/WarRoom-ecrans.zip" *.mp4)
+          (cd output/warroom/ecrans && zip -q -0 "$GITHUB_WORKSPACE/WarRoom-ecrans.zip" *.mp4 $(ls *.webm 2>/dev/null))
           N=$(basename "$D"); TAG="ecrans-$(echo "$N" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/-*$//')"
           F="WarRoom-ecrans.zip $D/prompteur-ecrans.txt"; [ -f "$D/miniature-carte.jpg" ] && F="$F $D/miniature-carte.jpg"
           gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
