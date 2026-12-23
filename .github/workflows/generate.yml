@@ -71,6 +71,8 @@ jobs:
   generate:
     runs-on: ubuntu-24.04
     timeout-minutes: 250
+    outputs:
+      dossier: ${{ steps.dossier.outputs.nom }}
     env:
       COUT_IA_JSON: /tmp/cout-ia.json
       # clés communes à la génération et au ciblage du Finder
@@ -420,6 +422,118 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Dossier de ce run (pour les écrans OBS du job suivant)
+        id: dossier
+        if: always()
+        run: |
+          P=$(find prompter -mindepth 2 -maxdepth 2 -name decoupe.json -newer "$RUNNER_TEMP/debut" | head -1)
+          [ -n "$P" ] && echo "nom=$(basename "$(dirname "$P")")" >> "$GITHUB_OUTPUT" || true
+      - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: cout-ia-${{ github.job }}
+          path: /tmp/cout-ia.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+  # 🖥️ ÉCRANS OBS SYNCHRONISÉS AU PROMPTEUR (23/12/2026) — comme une War Room, pour TOUT live OSINT (FR ou Gulf sans visage).
+  # Job SÉPARÉ et non bloquant : s'il échoue, le script, decoupe.json et tout l'après-live restent exactement comme avant.
+  # Il ne touche NI au script lu (mêmes mots ; seules des lignes « ▶ » non lues sont ajoutées), NI à decoupe.json, NI au Drive.
+  # Livre dans une release « ecrans-… » : WarRoom-ecrans.zip (à dézipper dans le dossier War Room du PC, comme d'habitude),
+  # prompteur-ecrans.txt (à charger dans le Prompteur À LA PLACE de script_teleprompter.txt), et pour la chaîne arabe
+  # miniature-carte.jpg (carte réelle du pays + vrai drapeau, sans visage). Chaîne arabe : la fenêtre caméra (vide en sans
+  # visage) montre la carte du pays qui respire au lieu d'un cadre noir. Pas pour : commentaire, podcast, « miniature seule ».
+  ecrans:
+    needs: generate
+    if: >-
+      success() && needs.generate.outputs.dossier != '' && !startsWith(inputs.mode, 'commentaire')
+      && !startsWith(inputs.style, 'podcast') && inputs.miniature_seule == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    continue-on-error: true
+    env:
+      COUT_IA_JSON: /tmp/cout-ia.json
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      D: osint/prompter/${{ needs.generate.outputs.dossier }}
+    steps:
+      - name: Outils War Room (dépôt public Push-overlay, lecture seule)
+        uses: actions/checkout@v5
+        with: { repository: MaxMcNeil/Push-overlay, ref: main }
+      - name: Script de ce run (OSINT, à jour après l'enregistrement)
+        uses: actions/checkout@v5
+        with: { ref: "${{ github.ref_name }}", path: osint }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Outils (ffmpeg…) — avec cache
+        uses: ./.github/actions/setup-media
+      - name: Chrome (préinstallé ; installé seulement s'il manque)
+        run: |
+          for c in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser; do [ -x "$c" ] && { echo "Chrome : $c"; exit 0; }; done
+          P=$(npx --yes @puppeteer/browsers install chrome@stable --path "$HOME/chrome" | awk '{print $2}' | tail -1)
+          [ -x "$P" ] || { echo "::error::Impossible d'installer Chrome"; exit 1; }
+          echo "CHROME_PATH=$P" >> "$GITHUB_ENV"
+      - name: Script → écrans (contenu de chaque chapitre) + prompteur avec repères ▶ (texte lu inchangé)
+        run: |
+          set -euo pipefail
+          node scripts/osint-ecrans/preparer.mjs "$D"
+          # garde-fou : les mots lus doivent être EXACTEMENT ceux du script (seul « Gulf think-tank » s'écrit en lettres arabes)
+          python3 - "$D" <<'PY'
+          import sys, re
+          d = sys.argv[1]
+          g = lambda t: re.sub(r"Gulf think[- ]tank", "غلف ثينك تانك", t, flags=re.I)
+          mots = lambda t: [x for l in g(t.split("————————————")[0]).split("\n") if not l.startswith("▶") for x in l.split()]
+          a, b = mots(open(f"{d}/script_teleprompter.txt").read()), mots(open(f"{d}/prompteur-ecrans.txt").read())
+          if a != b: sys.exit(f"::error::prompteur-ecrans.txt ne reprend pas mot pour mot le script ({len(a)} / {len(b)} mots) : rien livré")
+          print(f"✅ texte lu identique ({len(a)} mots)")
+          PY
+      - name: Écrans OBS (boucles de 20 s par repère)
+        timeout-minutes: 50
+        run: |
+          node scripts/warroom/clips.mjs \
+            || { echo "::warning::rendu échoué : nouvel essai avec un seul Chrome"; EXPLAINER_WORKERS=1 node scripts/warroom/clips.mjs; }
+      - name: Chaîne arabe (sans visage) — carte du pays dans la fenêtre caméra + miniature carte/drapeau
+        if: hashFiles('output/warroom/warroom.json') != ''
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          grep -q '"lang": "ar"' output/warroom/warroom.json || { echo "Chaîne FR : fenêtre caméra = toi (OBS), miniature = ton visage (règles habituelles)"; exit 0; }
+          mkdir -p /tmp/geo && (cd /tmp/geo && npm i --no-save --silent world-atlas topojson-client d3-geo >/dev/null)
+          PAYS=$(node -e 'import("./scripts/lib/drapeaux.mjs").then(m=>{const fs=require("fs");console.log((m.paysDe([fs.readFileSync(process.argv[1],"utf8")])[0])||"")})' "$D/script_teleprompter.txt")
+          echo "Pays du live : ${PAYS:-aucun}"
+          [ -n "$PAYS" ] || exit 0
+          R=$PWD
+          (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" /tmp/carte.png) || exit 0
+          for f in output/warroom/ecrans/wr-*.mp4; do
+            ffmpeg -loglevel error -y -i "$f" -loop 1 -framerate 30 -i /tmp/carte.png -filter_complex \
+              "[1]scale=w='trunc(700*(1.04+0.04*sin(2*PI*t/20))/2)*2':h='trunc(690*(1.04+0.04*sin(2*PI*t/20))/2)*2':eval=frame,crop=646:636,format=yuv420p[m];[0][m]overlay=38:328:shortest=1" \
+              -c:v libx264 -preset veryfast -crf 20 -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -movflags +faststart -an /tmp/c.mp4 && mv /tmp/c.mp4 "$f"
+          done
+          # miniature : le texte choc et le titre écrits par OSINT (miniature.md), sur la vraie carte + le vrai drapeau
+          T=$(grep -m1 -oP 'TEXT ON THE IMAGE[^"]*"\K[^"]+' "$D/miniature.md" || true)
+          S=$(grep -m1 -oP '^\*\*Titre\*\* : \K.+' "$D/miniature.md" || true)
+          [ "$S" = "$T" ] && S=""
+          [ -n "$T" ] && (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" "$R/$D/miniature-carte.jpg" miniature "$T" "$S" "$R/chaines/ar/logo.png") || true
+      - name: Livraison (release ecrans-… + prompteur-ecrans.txt rangé avec le script)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls output/warroom/ecrans/wr-*.mp4 >/dev/null
+          (cd output/warroom/ecrans && zip -q -0 "$GITHUB_WORKSPACE/WarRoom-ecrans.zip" *.mp4)
+          N=$(basename "$D"); TAG="ecrans-$(echo "$N" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/-*$//')"
+          F="WarRoom-ecrans.zip $D/prompteur-ecrans.txt"; [ -f "$D/miniature-carte.jpg" ] && F="$F $D/miniature-carte.jpg"
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" -t "🖥️ Écrans OBS — $N" \
+            -n "1) WarRoom-ecrans.zip → dézippe dans le dossier War Room du PC (comme une War Room). 2) Prompteur : charge prompteur-ecrans.txt (même texte que le script, avec les repères ▶ qui changent l'écran). L'après-live est inchangé." $F
+          cd osint
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "prompter/$N/prompteur-ecrans.txt"; [ -f "prompter/$N/miniature-carte.jpg" ] && git add "prompter/$N/miniature-carte.jpg"
+          git commit -qm "prompter: écrans OBS — $N" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
+          echo "✅ Écrans OBS : release $TAG (WarRoom-ecrans.zip + prompteur-ecrans.txt)" >> "$GITHUB_STEP_SUMMARY"
       - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
         if: always()
         continue-on-error: true
