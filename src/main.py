@@ -522,6 +522,13 @@ def main():
         reste += r
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) (réécriture IA refusée) — relis ces phrases")
+    # CONTRÔLE QUALITÉ FINAL (23/12/2026) : dernières nouvelles + relecture experte contre les faits vérifiés (controle.py)
+    if all((x.get("text") or "").strip() for x in secs) and llm.elapsed() < llm.DEADLINE - 240:
+        try:
+            from . import controle
+            print("   " + controle.controler(secs, facts, a.sujet, titre, lang["nom"], bool(ctx.get("podcast")), llm, d))
+        except Exception as e:  # noqa: BLE001 - jamais bloquant
+            print(f"   ! contrôle qualité ignoré ({str(e)[:80]})")
     # écriture coupée (quota / délai) : repère pour la reprise auto — relancer avec les MÊMES champs réécrit le script
     # complet à partir des faits déjà vérifiés, sans refaire la recherche ; repère effacé dès qu'un script est complet
     marque = os.path.join(d, "ECRITURE_INCOMPLETE.txt")
