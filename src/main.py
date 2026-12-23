@@ -556,6 +556,11 @@ def main():
             prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
             for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
                 secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]
+            # 📑 CHAPITRES DU REPLAY (23/12/2026) : début de chaque chapitre, retrouvé dans ta voix après le live (Push-overlay
+            # depuis-script.mjs) → chapitres horodatés dans la description du replay (liveYOUTUBE-AUTO)
+            DEC["chapitres"] = [{"titre": re.sub(r"^(chapitre|chapter|الفصل)\s*\d+\s*[:.\-–—]\s*", "", p_["titre"], flags=re.I).strip()[:80],
+                                 "debut": " ".join(p_["text"].split()[:45])} for p_ in propres if p_.get("text") and p_.get("titre")
+                                 and not re.match(r"^(hook|citation|accueil|intro)", p_["titre"], re.I)]
             decoupe.ecrire(d, DEC, lang["code"], nom_chaine, titre)
             print(f"   découpage préparé : {len(DEC['shorts'])} short(s), {len(DEC['videos'])} vidéo(s) marqués au prompteur")
         except Exception as e:
