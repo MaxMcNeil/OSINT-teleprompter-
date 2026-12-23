@@ -238,15 +238,31 @@ def youtube_top(queries, hl, n=15):
     if not _yt_keys():
         return []
     ids = []
-    for q in queries:
-        for order in ("viewCount", "relevance"):
-            try:
-                r = _yt_exec(lambda yt: yt.search().list(q=q, part="id", maxResults=n, order=order, type="video",
-                                                         relevanceLanguage=hl))
-                ids += [i["id"]["videoId"] for i in r.get("items", [])]
-            except Exception as e:
-                print(f"  ! youtube_top: {str(e)[:80]}")
+    # 23/12/2026 : la requête courte (« Vastaamo cyberattaque Kivimäki banlieue parisienne ») était trop précise → 0 vidéo.
+    # On ajoute son NOYAU (2 premiers mots : le nom de l'affaire), puis, si c'est encore maigre, la recherche toutes langues
+    # (une affaire étrangère a souvent ses vidéos les plus vues en anglais : utile pour l'analyse titres / miniatures).
+    noyau = []
+    for q in queries[:1]:
+        m = q.split()
+        if len(m) > 2:
+            noyau.append(" ".join(m[:2]))
+        noms = [w for w in m if w[:1].isupper() and len(w) > 3]          # noms propres : « Vastaamo », « Kivimäki »
+        if noms:
+            noyau.append(" ".join(noms[:2]))
+    qs = list(dict.fromkeys([q for q in queries if q] + noyau))
+    for langue in (hl, None):
+        for q in qs:
+            for order in ("viewCount", "relevance"):
+                try:
+                    kw = {"relevanceLanguage": langue} if langue else {}
+                    r = _yt_exec(lambda yt: yt.search().list(q=q, part="id", maxResults=n, order=order, type="video", **kw))
+                    ids += [i["id"]["videoId"] for i in r.get("items", [])]
+                except Exception as e:
+                    print(f"  ! youtube_top: {str(e)[:80]}")
+        if len(set(ids)) >= 12:
+            break
     ids = list(dict.fromkeys(ids))[:50]
+    print(f"   YouTube (analyse concurrence) : {len(ids)} vidéo(s) candidate(s) pour {qs}")
     if not ids:
         return []
     res = _yt_exec(lambda yt: yt.videos().list(id=",".join(ids), part="snippet,statistics,contentDetails"))

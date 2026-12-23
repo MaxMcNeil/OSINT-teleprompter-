@@ -32,6 +32,8 @@ Quelles vidéos ci-dessous traitent le même THÈME GÉNÉRAL (mêmes personnes 
 Réponds en JSON : liste des numéros.
 
 {listing}""", temperature=0.0)
+        if isinstance(j, dict):      # Gemini en mode JSON renvoie parfois {"numeros": [...]} au lieu d'une liste
+            j = next((v for v in j.values() if isinstance(v, list)), None)
         if isinstance(j, list):
             ok = [int(x) for x in j if str(x).isdigit() and int(x) < len(short)]
     except Exception as e:
@@ -42,6 +44,7 @@ Réponds en JSON : liste des numéros.
         ok = [i for i, v in enumerate(short)
               if keys and len(keys & set(_norm(v["titre"] + " " + v["description"]).split())) >= need]
     top = sorted((short[i] for i in ok), key=lambda v: -v["vues"])[:3]
+    print(f"   YouTube : {len(short)} candidate(s), {len(ok)} sur le sujet → top {len(top)}")
     return top
 
 
@@ -164,7 +167,8 @@ def build(ctx, sources, queries, titre_live, top_facts):
                          f"{v['vues']:,} vues | publiée le {v['date']} | durée {v['duree_min']} min".replace(",", " "))
         bloc = "LES 3 VIDÉOS LES PLUS VUES SUR LE SUJET :\n" + "\n".join(lines)
     else:
-        note = ("Aucune vidéo concurrente exploitable (clé YT_API_KEY absente, quota ou aucun résultat pertinent) : "
+        note = ("Aucune vidéo concurrente exploitable (" + ("aucune clé YouTube" if not collect._yt_keys() else
+                "aucun résultat sur le sujet, ou quota YouTube du jour épuisé — détail dans le journal") + ") : "
                 "livrables produits à partir du sujet et des faits seulement, sans analyse d'audience.")
         bloc = ("AUCUNE VIDÉO CONCURRENTE DISPONIBLE : laisse 'par_video' vide, mets 'indisponible' dans les motifs, "
                 "et conçois les livrables d'après les meilleures pratiques High-CTR et les faits.")
