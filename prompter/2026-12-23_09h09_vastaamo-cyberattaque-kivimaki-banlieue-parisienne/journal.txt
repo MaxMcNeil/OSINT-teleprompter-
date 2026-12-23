@@ -1,0 +1,108 @@
+[  0.0 min]    délai du run : 165 min (arrêt de sécurité à 170 min)
+[  0.0 min] [0/5] Dossier noir du Net : choix de l'épisode Darknet Diaries le plus porteur pour la chaîne…
+[  0.0 min]    darknet : 30 épisode(s) pas encore traités (0 déjà faits)
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.3 min]    épisode choisi : EP 159 « Vastaamo » — Cette affaire européenne d'une cruauté inouïe, où des dizaines de milliers de patients ont été rançonnés sur leurs confessions intimes, trouve un ancrage direct en France où le criminel s'était réfugi
+[  0.3 min]    sujet : L'extorsion barbare des dossiers psychiatriques de Vastaamo par un hacker impuni réfugié en banlieue parisienne
+[  0.3 min]    angle : En Europe, la négligence coupable des gestionnaires de santé expose nos secrets les plus intimes à un cyber-racket destructeur qui a poussé des citoyens au suicide.
+[  0.3 min] [1/5] Cible : 75.0 min = 10875 mots (145 mots/min), langue français, style podcast — grand dossier
+[  0.3 min] [2/5] Collecte multi-sources…
+[  0.5 min]    raisonnement : Une faille de sécurité élémentaire et une gestion irresponsable laissent les dossiers psychiatriques de la clinique Vastaamo en libre accès sur le réseau. -> Le pirate informatique Julius Kivimäki vole l'intégralité de la base de données et engage une extorsion de masse impitoyable. -> Face au refus de la clinique, le hacker fait chanter individuellement les patients vulnérables, entraînant une détresse psychologique extrême et des suicides. -> Le cybercriminel parvient à fuir la Finlande et mène une cavale dorée sous fausse identité en banlieue parisienne sans être immédiatement inquiété. -> La traque internationale aboutit finalement à son arrestation en France et à la mise en cause pénale de la direction de Vastaamo.
+[  0.5 min]    requête décomposée en 4 point(s) ; recherche courte : « Vastaamo cyberattaque Kivimäki banlieue parisienne »
+[  0.5 min]      P1 : La vulnérabilité aberrante des serveurs de Vastaamo et la responsabilité pénale de ses dirigeants
+[  0.5 min]      P2 : Le racket individualisé des patients psychiatriques et les conséquences humaines tragiques
+[  0.5 min]      P3 : La cavale de Julius Kivimäki sous fausse identité et son interpellation en banlieue parisienne
+[  0.5 min]      P4 : Le procès historique, l'extradition et les condamnations prononcées dans l'affaire Vastaamo
+[  0.7 min]    requêtes : Vastaamo fuite donnees securite defaillante | Vastaamo chantage patients rancon bitcoin | Julius Kivimaki arrestation Courbevoie police | Proces Aleksanteri Kivimaki verdict prison | Ville Tapio condamnation negligence Vastaamo | Vastaamo database breach root password | Vastaamo tietomurto palvelin suojaus Tapio | Extorsion dossiers psychiatriques suicides Finlande | Vastaamo victims blackmail suicide mental health | Vastaamo kiristys potilaat itsemurha | Aleksanteri Kivimaki fausse identite banlieue parisienne | Julius Kivimaki arrested France fugitive | Aleksanteri Kivimaki kiinniotto Pariisi Ranska | Extradition Julius Kivimaki France Finlande | Julius Kivimaki court trial sentence Finland | Julius Kivimaki tuomio Vastaamo oikeudenkaynti | Aleksanteri Kivimäki arrestation France jugement Vastaamo | fuite données Vastaamo négligence suicides patients | rançongiciel santé chantage dossiers psychiatriques Europe | Vastaamo data breach timeline Kivimaki conviction | Vastaamo psychotherapy hack victim extortion suicides | Vastaamo tietomurto Aleksanteri Kivimäki tuomio KRP
+[  0.9 min]    flux hors grands médias : 2123 articles de 189 sources
+[  4.2 min]    collecte brute : web 59, flux-monde 8, presse 6, bing 4
+[  4.2 min]    48 sources uniques ; récupération des textes…
+[  4.6 min]    liens Google News décodés : 2 réussis, 0 échecs
+[  4.6 min]    textes complets récupérés : 37/48 sources
+[  4.6 min]    transcription EP 159 : 47575 caractères (https://darknetdiaries.com/transcript/159/)
+[  4.6 min]    + 11 partie(s) de la transcription Darknet Diaries EP 159
+[  4.6 min] [3/5] Extraction et vérification des faits…
+[  7.6 min]    57 faits retenus (2 chiffres corrigés d'après la source, 9 écartés car introuvables)
+[  7.6 min]    matière insuffisante (57/286) -> recherche approfondie 1/2
+[  9.4 min]   ! collecte: IncompleteRead(167 bytes read)
+[  9.4 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 12.4 min]    collecte brute : web 66, bing 15, presse 2
+[ 13.4 min]    liens Google News décodés : 2 réussis, 0 échecs
+[ 13.4 min]    textes complets récupérés : 43/60 sources
+[ 15.3 min]    38 faits retenus (1 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 15.3 min]    matière insuffisante (95/286) -> recherche approfondie 2/2
+[ 17.0 min]   ! collecte: [PROV: CIPHER_OPERATION_FAILED] cipher operation failed (_ssl.c:2581)
+[ 17.0 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 18.1 min]    collecte brute : web 88, presse 6, bing 1
+[ 18.2 min]    liens Google News décodés : 2 réussis, 0 échecs
+[ 18.2 min]    textes complets récupérés : 35/67 sources
+[ 20.8 min]    48 faits retenus (2 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 20.8 min]    ! matière limitée : 143 faits pour 286 idéalement ; le script approfondira l'analyse au lieu de broder.
+[ 20.8 min]    Vérification croisée des faits fragiles (source faible, allégation)…
+[ 21.4 min]    liens Google News décodés : 26 réussis, 2 échecs (Failed to fetch data attributes from Google News.)
+[ 21.4 min]    textes complets récupérés : 29/38 sources
+[ 23.4 min]    14 faits fragiles vérifiés : 1 confirmés par une autre source, 0 contredits, 13 non corroborés, 0 non vérifiés
+[ 23.4 min]    faits et sources sauvegardés dans prompter/2026-12-23_09h09_vastaamo-cyberattaque-kivimaki-banlieue-parisienne/donnees.json (récupérables même si la suite échoue)
+[ 23.4 min] [4/5] Écriture du script…
+[ 23.4 min]    143 faits retenus pour 10875 mots (0 en réserve) — style expert
+[ 25.1 min]    citation : « La couardise est la mère de la cruauté. » — Michel de Montaigne (vérifiée)
+[ 25.1 min]    écriture : Hook (350 mots)
+[ 25.4 min]    écriture : Citation (45 mots)
+[ 25.7 min]    écriture : Accueil et programme (30 mots)
+[ 25.9 min]    écriture : Chapitre 1 : Le hold-up sur les âmes : quand les secrets les plus intimes d'un pays s'étalent sur le Dark Web (359 mots)
+[ 26.1 min]    écriture : Chapitre 2 : La porte ouverte aux prédateurs : un serveur médical sans mot de passe ni pare-feu (772 mots)
+[ 26.5 min]    écriture : Chapitre 3 : L'identifiant 'root/root' : l'humiliation technique qui a livré 40 000 patients (576 mots)
+[ 26.7 min]    écriture : Chapitre 4 : Dix-huit mois d'omerta criminelle : comment le PDG Ville Tapio a étouffé l'alerte (565 mots)
+[ 27.1 min]    écriture : Chapitre 5 : Faux audits et sous-traitance low-cost : la faillite programmée du système Vastaamo (342 mots)
+[ 27.5 min]    écriture : Chapitre 6 : Le premier chantage : 40 bitcoins pour faire taire 'Ransom Man' (473 mots)
+[ 27.8 min]    écriture : Chapitre 7 : La sélection sadique : viol, pédophilie et abus sexuels jetés en pâture (489 mots)
+[ 28.0 min]    écriture : Chapitre 8 : 200 euros pour sauver sa vie sociale : le harcèlement boîte par boîte (652 mots)
+[ 28.3 min]    écriture : Chapitre 9 : Les cadavres du Dark Web : quand le piratage psychiatrique pousse au suicide (549 mots)
+[ 28.4 min]    écriture : Chapitre 10 : Le portrait de 'Zeekill' : Julius Kivimäki, le mercenaire précoce de Lizard Squad (272 mots)
+[ 28.8 min]    écriture : Chapitre 11 : Le faux pas numérique : l'archive corrompue et la traque d'Interpol (397 mots)
+[ 28.9 min]    écriture : Chapitre 12 : La planque de Courbevoie : vie de luxe sous fausse identité roumaine (750 mots)
+[ 29.5 min]    écriture : Chapitre 13 : L'extradition et le méga-procès : 24 000 victimes face au mutisme du pirate (576 mots)
+[ 29.7 min]    écriture : Chapitre 14 : La condamnation au rabais et le réseau obscur des complices internationaux (723 mots)
+[ 30.1 min]    écriture : Chapitre 15 : Le scandale des indemnisations : faillite organisée et mépris des assurances (1104 mots)
+[ 30.4 min]    écriture : Chapitre 16 : L'acquittement du PDG et la cavale finale : l'impunité totale des coupables (919 mots)
+[ 30.7 min]    écriture : Je relie les points (600 mots)
+[ 31.1 min]    écriture : Conclusion (300 mots)
+[ 31.3 min]    anti-répétition : 8 formule(s) déjà dite(s) supprimée(s)
+[ 31.3 min]    calage 1: 9235/10875 mots
+[ 31.3 min]    matière épuisée : 9235 mots gardés tels quels (≈ 64 min), sans remplissage
+[ 31.3 min]    calage 1: 9235/10875 mots
+[ 31.3 min]    matière épuisée : 9235 mots gardés tels quels (≈ 64 min), sans remplissage
+[ 31.9 min]    précédents historiques : 25 phrase(s) contrôlée(s), 19 retirée(s) (jugé)
+[ 34.1 min]    découpage préparé : 3 short(s), 0 vidéo(s) marqués au prompteur
+[ 34.1 min] [5/5] Documents de sortie…
+[ 34.1 min]    script enregistré : 8898 mots
+[ 34.2 min]    liens des sources citées : 4/4 décodés
+[ 34.2 min]    liens des sources ajoutés à la fin du script
+[ 34.2 min]    Titre + miniature (analyse du top 3 YouTube)…
+[ 34.5 min]    titre : Piratés jusqu'au suicide | Aucune vidéo concurrente exploitable (clé YT_API_KEY absente, quota ou aucun résultat pertinent) : livrables produits à partir du sujet et des faits seulement, sans analyse d'audience.
+[ 34.5 min]    Titres + description YouTube…
+[ 34.6 min]    description.txt écrit
+[ 34.6 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[ 34.6 min] 
+[ 34.6 min] Dossiers psychiatriques violés et suicides en série : le cyber-racket de Vastaamo et la cavale française du hacker
+[ 34.6 min] 
+[ 34.6 min] Script : 8898 mots ≈ 61.4 min (cible 75.0) · 224 sources · 143 faits vérifiés · 2075 s
+[ 34.6 min] 
+[ 34.6 min] IA utilisées : Gemini ×95
+[ 34.6 min] 
+[ 34.6 min] ⚠ Matière limitée sur ce sujet.
+[ 34.6 min] 
+[ 34.6 min] ⚠ Script plus court que la cible : 8898 mots au lieu de 10875 (quota ou délai atteint pendant l'écriture, ou matière insuffisante).
+[ 34.6 min] Fichiers : prompter/2026-12-23_09h09_vastaamo-cyberattaque-kivimaki-banlieue-parisienne
+[ 34.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 34.6 min] 
+[ 34.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 34.6 min] |---|---|---:|---:|---:|
+[ 34.6 min] | Gemini | gemini-3.8-flash | 95 | 334 165 | 210 642 |
+[ 34.6 min] | Total | | 95 | 334 165 | 210 642 |
+[ 34.6 min] 
+[ 34.6 min] - Coût réel de ce run : 2.40 $ (Gemini au tarif payant)
+[ 34.6 min] - Si tout passait par Gemini payant : 1.33 $ en 2.5 Flash, 3.10 $ en 3.5 Flash (dont 50 recherche(s) Google)
+[ 34.6 min] 

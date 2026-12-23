@@ -1,0 +1,62 @@
+{
+ "sujet": "L'extorsion barbare des dossiers psychiatriques de Vastaamo par un hacker impuni réfugié en banlieue parisienne",
+ "these": "En Europe, la négligence coupable des gestionnaires de santé expose nos secrets les plus intimes à un cyber-racket destructeur qui a poussé des citoyens au suicide.",
+ "langue": "fr",
+ "court": "Vastaamo cyberattaque Kivimäki banlieue parisienne",
+ "demontrer": "La négligence criminelle des gestionnaires de santé en Europe a livré les secrets psychiatriques de dizaines de milliers de personnes à un cyber-racket destructeur, mené par un hacker réfugié impunément en région parisienne et ayant poussé des victimes au suicide.",
+ "raisonnement": [
+  "Une faille de sécurité élémentaire et une gestion irresponsable laissent les dossiers psychiatriques de la clinique Vastaamo en libre accès sur le réseau.",
+  "Le pirate informatique Julius Kivimäki vole l'intégralité de la base de données et engage une extorsion de masse impitoyable.",
+  "Face au refus de la clinique, le hacker fait chanter individuellement les patients vulnérables, entraînant une détresse psychologique extrême et des suicides.",
+  "Le cybercriminel parvient à fuir la Finlande et mène une cavale dorée sous fausse identité en banlieue parisienne sans être immédiatement inquiété.",
+  "La traque internationale aboutit finalement à son arrestation en France et à la mise en cause pénale de la direction de Vastaamo."
+ ],
+ "cibles": [
+  "Julius Aleksanteri Kivimäki (alias Zeekill)",
+  "Clinique de psychothérapie Vastaamo",
+  "Ville Tapio (ex-PDG de Vastaamo)",
+  "Autorités de régulation et de cybersécurité européennes"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "La vulnérabilité aberrante des serveurs de Vastaamo et la responsabilité pénale de ses dirigeants",
+   "requetes": [
+    "Vastaamo fuite donnees securite defaillante",
+    "Ville Tapio condamnation negligence Vastaamo",
+    "Vastaamo database breach root password",
+    "Vastaamo tietomurto palvelin suojaus Tapio"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "Le racket individualisé des patients psychiatriques et les conséquences humaines tragiques",
+   "requetes": [
+    "Vastaamo chantage patients rancon bitcoin",
+    "Extorsion dossiers psychiatriques suicides Finlande",
+    "Vastaamo victims blackmail suicide mental health",
+    "Vastaamo kiristys potilaat itsemurha"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "La cavale de Julius Kivimäki sous fausse identité et son interpellation en banlieue parisienne",
+   "requetes": [
+    "Julius Kivimaki arrestation Courbevoie police",
+    "Aleksanteri Kivimaki fausse identite banlieue parisienne",
+    "Julius Kivimaki arrested France fugitive",
+    "Aleksanteri Kivimaki kiinniotto Pariisi Ranska"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "Le procès historique, l'extradition et les condamnations prononcées dans l'affaire Vastaamo",
+   "requetes": [
+    "Proces Aleksanteri Kivimaki verdict prison",
+    "Extradition Julius Kivimaki France Finlande",
+    "Julius Kivimaki court trial sentence Finland",
+    "Julius Kivimaki tuomio Vastaamo oikeudenkaynti"
+   ]
+  }
+ ]
+}

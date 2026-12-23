@@ -1,0 +1,118 @@
+📚 SOURCES : Dossiers psychiatriques violés et suicides en série : le cyber-racket de Vastaamo et la cavale française du hacker
+Les propos rapportés sont attribués à leurs auteurs.
+
+[1] Ciberseguridad, 2024-08-21 : « La privacidad no existe »
+https://urudataciberseguridad.com/en/la-privacidad-no-existe/
+
+[2] Wikimedia Foundation, Inc., 2020-10-28 : « Vastaamo data breach »
+https://en.wikipedia.org/wiki/Vastaamo_data_breach
+
+[3] fipa.bc.ca, 2026-01-01 : « Finnish hacker imprisoned for accessing thousands of psychotherapy records and demanding ransoms »
+https://fipa.bc.ca/finnish-hacker-imprisoned-for-accessing-thousands-of-psychotherapy-records-and-demanding-ransoms/
+
+[4] Wikimedia Foundation, Inc., 2020-10-28 : « Vastaamo data breach »
+https://en.wikipedia.org/wiki/Vastaamo_data_breach
+
+[5] Le Figaro, 2020-10-26 : « Finlande : les dossiers de milliers de patients en psychothérapie piratés sur fond de chantage »
+https://www.lefigaro.fr/secteur/high-tech/finlande-les-dossiers-de-milliers-de-patients-en-psychotherapie-pirates-sur-fond-de-chantage-20201026
+
+[6] Yle, 2026-10-26 : « K3, J2: Vastaamon tietomurto – näin kiristäjä saatiin kiinni »
+https://areena.yle.fi/1-78635013
+
+[7] CyberScoop, 2020-10-29 : « Why the extortion of Vastaamo matters far beyond Finland — and how cyber pros are responding »
+https://cyberscoop.com/finland-vastaamo-hack-response/
+
+[8] Solutions Numeriques & Cybersécurité, 2022-08-29 : « Cyberattaque contre le Centre Hospitalier Sud-Francilien : que savons-nous ? (expert) »
+https://www.solutions-numeriques.com/cyberattaque-contre-le-centre-hospitalier-sud-francilien-que-savons-nous-expert/
+
+[9] Berggren Oy, 2021-12-20 : « VASTAAMO DATA BREACH: FINNISH DATA PROTECTION AUTHORITY ISSUES DECISION AND IMPOSES SUBSTANIAL FINE »
+https://www.berggren.eu/en/blog/blog/vastaamo-data-breach-finnish-data-protection-authority-issues-decision-and-imposes-substanial-fine
+
+[10] PaDoogler, 2024-05-01 : « Hacker receives 6-year sentence for data breach and blackmailing therapy patients »
+https://padoogler.com/hacker-receives-6-year-sentence-for-data-breach-and-blackmailing-therapy-patients/
+
+[11] The Office of the Data Protection Ombudsman, 2026-09-21 : « Administrative fine imposed on psychotherapy centre Vastaamo for data protection violations »
+https://www.tietosuoja.fi/en/news/news-archive/administrative-fine-imposed-on-psychotherapy-centre-vastaamo-for-data-protection-violations/
+
+[12] Berggren Oy, 2021-12-20 : « VASTAAMO DATA BREACH: FINNISH DATA PROTECTION AUTHORITY ISSUES DECISION AND IMPOSES SUBSTANIAL FINE »
+https://www.berggren.eu/en/blog/blog/vastaamo-data-breach-finnish-data-protection-authority-issues-decision-and-imposes-substanial-fine
+
+[13] Wikimedia Foundation, Inc., 2020-10-28 : « Vastaamo data breach »
+https://en.wikipedia.org/wiki/Vastaamo_data_breach
+
+[14] krebsonsecurity.com, 2024-04-30 : « Man Who Mass-Extorted Psychotherapy Patients Gets Six Years »
+https://krebsonsecurity.com/2024/04/man-who-mass-extorted-psychotherapy-patients-gets-six-years/
+
+[15] krebsonsecurity.com, 2024-04-30 : « Man Who Mass-Extorted Psychotherapy Patients Gets Six Years »
+https://krebsonsecurity.com/2024/04/man-who-mass-extorted-psychotherapy-patients-gets-six-years/
+
+[16] Berggren Oy, 2021-12-20 : « VASTAAMO DATA BREACH: FINNISH DATA PROTECTION AUTHORITY ISSUES DECISION AND IMPOSES SUBSTANIAL FINE »
+https://www.berggren.eu/en/blog/blog/vastaamo-data-breach-finnish-data-protection-authority-issues-decision-and-imposes-substanial-fine
+
+[17] Demokraatti.fi, 2026-02-26 : « Aleksanteri Kivimäelle liki seitsemän vuotta vankeutta – hovioikeus kovensi tuomiota Vastaamo-jutussa »
+https://demokraatti.fi/aleksanteri-kivimaelle-liki-seitseman-vuotta-vankeutta-hovioikeus-kovensi-tuomiota-vastaamo-jutussa
+
+[18] Alibi, 2026-02-26 : « Vastaamo-syytetty Aleksanteri Kivimäki valitti hovioikeuteen - huonosti kävi »
+https://alibi.fi/uutiset/vastaamo-syytetty-aleksanteri-kivimaki-valitti-hovioikeuteen-huonosti-kavi/
+
+[19] Hannes Snellman, 2026-01-13 : « From GDPR Compliance Failure to Criminal Offence: Where the Helsinki Court of Appeal Drew the Line »
+https://www.hannessnellman.com/news-and-views/blog/from-gdpr-compliance-failure-to-criminal-offence-where-the-helsinki-court-of-appeal-drew-the-line/
+
+[20] Hot for Security, 2023-04-20 : « Ex-CEO of hacked therapy clinic sentenced for failing to protect patients' session notes »
+https://www.bitdefender.com/en-us/blog/hotforsecurity/ex-ceo-of-hacked-therapy-clinic-sentenced-for-failing-to-protect-patients-session-notes
+
+[21] Malwarebytes, 2020-10-29 : « Vastaamo psychotherapy data breach sees the most vulnerable victims extorted »
+https://www.malwarebytes.com/blog/news/2020/10/vastaamo-psychotherapy-data-breach-sees-the-most-vulnerable-victims-extorted
+
+[22] L'Express, 2020-10-26 : « En Finlande, les dossiers de milliers de patients en psychothérapie piratés sur fond de chantage »
+https://www.lexpress.fr/monde/en-finlande-les-dossiers-de-milliers-de-patients-en-psychotherapie-derobes-sur-fond-de-chantage_2137271.html
+
+[23] Medium, 2021-02-19 : « Comment un cyber-incident mal géré a mené une clinique finlandaise à la faillite »
+https://marcbarbezat.medium.com/comment-un-cyber-incident-mal-g%C3%A9r%C3%A9-a-men%C3%A9-une-clinique-finlandaise-%C3%A0-la-faillite-c455c88b6204
+
+[24] PaDoogler, 2024-05-01 : « Hacker receives 6-year sentence for data breach and blackmailing therapy patients »
+https://padoogler.com/hacker-receives-6-year-sentence-for-data-breach-and-blackmailing-therapy-patients/
+
+[25] T3chtsz, 2026-03-16 : « A Therapy Gone Dark »
+https://medium.com/h7w/a-therapy-gone-dark-463b0f1bbe38
+
+[26] The Office of the Data Protection Ombudsman, 2026-09-23 : « The Office of the Data Protection Ombudsman is investigating the legality of the psychotherapy centre Vastaamo »
+https://www.tietosuoja.fi/en/news/news-archive/the-office-of-the-data-protection-ombudsman-is-investigating-the-legality-of-the-psychotherapy-centre-vastaamo-s-operations/
+
+[27] Roschier, 2022-01-17 : « GDPR enforcement in Finland: latest news »
+https://www.roschier.com/newsroom/gdpr-enforcement-in-finland-latest-news
+
+[28] Télécharger, 2024-05-01 : « Pour avoir hacké plus de 20 000 dossiers de patients d'un hôpital psy, ce Finlandais prend 6 ans de prison et  »
+https://www.clubic.com/actualite-525759-pour-avoir-hacke-plus-de-20-000-dossiers-de-patients-d-un-hopital-psy-ce-finlandais-prend-6-ans-de-prison-et-fait-doubler-le-taux-de-criminalite-du-pays-a-lui-tout-seul.html
+
+[29] 20 Minutes, 2020-12-21 : « Finlande : Une cyberattaque contre un hôpital psychiatrique choque le pays »
+https://www.20minutes.fr/monde/2937335-20201221-finlande-cyberattaque-contre-hopital-psychiatrique-choque-pays
+
+[30] podcast Darknet Diaries (Jack Rhysider) : « Darknet Diaries EP 159 « Vastaamo » — transcription, partie 2/11 »
+https://darknetdiaries.com/transcript/159/?partie=2
+
+[31] Business Insider, 2024-05-01 : « A hacker got 6 years in prison for stealing therapy notes and blackmailing patients »
+https://www.businessinsider.com/hacker-stole-therapy-notes-blackmailed-thousands-of-patients-prison-sentence-2024-5
+
+[32] Vakuutusoikeus, 2026-06-26 : « Vakuutusoikeus on 17.6.2026 antanut päätöksiä Vastaamon tietomurtoon liittyvien törkeiden kiristysten yrityste »
+https://www.vakuutusoikeus.fi/ajankohtaista/tiedote-ja-uutisarkisto/vakuutusoikeus-on-17-6-2026-antanut-paatoksia-vastaamon-tietomurtoon-liittyvien-torkean-kiristyksen-yritysten-johdosta-rikosvahinkolain-nojalla-suoritettavien-karsimyskorvausten-maarista-vakuutusoike/
+
+[33] INCYBER NEWS, 2023-02-10 : « Un cybercriminel finlandais arrêté en France »
+https://incyber.org/article/un-cybercriminel-finlandais-arrete-en-france/
+
+[34] Teiss, 2024-09-16 : « Thousands of Vastaamo leak victims seek higher compensation amid ongoing legal battle »
+https://www.teiss.co.uk/news/thousands-of-vastaamo-leak-victims-seek-higher-compensation-amid-ongoing-legal-battle-14618
+
+[35] ImmuniWeb, 2026-03-05 : « Issue #162 | March 2026, Week 2 | Cybercrime Investigations Weekly »
+https://www.immuniweb.com/blog/finnish-psychotherapy-center-hacker-gets-nearly-7-years-in-prison.html
+
+[36] fipa.bc.ca, 2026-01-01 : « Finnish hacker imprisoned for accessing thousands of psychotherapy records and demanding ransoms »
+https://fipa.bc.ca/finnish-hacker-imprisoned-for-accessing-thousands-of-psychotherapy-records-and-demanding-ransoms/
+
+[37] Libération, 2024-05-03 : « En Finlande, la chute de «Zeekill», hackeur de 30 000 dossiers médicaux »
+https://www.liberation.fr/international/europe/en-finlande-la-chute-de-zeekill-hackeur-de-30-000-dossiers-medicaux-20240503_Q7A7AOGSRJGRHF3EHC5ZOXW4OU/
+
+[38] La Tribune, 2025-07-17 : « Julius Kivimäki, l'ennemi public numéro un de la cyber »
+https://www.latribune.fr/technos-medias/internet/julius-kivimaki-l-ennemi-public-numero-un-de-la-cyber-1028663.html
+
+… et 27 autre(s) source(s) dans le document complet.
