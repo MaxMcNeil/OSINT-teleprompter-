@@ -1,0 +1,29 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : TikTok_smooalameer111_7721815273933753621.mp4
+[  0.0 min]    transcription Groq : 325 mots
+[  0.0 min]    20 phrases, 2:38, vidéo en « ar » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 5 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.2 min]    1 ouverture(s) choc : 0:55 (23 s) — 5 passage(s) vérifié(s)
+[  0.2 min] [3/4] Écriture de tes annonces et réactions…
+[  0.2 min]    vidéo : « TikTok smooalameer111 7721815273933753621 » — chaîne inconnue
+[  1.2 min]    sujet retenu : La crise aiguë du coût de la vie en Oman et la déconnexion des élites administratives face à la précarité des ménages.
+[  1.4 min]    3 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  1.8 min]    citation : « C'est de l'enfer des pauvres qu'est fait le paradis des riches. » — Victor Hugo (vérifiée)
+[  1.8 min] [4/4] Commentaire de « TikTok_smooalameer111_7721815273933753621.mp4 »
+[  1.8 min] 
+[  1.8 min] Script : 1782 mots ≈ 12.3 min de parole + 1.4 min de passages · 5 « écoutez ça » · ouverture choc à 0:55 · 108 s
+[  1.8 min] 
+[  1.8 min] IA utilisées : Gemini ×5
+[  1.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  1.8 min] 
+[  1.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[  1.8 min] |---|---|---:|---:|---:|
+[  1.8 min] | Gemini | gemini-3.8-flash | 5 | 5 945 | 12 112 |
+[  1.8 min] | Total | | 5 | 5 945 | 12 112 |
+[  1.8 min] 
+[  1.8 min] - Coût réel de ce run : 0.12 $ (Gemini au tarif payant)
+[  1.8 min] - Si tout passait par Gemini payant : 0.05 $ en 2.5 Flash, 0.13 $ en 3.5 Flash (dont 1 recherche(s) Google)
+[  1.8 min] 
