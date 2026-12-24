@@ -74,7 +74,9 @@ def _publishers(secs, facts, sources, n=7):
         for i in re.findall(r"\[(F\d+)\]", sec.get("text") or ""):
             s = sb.get(fb.get(i, {}).get("source_id"))
             pub = (s.publisher or "").strip() if s else ""
-            if pub and len(pub) < 60 and not re.search(r"google|wiki|wikimedia", pub, re.I):   # jamais Wikipédia comme « source »
+            # jamais Wikipédia (aussi « ويكيبيديا / ويكيميديا ») ni ta matière NotebookLM comme « source » publique
+            if pub and len(pub) < 60 and not re.search(r"google|wiki|wikimedia|ويكي|notebooklm|ta matière", pub, re.I) \
+                    and not (s and (s.meta or {}).get("notebooklm")):
                 c[pub] += 1
     return [p for p, _ in c.most_common(n)]
 
@@ -109,8 +111,11 @@ DÉBUT DU SCRIPT :
 Produis en JSON :
 - "titres" : 4 titres YouTube PROVOCATEURS et ORIGINAUX, courts (45 à 70 caractères), qui donnent envie de cliquer sans mentir :
   images fortes, mots qui frappent, tension. Toute accusation non prouvée est posée en QUESTION (« ? ») ou attribuée, jamais affirmée.
-  Pas de MAJUSCULES intégrales, pas d'emoji, pas de « CHOC » ni « INCROYABLE ».
-- "accroche" : 2 à 3 phrases (les lignes visibles avant « Plus ») qui reprennent le hook du live ; les accusations restent attribuées.
+  Pas de MAJUSCULES intégrales, pas d'emoji, pas de « CHOC » ni « INCROYABLE ». Jamais « nous / notre / nos / on » (le public, c'est
+  « vous », le pays, c'est « la France ») ; jamais un titre tiède ou neutre (« vers la fin de… ? », « fabrique-t-on… ? ») : un fait
+  ou un nom qui frappe, puis la tension.
+- "accroche" : 2 à 3 phrases (les lignes visibles avant « Plus ») qui reprennent le hook du live, avec le même feu et le fait le plus dur
+  d'abord ; jamais « selon plusieurs observateurs », jamais d'exposé équilibré ; les accusations restent attribuées à leur source.
 - "decouvrir" : 4 à 6 lignes courtes « ce que vous allez découvrir » (une par affaire / révélation).
 - "tags" : 25 à 35 tags de recherche (noms propres, affaires, thèmes, requêtes que les gens tapent CETTE SEMAINE sur ces sujets), sans « # ».
 - "hashtags" : 10 à 15 hashtags tendance et précis (avec « # », sans espace), du plus spécifique au plus large.
@@ -178,8 +183,8 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
         desc += ch_ + [""]
     if pubs:
         desc += [f"{lib['sources']} : " + ", ".join(pubs) + "."]
-    desc += [MENTION.get(code, MENTION["en"]), "", lib["abonne"] if not ch.get("nom") else
-             lib["abonne"].replace(".", "") + f" — {ch['nom']}.", "", ", ".join(tags_ok), "", " ".join(hashtags)]
+    # (24/12/2026) plus de « Abonnez-vous… / اشترك… » : règle de la chaîne, jamais d'invites de ce genre
+    desc += [MENTION.get(code, MENTION["en"]), "", ", ".join(tags_ok), "", " ".join(hashtags)]
     texte = "\n".join(desc).strip()
     try:      # référencement commun (seo.py, règle du 23/12/2026) : mots internes retirés, 3 villes du pays, chapitres valides
         from . import seo
