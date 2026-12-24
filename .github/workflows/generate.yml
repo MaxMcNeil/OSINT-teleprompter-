@@ -161,7 +161,24 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
           # (pas de whisper local ici : son installation fait planter la collecte web — essai du 24/12, erreur 139)
-          ls -la NotebookLM 2>/dev/null || echo "::error::Dossier NotebookLM/ absent de la branche ${GITHUB_REF_NAME}"
+          ls -la NotebookLM 2>/dev/null || echo "Dossier NotebookLM/ vide ou absent"
+      - name: 📓 NotebookLM — fichiers lourds de la release « NotebookLM » (plus de 100 Mo)
+        if: startsWith(inputs.mode, '📓')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/nlm-release"; mkdir -p "$D"; echo "NLM_RELEASE_DIR=$D" >> "$GITHUB_ENV"
+          # la release est créée toute seule au 1er lancement (tu y ajoutes ensuite tes fichiers, jusqu'à 2 Go chacun)
+          gh release view NotebookLM -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create NotebookLM -R "$GITHUB_REPOSITORY" --target main \
+            --title "📓 NotebookLM — tes audios et textes trop lourds pour le dépôt (plus de 100 Mo)" \
+            --notes "Ajoute ici tes AUDIOS (m4a, mp3, wav…) et/ou TEXTES (txt, md) : Edit → glisse les fichiers (jusqu'à 2 Go chacun), aucun nom à respecter. Puis Actions → NotebookLM. Les fichiers traités sont renommés « traite_… » : jamais repris deux fois, jamais supprimés." >/dev/null && echo "Release NotebookLM créée"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/NotebookLM" -q '.assets[]|select(.name|startswith("traite_")|not)|"\(.id)\t\(.name)"' > "$RUNNER_TEMP/nlm-assets.tsv" || true
+          while IFS=$'\t' read -r id nom; do
+            [ -n "$id" ] || continue
+            echo "release NotebookLM : $nom"
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$D/$nom"
+          done < "$RUNNER_TEMP/nlm-assets.tsv"
+          ls -la "$D"
       # ---------------- mode « commentaire d'une vidéo » : la vidéo est LUE dans Drive montage-joints (copie locale) ----
       - name: Commentaire — trouver et lire la vidéo à commenter (Drive montage-joints, lecture seule)
         if: startsWith(inputs.mode, 'commentaire')
@@ -482,11 +499,21 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: 📓 NotebookLM — fichiers de la release marqués « traite_… » (jamais repris deux fois)
+        if: success() && startsWith(inputs.mode, '📓')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s "$RUNNER_TEMP/nlm-assets.tsv" ] || exit 0
+          while IFS=$'\t' read -r id nom; do
+            [ -n "$id" ] && gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$id" -f name="traite_$nom" >/dev/null && echo "release : $nom → traite_$nom"
+          done < "$RUNNER_TEMP/nlm-assets.tsv"
       - name: Dossier de ce run (pour les écrans OBS du job suivant)
         id: dossier
         if: always()
         run: |
-          P=$(find prompter -mindepth 2 -maxdepth 2 -name decoupe.json -newer "$RUNNER_TEMP/debut" | head -1)
+          P=$(find prompter -mindepth 2 -maxdepth 2 \( -name decoupe.json -o -name script_teleprompter.txt \) -newer "$RUNNER_TEMP/debut" | head -1)
           [ -n "$P" ] && echo "nom=$(basename "$(dirname "$P")")" >> "$GITHUB_OUTPUT" || true
       - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
         if: always()
@@ -576,24 +603,24 @@ jobs:
           S=$(grep -m1 -oP '^\*\*Titre\*\* : \K.+' "$D/miniature.md" || true)
           [ "$S" = "$T" ] && S=""
           [ -n "$T" ] && (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" "$R/$D/miniature-carte.jpg" miniature "$T" "$S" "$R/chaines/ar/logo.png") || true
-      - name: Livraison (release ecrans-… + prompteur-ecrans.txt rangé avec le script)
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Écrans prêts pour le paquet du run (+ prompteur-ecrans.txt rangé avec le script)
         run: |
           set -euo pipefail
           ls output/warroom/ecrans/wr-*.mp4 >/dev/null
-          (cd output/warroom/ecrans && zip -q -0 "$GITHUB_WORKSPACE/WarRoom-ecrans.zip" *.mp4 $(ls *.webm 2>/dev/null))
-          N=$(basename "$D"); TAG="ecrans-$(echo "$N" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/-*$//')"
-          F="WarRoom-ecrans.zip $D/prompteur-ecrans.txt"; [ -f "$D/miniature-carte.jpg" ] && F="$F $D/miniature-carte.jpg"
-          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" -t "🖥️ Écrans OBS — $N" \
-            -n "1) WarRoom-ecrans.zip → dézippe dans le dossier War Room du PC (comme une War Room). 2) Prompteur : charge prompteur-ecrans.txt (même texte que le script, avec les repères ▶ qui changent l'écran). L'après-live est inchangé." $F
+          mkdir -p "$RUNNER_TEMP/ecrans"
+          (cd output/warroom/ecrans && zip -q -0 "$RUNNER_TEMP/ecrans/WarRoom-ecrans.zip" *.mp4 $(ls *.webm 2>/dev/null))
+          cp "$D/prompteur-ecrans.txt" "$RUNNER_TEMP/ecrans/"; [ -f "$D/miniature-carte.jpg" ] && cp "$D/miniature-carte.jpg" "$RUNNER_TEMP/ecrans/" || true
+          N=$(basename "$D")
           cd osint
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "prompter/$N/prompteur-ecrans.txt"; [ -f "prompter/$N/miniature-carte.jpg" ] && git add "prompter/$N/miniature-carte.jpg"
           git commit -qm "prompter: écrans OBS — $N" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
-          echo "✅ Écrans OBS : release $TAG (WarRoom-ecrans.zip + prompteur-ecrans.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ecrans
+          path: ${{ runner.temp }}/ecrans/
+          retention-days: 3
       - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
         if: always()
         continue-on-error: true
@@ -603,3 +630,44 @@ jobs:
           path: /tmp/cout-ia.json
           if-no-files-found: ignore
           retention-days: 90
+
+  # 📦 UNE RELEASE PAR RUN AVEC TOUT LE PAQUET (24/12/2026) — script, prompteur à repères, écrans OBS, découpe, titres + description,
+  # post communauté, miniature(s), sources, contrôle qualité, journal. Rien à chercher ailleurs ; la release s'appelle comme le dossier
+  # du run. Tourne même si les écrans ont échoué (paquet sans écrans, signalé). Jamais bloquant pour l'après-live (qui ne lit pas ici).
+  paquet:
+    needs: [generate, ecrans]
+    if: always() && needs.generate.outputs.dossier != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ needs.generate.outputs.dossier }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ github.ref_name }}" }
+      - name: Écrans OBS du run (s'ils existent)
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with: { name: ecrans, path: ecrans }
+      - name: Release « 📦 » du run (tout le paquet)
+        run: |
+          set -uo pipefail
+          D="prompter/$N"; [ -d "$D" ] || { echo "::error::$D introuvable"; exit 1; }
+          P="$RUNNER_TEMP/paquet"; mkdir -p "$P"
+          # tout le dossier du run, sauf les gros fichiers de travail (données brutes de la recherche)
+          for f in "$D"/*; do case "$(basename "$f")" in donnees.json|sections.json) ;; *) cp "$f" "$P/";; esac; done
+          [ -d ecrans ] && cp ecrans/* "$P/" 2>/dev/null || echo "::warning::paquet sans écrans OBS (job écrans sauté ou échoué)"
+          TAG="paquet-$(echo "$N" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/-*$//')"
+          cat > "$RUNNER_TEMP/notes.md" <<EOT
+          **Tout le paquet de ce run** ($N) :
+          - **prompteur-ecrans.txt** → à charger dans le Prompteur (texte du script + repères ▶ qui changent l'écran OBS) — sinon script_teleprompter.txt
+          - **WarRoom-ecrans.zip** → à dézipper dans le dossier War Room du PC
+          - **description.txt** → titres, description, tags, hashtags (YouTube) · **post-communaute.txt** → post 1 h avant le live
+          - **miniature.md / miniature-carte.jpg** → miniature · **decoupe.json / decoupe.md** → Shorts et vidéos (l'après-live les retrouve tout seul)
+          - **sources.md, controle.md, journal.txt** → sources, contrôle qualité, journal du run
+          EOT
+          sed -i 's/^          //' "$RUNNER_TEMP/notes.md"
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" -t "📦 $N" -F "$RUNNER_TEMP/notes.md" "$P"/*
+          echo "✅ Paquet complet : release $TAG ($(ls "$P" | wc -l) fichiers)" >> "$GITHUB_STEP_SUMMARY"

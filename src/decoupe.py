@@ -74,9 +74,10 @@ def choisir(sections, code, chaine, ask_json, podcast=False):
     liste = "\n\n".join(f"SECTION {i + 1} — {sections[i].get('kind')} — « {sections[i].get('titre', '')} »\n" +
                         "\n".join(f"  [{k}] {p}" for k, (p, _) in enumerate(_phrases(sections[i]["text"]))) for i in cand)
     golfe = code == "ar"
-    langue = "en ARABE standard (fusha), sans aucune lettre latine" if golfe else ("en français" if code == "fr" else f"dans la langue du script ({code})")
+    langue = "en ARABE parlé très simple, comme le script (jamais littéraire), sans aucune lettre latine" if golfe else ("en français" if code == "fr" else f"dans la langue du script ({code})")
     VID = ("2) VIDÉOS : AUCUNE — cet épisode de podcast EST déjà la vidéo longue → \"videos\": []." if podcast else
-           """2) VIDÉOS : choisis 1 à 3 sections de type chapter qui font chacune un reportage autonome de plusieurs minutes (les plus fortes).
+           """2) VIDÉOS : autant que le CONTENU le mérite (24/12/2026 : jamais un nombre fixe) — chaque section de type chapter qui fait
+   VRAIMENT un reportage autonome et fort de plusieurs minutes ; 0 si aucune ne tient seule, sans plafond si plusieurs sont fortes.
    "fin" : 1 ou 2 phrases LANGUE qui referment le sujet comme une fin de reportage (bilan + question ouverte au public), SANS fait
    nouveau, sans « likez / abonnez-vous », sans « ce live », sans « nous ».""")
     VID = VID.replace("LANGUE", langue)
@@ -84,7 +85,8 @@ def choisir(sections, code, chaine, ask_json, podcast=False):
 découpés dans l'enregistrement de ce {"podcast" if podcast else "live"}. Voici le script, section par section, phrase par phrase (numéros entre crochets).
 {liste}
 
-1) SHORTS : choisis {"2 à 4 passages vraiment choc, sur les chapitres les plus forts" if podcast else "2 à 5 passages"} (au plus un par section), chacun = phrases CONSÉCUTIVES d'une même section, 70 à 140 mots au
+1) SHORTS : autant que le CONTENU le mérite, jamais un nombre fixe (24/12/2026) — seulement les passages VRAIMENT choc (au plus un par section) ;
+   jamais un passage moyen pour faire du nombre, 0 si rien n'est assez fort ; chacun = phrases CONSÉCUTIVES d'une même section, 70 à 140 mots au
    total (30 à 55 s). Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
    chute forte (chiffre, question, accusation attribuée). Si sa 1re phrase dépend du contexte (« il », « ce pays », « cette
    affaire »), donne "debut_autonome" : la même phrase réécrite pour être comprise seule, SANS AUCUN fait nouveau.
