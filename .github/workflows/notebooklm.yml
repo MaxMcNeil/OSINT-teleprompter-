@@ -1,0 +1,49 @@
+name: NotebookLM
+
+# 📓 TES AUDIOS ET TES TEXTES → TON LIVE, PRÊT AU PROMPTEUR
+# 1) Dépose dans le dossier « NotebookLM » du dépôt (branche main) : 0, 1 ou plusieurs AUDIOS (m4a, mp3, wav, ogg, opus…)
+#    et/ou 0, 1 ou plusieurs TEXTES (txt, md) — au moins un fichier, aucun nom à respecter (fichier de 100 Mo au plus).
+# 2) Lance ce workflow. Le dialogue devient TON monologue, les fichiers sont fusionnés par corrélation, dans le style de la
+#    chaîne (citation choc, feu, langue parlée de tous les jours), sans censure.
+# 3) Résultat dans prompter/<date>_<sujet>/ : script_teleprompter.txt, découpe Shorts / vidéos, description YouTube,
+#    miniature… + la release « ecrans-… » (WarRoom-ecrans.zip + prompteur-ecrans.txt à charger dans le Prompteur).
+#    L'après-live se lance tout seul à la clôture, comme d'habitude. Les fichiers traités vont dans NotebookLM/traites/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      langue:
+        description: "Langue de TON script : auto = la langue de ta matière · fr · ar (arabe parlé très simple) · it · en · es…"
+        required: false
+        default: "auto"
+      duree:
+        description: "Durée en minutes : auto = règle de la chaîne (français ≈ 60 min, autres langues ≈ 35) — ou un nombre"
+        required: false
+        default: "auto"
+      style:
+        description: "expert (live) · satirique · podcast (grand dossier, mets 60–120 min)"
+        type: choice
+        options:
+          - expert
+          - satirique
+          - podcast (grand dossier)
+        default: expert
+      angle:
+        description: "Angle à pousser (facultatif) — vide = l'angle de ta matière, tel quel"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  notebooklm:
+    uses: ./.github/workflows/generate.yml
+    secrets: inherit
+    with:
+      mode: "📓 NotebookLM"
+      langue: ${{ inputs.langue }}
+      duree: ${{ (inputs.duree == '' || inputs.duree == 'auto') && '0' || inputs.duree }}
+      style: ${{ inputs.style }}
+      these: ${{ inputs.angle }}
+      reprendre: "non"

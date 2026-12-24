@@ -218,6 +218,12 @@ def _rechercher(a, lang, ctx, words, late):
         nxt = collect.assign_ids(dn, nxt)
         sources = dn + sources
         print(f"   + {len(dn)} partie(s) de la transcription Darknet Diaries EP {ctx['darknet']['n']}")
+    if ctx.get("_nlm_mats"):        # 📓 TA matière (audios transcrits + textes) = source principale, en tête
+        from . import notebooklm
+        nb = notebooklm.sources(ctx["_nlm_mats"])
+        nxt = collect.assign_ids(nb, nxt)
+        sources = nb + sources
+        print(f"   + {len(nb)} partie(s) de ta matière NotebookLM")
 
     _D = d = os.path.join(a.out, f"{datetime.datetime.now():%Y-%m-%d_%Hh%M}_{slug(court)}")
     os.makedirs(d, exist_ok=True)
@@ -427,7 +433,7 @@ def main():
     if os.getenv("DEADLINE_AUTO", "").strip().lower() in ("1", "oui", "true") and not os.getenv("MINIATURE_SEULE", "").strip():
         # podcast (1–2 h de texte) : jusqu'à 3 h 40 de run (étape coupée à 4 h) ; live : plafond 110 min inchangé
         plafond = 220.0 if (os.getenv("STYLE", "").strip().lower().startswith("pod")) else 110.0
-        dl = min(plafond, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, a.duree - 20)))
+        dl = min(plafond, max(float(os.getenv("DEADLINE_MIN", "55") or 55), 55.0 + 2.0 * max(0.0, (a.duree or 60.0) - 20)))   # durée « auto » (NotebookLM) : comptée 60
         llm.DEADLINE = dl * 60
         os.environ["HARD_STOP_MIN"] = f"{dl + 5:.0f}"
         print(f"   délai du run : {dl:.0f} min (arrêt de sécurité à {dl + 5:.0f} min)")
@@ -455,6 +461,23 @@ def main():
         if (a.langue or "auto").lower() == "auto":
             a.langue = "fr"
         print(f"   sujet : {a.sujet}\n   angle : {a.these or '(à comprendre)'}")
+    nlm = None
+    if os.getenv("MODE", "").strip().lower().startswith(("notebooklm", "📓")) and not os.getenv("MINIATURE_SEULE", "").strip():
+        from . import notebooklm
+        print("[0/5] NotebookLM : lecture de ta matière (dossier NotebookLM/)…")
+        nlm = notebooklm.preparer(a.langue)
+        if not nlm:
+            raise SystemExit("NotebookLM : aucun audio ni texte exploitable dans le dossier NotebookLM/ (dépose au moins un fichier, "
+                             "branche main), ou tous déjà traités (rangés dans NotebookLM/traites/).")
+        a.sujet = a.sujet or nlm["sujet"]
+        a.these = a.these or nlm["these"]
+        if (a.langue or "auto").lower() == "auto":
+            a.langue = nlm["langue"]
+        if not a.duree:        # durée « auto » : règle de la chaîne (FR ≈ 60 min, autres langues ≈ 35)
+            a.duree = 60.0 if str(a.langue).startswith("fr") else 35.0
+        a.no_verify = True     # « aucune censure » : ta matière n'est pas recalée par la vérification croisée
+        a.no_defense = True    # pas de « contrepoint » officiel ajouté d'office
+        print(f"   {len(nlm['mats'])} fichier(s) · sujet : {a.sujet}\n   angle : {a.these or '(à comprendre)'} · langue {a.langue}")
     if (a.titres.strip() or a.captures.strip()) and not os.getenv("MINIATURE_SEULE", "").strip():
         print("[0/5] Revue de presse : lecture des titres…")
         titres = revue.assembler(a.titres, a.captures)
@@ -474,6 +497,7 @@ def main():
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
            "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast, "darknet": darknet_info,
+           "notebooklm": nlm["info"] if nlm else None, "_nlm_mats": nlm["mats"] if nlm else None,
            "duree": a.duree}
     print(f"[1/5] Cible : {a.duree} min = {words} mots ({a.wpm} mots/min), langue {lang['nom']}, style {'podcast — grand dossier' if podcast else a.style}"
           + (f", revue de presse ({len(titres)} titres)" if titres else ""))
