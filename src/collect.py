@@ -136,30 +136,76 @@ def bing_news(query, mkt="fr-FR", limit=12):
 
 
 # ---------------------------------------------------------------- GDELT
+_VIDES = set("the and for with from that this into over after about what when where which while their there those these than then "
+             "will would could should have has had been being are was were not but who whom whose how why its it's".split())
+
+
+GDELT_SATURE = threading.Event()     # refus persistant : les requêtes suivantes du run sont sautées (le temps d'écrire d'abord)
+
+
+def _mots_gdelt(query):
+    return [w for w in re.findall(r"[A-Za-z][A-Za-z'-]+", query) if len(w) > 2 and w.lower() not in _VIDES]
+
+
 def gdelt(query, limit=40):
-    words = [w for w in re.findall(r"\w+", query) if len(w) > 2]
-    if not words:
+    """GDELT DOC 2.0 (24/12/2026 : « pas de réponse » — diagnostic sur un runner GitHub : HTTP 429 « une requête toutes les
+    5 s » dès la 1re requête, car l'adresse IP du runner est PARTAGÉE avec d'autres dépôts ; et une requête en français
+    renvoie « {} » car GDELT cherche dans les traductions ANGLAISES de la presse mondiale). Donc : mots-clés ANGLAIS courts
+    (3 à 5 mots), nouvel essai patient sur 429 / 5xx / coupure (8 → 25 s), requête raccourcie si zéro article, et un
+    journal clair (plus jamais de silence)."""
+    mots = _mots_gdelt(query)[:5]
+    if len(mots) < 1:
         return []
-    params = {"query": " ".join(words), "mode": "artlist", "maxrecords": limit,
-              "format": "json", "sort": "hybridrel"}
-    for _ in range(3):
-        r = _get("https://api.gdeltproject.org/api/v2/doc/doc", params=params, timeout=25)
-        if r is not None and r.status_code == 200:
-            try:
-                arts = r.json().get("articles", [])
-            except Exception:
-                print(f"  ! gdelt: réponse non JSON ({r.text[:60]!r})")
-                return []
-            out = []
-            for a in arts:
-                d = a.get("seendate", "")
-                date = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) >= 8 else ""
-                out.append(Source(kind="gdelt", title=a.get("title", ""), url=a.get("url", ""),
-                                  publisher=a.get("domain", ""), date=date,
-                                  meta={"pays": a.get("sourcecountry"), "langue": a.get("language")}))
-            return out
-        time.sleep(6)  # GDELT : 1 requête / 5 s
+    essais_mots = [mots] + ([mots[:3]] if len(mots) > 3 else []) + ([mots[:2]] if len(mots) > 2 else [])
+    attente = [8, 15, 25]
+    codes = []
+    for ms in essais_mots:
+        params = {"query": " ".join(ms), "mode": "artlist", "maxrecords": limit, "format": "json", "sort": "hybridrel"}
+        for k in range(len(attente) + 1):
+            r = _get("https://api.gdeltproject.org/api/v2/doc/doc", params=params, timeout=40)
+            code = r.status_code if r is not None else "coupure"
+            if code == 200:
+                try:
+                    arts = (r.json() or {}).get("articles", []) if r.text.strip().startswith("{") else []
+                except Exception:
+                    arts = []
+                if not arts:
+                    codes.append("0 article")
+                    break                                  # requête plus courte
+                out = []
+                for a in arts:
+                    d = a.get("seendate", "")
+                    date = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) >= 8 else ""
+                    out.append(Source(kind="gdelt", title=a.get("title", ""), url=a.get("url", ""),
+                                      publisher=a.get("domain", ""), date=date,
+                                      meta={"pays": a.get("sourcecountry"), "langue": a.get("language")}))
+                print(f"   gdelt « {' '.join(ms)} » : {len(out)} article(s)" + (f" (après {len(codes)} refus)" if codes else ""))
+                return out
+            codes.append(str(code))
+            if k < len(attente):
+                time.sleep(attente[k])
+        else:
+            print(f"   ! gdelt « {' '.join(ms)} » : toujours refusé ({', '.join(codes[-3:])}) — IP du serveur GitHub saturée chez GDELT")
+            GDELT_SATURE.set()
+            return []
+    print(f"   gdelt « {' '.join(mots)} » : aucun article ({', '.join(codes[-3:])})")
     return []
+
+
+def _requetes_gdelt(sujet, queries):
+    """Requêtes ANGLAISES pour GDELT : celles déjà en anglais, sinon le sujet traduit en mots-clés (1 appel IA)."""
+    en = [q for q in [sujet] + list(queries) if q and q.isascii() and len(_mots_gdelt(q)) >= 2]
+    if len(en) >= 2:
+        return en[:3]
+    try:
+        from . import llm
+        j = llm.ask_json("Translate this news topic into 3 short ENGLISH keyword queries for the GDELT news search "
+                         "(3 to 5 words each, names and places kept, no quotes). Reply {\"queries\": [\"...\", \"...\", \"...\"]}\n\n"
+                         f"Topic: {sujet}\nRelated searches: {' | '.join(list(queries)[:6])}", temperature=0.2)
+        en += [str(q) for q in (j.get("queries") or []) if str(q).isascii()]
+    except Exception as e:  # noqa: BLE001
+        print(f"   ! gdelt : requêtes anglaises non traduites ({str(e)[:80]})")
+    return en[:3]
 
 
 # ---------------------------------------------------------------- YouTube
@@ -466,9 +512,12 @@ def collect_all(sujet, queries, lang, deep=False):
     jobs += [(youtube, q, hl) for q in queries[:2]]
     out = _run(jobs, workers=6)
     # GDELT séquentiel (limite de débit)
-    for q in [sujet] + queries[:2]:
+    for q in _requetes_gdelt(sujet, queries):
+        if GDELT_SATURE.is_set():
+            print("   gdelt : requêtes suivantes sautées (refus persistant), les autres sources suffisent")
+            break
         out += gdelt(q)
-        time.sleep(5)
+        time.sleep(6)
     # liens directs avant liens Google News encodés : à titre égal, on garde l'adresse réelle
     out.sort(key=lambda x: "news.google.com" in x.url)
     from collections import Counter
