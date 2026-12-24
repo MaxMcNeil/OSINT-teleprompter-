@@ -1,21 +1,21 @@
 # Miniature — ستستمر الحرب حتى إضعاف السعودية و تقسيمها
 
-**Titre** : هل اقترب تقسيم السعودية؟
-**Variantes** : مخطط تفكيك السعودية يبدأ! · نهاية المملكة: هل تحققت؟
+**Titre** : مخطط تقسيم السعودية بدأ!
+**Variantes** : هل اقترب زوال المملكة؟ · هكذا سيتم تفكيك السعودية
 
 **À copier-coller dans ChatGPT, Gemini ou Ideogram** (miniature complète, texte compris) :
 
 ```
 Create a YouTube thumbnail: 16:9, 1280x720, photorealistic, one single image.
 
-SCENE: Cinematic dark war-room atmosphere, 8k resolution, photorealistic. Close-up on a detailed topographical 3D physical map of Saudi Arabia lying on a scarred metallic tactical command table. A jagged glowing crimson crack fractures the territory into separate breaking plates, with burning embers and dark smoke rising from the epicenter around Riyadh. In the background, an anonymous military strategist in a dark uniform seen strictly from behind as a faceless silhouette, hands resting on classified war documents. Dramatic low-key lighting, moody teal and deep charcoal atmosphere, glowing red accents, volumetric dust particles, photorealistic textures, national flag of Saudi Arabia visible on the border of the scene. No human faces, faceless, hyper-detailed, ominous geopolitical tension.
+SCENE: A dark cinematic hyper-realistic wide shot inside a high-tech subterranean war room. On a cold steel briefing table, a detailed tactical satellite map of Saudi Arabia is physically splitting and fracturing along glowing red-hot fault lines, tearing the country into distinct fragmented zones with burning ember edges. In the foreground on the right, an anonymous male figure seen strictly from behind as a dark silhouette, wearing a dark traditional Saudi shemagh over his shoulders with no face visible, watching the map crumble. In the deep background through reinforced blast glass, distant black smoke plumes and emergency red warning beacons illuminate a pitch-black stormy night. Chiaroscuro lighting, volumetric smoke, high contrast, cinematic atmosphere, 8k resolution, photorealistic, intricate textures.
 
-COMPOSITION: Format 16:9 ultra-cinématographique et dramatique. Au centre et occupant le tiers gauche : une imposante carte topographique en relief de la péninsule arabique posée sur une table d'état-major en métal sombre, physiquement fissurée de part en part par une faille lumineuse rouge braise qui sépare le Hedjaz, le Sud et la région de Neom. Des volutes de fumée noire et des étincelles montent de la zone de Riyad frappée. À droite : une silhouette d'officier de dos observant la carte, tenant un dossier secret frappé d'un sceau. Le drapeau officiel de l'Arabie saoudite apparaît flottant, déchiré sur les bords mais parfaitement identifiable dans le coin supérieur gauche. Tiers supérieur et central gauche réservé pour un texte percutant sur 2 lignes à ultra-fort contraste.
+COMPOSITION: Format 16:9 cinématographique. Plan moyen ultra-sombre dans une salle de crise souterraine. Au centre et s'étendant vers la gauche : une table tactique métallique où repose une carte satellite de l'Arabie saoudite, fracturée physiquement par une faille lumineuse rouge braise qui sépare le pays en morceaux (évoquant le morcellement et les frappes). À droite : silhouette sombre, vue de dos et anonyme (faceless), d'un haut responsable saoudien en ghutra/shemagh observant la carte qui se désagrège. À l'arrière-plan gauche, à travers une baie vitrée blindée, silhouettes de fumée dense et de débris en feu évoquant les frappes récentes. Tiers supérieur central/droit réservé au texte ultra-contrasté.
 
-TEXT ON THE IMAGE (exact spelling, nothing else written): "سقوط المملكة؟"
-- Color: #FFE500 (Jaune Alerte avec ombre portée noire pure), thick black outline
-- Font: DIN Next Arabic Heavy, extra bold condensed
-- Placement: Tiers supérieur gauche, sur deux lignes massives alignées à gauche
+TEXT ON THE IMAGE (exact spelling, nothing else written): "مخطط التقسيم بدأ"
+- Color: #FFE600 (Jaune Signalétique avec ombre portée noire et liseré Rouge Sang), thick black outline
+- Font: Druk Wide Arabic Heavy ou GE SS Two Bold, extra bold condensed
+- Placement: Haut centré, légèrement décalé vers la droite sur deux lignes empilées
 - Very large, readable on a phone screen
 
 FLAG (mandatory): the official national flag of Saudi Arabia, exact colors and emblem, not distorted, clearly visible in a top corner (or as a waving flag in the scene), never covering the text.

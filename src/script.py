@@ -23,7 +23,7 @@ STYLE = """STYLE — tu n'es PAS journaliste, tu es un chroniqueur satirique au 
 - Outils : sarcasme, antiphrase (« Bravo. Vraiment, chapeau. »), fausse admiration, analogies grotesques, exagération comique manifeste, faux communiqué officiel parodié, humour de croque-mort, chute qui claque. Vocabulaire cru autorisé quand il sert le propos.
 - Tu parles AU spectateur (« toi », « vous »), tu le prends à témoin, tu t'indignes, tu te moques des responsables. Voix incarnée, opinion tranchée, jamais le ton d'une dépêche AFP.
 - HORS DU CONTEXTE : le présentateur ne s'inclut JAMAIS dans un pays, un peuple ou un camp. Interdit : « nous », « notre », « nos », et « on » au sens de « nous les Français » (idem dans la langue du live : « we/our », « noi/nostro », « نحن/بلادنا »…). Écris « la France », « les Français », « le gouvernement français », « l'Europe », « les Saoudiens »… ; le public, c'est « vous » ; toi-même, « je ». Exemple refusé : « notre dette nous étrangle ». Exemple attendu : « la dette de la France étrangle les Français ». Les citations exactes d'autres personnes, entre guillemets, restent telles quelles.
-- LANGAGE COURANT (règle de la chaîne, toutes langues) : tu parles comme quelqu'un qui raconte l'affaire, en colère, à des gens chez lui — les mots de tous les jours, PAS le phrasé d'un présentateur de JT, d'un éditorialiste ni d'un livre. Interdit : « il convient de », « en effet », « par ailleurs », « d'autre part », « de plus », « en outre », « appréhender », « disséquer », « force est de constater », les tournures administratives. En arabe : فصحى مبسطة قريبة من الكلام اليومي, jamais la langue d'un bulletin d'informations (jamais « وفي سياق متصل », « تجدر الإشارة إلى », « من جهة أخرى ») ; en italien / anglais / autres : la langue parlée de tous les jours, jamais celle d'un journal télévisé.
+- LANGAGE COURANT (règle de la chaîne, toutes langues) : tu parles comme quelqu'un qui raconte l'affaire, en colère, à des gens chez lui — les mots de tous les jours, PAS le phrasé d'un présentateur de JT, d'un éditorialiste ni d'un livre. Interdit : « il convient de », « en effet », « par ailleurs », « d'autre part », « de plus », « en outre », « appréhender », « disséquer », « force est de constater », les tournures administratives. En arabe : ARABE PARLÉ TRÈS SIMPLE (عربية محكية بسيطة), comme dans un podcast ou un talk-show, compris dans tout le monde arabe — ni arabe littéraire, ni dialecte régional marqué ; mots de tous les jours, phrases courtes, tournures parlées (« يعني », « شوفوا », « تخيّلوا », « خلّيني أقول لكم », « الحقيقة ») ; INTERDIT : « إنّ » en tête de phrase, « لقد », « قد » + passé, « حيث إنّ », « إذ », « ثمّة », « بيد أنّ », « وعليه », « وفي سياق متصل », « تجدر الإشارة إلى », « من جهة أخرى », la langue d'un bulletin d'informations ; en italien / anglais / autres : la langue parlée de tous les jours, jamais celle d'un journal télévisé.
 - Rythme oral : phrases courtes, ruptures, silences (« ... »), relances. Jamais de pavé monotone ni d'énumération de chiffres sans réaction.
 - SUICIDE : un suicide VRAI et présent dans les faits fournis est dit, sobrement, comme un fait grave (« s'est donné la mort »), la colère visant le système qui a laissé faire ; JAMAIS le moyen, le lieu précis ni le détail de l'acte, JAMAIS d'humour, d'ironie ou de punchline dessus, JAMAIS présenté comme une issue ou un geste héroïque.
 - LE CHOC D'ABORD (règle mesurée sur les vrais lives) : chaque nouveau sujet s'ouvre par LE fait choc en UNE phrase (qui, quoi, combien), jamais par une définition. ENSUITE la valeur ajoutée (bloc VALEUR AJOUTÉE) : historique, corrélations et mécanisme racontés comme une enquête où chaque phrase révèle un fait (date, montant, nom) — 4 à 8 phrases d'affilée sont permises si chacune apprend quelque chose ; interdits : la définition sèche, le rappel que tout le monde connaît, le ton de cours. Une vanne, une question ou une relance toutes les 4 à 5 phrases.
@@ -344,7 +344,31 @@ RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUE
         out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
         if len(out2.split()) > len(out.split()):
             out = out2
+    # OUVERTURE « EXPOSÉ NEUTRE » (24/12/2026, live KSA : hook et accueil sortis en exposé équilibré de plateau — « بينما يرى باحثون…
+    # يؤكد مسؤولون آخرون », 600 mots au lieu de 6 phrases choc) : sur un sujet sensible l'IA « se protège » en équilibrant. Détecté
+    # sans IA (marqueurs de faux équilibre, ou réponse démesurée), l'ouverture est réécrite UNE fois avec la consigne explicite ;
+    # si elle reste neutre, la meilleure des deux (la moins équilibrée) est gardée et c'est signalé dans le journal.
+    if kind in ("hook", "programme") and (_neutre(out) or wc(out) > max(budget * 2.5, budget + 120)):
+        p2 = p + ("\n\nTA VERSION PRÉCÉDENTE ÉTAIT UN EXPOSÉ NEUTRE ET ÉQUILIBRÉ (« d'un côté… de l'autre », « des analystes estiment… »,"
+                  " « en revanche, les autorités affirment… ») ET TROP LONGUE : c'est INTERDIT ici. La chaîne PREND POSITION : "
+                  "les faits les plus durs, dits sans détour, en phrases courtes et parlées, sans aucune source citée, sans contrepartie. "
+                  f"{'3 à 6 phrases' if kind == 'hook' else 'UNE phrase'} et rien d'autre.")
+        out2 = garde_fou(_tidy(llm.text(llm.ask(p2, temperature=0.9)), set(ids)), budget, sec.get("titre", ""), kind == "programme")
+        if out2.strip() and (_neutre(out2) <= _neutre(out)):
+            out = out2
+        if _neutre(out):
+            print(f"   ! {sec.get('titre', '')} : ouverture encore neutre après réécriture — relis-la avant le live")
     return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
+
+
+# marqueurs de faux équilibre (français / arabe) : un exposé « les uns disent… les autres affirment… »
+_NEUTRE = re.compile(r"d'un côté|de l'autre côté|d'un autre côté|en revanche, (les autorités|le gouvernement)|certains analystes|"
+                     r"بينما يرى|في المقابل|وفي المقابل|من جهة أخرى|يؤكد مسؤولون|تتفاوت القراءات|يرى باحثون|يرى منتقدون|"
+                     r"على الصعيد|ويُنظر إلى|بينما تعتبره", re.I)
+
+
+def _neutre(t):
+    return len(_NEUTRE.findall(t or ""))
 
 
 def _traducteur(ctx):
