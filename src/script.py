@@ -344,7 +344,31 @@ RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUE
         out2 = garde_fou(_tidy(llm.text(llm.ask(p, temperature=1.0)), set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
         if len(out2.split()) > len(out.split()):
             out = out2
+    # OUVERTURE « EXPOSÉ NEUTRE » (24/12/2026, live KSA : hook et accueil sortis en exposé équilibré de plateau — « بينما يرى باحثون…
+    # يؤكد مسؤولون آخرون », 600 mots au lieu de 6 phrases choc) : sur un sujet sensible l'IA « se protège » en équilibrant. Détecté
+    # sans IA (marqueurs de faux équilibre, ou réponse démesurée), l'ouverture est réécrite UNE fois avec la consigne explicite ;
+    # si elle reste neutre, la meilleure des deux (la moins équilibrée) est gardée et c'est signalé dans le journal.
+    if kind in ("hook", "programme") and (_neutre(out) or wc(out) > max(budget * 2.5, budget + 120)):
+        p2 = p + ("\n\nTA VERSION PRÉCÉDENTE ÉTAIT UN EXPOSÉ NEUTRE ET ÉQUILIBRÉ (« d'un côté… de l'autre », « des analystes estiment… »,"
+                  " « en revanche, les autorités affirment… ») ET TROP LONGUE : c'est INTERDIT ici. La chaîne PREND POSITION : "
+                  "les faits les plus durs, dits sans détour, en phrases courtes et parlées, sans aucune source citée, sans contrepartie. "
+                  f"{'3 à 6 phrases' if kind == 'hook' else 'UNE phrase'} et rien d'autre.")
+        out2 = garde_fou(_tidy(llm.text(llm.ask(p2, temperature=0.9)), set(ids)), budget, sec.get("titre", ""), kind == "programme")
+        if out2.strip() and (_neutre(out2) <= _neutre(out)):
+            out = out2
+        if _neutre(out):
+            print(f"   ! {sec.get('titre', '')} : ouverture encore neutre après réécriture — relis-la avant le live")
     return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
+
+
+# marqueurs de faux équilibre (français / arabe) : un exposé « les uns disent… les autres affirment… »
+_NEUTRE = re.compile(r"d'un côté|de l'autre côté|d'un autre côté|en revanche, (les autorités|le gouvernement)|certains analystes|"
+                     r"بينما يرى|في المقابل|وفي المقابل|من جهة أخرى|يؤكد مسؤولون|تتفاوت القراءات|يرى باحثون|يرى منتقدون|"
+                     r"على الصعيد|ويُنظر إلى|بينما تعتبره", re.I)
+
+
+def _neutre(t):
+    return len(_NEUTRE.findall(t or ""))
 
 
 def _traducteur(ctx):

@@ -18,8 +18,8 @@ CHAINES = {
            "accueil": "Bienvenue dans le Journal du NON, et la réponse est Non.",
            "signature": "On se retrouve très vite dans le Journal du NON."},
     "ar": {"nom": "Gulf think-tank",
-           "accueil": "أهلاً بكم في Gulf think-tank.",
-           "signature": "نلتقي قريباً جداً على Gulf think-tank."},
+           "accueil": "أهلاً بكم في غلف ثينك تانك.",   # jamais de lettres latines à lire en arabe (règle du 28/11)
+           "signature": "نلتقي قريباً جداً على غلف ثينك تانك."},
 }
 
 
