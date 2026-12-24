@@ -1,0 +1,133 @@
+📚 SOURCES : Comment l'oligarchie organise sciemment notre abrutissement pour écraser toute révolte
+Les propos rapportés sont attribués à leurs auteurs.
+
+[1] ta matière (NotebookLM) : « Ta matière « matiere.txt » (texte), partie 1/3 »
+notebooklm://matiere.txt#1
+
+[2] ta matière (NotebookLM) : « Ta matière « matiere.txt » (texte), partie 2/3 »
+notebooklm://matiere.txt#2
+
+[3] ta matière (NotebookLM) : « Ta matière « La_fabrique_de_la_docilité.m4a » (audio (dialogue transcrit)), partie 4/5 »
+notebooklm://La_fabrique_de_la_docilité.m4a#4
+
+[4] GEOPIX, 2026-04-13 : « Qui possède les médias français ? 9 milliardaires contrôlent plus de 80 % de l’information »
+https://geopix.blog/qui-possede-les-medias-francais-milliardaires/
+
+[5] La Relève et La Peste, 2026-06-17 : « 9 milliardaires détiennent 90% de la presse française »
+https://lareleveetlapeste.fr/9-milliardaires-detiennent-90-de-la-presse-francaise/
+
+[6] Les Autres Idées, 2025-12-11 : « Concentration des médias : les milliardaires s'accaparent tout »
+https://lesautresidees.fr/concentration-des-medias/
+
+[7] lafibre.info, 2022-02-28 : « Est-il vrai que «90% des grands médias appartiennent à neuf milliardaires» ? »
+https://lafibre.info/bistro-sujet-libre/est-il-vrai-que-90-des-grands-medias-appartiennent-a-neuf-milliardaires/
+
+[8] MinistereCC, 2026-10-20 : « Tableaux des aides à la presse 2025 »
+https://www.culture.gouv.fr/thematiques/presse-ecrite/soutien-public-a-la-presse/tableaux-des-aides-a-la-presse-2025
+
+[9] MinistereCC, 2025-08-06 : « Tableaux des titres de presse aidés 2024 »
+https://www.culture.gouv.fr/ar/thematiques/presse-ecrite/tableaux-des-titres-de-presse-aides-2024
+
+[10] Budget France, 2026-10-06 : « Médias, livre et industries culturelles »
+https://budget-france.fr/depenses/medias-livre-et-industries-culturelles/
+
+[11] Agence Bretagne Presse, 2026-09-24 : « La crise à Ouest-France : déficits et subventions »
+https://abp.bzh/licenciements-a-ouest-france-plus-de-details-77818
+
+[12] Europe1, 2021-11-04 : « Concentration des médias : le Sénat lance une commission d'enquête »
+https://www.europe1.fr/medias-tele/concentration-des-medias-le-senat-lance-une-commission-denquete-4075155
+
+[13] Sénat, 2022-03-31 : « Commission d'enquête sur la concentration des médias en France »
+https://www.senat.fr/salle-de-presse/202203/commission-denquete-sur-la-concentration-des-medias-en-france.html
+
+[14] Sénat, 2022-03-31 : « Commission d'enquête sur la concentration des médias en France »
+https://www.senat.fr/salle-de-presse/202203/commission-denquete-sur-la-concentration-des-medias-en-france.html
+
+[15] openDemocracy, 2001-11-28 : « Ownership is only part of the media picture »
+https://www.opendemocracy.net/en/article-46jsp/
+
+[16] Hebdo Ahram, 2026-03-20 : « Alert over media concentration »
+https://english.ahram.org.eg/NewsContent/4/1204/564124/Opinion/Opinion/Alert-over-media-concentration-.aspx
+
+[17] Université du temps libre du grand briançonnais (UTL GB), 2026-11-17 : « A qui appartiennent les médias en France ? »
+https://utlbrianconnais.fr/developpons-notre-esprit-critique/a-qui-appartiennent-les-medias-en-france
+
+[18] Sans doute, 2026-11-07 : « Presse sous perfusion, milliardaires sous subventions »
+https://www.sansdoute.info/presse-sous-perfusion-milliardaires-sous-subventions/
+
+[19] Fonds pour une presse libre, 2021-06-07 : « Le scandale des aides publiques à la presse »
+https://fondspresselibre.org/le-scandale-des-aides-publiques-a-la-presse
+
+[20] Sans doute, 2026-11-07 : « Presse sous perfusion, milliardaires sous subventions »
+https://www.sansdoute.info/presse-sous-perfusion-milliardaires-sous-subventions/
+
+[21] A Free Lunch, 2026-12-24 : « Aides à la presse : combien a touché chaque journal, année par année »
+https://fr2.afreelun.ch/aides-a-la-presse/
+
+[22] Les Humanités, 2026-11-04 : « L'effet d'aubaine (mais pas pour tout le monde) des aides à la pressehttps://static.wixstatic.com/media/524063 »
+https://www.leshumanites-media.com/post/l-effet-d-aubaine-mais-pas-pour-tout-le-monde-des-aides-a-la-presse
+
+[23] Public Sénat, 2023-06-26 : « Aides à la presse : comment ça marche et qui touche quoi ? »
+https://www.publicsenat.fr/actualites/economie/aides-a-la-presse-comment-ca-marche-et-qui-touche-quoi
+
+[24] ccfi.asso.fr, 2024-07-15 : « Près de 205 millions d’euros d’aides à la presse octroyées par le ministère de la Culture en 2023 »
+https://www.ccfi.asso.fr/pres-de-205-millions-deuros-daides-a-la-presse-octroyees-par-le-ministere-de-la-culture-en-2023/
+
+[25] France Statistiques, 2026-11-21 : « Évolution des aides de l’État aux quotidiens nationaux (2015-2023) »
+https://france-statistiques.fr/evolution-aides-quotidiens-nationaux-2015-2023/
+
+[26] Les Clés de la presse, 2025-08-25 : « Les principaux bénéficiaires des aides à la presse en 2024 »
+https://www.lesclesdelapresse.fr/les-principaux-beneficiaires-des-aides-a-la-presse-en-2024/
+
+[27] La Lettre, 2025-08-25 : « Les Échos-Le Parisien, premier bénéficiaire des aides à la presse - 25/08/2025 »
+https://www.lalettre.fr/fr/medias_presse-ecrite/2025/08/25/les-echos-le-parisien-premier-beneficiaire-des-aides-a-la-presse,110513802-eve
+
+[28] Les Clés de la presse, 2026-11-01 : « Les principaux bénéficiaires des aides à la presse en 2025 »
+https://www.lesclesdelapresse.fr/les-principaux-beneficiaires-des-aides-a-la-presse-en-2025/
+
+[29] CB News, 2026-12-13 : « PLF 2027 : le Gouvernement rebat les cartes de la fiscalité des médias et de la publicité »
+https://www.cbnews.fr/medias/plf-2027-gouvernement-rebat-les-cartes-fiscalite-medias-publicite
+
+[30] Santé-Environnement-Politique, 2026-06-18 : « Il y a urgence, de renforcer les mécanismes de contrôle des mobilités secteur public-secteur privé pour préven »
+https://environnementsantepolitique.fr/2026/06/18/il-y-a-urgence-de-renforcer-les-mecanismes-de-controle-des-mobilites-secteur-public-secteur-prive-pour-prevenir-des-potentiels-conflits-dinterets/
+
+[31] assemblee-nationale.fr, 2024-02-01 : « Proposition de loi encadrant l'intervention des cabinets de conseil privés dans les politiques publiques (no 2 »
+https://www.assemblee-nationale.fr/dyn/16/amendements/2112/AN/57
+
+[32] Public Sénat, 2026-01-19 : « « Les ultra-riches disposent aujourd’hui d’un accès privilégié aux sphères du pouvoir », Oxfam alerte sur l’ex »
+https://www.publicsenat.fr/actualites/politique/les-ultra-riches-disposent-aujourdhui-dun-acces-privilegie-aux-spheres-du-pouvoir-oxfam-alerte-sur-lexplosion-des-grandes-fortunes
+
+[33] Le Français Moyen, 2025-01-01 : « Éducation nationale 2025 : 58 Md€, PISA 23e rang, 20 % en difficulté »
+https://le-francais-moyen.com/education/
+
+[34] Observatoire des inégalités, 2025-03-27 : « L’école française réussit aux élèves les plus favorisés »
+https://www.inegalites.fr/pisa
+
+[35] localtis.banquedesterritoires.fr, 2026-09-29 : « Dépenses d'éducation : la France a flirté avec les 200 milliards d'euros en 2025 »
+https://localtis.banquedesterritoires.fr/bibliotheque-des-actualites/depenses-deducation-la-france-flirte-avec-les-200-milliards-deuros-en-2025
+
+[36] Le Figaro, 2026-10-01 : « Budget 2027 : cette mesure explosive sur les droits d’inscription en BTS et classes prépas qui pourrait renfor »
+https://www.lefigaro.fr/actualite-france/budget-2027-cette-mesure-explosive-sur-les-droits-d-inscription-en-bts-et-classes-prepas-qui-pourrait-renforcer-la-colere-20261001
+
+[37] Le Café pédagogique, 2023-12-05 : « PISA 2022 : La chute »
+https://www.cafepedagogique.net/2023/12/05/pisa-2022-la-chute/
+
+[38] IH2EF, 2023-12-05 : « PISA 2022 : les résultats des élèves français »
+https://www.ih2ef.gouv.fr/pisa-2022-les-resultats-des-eleves-francais
+
+[39] Réussir Ensemble !, 2026-11-15 : « PISA 2025 : rendre l’avenir à nos enfants »
+https://www.parti-reussirensemble.fr/pisa-2025-ce-que-nous-proposons/
+
+[40] Le Figaro, 2026-09-11 : « Michel Desmurget : « L’effondrement du niveau scolaire conjugué à l’émergence de l’IA conduit tout droit à la  »
+https://www.lefigaro.fr/vox/societe/michel-desmurget-l-effondrement-du-niveau-scolaire-conjugue-a-l-emergence-de-l-ia-conduit-tout-droit-a-la-dictature-des-imbeciles-20260911
+
+[41] Contribuables Associés, 2026-09-08 : « PISA 2025 : l’école française dépense plus et apprend moins »
+https://contribuablesassocies.org/2026/09/08/pisa-2025-lecole-francaise-depense-plus-et-apprend-moins/
+
+[42] Yahoo Actualités, 2026-11-18 : « Le Défenseur des droits pointe dans un rapport la déshumanisation des liens entre élèves et institution scolai »
+https://fr.news.yahoo.com/d%C3%A9fenseur-droits-pointe-rapport-d%C3%A9shumanisation-171224293.html
+
+[43] Le Parisien, 2026-07-15 : « « Le niveau des élèves s’est fortement dégradé » du primaire au supérieur, et chaque année les enseignants con »
+https://www.leparisien.fr/etudiant/etudes/le-niveau-des-eleves-sest-fortement-degrade-du-primaire-au-superieur-et-chaque-annee-les-enseignants-constatent-des-lacunes-FXMO3D7N7JD2LLS7F3CVKVCR2U.php
+
+… et 57 autre(s) source(s) dans le document complet.

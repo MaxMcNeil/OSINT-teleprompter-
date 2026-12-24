@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "source": "osint",
+ "lang": "fr",
+ "titre": "Comment l'oligarchie organise sciemment notre abrutissement pour écraser toute révolte",
+ "chaine": "Le Journal du NON",
+ "run": {
+  "depot": "MaxMcNeil/OSINT-teleprompter-",
+  "id": "51566029139"
+ },
+ "date": "2026-12-24T11:04:43.432144+00:00",
+ "shorts": [
+  {
+   "id": "S1",
+   "section": 5,
+   "titre_section": "L'escroquerie des aides à la presse : vos impôts financent la propagande des milliardaires",
+   "texte": "Sous le mandat d'Emmanuel Macron, le groupe de Bernard Arnault a encaissé près de 80 millions d'euros d'argent public pour ses journaux, pendant que ce même milliardaire finançait trois instituts de formation dirigés par Brigitte Macron. L'homme le plus riche du pays se fait payer ses rédactions par les contribuables qu'il essore. On ne parle pas de mécénat désintéressé, mais d'un retour d'ascenseur permanent entre le pouvoir politique et l'aristocratie financière. Vos fins de mois s'effondrent sous l'inflation, mais votre feuille d'impôt sert à régler la facture d'encre des multimilliardaires.",
+   "titre": "80 millions d'euros d'argent public offerts à Bernard Arnault",
+   "description": "Sous la présidence d'Emmanuel Macron, l'État a massivement subventionné les titres de presse du magnat du luxe. Pendant ce temps, les contribuables subissent l'inflation et financent les empires médiatiques privés.",
+   "hashtags": [
+    "#BernardArnault",
+    "#AidesALaPresse",
+    "#Scandale",
+    "#Macron",
+    "#ArgentPublic"
+   ],
+   "tags": [
+    "aides a la presse",
+    "bernard arnault",
+    "argent public",
+    "macron",
+    "subventions medias",
+    "les echos",
+    "le parisien",
+    "ufipar",
+    "oligarchie france",
+    "impots"
+   ]
+  },
+  {
+   "id": "S2",
+   "section": 6,
+   "titre_section": "Barbouzeries d'État et cabinets de conseil : la fusion mafieuse du capital et du pouvoir",
+   "texte": "LVMH a déboursé dix millions d'euros pour échapper à un procès pénal après avoir fait espionner François Ruffin pendant le tournage de son film. Dix millions d'euros de transaction judiciaire réglés à l'État pour faire disparaître les barbouzeries d'un empire du luxe. L'argent achète le silence des tribunaux, et l'État empoche le chèque sans broncher. C'est le tarif officiel pour avoir transformé les services secrets en agence de sécurité privée pour oligarques. L'ex-patron du contre-espionnage français, Bernard Squarcini, s'est retrouvé directement payé par LVMH pour pister et intimider des journalistes comme Benoît Duquesne. Dès qu'un reporter fouine dans les coulisses des sous-traitants, la République privatise ses flics pour protéger les milliardaires.",
+   "titre": "LVMH verse 10 millions d'euros pour étouffer l'espionnage de Ruffin",
+   "description": "L'empire du luxe a réglé une transaction pénale record pour solder l'affaire des barbouzeries policières contre François Ruffin. Les services secrets ont été mis au service d'intérêts financiers privés pour traquer des journalistes.",
+   "hashtags": [
+    "#LVMH",
+    "#FrancoisRuffin",
+    "#Squarcini",
+    "#Barbouzes",
+    "#Justice"
+   ],
+   "tags": [
+    "lvmh",
+    "francois ruffin",
+    "bernard squarcini",
+    "espionnage journalistes",
+    "justice a deux vitesses",
+    "transaction penale",
+    "benoit duquesne",
+    "etat barbouze",
+    "police privee"
+   ]
+  },
+  {
+   "id": "S3",
+   "section": 7,
+   "titre_section": "Le sabotage de l'école républicaine : programmer l'ignorance pour désamorcer la révolte",
+   "texte": "En France, un enfant de cadre supérieur a aujourd'hui quatre fois et demie plus de chances d'obtenir un bac général qu'un enfant d'ouvrier. C'est le résultat direct d'un tri social parfaitement huilé. Vous pensez que l'école de la République s'effondre toute seule à cause de la paresse des élèves ou du manque de chance ? Regardez les chiffres réels. Selon l'OCDE, la France affiche un gouffre de 113 points en mathématiques entre les élèves très défavorisés et les très favorisés, soit le pire écart de tous les pays développés. Cent treize points d'écart. C'est l'équivalent de presque trois années de scolarité de retard imposées dès l'adolescence à ceux qui n'ont pas les bons codes sociaux.",
+   "titre": "Le tri social de l'école : 113 points d'écart selon l'OCDE",
+   "description": "En France, les inégalités scolaires entre classes favorisées et défavorisées sont devenues les pires du monde développé. Ce fossé éducatif prive délibérément les jeunes des classes populaires de tout esprit critique.",
+   "hashtags": [
+    "#EducationNationale",
+    "#OCDE",
+    "#PISA",
+    "#Inégalités",
+    "#TriSocial"
+   ],
+   "tags": [
+    "tri social ecole",
+    "classement pisa",
+    "ocde education",
+    "inegalites scolaires",
+    "mathematiques pisa",
+    "bac general",
+    "ecole republicaine",
+    "reforme scolaire",
+    "education france"
+   ]
+  },
+  {
+   "id": "S4",
+   "section": 12,
+   "titre_section": "L'armure juridique du régime : comment la loi Sécurité globale a voulu légaliser l'impunité",
+   "texte": "L'Assemblée nationale a voté à 388 voix contre 104 une loi prévoyant cinq ans de prison et 75 000 euros d'amende pour quiconque diffuse le visage d'un policier en intervention. Cinq ans de placard pour une vidéo prise avec un smartphone. Quand l'État use de sa violence, baissez les yeux. La promesse officielle clamait vouloir préserver la vie familiale des agents sur le terrain. La réalité documentée par les images montrait surtout des bavures systématiques devenues impossibles à camoufler sans briser les téléphones.",
+   "titre": "5 ans de prison pour avoir filmé un policier en direct",
+   "description": "L'Assemblée nationale a voté des sanctions pénales lourdes pour museler les caméras citoyennes face aux violences d'État. Sous prétexte de sécurité, la loi organisait l'effacement pur et simple des preuves de bavures.",
+   "hashtags": [
+    "#SecuriteGlobale",
+    "#Article24",
+    "#ViolencesPolicieres",
+    "#LiberteDeLaPresse",
+    "#Police"
+   ],
+   "tags": [
+    "securite globale",
+    "article 24",
+    "filmer la police",
+    "violences policieres",
+    "bavures",
+    "assemblee nationale",
+    "repression manifestations",
+    "libertes publiques",
+    "loi securitaire"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "VA",
+   "section": 5,
+   "titre_section": "L'escroquerie des aides à la presse : vos impôts financent la propagande des milliardaires",
+   "debut": "Sous le mandat d'Emmanuel Macron, le groupe de Bernard Arnault a encaissé près de 80 millions d'euros d'argent public pour ses journaux, pendant que ce même milliardaire finançait trois instituts de formation dirigés par Brigitte Macron. L'homme le plus riche du pays se fait payer ses rédactions par les contribuables qu'il essore.",
+   "fin": "Le financement public de la presse paralyse le débat démocratique en perfusant des conglomérats privés au détriment de l'information indépendante. Jusqu'à quand les citoyens accepteront-ils de payer de leur poche les outils de leur propre anesthésie ?",
+   "texte": "Sous le mandat d'Emmanuel Macron, le groupe de Bernard Arnault a encaissé près de 80 millions d'euros d'argent public pour ses journaux, pendant que ce même milliardaire finançait trois instituts de formation dirigés par Brigitte Macron. L'homme le plus riche du pays se fait payer ses rédactions par les contribuables qu'il essore. On ne parle pas de mécénat désintéressé, mais d'un retour d'ascenseur permanent entre le pouvoir politique et l'aristocratie financière. Vos fins de mois s'effondrent sous l'inflation, mais votre feuille d'impôt sert à régler la facture d'encre des multimilliardaires. Regardez l'ampleur du hold-up pour la seule année 2025. Sur les 147 millions d'euros d'aides directes distribuées par l'État, 35 % – soit 52 millions d'euros – sont allés directement dans les poches de groupes contrôlés ou financés par des grandes fortunes. Arnault, Dassault, Niel, Kretinsky, Pinault, Saadé. Des patrons d'empires du luxe, d'armement ou de logistique mondiale qui viennent quémander le chèque de l'État pour boucler leurs budgets de presse. Ce système repose sur une fiction totale : le citoyen paye deux fois. Vous payez d'abord pour maintenir à flot des titres que vous ne lisez pas. Ensuite, vous subissez une propagande qui explique que les coupes dans vos services publics sont indispensables. Le groupe Ufipar de Bernard Arnault a raflé à lui seul 15,8 millions d'euros d'aides directes en 2025 pour ses différents titres, dont *Aujourd'hui en France*, *Les Échos*, *Paris Match* ou *Le Parisien*. C'est devenu une véritable rente d'État pour oligarques sous perfusion. Voici la première chose que l'administration refuse que vous sachiez. Depuis 2017, le ministère de la Culture bloque la publication intégrale de la liste des titres subventionnés et de leurs montants. Le ministère est même allé jusqu'à refuser de communiquer ces chiffres à deux députées en mission parlementaire. Pourquoi dissimuler des dépenses publiques si elles servent réellement l'intérêt général ? Quand un gouvernement cache la comptabilité d'un dispositif, c'est qu'il organise un détournement au grand jour. Et ce n'est que la surface visible du siphonage. En 2025, sur les 18 millions d'euros d'aides réservés au transport et à la distribution de la presse quotidienne nationale, 82 % – soit 14,7 millions – ont été accaparés par trois acteurs : Arnault, *Le Figaro* et *Le Monde*. Arnault a empoché 8,1 millions à lui seul, Dassault avec *Le Figaro* en a pris 3,4 millions, et *Le Monde* 3,2 millions. Les petits journaux indépendants, ceux qui enquêtent sur les dérives du pouvoir, ramassent les miettes. En face, les mastodontes de l'armement et du luxe raflent le gâteau. Dites-moi directement dans le chat : qui parmi vous achète encore ces quotidiens en kiosque le matin ? Répondez franchement. Vous allez vite constater le décalage absurde entre ce que les gens consomment et ce que l'État finance de force. Comment en est-on arrivé à cette escroquerie institutionnalisée ? L'enquête sur les flux financiers révèle une dérive méthodique. Entre 2012 et 2025, *Aujourd'hui en France* a cumulé plus de 166 millions d'euros d'aides publiques. *Le Figaro* a encaissé plus de 104 millions d'euros sur la même période. *Le Monde* a touché plus de 92 millions d'euros, et *Libération* plus de 82 millions d'euros. En 2018, la Cour des comptes a pourtant sonné l'alarme. Les magistrats financiers ont écrit noir sur blanc que ces aides ne bénéficient pas prioritairement aux titres les plus fragiles ni à ceux qui garantissent la pluralité. Le pouvoir a-t-il corrigé le tir ? Absolument pas. L'exécutif a simplement enterré le rapport pour continuer d'engraisser les mêmes écuries. Regardez l'année 2019 : sur les 87 millions d'aides directes, 49 millions – soit 56 % – ont atterri chez dix groupes seulement. Bernard Arnault y prélevait 16,8 millions pour *Le Parisien* et *Les Échos*. Dassault ramassait 6,5 millions pour *Le Figaro*, Drahi touchait 5,9 millions pour *Libération*, et le tandem Niel-Pigasse prenait 5,6 millions pour *Le Monde*. Même *L'Opinion*, adossé à la fortune Bettencourt, recevait 1,9 million d'euros d'argent public. En 2021, la facture globale pour l'État montait à 366,9 millions d'euros en cumulant aides directes et dépenses fiscales. Le titre le plus gavé d'argent public cette année-là était encore *Aujourd'hui en France* avec environ 13,5 millions d'euros en comptant *Le Parisien*, suivi du *Figaro* à 7,7 millions. Deux ans plus tard, en 2023, le ministère de la Culture distribuait encore 204,7 millions d'euros d'aides directes, complétés par 84 millions d'aides indirectes. *Aujourd'hui en France* et *Le Parisien* captaient 12,4 millions, *Le Figaro* 10,6 millions, et *Le Monde* 8,4 millions. En 2024, le groupe Les Échos-Le Parisien a soutiré 17,971 millions d'euros, talonné par Le Monde avec 17,262 millions. Ce groupe reste le champion incontesté du guichet public. Et en 2025, le podium reste verrouillé : *Aujourd'hui en France* avec 7,694 millions d'euros, *Le Figaro* avec 7,522 millions, et *La Croix* avec 7,116 millions. Voici le deuxième élément capital que personne ne vous explique. Les 144,7 millions d'aides directes versées en 2025 ne représentent qu'une fraction du coût réel. Ajoutez-y environ 400 millions d'euros d'aides indirectes sous forme de taux de TVA ultra-réduit et d'allègements postaux massifs. L'effort public réel dépasse le demi-milliard d'euros annuel pour subventionner des feuilles de chou contrôlées par des milliardaires. Le mécanisme politique actuel est redoutable. Pourquoi un gouvernement maintient-il en vie des quotidiens que les citoyens boudent ? Parce que ces journaux fixent le cadre du débat pour les radios et les chaînes de télévision. Un éditorialiste du *Figaro* ou du *Monde* donne le ton de la matinale radio du lendemain. En finançant les pertes d'exploitation de ces titres, l'exécutif achète une couverture bienveillante sur ses réformes les plus dures. En échange, l'oligarque propriétaire s'assure que ses affaires industrielles, ses commandes militaires ou ses licences publiques ne seront jamais menacées. C'est un pacte de corruption légalisée. Le milliardaire apporte son empire d'influence pour calmer la population. L'État compense les pertes financières du journal avec les impôts de cette même population. Regardez ce qui se prépare pour la suite. Dans les arbitrages budgétaires, l'État garantit 147,2 millions d'euros de financements à l'Agence France-Presse pour 2026, couvrant près de 43 % des recettes de l'agence. Le robinet public de la dépêche officielle reste grand ouvert. D'un côté, le pouvoir préserve les avantages fiscaux des grands acteurs tout en renonçant à taxer les plateformes numériques et l'intelligence artificielle. De l'autre, le contribuable continuera de financer la survie artificielle des journaux de cour. Le signal à surveiller dans les prochains mois sera très simple : regardez si les rapports parlementaires sur l'utilisation réelle de ces 400 millions d'aides indirectes continuent d'être classés sans suite. Si le secret persiste, vous saurez que le verrouillage médiatique reste la priorité absolue du régime. Pourtant, contrôler les flux financiers de l'information écrite ne constitue que la première ligne de défense de l'oligarchie. Pour empêcher durablement toute insurrection populaire, le système s'attaque désormais aux fondations mêmes de la pensée critique. Restez bien avec moi : on dissèque tout de suite la destruction méthodique de l'école républicaine. Le financement public de la presse paralyse le débat démocratique en perfusant des conglomérats privés au détriment de l'information indépendante. Jusqu'à quand les citoyens accepteront-ils de payer de leur poche les outils de leur propre anesthésie ?",
+   "titre": "Le scandale des aides à la presse : vos impôts gavent les oligarques",
+   "description": "Enquête sur les centaines de millions d'euros d'argent public versés chaque année aux journaux déficitaires des grandes fortunes. Découvrez comment l'État finance les rédactions de Bernard Arnault et consorts pour verrouiller l'opinion.",
+   "hashtags": [
+    "#Presse",
+    "#Subventions",
+    "#BernardArnault",
+    "#Oligarchie",
+    "#Enquete"
+   ],
+   "tags": [
+    "aides a la presse",
+    "subventions medias",
+    "bernard arnault presse",
+    "le figaro dassault",
+    "le monde aides publiques",
+    "ministere de la culture",
+    "cour des comptes medias",
+    "concentration des medias",
+    "afp budget",
+    "propagande mediatique"
+   ]
+  },
+  {
+   "id": "VB",
+   "section": 7,
+   "titre_section": "Le sabotage de l'école républicaine : programmer l'ignorance pour désamorcer la révolte",
+   "debut": "En France, un enfant de cadre supérieur a aujourd'hui quatre fois et demie plus de chances d'obtenir un bac général qu'un enfant d'ouvrier. C'est le résultat direct d'un tri social parfaitement huilé.",
+   "fin": "L'effondrement planifié du niveau scolaire organise la soumission intellectuelle des futures générations au détriment de l'émancipation populaire. Les familles peuvent-elles encore espérer sauver l'instruction républicaine face à ce tri social assumé ?",
+   "texte": "En France, un enfant de cadre supérieur a aujourd'hui quatre fois et demie plus de chances d'obtenir un bac général qu'un enfant d'ouvrier. C'est le résultat direct d'un tri social parfaitement huilé. Vous pensez que l'école de la République s'effondre toute seule à cause de la paresse des élèves ou du manque de chance ? Regardez les chiffres réels. Selon l'OCDE, la France affiche un gouffre de 113 points en mathématiques entre les élèves très défavorisés et les très favorisés, soit le pire écart de tous les pays développés. Cent treize points d'écart. C'est l'équivalent de presque trois années de scolarité de retard imposées dès l'adolescence à ceux qui n'ont pas les bons codes sociaux. Pourquoi ? Parce qu'un citoyen incapable de manier la logique et de décrypter un texte complexe est un citoyen incapable d'organiser la moindre riposte politique. Le système ne cherche plus à élever le niveau général. Il gère l'ignorance pour maintenir une caste en haut et une masse docile en bas. Vous voulez le détail que tout le monde a raté dans la communication officielle ? Le gouvernement vous martèle sur tous les plateaux que le budget de l'Éducation nationale atteint des sommets, avec 87 milliards d'euros votés en 2025. Mais ce que le ministère oublie de préciser sous les dorures, c'est que 24 milliards partent directement dans le paiement des pensions de retraite. L'argent réel pour les salles de classe se réduit comme peau de chagrin. Pire encore : pendant que le discours sécuritaire sature l'espace, le projet de budget 2027 planifie noir sur blanc la suppression de 1 588 postes d'enseignants, dont 1 250 dans le secteur public. Moins de profs, des classes surchargées, et à l'arrivée, l'hécatombe. Dans l'enquête PISA 2022, le score en maths des élèves français de 15 ans a perdu 21 points en quatre ans. En compréhension de l'écrit, le niveau s'est effondré de 493 à 474 points. En 2025, le plongeon continue avec des planchers historiques jamais vus depuis l'an 2000 : 456 points en lecture et 458 en maths. Le système fabrique méthodiquement une génération incapable de lire une ordonnance ou de contester un contrat de travail. Michel Desmurget le formule sans détour : cet effondrement intellectuel couplé à l'intelligence artificielle conduit les Français tout droit à la « dictature des imbéciles ». Une population qui ne sait plus conceptualiser ne sait plus se révolter. Elle subit. Comment ce démantèlement a-t-il été orchestré ? Tout s'est joué en silence, réforme après réforme. D'abord, le ministère assèche le terrain humain. Aujourd'hui, 67 % des collégiens et lycéens sont scolarisés dans des établissements où la direction signale un manque criant de profs. Seuls 13 % des élèves échappent à cette pénurie, contre 29 % en moyenne dans le reste de l'OCDE. Ensuite, l'administration installe des machines pour gérer le désastre sans jamais assumer la sélection. Le 18 novembre, le Défenseur des droits a jeté un pavé dans la mare en dénonçant l'opacité totale des algorithmes Affelnet et Parcoursup. Ces boîtes noires mathématiques ne corrigent rien : elles reproduisent et verrouillent mécaniquement les inégalités de classe d'une génération à l'autre. En 1850, après les insurrections ouvrières de 1848, le ministre Falloux et les conservateurs votaient la fameuse loi sur l'enseignement pour confier les enfants des classes populaires aux congrégations religieuses, avec un objectif avoué : limiter les savoirs émancipateurs et enseigner la résignation. La bourgeoisie de l'époque avait compris que trop de culture chez les prolétaires menait droit aux barricades. Aujourd'hui, l'État ne met plus de curés dans les salles de classe ; il remplace simplement les savoirs fondamentaux par des plateformes numériques dégradées et des suppressions de postes en série. La finalité reste strictement la même : stériliser la contestation à la racine. Le naufrage est tellement massif qu'il touche désormais les bancs de l'université. L'enseignante Brigitte Daudet témoignait récemment qu'à bac + 3, la chute du mur de Berlin n'est même plus un fait acquis pour les étudiants. Quand vous effacez les repères historiques de la jeunesse, vous effacez sa capacité à comprendre le présent. Et qui paie l'addition au quotidien ? Ce sont les familles ordinaires. Face à la démission organisée de l'école république, le secteur marchand prend le relais : à Avignon par exemple, les demandes de cours privés de soutien scolaire ont explosé de 40 %. Ceux qui ont de l'argent achètent la réussite de leurs gamins dans des officines privées ; les autres restent sur le carreau avec des diplômes au rabais. Mettez-moi votre avis direct dans le chat : est-ce que vous voyez vos enfants ou vos proches apprendre moins bien qu'avant, ou vous pensez que le niveau résiste encore ? Dites-moi franchement ce que vous constatez autour de vous. La mécanique est limpide. Deux issues se dessinent désormais sous vos yeux. Premier scénario : l'école publique devient un simple service de garderie pour futurs travailleurs précaires, pendant qu'une minorité étudie dans des sanctuaires privés hors de prix. Le signal d'alarme absolu à surveiller d'ici la rentrée, c'est la confirmation des coupes budgétaires sur les créations de postes d'enseignants : si les suppressions passent comme une lettre à la poste malgré le désastre des évaluations, la ségrégation scolaire sera définitivement gravée dans le marbre. Mais fabriquer l'amnésie des jeunes ne suffit pas à l'oligarchie pour maintenir sa domination sur le long terme. Quand l'instruction ne parvient plus à formater totalement les cerveaux, le pouvoir dégaine son arme psychologique la plus redoutable. Restez bien là : je passe maintenant au dressage des masses par la fabrique industrielle du consentement. L'effondrement planifié du niveau scolaire organise la soumission intellectuelle des futures générations au détriment de l'émancipation populaire. Les familles peuvent-elles encore espérer sauver l'instruction républicaine face à ce tri social assumé ?",
+   "titre": "Sabotage de l'école : pourquoi l'État fabrique l'ignorance",
+   "description": "Plongez dans les mécanismes secrets de la casse de l'Éducation nationale, des suppressions de postes aux classements PISA alarmants. Une démonstration implacable sur la mise en place d'un tri de classe réservant la culture aux privilégiés.",
+   "hashtags": [
+    "#Ecole",
+    "#EducationNationale",
+    "#CriseScolaire",
+    "#PISA",
+    "#Parcoursup"
+   ],
+   "tags": [
+    "education nationale",
+    "effondrement scolaire",
+    "classement pisa 2022",
+    "penurie enseignants",
+    "parcoursup algorithme",
+    "budget education",
+    "loi falloux",
+    "michel desmurget",
+    "baisse du niveau",
+    "tri social"
+   ]
+  },
+  {
+   "id": "VC",
+   "section": 13,
+   "titre_section": "La terreur dans la rue : nasses illégales, drones hors-la-loi et violences systémiques",
+   "debut": "Le 8 février 2024, la Cour européenne des droits de l'homme a condamné la France pour avoir piégé illégalement des citoyens dans des nasses policières. Vous avez bien entendu.",
+   "fin": "La généralisation des nasses illégales et la militarisation de l'espace public marquent la dérive autoritaire d'un régime rejeté par sa population. Face à un État qui brave ses propres tribunaux pour terrifier les cortèges, que reste-t-il réellement du droit de manifester ?",
+   "texte": "Le 8 février 2024, la Cour européenne des droits de l'homme a condamné la France pour avoir piégé illégalement des citoyens dans des nasses policières. Vous avez bien entendu. La plus haute juridiction européenne a tranché net : la méthode favorite de la préfecture pour briser la contestation n'a aucune base légale. Enfermer des centaines de personnes pendant des heures sur un trottoir, sans issue, sans pouvoir pisser, sous les gaz lacrymogènes, c'est une violation directe des traités internationaux. Et pourtant, le pouvoir applique cette punition collective à chaque cortège contre les retraites. Voyez l'engrenage criminel. Quand l'État vous prive délibérément de votre liberté de circuler, il ne sécurise rien du tout. Il organise la panique. La commissaire aux Droits de l'Homme du Conseil de l'Europe, Dunja Mijatović, a fustigé l'usage excessif de la force sur le bitume français. Même Patrick Baudouin, le président de la Ligue des droits de l'Homme, parle ouvertement d'un glissement autoritaire et d'une impunité totale des troupes armées. Quand un régime néolibéral perd le consentement populaire, il ne change pas de politique : il achète des stocks de grenades et brutalise les foules. Regardez l'historique de cette dérive, étape par étape. Tout s'accélère le 16 septembre 2020. Ce jour-là, le ministre de l'Intérieur Gérald Darmanin officialise son Schéma national du maintien de l'ordre. Il réintroduit froidement la technique du nassage pour asphyxier les cortèges. Aussitôt, la riposte juridique tombe. Le Conseil d'État, par sa décision du 10 juin 2021, annule totalement cette doctrine d'encerclement. Les juges rappellent que parquer des manifestants sans voie d'évacuation est disproportionné. Qu'a fait la police le lendemain ? Elle a continué exactement de la même façon, au mépris de ses propres tribunaux. Pendant qu'on vous bloque au sol, la bureaucratie tente de militariser le ciel. Au printemps 2020, pendant le confinement, la préfecture déploie des drones pour surveiller la population sans aucun cadre légal. Le Conseil d'État intervient en urgence et ordonne au préfet de stopper immédiatement ces vols sauvages. Dans la foulée, le 14 janvier 2021, la CNIL inflige une sanction officielle au ministère de l'Intérieur pour ces surveillances illicites. Le gouvernement s'arrête-t-il là ? Il tente de réinsérer ses engins volants dans l'article 47 I de la loi sécurité globale. Nouveau camouflet : le 20 mai 2021, le Conseil constitutionnel censure l'usage des drones parce qu'il viole frontalement la vie privée des citoyens. Mais le pouvoir contourne l'obstacle en catimini. Cinq jours avant cette censure, le décret du 5 mai 2021 modifie discrètement le Code de la sécurité intérieure. L'exécutif élargit la liste des autorités autorisées à faire les sommations et à ouvrir le feu pour disperser un groupe de citoyens. Vous mesurez l'effet domino ? Plus la rue gronde contre la casse sociale, plus l'État abaisse le seuil de tir. Ce jour-là, la police de Maurice Papon bloque les issues du métro et écrase des manifestants pacifiques dans un gouffre mortel. La date est glaçante : la condamnation européenne pour nassage est tombée un 8 février, soixante-deux ans pile après Charonne. Cette peur vise directement votre portefeuille. Pourquoi cette violence aveugle ? Parce qu'un peuple terrorisé par la police est un peuple qui ne bloque plus les ronds-points ni les raffineries. Pendant que les journalistes indépendants se font matraquer sur le bitume au point que Reporters sans Frontières exige une intervention d'urgence, l'austérité budgétaire passe en force. Neuf CRS ont fini condamnés avec sursis pour le tabassage du Burger King. Mais les donneurs d'ordres, eux, restent assis dans leurs salons dorés. D'après vous, le droit de manifester existe-t-il encore réellement en France ou l'État policier a-t-il déjà tout verrouillé ? Tapez 1 si vous pensez qu'on peut encore contester dans la rue, tapez 2 si vous estimez que le régime bascule dans la répression pure. Soit le gouvernement légalise enfin la reconnaissance faciale automatisée pour traquer chaque citoyen dès la sortie du métro, soit l'explosion sociale balaiera ces barrages illégaux. Le signe qui tranchera, ce sera la prochaine loi sur la sécurité des grands événements. La généralisation des nasses illégales et la militarisation de l'espace public marquent la dérive autoritaire d'un régime rejeté par sa population. Face à un État qui brave ses propres tribunaux pour terrifier les cortèges, que reste-t-il réellement du droit de manifester ?",
+   "titre": "Terreur policière : nasses illégales et armes de guerre dans la rue",
+   "description": "Condamnée par l'Europe, la France poursuit pourtant l'usage d'une doctrine d'encerclement et de brutalisation systématique des manifestants. Révélations sur l'escalade répressive déployée pour faire passer les réformes à marche forcée.",
+   "hashtags": [
+    "#MaintienDeLOrdre",
+    "#Nasses",
+    "#CEDH",
+    "#ViolencesPolicieres",
+    "#Manifestation"
+   ],
+   "tags": [
+    "maintien de l ordre",
+    "nassage illegal",
+    "cedh condamnation france",
+    "drones police",
+    "schema national darmanin",
+    "violences d etat",
+    "droit de manifester",
+    "conseil d etat nasses",
+    "lbd grenades",
+    "repression syndicale"
+   ]
+  }
+ ],
+ "chapitres": [
+  {
+   "titre": "L'empire des prédateurs : 9 oligarques pour confisquer les cerveaux français",
+   "debut": "Neuf milliardaires contrôlent aujourd'hui plus de 80 % des médias privés en France. Cinq à six patrons de conglomérats verrouillent même 95 % des grandes marques d'information privées. Parmi eux : Vincent Bolloré, Bernard Arnault et Patrick Drahi. Ces fortunes n'injectent pas des millions pour"
+  },
+  {
+   "titre": "L'escroquerie des aides à la presse : vos impôts financent la propagande des mil",
+   "debut": "Sous le mandat d'Emmanuel Macron, le groupe de Bernard Arnault a encaissé près de 80 millions d'euros d'argent public pour ses journaux, pendant que ce même milliardaire finançait trois instituts de formation dirigés par Brigitte Macron. L'homme le plus riche du pays se fait payer"
+  },
+  {
+   "titre": "Barbouzeries d'État et cabinets de conseil : la fusion mafieuse du capital et du",
+   "debut": "LVMH a déboursé dix millions d'euros pour échapper à un procès pénal après avoir fait espionner François Ruffin pendant le tournage de son film. Dix millions d'euros de transaction judiciaire réglés à l'État pour faire disparaître les barbouzeries d'un empire du luxe. L'argent achète le"
+  },
+  {
+   "titre": "Le sabotage de l'école républicaine : programmer l'ignorance pour désamorcer la ",
+   "debut": "En France, un enfant de cadre supérieur a aujourd'hui quatre fois et demie plus de chances d'obtenir un bac général qu'un enfant d'ouvrier. C'est le résultat direct d'un tri social parfaitement huilé. Vous pensez que l'école de la République s'effondre toute seule à cause de"
+  },
+  {
+   "titre": "Écrans d'aliénation et lycées professionnels : le grand dressage de la jeunesse ",
+   "debut": "Six cent vingt et un mille lycéens professionnels sont parqués dans un système dont un tiers sortira sans le moindre diplôme. Ce carnage n'a rien d'un dysfonctionnement accidentel, c'est un calibrage délibéré. L'État supprime les heures d'enseignement général, confie la carte scolaire aux fédérations patronales"
+  },
+  {
+   "titre": "L'inquisition culturelle : le verrouillage des manuels scolaires et la mort de l",
+   "debut": "Un seul homme contrôle aujourd'hui 74 % du marché des manuels scolaires en France : Vincent Bolloré. Dès sa prise de contrôle de Canal+, ce magnat a liquidé d'un trait de plume « Les Guignols de l'info » et « Le Zapping ». Fin de"
+  },
+  {
+   "titre": "La fabrique du consensus : le trucage du pluralisme par l'Arcom et les meetings ",
+   "debut": "En octobre 2026, BFMTV a offert 32 heures et 42 minutes au Rassemblement National contre à peine 8 heures et 58 minutes pour La France insoumise. C'est Jean-Luc Mélenchon qui a posé ce gouffre sur la table de l'Arcom. Voilà le véritable visage du pluralisme"
+  },
+  {
+   "titre": "Bâillonner le web : la guerre feutrée contre les vidéastes et les insoumis",
+   "debut": "L’Arcom vient d’imposer aux créateurs du web les plus suivis les mêmes règles d'équité et de pluralisme du temps de parole que la télévision traditionnelle. Une décision calibrée sur mesure en vue de la présidentielle de 2027. Face à cette tentative de muselage en règle,"
+  },
+  {
+   "titre": "L'armure juridique du régime : comment la loi Sécurité globale a voulu légaliser",
+   "debut": "L'Assemblée nationale a voté à 388 voix contre 104 une loi prévoyant cinq ans de prison et 75 000 euros d'amende pour quiconque diffuse le visage d'un policier en intervention. Cinq ans de placard pour une vidéo prise avec un smartphone. Quand l'État use de"
+  },
+  {
+   "titre": "La terreur dans la rue : nasses illégales, drones hors-la-loi et violences systé",
+   "debut": "Le 8 février 2024, la Cour européenne des droits de l'homme a condamné la France pour avoir piégé illégalement des citoyens dans des nasses policières. Vous avez bien entendu. La plus haute juridiction européenne a tranché net : la méthode favorite de la préfecture pour"
+  },
+  {
+   "titre": "La traque judiciaire : MICAS, cellules de Fleury et 8 000 lycéens en garde à vue",
+   "debut": "Près de 8 000 adolescents ont été jetés en garde à vue depuis le début du mouvement lycéen en France. Huit mille gamins enfermés pour avoir contesté une réforme ou entassé trois poubelles devant leur établissement. Avocats et ONG dénoncent une répression policière sans précédent."
+  },
+  {
+   "titre": "L'engrenage mondial de la terreur : balles réelles, torture et cliniques transfo",
+   "debut": "En Albanie, le pouvoir a transformé les urgences de l'hôpital Trauma en véritable poste de police pour cueillir et coffrer les manifestants directement sur leurs lits d'opération. C'est le député Erald Kapri qui a lâché cette bombe devant le Parlement albanais. Imaginez la scène :"
+  },
+  {
+   "titre": "Je relie les points",
+   "debut": "Et maintenant, je relie les points. Premier point : le verrouillage total de vos esprits par l'argent. Ces gens n'achètent pas des rédactions déficitaires par amour des lettres. Ils achètent le droit de décider ce que vous devez penser au réveil et ce que vous"
+  },
+  {
+   "titre": "Conclusion",
+   "debut": "Tocqueville croyait que cette tyrannie moderne se contenterait d'amollir les volontés, de plier les consciences en douceur sans jamais avoir à briser les os. Il sous-estimait la panique d'une caste financière aux abois. Le pouvoir a d'abord tenté de vous endormir par la propagande télévisée"
+  }
+ ],
+ "podcast": false
+}

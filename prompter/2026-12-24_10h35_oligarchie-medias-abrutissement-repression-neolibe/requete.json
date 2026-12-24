@@ -1,0 +1,61 @@
+{
+ "sujet": "Comment le système oligarchique organise sciemment notre abrutissement pour écraser toute révolte",
+ "these": "Le délitement démocratique et l'aliénation généralisée ne sont pas des accidents, mais le résultat d'une ingénierie systémique orchestrée par une caste médiatique et politique pour fabriquer des citoyens dociles et réprimer brutalement toute contestation de l'ordre néolibéral.",
+ "langue": "fr",
+ "court": "oligarchie medias abrutissement repression neoliberalisme",
+ "demontrer": "L'abrutissement intellectuel des populations et le délitement démocratique sont délibérément organisés par une oligarchie politico-médiatique pour fabriquer le consentement et écraser toute révolte contre l'ordre néolibéral.",
+ "raisonnement": [
+  "Monopolisation des médias et des leviers politiques par une élite économique néolibérale.",
+  "Destruction de l'esprit critique par la dégradation éducative et l'hégémonie du divertissement aliénant.",
+  "Normalisation du discours dominant et invisibilisation ou discrédit systématique des alternatives radicales.",
+  "Recours à la répression policière, judiciaire et législative dès que la contestation populaire menace l'ordre établi."
+ ],
+ "cibles": [
+  "Oligarchie financière et économique néolibérale",
+  "Grands groupes médiatiques et milliardaires propriétaires de médias",
+  "Gouvernements et élites politiques dirigeantes",
+  "Institutions policières et judiciaires chargées du maintien de l'ordre"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "La concentration des médias aux mains d'intérêts financiers privés pour verrouiller le débat public.",
+   "requetes": [
+    "concentration medias france milliardaires chiffres",
+    "rapport commission senat concentration medias",
+    "media ownership concentration corporate control",
+    "concentrazione proprietari media italia dati"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "La dégradation organisée de l'instruction publique et l'essor de la culture du divertissement passif.",
+   "requetes": [
+    "evolution budget education nationale pisa",
+    "temps ecran impact cognitif jeunesse etudes",
+    "decline educational standards neoliberal reforms",
+    "privatizacion educacion publica informe ocde"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "L'application des techniques de la fabrique du consentement pour neutraliser la contestation intellectuelle.",
+   "requetes": [
+    "temps de parole arcom pluralisme politique",
+    "fabrique du consentement chomsky applications actuelles",
+    "manufacturing consent mainstream media coverage",
+    "manipulacion mediatica sesgo informativo estudios"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "L'intensification de la répression sécuritaire et judiciaire face aux soulèvements populaires récents.",
+   "requetes": [
+    "chiffres blesses lbd gilets jaunes rapport igpn",
+    "lois maintien ordre interdictions manifestations france",
+    "police violence protests amnesty international report",
+    "violencia policial manifestaciones europa estadisticas"
+   ]
+  }
+ ]
+}

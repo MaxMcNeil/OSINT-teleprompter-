@@ -310,6 +310,7 @@ def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), e
 {structure.PODCAST if ctx.get("podcast") else ""}
 {structure.RECIT if (ctx.get("podcast") or ctx.get("darknet")) else ""}
 {darknet_consigne(ctx)}
+{notebooklm_consigne(ctx)}
 {structure.regles_public(ctx["lang"]["code"])}
 {TRUTH}
 
@@ -715,6 +716,13 @@ def fit(ctx, secs, target, by_id, unused, tol=0.03, rounds=5):
                 s["fact_ids"] = s["fact_ids"] + [f["id"] for f in extra]
             else:
                 print("   réécriture écartée (elle s'éloignait de la cible)")
+
+
+def notebooklm_consigne(ctx):
+    if not ctx.get("notebooklm"):
+        return ""
+    from . import notebooklm
+    return notebooklm.consigne(ctx)
 
 
 def darknet_consigne(ctx):

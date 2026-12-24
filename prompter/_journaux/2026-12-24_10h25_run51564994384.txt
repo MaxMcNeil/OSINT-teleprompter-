@@ -1,0 +1,21 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [0/5] NotebookLM : lecture de ta matière (dossier NotebookLM/)…
+[  0.0 min]    audio : La_fabrique_de_la_docilité.m4a → transcription…
+[  0.1 min]    transcription Groq : 3228 mots
+[  0.1 min]      3228 mots (fr)
+[  0.1 min]    texte : matiere.txt — 2081 mots
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.3 min]    2 fichier(s) · sujet : Scandale d'État : comment le système organise méthodiquement la soumission totale des citoyens
+[  0.3 min]    angle : Sous couvert d'une fausse démocratie, l'alliance des oligarques médiatiques et du pouvoir néolibéral organise délibérément l'abrutissement, la docilité et la répression violente de la population pour maintenir un ordre social à l'agonie. · langue fr
+[  0.3 min] [1/5] Cible : 1.0 min = 145 mots (145 mots/min), langue français, style expert
+[  0.3 min] [2/5] Collecte multi-sources…
+[  0.5 min]    raisonnement : Un modèle néolibéral contesté fait face à une crise de légitimité démocratique croissante. -> Pour se préserver, le pouvoir politique s'allie aux conglomérats privés possédant les grands médias d'information. -> Cette alliance diffuse une communication visant la dépolitisation, le divertissement de masse et la stigmatisation des contestations. -> Face aux résistances sociales résiduelles, l'appareil étatique déploie une législation sécuritaire renforcée et des méthodes de répression policière accrue. -> L'effet recherché est la neutralisation durable de toute alternative politique et le maintien du statu quo économique.
+[  0.5 min]    requête décomposée en 4 point(s) ; recherche courte : « Oligarchie médias répression démocratie néolibéralisme »
+[  0.5 min]      P1 : La concentration des médias aux mains de grands groupes industriels et financiers.
+[  0.5 min]      P2 : L'évolution de la législation sécuritaire et l'encadrement du droit de manifester.
+[  0.5 min]      P3 : L'usage des armes de force intermédiaire et les bilans des violences policières en manifestations.
+[  0.5 min]      P4 : L'uniformisation du discours économique et la délégitimation des alternatives au néolibéralisme.
+[  0.8 min]    requêtes : concentration propriété médias France rapport | lois sécurité globale maintien ordre manifestations | usage LBD grenades maintien ordre statistiques IGPN | temps de parole contestation économique médias | actionnariat presse écrite télévision CSA ARCOM | media ownership concentration oligopoly Europe | concentrazione proprietaria media informazione italia | restrictions libertés publiques Conseil constitutionnel décisions | anti protest laws European comparison policing | restricciones derecho de manifestacion legislacion | rapports Amnesty International maintien ordre France | police crowd control weapons injuries reports | relatorio uso forca manifestacoes violencias policiais | traitement médiatique mouvements sociaux sociologie | media framing economic policy dissent | copertura mediatica proteste sindacali riforme | concentration medias senat rapport commission enquete | maintien ordre france onu rapport violations | repression manifestations gilets jaunes chiffres justice | etat d urgence libertes publiques conseil constitutionnel | authoritarian neoliberalism democratic backsliding study | media capture democracy oligarchy report
+[  0.9 min]    flux hors grands médias : 2115 articles de 186 sources

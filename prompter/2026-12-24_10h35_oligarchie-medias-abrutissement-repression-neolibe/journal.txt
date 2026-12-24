@@ -1,0 +1,97 @@
+[  0.0 min]    délai du run : 110 min (arrêt de sécurité à 115 min)
+[  0.0 min] [0/5] NotebookLM : lecture de ta matière (dossier NotebookLM/)…
+[  0.0 min]    audio : La_fabrique_de_la_docilité.m4a → transcription…
+[  0.1 min]    transcription Groq : 3228 mots
+[  0.1 min]      3228 mots (fr)
+[  0.1 min]    texte : matiere.txt — 2081 mots
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.3 min]    2 fichier(s) · sujet : Comment le système oligarchique organise sciemment notre abrutissement pour écraser toute révolte
+[  0.3 min]    angle : Le délitement démocratique et l'aliénation généralisée ne sont pas des accidents, mais le résultat d'une ingénierie systémique orchestrée par une caste médiatique et politique pour fabriquer des citoyens dociles et réprimer brutalement toute contestation de l'ordre néolibéral. · langue fr
+[  0.3 min] [1/5] Cible : 60.0 min = 8700 mots (145 mots/min), langue français, style expert
+[  0.3 min] [2/5] Collecte multi-sources…
+[  0.6 min]    raisonnement : Monopolisation des médias et des leviers politiques par une élite économique néolibérale. -> Destruction de l'esprit critique par la dégradation éducative et l'hégémonie du divertissement aliénant. -> Normalisation du discours dominant et invisibilisation ou discrédit systématique des alternatives radicales. -> Recours à la répression policière, judiciaire et législative dès que la contestation populaire menace l'ordre établi.
+[  0.6 min]    requête décomposée en 4 point(s) ; recherche courte : « oligarchie medias abrutissement repression neoliberalisme »
+[  0.6 min]      P1 : La concentration des médias aux mains d'intérêts financiers privés pour verrouiller le débat public.
+[  0.6 min]      P2 : La dégradation organisée de l'instruction publique et l'essor de la culture du divertissement passif.
+[  0.6 min]      P3 : L'application des techniques de la fabrique du consentement pour neutraliser la contestation intellectuelle.
+[  0.6 min]      P4 : L'intensification de la répression sécuritaire et judiciaire face aux soulèvements populaires récents.
+[  0.8 min]    requêtes : concentration medias france milliardaires chiffres | evolution budget education nationale pisa | temps de parole arcom pluralisme politique | chiffres blesses lbd gilets jaunes rapport igpn | rapport commission senat concentration medias | media ownership concentration corporate control | concentrazione proprietari media italia dati | temps ecran impact cognitif jeunesse etudes | decline educational standards neoliberal reforms | privatizacion educacion publica informe ocde | fabrique du consentement chomsky applications actuelles | manufacturing consent mainstream media coverage | manipulacion mediatica sesgo informativo estudios | lois maintien ordre interdictions manifestations france | police violence protests amnesty international report | violencia policial manifestaciones europa estadisticas | concentration medias milliardaires france senat rapport | repression mouvements sociaux france maintien ordre | condamnations justice violences policieres gilets jaunes | baisse niveau scolaire fabrique cretins etudes | manufacturing consent corporate media control | policing protest neoliberal democracy authoritarian drift
+[  0.9 min]    flux hors grands médias : 2109 articles de 184 sources
+[  2.0 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[  4.7 min]    collecte brute : web 62, presse 62, bing 51, youtube 8
+[  4.7 min]    155 sources uniques ; récupération des textes…
+[  4.8 min]    textes complets récupérés : 74/155 sources
+[  4.8 min]    + 8 partie(s) de ta matière NotebookLM
+[  4.8 min] [3/5] Extraction et vérification des faits…
+[  7.5 min]    97 faits retenus (2 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[  7.5 min]    matière insuffisante (97/228) -> recherche approfondie 1/2
+[  9.0 min]   ! collecte: Remote end closed connection without response
+[  9.0 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 10.9 min]    collecte brute : web 70, presse 24, bing 11
+[ 11.2 min]    liens Google News décodés : 5 réussis, 0 échecs
+[ 11.2 min]    textes complets récupérés : 33/63 sources
+[ 13.2 min]    28 faits retenus (0 chiffres corrigés d'après la source, 6 écartés car introuvables)
+[ 13.2 min]    matière insuffisante (125/228) -> recherche approfondie 2/2
+[ 15.6 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 15.6 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[ 18.5 min]    collecte brute : web 88, presse 13, bing 6
+[ 18.9 min]    liens Google News décodés : 5 réussis, 0 échecs
+[ 18.9 min]    textes complets récupérés : 33/70 sources
+[ 20.9 min]    49 faits retenus (2 chiffres corrigés d'après la source, 1 écartés car introuvables)
+[ 20.9 min]    faits et sources sauvegardés dans prompter/2026-12-24_10h35_oligarchie-medias-abrutissement-repression-neolibe/donnees.json (récupérables même si la suite échoue)
+[ 20.9 min] [4/5] Écriture du script…
+[ 20.9 min]    174 faits retenus pour 8700 mots (0 en réserve) — style expert
+[ 23.2 min]    citation : « Elle ne brise pas les volontés, mais elle les amollit, les plie et les dirige ; elle force rarement d'agir, mais elle s'oppose sans cesse à ce qu'on agisse. » — Alexis de Tocqueville (vérifiée)
+[ 23.2 min]    écriture : Hook (305 mots)
+[ 23.3 min]    écriture : Citation (45 mots)
+[ 23.7 min]    écriture : Accueil et programme (30 mots)
+[ 24.0 min]    écriture : L'empire des prédateurs : 9 oligarques pour confisquer les cerveaux français (927 mots)
+[ 24.7 min]    écriture : L'escroquerie des aides à la presse : vos impôts financent la propagande des milliardaires (1240 mots)
+[ 25.4 min]    écriture : Barbouzeries d'État et cabinets de conseil : la fusion mafieuse du capital et du pouvoir (559 mots)
+[ 25.5 min]    écriture : Le sabotage de l'école républicaine : programmer l'ignorance pour désamorcer la révolte (842 mots)
+[ 25.9 min]    écriture : Écrans d'aliénation et lycées professionnels : le grand dressage de la jeunesse laborieuse (597 mots)
+[ 26.3 min]    écriture : L'inquisition culturelle : le verrouillage des manuels scolaires et la mort de la satire (182 mots)
+[ 26.4 min]    écriture : La fabrique du consensus : le trucage du pluralisme par l'Arcom et les meetings fantômes (309 mots)
+[ 27.0 min]    écriture : Bâillonner le web : la guerre feutrée contre les vidéastes et les insoumis (237 mots)
+[ 27.0 min]    écriture : L'armure juridique du régime : comment la loi Sécurité globale a voulu légaliser l'impunité (690 mots)
+[ 27.6 min]    écriture : La terreur dans la rue : nasses illégales, drones hors-la-loi et violences systémiques (783 mots)
+[ 27.9 min]    écriture : La traque judiciaire : MICAS, cellules de Fleury et 8 000 lycéens en garde à vue (542 mots)
+[ 28.2 min]    écriture : L'engrenage mondial de la terreur : balles réelles, torture et cliniques transformées en geôles (457 mots)
+[ 28.4 min]    écriture : Je relie les points (600 mots)
+[ 28.8 min]    écriture : Conclusion (300 mots)
+[ 29.0 min]    anti-répétition : 14 formule(s) déjà dite(s) supprimée(s)
+[ 29.0 min]    calage 1: 8588/8700 mots
+[ 29.6 min]    précédents historiques : 25 phrase(s) contrôlée(s), 24 retirée(s) (jugé)
+[ 33.1 min]    contrôle qualité : 0 dernière(s) nouvelle(s), 11 correction(s) → controle.md
+[ 33.6 min]    découpage préparé : 4 short(s), 3 vidéo(s) marqués au prompteur
+[ 33.6 min] [5/5] Documents de sortie…
+[ 33.6 min]    script enregistré : 7955 mots
+[ 33.9 min]    liens des sources citées : 15/15 décodés
+[ 33.9 min]    liens des sources ajoutés à la fin du script
+[ 33.9 min]    Titre + miniature (analyse du top 3 YouTube)…
+[ 33.9 min]    YouTube (analyse concurrence) : 50 vidéo(s) candidate(s) pour ['oligarchie medias abrutissement repression neoliberalisme', 'concentration medias france milliardaires chiffres', 'evolution budget education nationale pisa', 'oligarchie medias']
+[ 34.1 min]    YouTube : 30 candidate(s), 20 sur le sujet → top 3
+[ 34.4 min]    titre : Leur plan pour vous soumettre | ok
+[ 34.4 min]    Titres + description YouTube…
+[ 34.7 min]    référencement : villes (fr) : Paris, Marseille, Lyon
+[ 34.7 min]    description.txt écrit
+[ 34.7 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[ 34.7 min] 
+[ 34.7 min] Comment l'oligarchie organise sciemment notre abrutissement pour écraser toute révolte
+[ 34.7 min] 
+[ 34.7 min] Script : 7955 mots ≈ 54.9 min (cible 60.0) · 296 sources · 174 faits vérifiés · 2080 s
+[ 34.7 min] 
+[ 34.7 min] IA utilisées : Gemini ×77
+[ 34.7 min] Fichiers : prompter/2026-12-24_10h35_oligarchie-medias-abrutissement-repression-neolibe
+[ 34.7 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 34.7 min] 
+[ 34.7 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[ 34.7 min] |---|---|---:|---:|---:|
+[ 34.7 min] | Gemini | gemini-3.8-flash | 77 | 322 453 | 234 697 |
+[ 34.7 min] | Total | | 77 | 322 453 | 234 697 |
+[ 34.7 min] 
+[ 34.7 min] - Coût réel de ce run : 2.60 $ (Gemini au tarif payant)
+[ 34.7 min] - Si tout passait par Gemini payant : 1.41 $ en 2.5 Flash, 3.32 $ en 3.5 Flash (dont 52 recherche(s) Google)
+[ 34.7 min] 

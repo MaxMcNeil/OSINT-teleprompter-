@@ -10,6 +10,7 @@ on:
           - live
           - commentaire d'une vidéo
           - 🕵️ dossier noir du Net (Darknet Diaries, choix auto)
+          - 📓 NotebookLM (tes audios et textes du dossier NotebookLM/)
         default: live
       video_commentee:
         description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (+ facultatif, après un espace : le lien de la SOURCE D'ORIGINE, ex. la vidéo YouTube du média que le TikTok a repris → le script cite ce média, jamais un média deviné) (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
@@ -53,6 +54,54 @@ on:
         default: "auto"
       miniature_seule:
         description: "Refaire SEULEMENT le document titre + miniature d'un live déjà écrit : nom (ou début) du dossier prompter/ — vide sinon"
+        required: false
+        default: ""
+
+  # 📓 appelé aussi par le workflow « NotebookLM » (mêmes champs, en texte) — rien ne change pour un lancement à la main
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: false
+        default: live
+      video_commentee:
+        type: string
+        required: false
+        default: ""
+      sujet:
+        type: string
+        required: false
+        default: ""
+      titres:
+        type: string
+        required: false
+        default: ""
+      capture:
+        type: string
+        required: false
+        default: ""
+      style:
+        type: string
+        required: false
+        default: expert
+      duree:
+        type: string
+        required: false
+        default: '60'
+      these:
+        type: string
+        required: false
+        default: ""
+      langue:
+        type: string
+        required: false
+        default: auto
+      reprendre:
+        type: string
+        required: false
+        default: auto
+      miniature_seule:
+        type: string
         required: false
         default: ""
 
@@ -107,6 +156,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: 📓 NotebookLM — outils de transcription (ffmpeg, whisper local de secours)
+        if: startsWith(inputs.mode, '📓')
+        run: |
+          command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
+          # (pas de whisper local ici : son installation fait planter la collecte web — essai du 24/12, erreur 139)
+          ls -la NotebookLM 2>/dev/null || echo "::error::Dossier NotebookLM/ absent de la branche ${GITHUB_REF_NAME}"
       # ---------------- mode « commentaire d'une vidéo » : la vidéo est LUE dans Drive montage-joints (copie locale) ----
       - name: Commentaire — trouver et lire la vidéo à commenter (Drive montage-joints, lecture seule)
         if: startsWith(inputs.mode, 'commentaire')
@@ -401,7 +456,8 @@ jobs:
       - name: Enregistrer les fichiers dans prompter/ (branche main)
         if: always()
         env:
-          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || 'revue de presse (capture)' }}
+          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || (startsWith(inputs.mode, '📓') && 'NotebookLM') || 'revue de presse (capture)' }}
+          MODE_NLM: ${{ startsWith(inputs.mode, '📓') && 'oui' || 'non' }}
           OUT_DIR: prompter
         run: |
           git config user.name "github-actions[bot]"
@@ -412,6 +468,10 @@ jobs:
           if [ -s "$RUNNER_TEMP/journal.txt" ]; then
             if [ -n "$D" ]; then cp "$RUNNER_TEMP/journal.txt" "$D/journal.txt"
             else mkdir -p "$OUT_DIR/_journaux" && cp "$RUNNER_TEMP/journal.txt" "$OUT_DIR/_journaux/$(date -u +%Y-%m-%d_%Hh%M)_run${GITHUB_RUN_ID}.txt"; fi
+          fi
+          # 📓 NotebookLM : fichiers traités rangés dans NotebookLM/traites/<run>/ (seulement si le script est écrit)
+          if [ "$MODE_NLM" = "oui" ] && [ -n "$D" ] && [ -f "$D/script_teleprompter.txt" ]; then
+            python -c "import sys; from src import notebooklm; notebooklm.ranger(sys.argv[1])" "$(basename "$D")" && git add -A NotebookLM || true
           fi
           git add -A "$OUT_DIR" || true
           if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
