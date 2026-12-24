@@ -719,7 +719,11 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     nom = re.sub(r"[^\w-]+", "-", os.path.splitext(video_nom)[0])[:40].strip("-") or "video"
     d = os.path.join(out_root, time.strftime("%Y-%m-%d_%Hh%M") + f"_commentaire-{nom}")
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(txt)
+    # 1re ligne « ▶ 🎙 COMMENTAIRE » (jamais lue par le Prompteur) : lu jusqu'au bout, le Prompteur lance tout seul l'envoi de ton
+    # enregistrement (caméra du téléphone) → fond vert si besoin → Montage en mode commentaire (24/12/2026)
+    tete = {"ar": "▶ 🎙 COMMENTAIRE · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج",
+            }.get(lang["code"], "▶ 🎙 COMMENTAIRE · lis jusqu'au bout : ton enregistrement (caméra du téléphone) part tout seul au montage")
+    open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(tete + "\n\n" + txt)
     open(os.path.join(d, "script_annote.md"), "w", encoding="utf-8").write("\n".join(ann) + "\n")
     data = {"version": 1, "video": video_nom, "langue": lang["code"], "declencheur": dec,
             "ouverture": {k: ouv[k] for k in ("start", "end", "titre", "citation")},
