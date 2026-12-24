@@ -1,6 +1,7 @@
 """📓 NOTEBOOKLM — tes audios (dialogues NotebookLM…) et tes textes deviennent TON script de live, prêt au prompteur.
 
-Dépose dans le dossier NotebookLM/ du dépôt (branche main) : 0, 1 ou plusieurs AUDIOS (m4a, mp3, wav, ogg, opus, aac, flac,
+Dépose dans le dossier NotebookLM/ du dépôt (branche main) — ou, pour un fichier de plus de 100 Mo, dans la release
+« NotebookLM » — 0, 1 ou plusieurs AUDIOS (m4a, mp3, wav, ogg, opus, aac, flac,
 webm, mp4) et/ou 0, 1 ou plusieurs TEXTES (txt, md) — au moins un fichier, aucun nom à respecter. Puis lance le workflow
 « NotebookLM ». Le dialogue devient TON monologue (jamais « l'invité dit », jamais deux voix) ; les matières sont FUSIONNÉES
 par corrélation (jamais un bloc par fichier) ; tout le reste = le pipeline OSINT habituel (citation choc, style de la chaîne,
@@ -21,8 +22,19 @@ AUDIO = (".m4a", ".mp3", ".wav", ".ogg", ".opus", ".aac", ".flac", ".webm", ".mp
 TEXTE = (".txt", ".md", ".text")
 
 
-def fichiers(racine="."):
-    d = os.path.join(racine, DOSSIER)
+def fichiers(racine=".", avec_release=True):
+    """Fichiers du dossier NotebookLM/ + (avec_release) ceux de la release « NotebookLM » téléchargés par le workflow
+    (audios trop lourds pour le dépôt : variable NLM_RELEASE_DIR)."""
+    dossiers = [os.path.join(racine, DOSSIER)]
+    if avec_release and os.getenv("NLM_RELEASE_DIR"):
+        dossiers.append(os.environ["NLM_RELEASE_DIR"])
+    out = []
+    for d in dossiers:
+        out += _fichiers_de(d)
+    return out
+
+
+def _fichiers_de(d):
     if not os.path.isdir(d):
         return []
     out = []
@@ -144,7 +156,7 @@ def ranger(nom_run):
     """Fichiers traités → NotebookLM/traites/<run>/ : jamais repris deux fois, jamais supprimés."""
     dest = os.path.join(DOSSIER, "traites", nom_run)
     n = 0
-    for p in fichiers():
+    for p in fichiers(avec_release=False):       # la release est marquée à part (fichiers renommés « traite_… »)
         os.makedirs(dest, exist_ok=True)
         shutil.move(p, os.path.join(dest, os.path.basename(p)))
         n += 1

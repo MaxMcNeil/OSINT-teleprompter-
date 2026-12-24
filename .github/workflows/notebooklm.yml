@@ -2,7 +2,7 @@ name: NotebookLM
 
 # 📓 TES AUDIOS ET TES TEXTES → TON LIVE, PRÊT AU PROMPTEUR
 # 1) Dépose dans le dossier « NotebookLM » du dépôt (branche main) : 0, 1 ou plusieurs AUDIOS (m4a, mp3, wav, ogg, opus…)
-#    et/ou 0, 1 ou plusieurs TEXTES (txt, md) — au moins un fichier, aucun nom à respecter (fichier de 100 Mo au plus).
+#    et/ou 0, 1 ou plusieurs TEXTES (txt, md) — au moins un fichier, aucun nom à respecter (plus de 100 Mo : mets-le dans la release « NotebookLM », créée toute seule au 1er lancement).
 # 2) Lance ce workflow. Le dialogue devient TON monologue, les fichiers sont fusionnés par corrélation, dans le style de la
 #    chaîne (citation choc, feu, langue parlée de tous les jours), sans censure.
 # 3) Résultat dans prompter/<date>_<sujet>/ : script_teleprompter.txt, découpe Shorts / vidéos, description YouTube,

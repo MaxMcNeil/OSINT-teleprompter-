@@ -161,7 +161,24 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
           # (pas de whisper local ici : son installation fait planter la collecte web — essai du 24/12, erreur 139)
-          ls -la NotebookLM 2>/dev/null || echo "::error::Dossier NotebookLM/ absent de la branche ${GITHUB_REF_NAME}"
+          ls -la NotebookLM 2>/dev/null || echo "Dossier NotebookLM/ vide ou absent"
+      - name: 📓 NotebookLM — fichiers lourds de la release « NotebookLM » (plus de 100 Mo)
+        if: startsWith(inputs.mode, '📓')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/nlm-release"; mkdir -p "$D"; echo "NLM_RELEASE_DIR=$D" >> "$GITHUB_ENV"
+          # la release est créée toute seule au 1er lancement (tu y ajoutes ensuite tes fichiers, jusqu'à 2 Go chacun)
+          gh release view NotebookLM -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create NotebookLM -R "$GITHUB_REPOSITORY" --target main \
+            --title "📓 NotebookLM — tes audios et textes trop lourds pour le dépôt (plus de 100 Mo)" \
+            --notes "Ajoute ici tes AUDIOS (m4a, mp3, wav…) et/ou TEXTES (txt, md) : Edit → glisse les fichiers (jusqu'à 2 Go chacun), aucun nom à respecter. Puis Actions → NotebookLM. Les fichiers traités sont renommés « traite_… » : jamais repris deux fois, jamais supprimés." >/dev/null && echo "Release NotebookLM créée"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/NotebookLM" -q '.assets[]|select(.name|startswith("traite_")|not)|"\(.id)\t\(.name)"' > "$RUNNER_TEMP/nlm-assets.tsv" || true
+          while IFS=$'\t' read -r id nom; do
+            [ -n "$id" ] || continue
+            echo "release NotebookLM : $nom"
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$D/$nom"
+          done < "$RUNNER_TEMP/nlm-assets.tsv"
+          ls -la "$D"
       # ---------------- mode « commentaire d'une vidéo » : la vidéo est LUE dans Drive montage-joints (copie locale) ----
       - name: Commentaire — trouver et lire la vidéo à commenter (Drive montage-joints, lecture seule)
         if: startsWith(inputs.mode, 'commentaire')
@@ -482,6 +499,16 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: 📓 NotebookLM — fichiers de la release marqués « traite_… » (jamais repris deux fois)
+        if: success() && startsWith(inputs.mode, '📓')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s "$RUNNER_TEMP/nlm-assets.tsv" ] || exit 0
+          while IFS=$'\t' read -r id nom; do
+            [ -n "$id" ] && gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$id" -f name="traite_$nom" >/dev/null && echo "release : $nom → traite_$nom"
+          done < "$RUNNER_TEMP/nlm-assets.tsv"
       - name: Dossier de ce run (pour les écrans OBS du job suivant)
         id: dossier
         if: always()

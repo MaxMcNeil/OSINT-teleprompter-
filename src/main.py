@@ -467,8 +467,8 @@ def main():
         print("[0/5] NotebookLM : lecture de ta matière (dossier NotebookLM/)…")
         nlm = notebooklm.preparer(a.langue)
         if not nlm:
-            raise SystemExit("NotebookLM : aucun audio ni texte exploitable dans le dossier NotebookLM/ (dépose au moins un fichier, "
-                             "branche main), ou tous déjà traités (rangés dans NotebookLM/traites/).")
+            raise SystemExit("NotebookLM : aucun audio ni texte exploitable dans le dossier NotebookLM/ (branche main) ni dans la release "
+                             "« NotebookLM » (dépose au moins un fichier), ou tous déjà traités (NotebookLM/traites/, « traite_… »).")
         a.sujet = a.sujet or nlm["sujet"]
         a.these = a.these or nlm["these"]
         if (a.langue or "auto").lower() == "auto":
