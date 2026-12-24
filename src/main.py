@@ -416,7 +416,7 @@ def main():
         a.no_interactions = True                            # pas de chat dans un podcast
         if a.duree < 45:
             print(f"  podcast : {a.duree} min, c'est court pour un grand dossier (60 à 120 min conseillées)")
-    if not (1 <= a.duree <= 360):
+    if a.duree and not (1 <= a.duree <= 360):        # 0 = durée « auto » (NotebookLM), fixée une fois la langue connue
         print(f"  ! durée {a.duree} min hors limites : ramenée entre 1 et 360 min")
         a.duree = min(360.0, max(1.0, a.duree))
     a.wpm = max(60, min(300, a.wpm))
@@ -494,6 +494,8 @@ def main():
     if not a.sujet:
         raise SystemExit("Sujet vide : saisis un sujet, des titres (séparés par | ) ou une capture.")
     lang = config.lang_cfg(a.langue, a.sujet)
+    if not a.duree:            # durée 0 hors NotebookLM : valeur par défaut
+        a.duree = 20.0
     words = round(a.duree * a.wpm)
     ctx = {"sujet": a.sujet, "these": a.these, "lang": lang, "style": a.style, "titres": titres,
            "defense": not a.no_defense, "interactions": not a.no_interactions, "podcast": podcast, "darknet": darknet_info,

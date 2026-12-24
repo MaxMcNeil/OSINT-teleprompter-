@@ -160,7 +160,7 @@ jobs:
         if: startsWith(inputs.mode, '📓')
         run: |
           command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
-          pip install -q "faster-whisper>=1.1,<2" || echo "::notice::transcription locale indisponible : Groq seulement"
+          # (pas de whisper local ici : son installation fait planter la collecte web — essai du 24/12, erreur 139)
           ls -la NotebookLM 2>/dev/null || echo "::error::Dossier NotebookLM/ absent de la branche ${GITHUB_REF_NAME}"
       # ---------------- mode « commentaire d'une vidéo » : la vidéo est LUE dans Drive montage-joints (copie locale) ----
       - name: Commentaire — trouver et lire la vidéo à commenter (Drive montage-joints, lecture seule)
