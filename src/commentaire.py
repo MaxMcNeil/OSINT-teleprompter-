@@ -478,8 +478,36 @@ Réponds en JSON : {{"retirer": [numéros des phrases inexactes ou hors sujet]}}
     return sum(len(v) for v in par.values())
 
 
+def _rythme_cibles(ps: list, wpm: float, accueil_mots: int, fr: bool) -> dict | None:
+    """RÈGLE (25/12/2026, toutes langues) : les 3 premières minutes de ton commentaire ont UN extrait commenté CHAQUE minute
+    (hors ouverture(s) choc du début). Cibles en mots, d'après ton débit (mots/min) et la durée réelle des extraits :
+    extrait 1 vers 1:00, extrait 2 vers 2:00, extrait 3 vers 3:00 (temps compté après les ouvertures choc)."""
+    if len(ps) < 3:
+        return None
+    W = max(1.0, wpm / 60.0)
+    avant = 30 + 45 + accueil_mots + (20 if fr else 0)    # citation (estimée) + hook court + accueil + mise à distance
+    c = {"W": W, "avant": avant, "intro": max(25, round(W * 60 - avant - 25)), "annonce": 25}
+    for k in (0, 1):
+        c[f"r{k + 1}"] = max(45, round(W * (60 - (ps[k]["end"] - ps[k]["start"])) - 25))
+    return c
+
+
+def _rythme_temps(c: dict, ps: list, hook: str, intro: str, blocs: dict, citation_mots: int | None = None) -> list:
+    """Position (en s, après les ouvertures choc) des extraits 1, 2, 3 d'après les textes écrits."""
+    nb = lambda t: len(str(t or "").split())  # noqa: E731
+    W = c["W"]
+    av = c["avant"] - 45 + nb(hook) + (citation_mots - 30 if citation_mots is not None else 0)
+    t, out = (av + nb(intro)) / W, []
+    for k in range(3):
+        b = blocs.get(k + 1) or {}
+        t += nb(b.get("annonce")) / W
+        out.append(t)
+        t += (ps[k]["end"] - ps[k]["start"]) + nb(b.get("reaction")) / W
+    return out
+
+
 def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int, info: dict | None = None,
-           transcription: str = "") -> dict:
+           transcription: str = "", wpm: float = 0, accueil_mots: int = 0) -> dict:
     dec = DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"])
     info = info or {}
     src = (f"la chaîne « {info['chaine']} »" if info.get("chaine") else "l'auteur de cette vidéo")
@@ -558,6 +586,15 @@ PASSAGES :
 
 TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
 {transcription[:3000]}"""
+    cib = _rythme_cibles(ps, wpm or config.WPM, accueil_mots, lang["code"] == "fr")
+    if cib:     # 📏 un extrait commenté CHAQUE minute pendant les 3 premières minutes (hors ouverture choc)
+        prompt = prompt.replace('- "hook" : 3 à 6 phrases COURTES', '- "hook" : 3 à 4 phrases COURTES')
+        prompt = prompt.replace('- "intro" : 80 à 150 mots ;', f'- "intro" : environ {cib["intro"]} mots (PAS PLUS : le 1er extrait doit tomber vers 1 minute) ;')
+        prompt = prompt.replace("Réponds UNIQUEMENT en JSON", f"""RYTHME DES 3 PREMIÈRES MINUTES (règle de la chaîne, rétention) : UN EXTRAIT COMMENTÉ CHAQUE MINUTE.
+  Passages 1, 2 et 3 : "annonce" de {cib['annonce']} mots au plus ; "reaction" du passage 1 ≈ {cib['r1']} mots, du passage 2 ≈ {cib['r2']} mots
+  (ni plus ni beaucoup moins) ; le décor qui ne tient pas dans l'intro est distillé dans ces réactions, entre deux révélations.
+  Les passages suivants gardent leur longueur normale.
+Réponds UNIQUEMENT en JSON""", 1)
     j = {}
 
     def normal(r):   # réponses tolérées : blocs en dict {"1": {...}}, clés accentuées (« réaction »), liste seule
@@ -593,6 +630,32 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         except (TypeError, ValueError):
             return 0
     blocs = {_n(b): b for b in (j.get("blocs") or []) if isinstance(b, dict)}
+    if cib and all(blocs.get(k) for k in (1, 2, 3)):
+        ts = _rythme_temps(cib, ps, j.get("hook"), j.get("intro"), blocs)
+        print("   ⏱ rythme prévu : " + ", ".join(f"extrait {k + 1} à {_fmt(t)}" for k, t in enumerate(ts)))
+        if any(abs(t - 60 * (k + 1)) > 25 for k, t in enumerate(ts)):
+            # UN appel ciblé : seulement l'intro et les réactions / annonces 1-3 remises à la bonne longueur, même contenu
+            demande = {"intro": j.get("intro"), "r1": blocs[1].get("reaction"), "a2": blocs[2].get("annonce"),
+                       "r2": blocs[2].get("reaction"), "a3": blocs[3].get("annonce")}
+            cibles = {"intro": cib["intro"], "r1": cib["r1"], "a2": cib["annonce"], "r2": cib["r2"], "a3": cib["annonce"]}
+            try:
+                fx = llm.ask_json(f"""Remets chaque texte ci-dessous à la longueur indiquée (en mots, ±10 %), en {lang['nom']}, SANS rien perdre en force :
+garde les faits les plus choquants, le ton (indignation, humour noir), les attributions (« selon la vidéo »…) et la langue parlée.
+Si un texte est trop court, ajoute du contexte, un fait ou une question qui dérange tirés du sujet (jamais inventés). N'ajoute aucune étiquette.
+Longueurs voulues : {json.dumps(cibles, ensure_ascii=False)}
+Textes : {json.dumps(demande, ensure_ascii=False)}
+Réponds UNIQUEMENT en JSON avec les mêmes clés.""", temperature=0.3)
+                if isinstance(fx, dict):
+                    if str(fx.get("intro") or "").strip(): j["intro"] = fx["intro"]
+                    for key, (bk, champ) in {"r1": (1, "reaction"), "a2": (2, "annonce"), "r2": (2, "reaction"), "a3": (3, "annonce")}.items():
+                        if str(fx.get(key) or "").strip():
+                            blocs[bk][champ] = fx[key]
+                    ts = _rythme_temps(cib, ps, j.get("hook"), j.get("intro"), blocs)
+                    print("   ⏱ rythme corrigé : " + ", ".join(f"extrait {k + 1} à {_fmt(t)}" for k, t in enumerate(ts)))
+            except Exception as e:  # noqa: BLE001
+                if type(e).__name__ == "IAPayanteEpuisee":
+                    raise
+                print(f"   ! rythme non corrigé ({str(e)[:80]}) : script gardé tel quel")
     pat = re.compile(re.escape(dec), re.I)
     clean = lambda t: LABELS.sub("", pat.sub("", " ".join(str(t or "").split()))).strip()     # noqa: E731
     for b in blocs.values():    # dernier filet : une annonce encore numérotée est remplacée par le titre du passage
@@ -706,7 +769,10 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             print(f"   ouverture {_fmt(o['start'])} écartée : plus de {OUV_MAX_TOTAL:.0f} s d'extraits d'affilée (règles YouTube)")
     ouv["suite"] = suite
     cap = max(60.0, EXTRAITS_MAX_PART * a.duree * 60)
-    while len(ps) > 1 and tot + sum(p["end"] - p["start"] for p in ps) > cap:
+    while len(ps) > 3 and tot + sum(p["end"] - p["start"] for p in ps) > cap:   # 3 gardés : un extrait par minute au début
+        x = ps.pop()
+        print(f"   passage {_fmt(x['start'])} écarté : extraits > {EXTRAITS_MAX_PART:.0%} de ton commentaire (règles YouTube)")
+    while len(ps) > 1 and tot + sum(p["end"] - p["start"] for p in ps) > cap * 1.25:
         x = ps.pop()
         print(f"   passage {_fmt(x['start'])} écarté : extraits > {EXTRAITS_MAX_PART:.0%} de ton commentaire (règles YouTube)")
     print(f"   {1 + len(ouv.get('suite') or [])} ouverture(s) choc : " + ", ".join(f"{_fmt(o['start'])} ({o['end'] - o['start']:.0f} s)" for o in [ouv] + list(ouv.get("suite") or []))
@@ -714,7 +780,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     print("[3/4] Écriture de tes annonces et réactions…")
     info = infos_video(video_nom)
     print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
-    tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S))
+    tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
+                len(str(structure.chaine(lang["code"]).get("accueil") or "").split()))
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
@@ -752,6 +819,13 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     L += [tx["conclusion"] or ""] + (["", ch["signature"]] if ch.get("signature") else [])
     ann += ["## Conclusion", "", tx["conclusion"]] + ([ "", ch["signature"]] if ch.get("signature") else [])
     txt = "\n".join(L).strip() + "\n"
+    cib = _rythme_cibles(ps, a.wpm, len(str(ch.get("accueil") or "").split()), lang["code"] == "fr")
+    if cib:     # position réelle des 3 premiers extraits (citation réelle comptée) : visible dans le run et l'annoté
+        ts = _rythme_temps(cib, ps, tx.get("hook"), tx.get("intro"), {k + 1: b for k, b in enumerate(tx["blocs"])},
+                           len(structure.citation_text(cit, lang["code"]).split()) if cit else 0)
+        ligne = "⏱ Rythme (après l'ouverture choc) : " + ", ".join(f"extrait {k + 1} à {_fmt(t)}" for k, t in enumerate(ts))
+        print("   " + ligne)
+        ann[1:1] = [ligne, ""]
     # --- contrôle : exactement un « écoutez ça » par passage (le Montage s'y fie)
     n_dec = len(re.findall(re.escape(DEC), txt))
     if n_dec != len(ps):
