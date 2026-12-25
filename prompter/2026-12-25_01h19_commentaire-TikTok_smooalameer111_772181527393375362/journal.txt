@@ -1,0 +1,28 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : TikTok_smooalameer111_7721815273933753621.mp4
+[  0.0 min]    transcription Groq : 325 mots
+[  0.0 min]    20 phrases, 2:38, vidéo en « ar » → ton script en العربية
+[  0.0 min] [2/4] Choix de l'ouverture et de 5 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.4 min]    1 ouverture(s) choc : 0:55 (18 s) — 5 passage(s) vérifié(s)
+[  0.4 min] [3/4] Écriture de tes annonces et réactions…
+[  0.4 min]    vidéo : « TikTok smooalameer111 7721815273933753621 » — chaîne inconnue
+[  0.8 min]    sujet retenu : أزمة الغلاء وتكاليف المعيشة الخانقة للأسرة العمانية في ظل تدني الرواتب والفجوة بين المسؤولين والشارع
+[  1.6 min]    citation : « من المروّع والمخالف للطبيعة أن تتخم قلة بالكماليات الفاحشة، بينما تفتقر الكثرة الجائعة إلى أبسط الضروريات. » — جان جاك روسو (vérifiée)
+[  1.6 min] [4/4] Commentaire de « TikTok_smooalameer111_7721815273933753621.mp4 »
+[  1.6 min] 
+[  1.6 min] Script : 1226 mots ≈ 8.5 min de parole + 1.4 min de passages · 5 « اسمعوا هذا » · ouverture choc à 0:55 · 96 s
+[  1.6 min] 
+[  1.6 min] IA utilisées : Gemini ×4
+[  1.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  1.6 min] 
+[  1.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits |
+[  1.6 min] |---|---|---:|---:|---:|
+[  1.6 min] | Gemini | gemini-3.8-flash | 4 | 7 338 | 10 083 |
+[  1.6 min] | Total | | 4 | 7 338 | 10 083 |
+[  1.6 min] 
+[  1.6 min] - Coût réel de ce run : 0.10 $ (Gemini au tarif payant)
+[  1.6 min] - Si tout passait par Gemini payant : 0.04 $ en 2.5 Flash, 0.12 $ en 3.5 Flash (dont 1 recherche(s) Google)
+[  1.6 min] 
