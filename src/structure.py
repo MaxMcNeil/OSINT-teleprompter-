@@ -200,8 +200,9 @@ def citation(ctx):
 ANGLE : {ctx.get('these') or '(aucun)'}
 POINTS :
 {pts or '(aucun)'}
-Propose 3 citations célèbres pour OUVRIR le live et annoncer la couleur (chic, forte ou émouvante), qui éclairent le fond du sujet
-(ruse, pouvoir, guerre, argent, trahison, justice…). Règles STRICTES :
+Propose 3 citations célèbres pour OUVRIR la vidéo, du plus fort au moins fort : ULTRA CHOC — glaçante, indignée, sombre, qui
+frappe en une seconde et colle DIRECTEMENT au fond de CE sujet (son mécanisme : pouvoir, mensonge, argent, guerre, trahison,
+misère, injustice…), jamais une maxime décorative ou consensuelle qui irait avec n'importe quel sujet. Règles STRICTES :
 - citations RÉELLES, mot pour mot, d'auteurs réels, attribution certaine et vérifiable (classiques, philosophes, stratèges, écrivains,
   hommes d'État). Aucune citation apocryphe, « attribuée à », ni inventée. Moins de 30 mots chacune.
 - pas d'auteur vivant cité sur sa propre affaire ; pas de paroles de chanson ni de poème entier.
