@@ -76,8 +76,9 @@ def choisir(sections, code, chaine, ask_json, podcast=False):
     golfe = code == "ar"
     langue = "en ARABE parlé très simple, comme le script (jamais littéraire), sans aucune lettre latine" if golfe else ("en français" if code == "fr" else f"dans la langue du script ({code})")
     VID = ("2) VIDÉOS : AUCUNE — cet épisode de podcast EST déjà la vidéo longue → \"videos\": []." if podcast else
-           """2) VIDÉOS : autant que le CONTENU le mérite (24/12/2026 : jamais un nombre fixe) — chaque section de type chapter qui fait
-   VRAIMENT un reportage autonome et fort de plusieurs minutes ; 0 si aucune ne tient seule, sans plafond si plusieurs sont fortes.
+           """2) VIDÉOS : AU MOINS UNE (règle 25/12/2026 : chaque live donne au moins un reportage 📼 publié en Première), plus si le
+   CONTENU le mérite (jamais un nombre fixe, 3 au plus) — les sections de type chapter qui font le meilleur reportage autonome
+   de plusieurs minutes (le sujet le plus fort, avec un vrai fil).
    "fin" : 1 ou 2 phrases LANGUE qui referment le sujet comme une fin de reportage (bilan + question ouverte au public), SANS fait
    nouveau, sans « likez / abonnez-vous », sans « ce live », sans « nous ».""")
     VID = VID.replace("LANGUE", langue)
@@ -103,14 +104,14 @@ Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "deb
             raise
         if isinstance(e, KeyboardInterrupt):
             raise
-        print(f"   ! découpage Shorts/vidéos : IA indisponible ({str(e)[:80]}) → script sans passages marqués")
-        return None
+        print(f"   ! découpage Shorts/vidéos : IA indisponible ({str(e)[:80]}) → au moins un reportage 📼 choisi sans IA")
+        return None if podcast else valider({}, sections, garantir=True)
     if podcast and isinstance(j, dict):
         j["videos"] = []                    # l'épisode EST la vidéo longue : jamais de 📼 reportage à recouper
-    return valider(j, sections)
+    return valider(j, sections, garantir=not podcast)
 
 
-def valider(j, sections):
+def valider(j, sections, garantir=False):
     shorts, videos, pris = [], [], set()
     j = j if isinstance(j, dict) else {}
     for s in j.get("shorts") or []:
@@ -145,6 +146,17 @@ def valider(j, sections):
         if fin and bool(ARABE.search(fin)) != bool(ARABE.search(sections[i]["text"])):
             fin = ""
         videos.append({"i": i, "fin": fin, "meta": _meta(v, sections[i].get("titre", "") + " " + sections[i]["text"])})
+    if garantir and not videos:
+        # RÈGLE (25/12/2026) : jamais un live sans reportage 📼 (Première). L'IA n'en a proposé aucun de valable → le chapitre
+        # le plus long (de préférence sans Short) est marqué ; sa dernière phrase sert de fin de vidéo (rien n'est ajouté).
+        cands = [i for i, sec in enumerate(sections) if sec.get("kind") == "chapter" and len(_phrases(sec["text"])) >= 6]
+        if cands:
+            i = max(cands, key=lambda k: (k not in pris, _mots(sections[k]["text"])))
+            ph = _phrases(sections[i]["text"])
+            titre = str(sections[i].get("titre") or "").strip() or ph[0][0][:90]
+            videos.append({"i": i, "fin": "", "meta": _meta({"titre": titre, "description": " ".join(p for p, _ in ph[:2])[:300]},
+                                                              sections[i].get("titre", "") + " " + sections[i]["text"])})
+            print(f"   découpe : reportage 📼 garanti → section {i + 1} « {titre[:60]} »")
     return {"shorts": shorts, "videos": videos} if shorts or videos else None
 
 
