@@ -66,6 +66,10 @@ if mode_payant():
     print("IA : clé Gemini PAYANTE uniquement (API gratuites en réserve, non utilisées)")
 
 
+class IAPayanteEpuisee(BaseException):
+    """Hors des « except Exception / SystemExit » des relais : remonte jusqu'en haut et arrête le run (code d'erreur)."""
+
+
 def _payante_refusee():
     """Clé payante refusée par Google (crédits épuisés, facturation, clé) : ARRÊT NET — règle : jamais de résultat de repli
     médiocre ; on te prévient et tu relances après recharge. Repli gratuit volontaire : variable OSINT_REPLI_GRATUIT = oui."""
@@ -80,7 +84,7 @@ def _payante_refusee():
         except OSError:
             pass
         print(f"::error::{msg}")
-        raise SystemExit(msg)
+        raise IAPayanteEpuisee(msg)
     _PAYANTE_MORTE[0] = True
     os.environ["GEMINI_PAYANT"] = "0"
     RPM = float(os.getenv("LLM_RPM", "4"))
