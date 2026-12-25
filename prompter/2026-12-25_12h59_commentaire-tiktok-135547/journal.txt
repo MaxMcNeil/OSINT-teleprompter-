@@ -1,0 +1,31 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-135547.mp4
+[  0.0 min]    transcription Groq : 211 mots
+[  0.0 min]    16 phrases, 1:42, vidéo en « ar » → ton script en العربية
+[  0.0 min] [2/4] Choix de l'ouverture et de 3 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.2 min]    1 ouverture(s) choc : 1:11 (13 s) — 3 passage(s) vérifié(s)
+[  0.2 min] [3/4] Écriture de tes annonces et réactions…
+[  0.2 min]    vidéo : « tiktok-135547 » — chaîne inconnue
+[  0.5 min]    ⏱ rythme prévu : extrait 1 à 0:57, extrait 2 à 1:49, extrait 3 à 2:44
+[  0.5 min]    sujet retenu : تأخر التحويلات المالية بين البنوك السعودية واحتجاز أموال المودعين لعدة أيام وسط مطالبات بتدخل البنك المركزي.
+[  1.1 min]    citation écartée (attribution non confirmée) : أبو ذر الغفاري
+[  1.4 min]    citation : « ما هي سرقة بنك مقارنة بتأسيس بنك؟ » — برتولت بريشت (vérifiée)
+[  1.4 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 0:52, extrait 2 à 1:43, extrait 3 à 2:39
+[  1.4 min] [4/4] Commentaire de « tiktok-135547.mp4 »
+[  1.4 min] 
+[  1.4 min] Script : 664 mots ≈ 4.6 min de parole + 0.7 min de passages · 3 « اسمعوا هذا » · ouverture choc à 1:11 · 84 s
+[  1.4 min] 
+[  1.4 min] IA utilisées : Gemini ×5
+[  1.4 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  1.4 min] 
+[  1.4 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  1.4 min] |---|---|---:|---:|---:|---:|
+[  1.4 min] | Gemini | gemini-3.8-flash | 5 | 7 572 | 7 953 | 5 951 |
+[  1.4 min] | Total | | 5 | 7 572 | 7 953 | 5 951 |
+[  1.4 min] 
+[  1.4 min] - Coût réel de ce run : 0.04 $ (Gemini au tarif payant)
+[  1.4 min] - Si tout passait par Gemini payant : 0.08 $ en 2.5 Flash, 0.14 $ en 3.5 Flash (dont 4 recherche(s) Google)
+[  1.4 min] 
