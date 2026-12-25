@@ -507,7 +507,16 @@ glaciale restent entières, portées par le conditionnel et la question (« Si c
 moyen de le vérifier — alors c'est un scandale d'État. »). La mise à distance tient en quelques mots, toujours formulée
 autrement (jamais deux fois la même formule, jamais « le narrateur ne fournit pas de preuve »). Pas de ton de professeur ni de
 résumé neutre : chaque réaction mord.
-Le script commence déjà par une citation célèbre (ajoutée automatiquement) : n'en écris pas d'autre.
+Le script commence déjà par une citation célèbre ultra choc (ajoutée automatiquement, juste après les ouvertures) : n'en écris
+pas d'autre ; ton hook rebondit sur elle.
+TON DE LA CHAÎNE (toutes langues) : ultra noir, critique, anxiogène — un « black assessment » : ce qui se passe vraiment, ce que
+ça annonce, le pire scénario PLAUSIBLE présenté comme une hypothèse (« si rien ne change… », « mon analyse, et c'est une
+analyse… »), jamais comme un fait. Le NON de la chaîne : on refuse la version officielle confortable.
+VALEUR AJOUTÉE (c'est elle qui fait garder les gens jusqu'au bout — et ce que les algorithmes récompensent) : chaque réaction
+apporte au moins UNE chose que le spectateur ne savait pas et qui n'est PAS dans la vidéo : le CONTEXTE géopolitique (qui pèse
+sur qui, quelles alliances, quels intérêts, quelles dépendances), les CONNEXIONS entre ce fait et d'autres faits publics avérés
+(même pays, même région, même mécanisme, même période), l'HISTOIRE datée qui y a mené, le « pourquoi maintenant » et le
+« à qui ça profite » (en QUESTION s'il n'est pas prouvé). Jamais une revue de presse, jamais une paraphrase de la vidéo.
 {('Angle du commentateur : ' + these) if these else ''}
 REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
 dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS jamais écrire d'étiquette (« FAIT : »,
