@@ -323,6 +323,8 @@ def _miniature(a, ctx, sources, facts, queries, titre, d, problems):
         _w(os.path.join(d, "miniature.md"), thumb.render(a.sujet, titre, L, at, am, top3, note))
         print("   titre :", L.get("titre"), "|", note or "ok")
     except BaseException as e:  # ne jamais perdre le script pour la miniature
+        if type(e).__name__ == "IAPayanteEpuisee":   # crédits payants épuisés : arrêt net
+            raise
         if isinstance(e, KeyboardInterrupt):
             raise
         print(f"   ! titre/miniature non générés : {type(e).__name__}: {str(e)[:150]}")
@@ -353,6 +355,8 @@ def _description(ctx, titre, secs, facts, sources, d, problems):
         except Exception as e:
             print(f"   ! post Communauté non écrit : {str(e)[:120]}")
     except BaseException as e:      # jamais perdre le reste pour la description
+        if type(e).__name__ == "IAPayanteEpuisee":   # crédits payants épuisés : arrêt net
+            raise
         if isinstance(e, KeyboardInterrupt):
             raise
         problems.append(f"Description YouTube NON générée : {type(e).__name__}: {str(e)[:200]}")

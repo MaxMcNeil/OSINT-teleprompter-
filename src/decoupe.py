@@ -99,6 +99,8 @@ Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "deb
     try:
         j = ask_json(p)
     except BaseException as e:       # quota / délai (SystemExit compris) : le script part sans passages marqués
+        if type(e).__name__ == "IAPayanteEpuisee":   # crédits payants épuisés : arrêt net
+            raise
         if isinstance(e, KeyboardInterrupt):
             raise
         print(f"   ! découpage Shorts/vidéos : IA indisponible ({str(e)[:80]}) → script sans passages marqués")
