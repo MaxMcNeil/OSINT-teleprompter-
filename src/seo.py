@@ -232,3 +232,46 @@ if __name__ == "__main__":
             fiche(sys.argv[2], sys.argv[3])
         except Exception as e:  # noqa: BLE001
             print(f"Référencement ignoré ({e})")
+
+
+# ---------------------------------------------------------------- règles par PAYS (chaîne arabe), 25/12/2026
+# Titre : sultanat d'Oman → commence TOUJOURS par « سلطنة عمان: » (un « عمان… » déjà en tête est remplacé, jamais doublé).
+# Playlist : la vidéo va dans la playlist du pays traité (retrouvée par son NOM sur la chaîne, aucun identifiant à retenir).
+PREFIXE_TITRE_AR = {"om": "سلطنة عمان: "}
+PLAYLISTS_AR = {
+    "om": "سلطنة عمان: نبض الشارع العماني",
+    "sa": "السعودية صوت المواطن السعودي",
+    "eg": "مصر اليوم: سياسة وتحليلات",
+    "ae": "دول مجلس التعاون الخليجي", "kw": "دول مجلس التعاون الخليجي", "qa": "دول مجلس التعاون الخليجي", "bh": "دول مجلس التعاون الخليجي",
+}
+PLAYLIST_AR_DEFAUT = "جيوسياسية الخليج : تحولات وملفات شائكة"
+
+
+def pays_principal(titre: str, description: str, chaine: str) -> str:
+    """Pays du sujet : d'abord celui du TITRE, sinon le plus cité dans la description ; « » si aucun."""
+    try:
+        c = pays(titre, chaine) or pays(f"{titre}\n{description}", chaine)
+        return c[0] if c else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def titre_pays(titre: str, description: str, chaine: str) -> str:
+    if chaine != "ar":
+        return titre
+    pre = PREFIXE_TITRE_AR.get(pays_principal(titre, description, chaine))
+    t = (titre or "").strip()
+    if not pre or t.startswith(pre.strip()):
+        return t
+    base = pre.split(":")[0].strip()                       # « سلطنة عمان »
+    t = re.sub(r"^(سلطنة\s+)?عُ?مان\s*[:：-]?\s*", "", t)   # « عمان والغلاء: … » → « والغلاء: … »
+    t = re.sub(r"^و(?=\S)", "", t)                        # → « الغلاء: … »
+    if ":" in t[:30]:                                      # jamais deux « : » dans le titre : le 2e devient un tiret
+        t = t.replace(":", " —", 1)
+    return (f"{base}: {t}" if t else base)[:100]
+
+
+def playlist_pays(titre: str, description: str, chaine: str) -> str:
+    if chaine != "ar":
+        return ""
+    return PLAYLISTS_AR.get(pays_principal(titre, description, chaine), PLAYLIST_AR_DEFAUT)
