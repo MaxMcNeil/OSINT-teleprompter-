@@ -124,6 +124,8 @@ Réponds en JSON : {{"recherches": [{{"cible": str, "sujet": str, "type": str, "
     try:
         j = llm.ask_json(p, temperature=0.2)
     except BaseException as e:      # quota, délai, réseau : on bascule sans IA
+        if type(e).__name__ == "IAPayanteEpuisee":   # crédits payants épuisés : arrêt net
+            raise
         if isinstance(e, KeyboardInterrupt):
             raise
         print(f"   ! IA indisponible pour cibler le Finder ({type(e).__name__}: {str(e)[:100]}) : ciblage sans IA")
