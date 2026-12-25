@@ -1,0 +1,31 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-231937.mp4
+[  0.0 min]    transcription Groq : 1062 mots
+[  0.0 min]    58 phrases, 5:33, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 8 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]    1 ouverture(s) choc : 1:20 (18 s) — 6 passage(s) vérifié(s)
+[  0.1 min] [3/4] Écriture de tes annonces et réactions…
+[  0.1 min]    vidéo : « tiktok-231937 » — chaîne inconnue
+[  1.0 min]    ⏱ rythme prévu : extrait 1 à 1:07, extrait 2 à 2:07, extrait 3 à 3:04
+[  1.0 min]    sujet retenu : La dérive managériale des hôpitaux publics français où l'injonction de rentabilité financière et la tarification à l'activité sacrifient les soignants
+[  1.2 min]    5 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  2.1 min]    citation : « La dépréciation du monde des hommes augmente en raison directe de la mise en valeur du monde des choses. » — Karl Marx (vérifiée)
+[  2.1 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 0:58, extrait 2 à 1:57, extrait 3 à 2:46
+[  2.1 min] [4/4] Commentaire de « tiktok-231937.mp4 »
+[  2.1 min] 
+[  2.1 min] Script : 1528 mots ≈ 10.5 min de parole + 1.7 min de passages · 6 « écoutez ça » · ouverture choc à 1:20 · 128 s
+[  2.1 min] 
+[  2.1 min] IA utilisées : Gemini ×5
+[  2.1 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  2.1 min] 
+[  2.1 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  2.1 min] |---|---|---:|---:|---:|---:|
+[  2.1 min] | Gemini | gemini-3.8-flash | 5 | 8 594 | 13 970 | 10 867 |
+[  2.1 min] | Total | | 5 | 8 594 | 13 970 | 10 867 |
+[  2.1 min] 
+[  2.1 min] - Coût réel de ce run : 0.06 $ (Gemini au tarif payant)
+[  2.1 min] - Si tout passait par Gemini payant : 0.07 $ en 2.5 Flash, 0.17 $ en 3.5 Flash (dont 2 recherche(s) Google)
+[  2.1 min] 
