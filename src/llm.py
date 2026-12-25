@@ -67,8 +67,20 @@ if mode_payant():
 
 
 def _payante_refusee():
-    """Clé payante refusée par Google : on repart de zéro avec les clés et relais gratuits."""
+    """Clé payante refusée par Google (crédits épuisés, facturation, clé) : ARRÊT NET — règle : jamais de résultat de repli
+    médiocre ; on te prévient et tu relances après recharge. Repli gratuit volontaire : variable OSINT_REPLI_GRATUIT = oui."""
     global _KEYS, RPM
+    if os.environ.get("OSINT_REPLI_GRATUIT", "").lower() != "oui":
+        msg = ("IA payante indisponible (crédits Gemini épuisés ou clé refusée) : génération ARRÊTÉE, rien de médiocre produit. "
+               "Recharge https://aistudio.google.com/projects puis relance.")
+        try:
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as _f:
+                    _f.write(f"\n### 🛑 {msg}\n")
+        except OSError:
+            pass
+        print(f"::error::{msg}")
+        raise SystemExit(msg)
     _PAYANTE_MORTE[0] = True
     os.environ["GEMINI_PAYANT"] = "0"
     RPM = float(os.getenv("LLM_RPM", "4"))
@@ -339,6 +351,8 @@ def _ask_gemini(prompt, temperature: float = 0.7, json_mode: bool = False,
             last = e
             msg = str(e)
             head = msg[:80]
+            if mode_payant() and (head.startswith("402") or re.search(r"credits? (are )?depleted|prepayment|billing", msg, re.I)):
+                _payante_refusee()            # crédits épuisés : arrêt net (voir _payante_refusee)
             if ("API key" in msg and ("not valid" in msg or "expired" in msg)) or "PERMISSION_DENIED" in head \
                     or head.startswith("403") or "API_KEY_INVALID" in msg:
                 if cle_valide(i):           # la clé est bonne : c'est CE modèle (ou cette fonction) qui est refusé
