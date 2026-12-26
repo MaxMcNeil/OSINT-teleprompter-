@@ -1,0 +1,52 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 0005_nooneentersviolence_oo.mp4
+[  0.1 min]    transcription Groq : 1165 mots
+[  0.1 min]    🌍 vidéo en « en », ton script en « fr » : traduction de la vidéo d'abord
+[  0.1 min]    traduction de 62 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.6 min]    voix : personne 0 (femme) → Kore, personne 1 (homme) → Charon, personne 2 (femme) → Aoede
+[  0.7 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  0.7 min]    ! voix gemini-3.8-flash-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  0.7 min]    ! voix gemini-3.8-flash-tts écartée pour ce run : modèle suivant
+[  0.9 min]    ! voix gemini-3.1-flash-tts-preview : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  0.9 min]    ! voix gemini-3.1-flash-tts-preview écartée pour ce run : modèle suivant
+[  1.1 min]    ! voix gemini-2.5-flash-preview-tts : réponse sans audio (OTHER)
+[  1.4 min]    ! voix gemini-2.5-flash-preview-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  4.2 min]    1 phrase(s) trop longue(s) pour leur créneau : raccourcies (tour 1)
+[  4.7 min]    49 blocs de voix doublés (62 phrases), 2 légèrement accélérée(s) (max ×1.03)
+[  4.7 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  6.3 min]    transcription Groq : 895 mots
+[  6.3 min]    vidéo traduite : 0005_nooneentersviolence_oo__FR.mp4 (377 s)
+[  6.3 min]    67 phrases, 8:47, vidéo en « fr » → ton script en français
+[  6.3 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  6.7 min]    ouverture 8:08 écartée : plus de 30 s d'extraits d'affilée (règles YouTube)
+[  6.7 min]    1 ouverture(s) choc : 1:10 (19 s) — 3 passage(s) vérifié(s)
+[  6.7 min] [3/4] Écriture de tes annonces et réactions…
+[  6.7 min]    vidéo : « 0005 nooneentersviolence oo » — chaîne inconnue
+[  6.9 min]    ⏱ rythme prévu : extrait 1 à 1:06, extrait 2 à 2:02, extrait 3 à 2:58
+[  6.9 min]    sujet retenu : La violence du bannissement et des purges punitives au sein même des milieux militants abolitionnistes.
+[  7.0 min]    2 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  7.6 min]    citation : « Il a été à craindre que la révolution, comme Saturne, ne dévorât successivement tous ses enfants. » — Pierre Vergniaud (vérifiée)
+[  7.6 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:05, extrait 2 à 1:54, extrait 3 à 2:50
+[  7.6 min] [4/4] Commentaire de « 0005_nooneentersviolence_oo__FR.mp4 »
+[  7.6 min] 
+[  7.6 min] Script : 679 mots ≈ 4.7 min de parole + 0.9 min de passages · 3 « écoutez ça » · ouverture choc à 1:10 · 459 s
+[  7.6 min] 
+[  7.6 min] 🌍 Vidéo d'origine en « en » (« 0005_nooneentersviolence_oo.mp4 ») : TRADUITE avant le script (voix off Gemini, voix d'origine à peine audible, gros sous-titres en haut) → script écrit d'après la version traduite, extraits coupés dedans.
+[  7.6 min] 
+[  7.6 min] IA utilisées : Gemini ×7
+[  7.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  7.6 min] 
+[  7.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  7.6 min] |---|---|---:|---:|---:|---:|
+[  7.6 min] | Gemini | gemini-3.8-flash | 7 | 25 686 | 17 727 | 13 191 |
+[  7.6 min] | Gemini | gemini-2.5-flash-preview-tts | 41 | 1 886 | 4 593 | 0 |
+[  7.6 min] | Gemini | gemini-3.1-flash-tts-preview | 7 | 397 | 1 126 | 0 |
+[  7.6 min] | Gemini | gemini-3.8-flash-tts | 4 | 209 | 1 057 | 0 |
+[  7.6 min] | Total | | 59 | 28 178 | 24 503 | 13 191 |
+[  7.6 min] 
+[  7.6 min] - Coût réel de ce run : 0.15 $ (Gemini au tarif payant)
+[  7.6 min] - Si tout passait par Gemini payant : 0.10 $ en 2.5 Flash, 0.29 $ en 3.5 Flash (dont 2 recherche(s) Google)
+[  7.6 min] 
