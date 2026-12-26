@@ -30,9 +30,10 @@ from . import llm
 
 SR = 24000                      # voix Gemini : PCM 16 bits mono 24 kHz
 VOL_ORIGINE = float(os.getenv("TRAD_VOL_ORIGINE", "0.10"))   # voix d'origine « à peine audible » (≈ −20 dB)
-TEMPO_MAX = 1.35                # au-delà, la phrase est raccourcie (nouvel appel), jamais une voix « accélérée »
-TEMPO_ABSOLU = 1.5
-CPS = {"fr": 14.5, "en": 14.5, "it": 14.5, "es": 14.5, "de": 13.5, "pt": 14.5, "ar": 11.5}   # caractères parlés / s
+TEMPO_MAX = 1.18                # au-delà, la phrase est raccourcie (nouvel appel), jamais une voix « accélérée »
+TEMPO_ABSOLU = 1.3
+# caractères que la voix Gemini dit par seconde à débit vif (mesuré le 26/12 : 14,5 était trop → 34 phrases sur 62 accélérées)
+CPS = {"fr": 12.0, "en": 12.5, "it": 12.5, "es": 12.5, "de": 11.5, "pt": 12.5, "ar": 10.0}
 NOMS = {"fr": "français", "en": "anglais", "it": "italien", "es": "espagnol", "de": "allemand", "pt": "portugais",
         "ar": "arabe"}
 VOIX = {"h": ["Charon", "Orus", "Fenrir", "Iapetus", "Algenib"], "f": ["Kore", "Aoede", "Leda", "Despina", "Callirrhoe"]}
@@ -186,11 +187,11 @@ def _modeles_tts() -> list:
 
 
 def _style(tgt, genre):
-    return {"fr": "Lis comme un doublage de reportage d'information, ton direct et engagé, naturel :",
-            "ar": "اقرأ بصوت مذيع دبلجة تقارير إخبارية، بنبرة مباشرة وطبيعية:",
-            "it": "Leggi come il doppiaggio di un servizio giornalistico, tono diretto e naturale:",
-            "en": "Read like the voice-over of a news report, direct and natural tone:"}.get(
-        tgt, "Read like the voice-over of a news report, direct and natural tone:")
+    return {"fr": "Lis comme un doublage de reportage d'information, débit vif, ton direct et engagé, naturel :",
+            "ar": "اقرأ بصوت مذيع دبلجة تقارير إخبارية، بإيقاع سريع ونبرة مباشرة وطبيعية:",
+            "it": "Leggi come il doppiaggio di un servizio giornalistico, ritmo vivace, tono diretto e naturale:",
+            "en": "Read like the voice-over of a news report, brisk pace, direct and natural tone:"}.get(
+        tgt, "Read like the voice-over of a news report, brisk pace, direct and natural tone:")
 
 
 _MORTS = set()
@@ -416,9 +417,14 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         with ThreadPoolExecutor(3) as ex:
             pcm = dict(ex.map(synth, items))
         # trop long pour le créneau (> ×1,35) : version plus courte, nouvelle voix — jamais une voix « en accéléré »
-        longs = [x for x in items if len(pcm[x["i"]]) / 2 / SR > x["creneau"] * TEMPO_MAX + 0.25]
-        if longs:
-            print(f"   {len(longs)} phrase(s) trop longue(s) pour leur créneau : raccourcies")
+        for tour in (1, 2):          # 2 tours au plus : la voix garde un débit naturel
+            longs = [x for x in items if len(pcm[x["i"]]) / 2 / SR > x["creneau"] * TEMPO_MAX + 0.2]
+            if not longs:
+                break
+            print(f"   {len(longs)} phrase(s) trop longue(s) pour leur créneau : raccourcies (tour {tour})")
+            for x in longs:          # longueur visée d'après la durée RÉELLE de la voix (pas une estimation)
+                d = len(pcm[x["i"]]) / 2 / SR
+                x["max"] = max(10, int(len(x["trad"]) * x["creneau"] * (1.08 if tour == 1 else 1.0) / max(d, 0.1)))
             courts = raccourcir(longs, tgt)
             refaire = [x for x in longs if courts.get(x["i"])]
             for x in refaire:
