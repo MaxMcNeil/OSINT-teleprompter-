@@ -1,0 +1,44 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 0005_nooneentersviolence_oo.mp4
+[  0.1 min]    transcription Groq : 1165 mots
+[  0.1 min]    🌍 vidéo en « en », ton script en « fr » : traduction de la vidéo d'abord
+[  0.1 min]    traduction de 62 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.6 min]    voix : personne 0 (femme) → Kore, personne 1 (homme) → Charon, personne 2 (femme) → Aoede
+[  0.6 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  5.1 min]    27 phrase(s) trop longue(s) pour leur créneau : raccourcies
+[  7.2 min]    62 phrases doublées, 34 légèrement accélérée(s) (max ×1.50)
+[  7.2 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  9.4 min]    transcription Groq : 1328 mots
+[  9.4 min]    vidéo traduite : 0005_nooneentersviolence_oo__FR.mp4 (557 s)
+[  9.4 min]    119 phrases, 8:48, vidéo en « fr » → ton script en français
+[  9.4 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  9.7 min]    1 ouverture(s) choc : 1:14 (12 s) — 3 passage(s) vérifié(s)
+[  9.7 min] [3/4] Écriture de tes annonces et réactions…
+[  9.7 min]    vidéo : « 0005 nooneentersviolence oo » — chaîne inconnue
+[ 10.0 min]    ⏱ rythme prévu : extrait 1 à 1:07, extrait 2 à 2:00, extrait 3 à 2:57
+[ 10.0 min]    sujet retenu : Les violences internes, les purges morales et le bannissement destructeur au sein des milieux militants progressistes.
+[ 10.1 min]    1 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[ 10.1 min]    1 accusation(s) forte(s) remise(s) au conditionnel (« si ce que montre cette vidéo est vrai »)
+[ 10.7 min]    citation : « Les monstres existent, mais ils sont trop peu nombreux pour être réellement dangereux ; ceux qui sont plus dangereux, ce sont les hommes ordinaires. » — Primo Levi (vérifiée)
+[ 10.7 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:18, extrait 2 à 2:12, extrait 3 à 3:08
+[ 10.7 min] [4/4] Commentaire de « 0005_nooneentersviolence_oo__FR.mp4 »
+[ 10.7 min] 
+[ 10.7 min] Script : 796 mots ≈ 5.5 min de parole + 0.7 min de passages · 3 « écoutez ça » · ouverture choc à 1:14 · 645 s
+[ 10.7 min] 
+[ 10.7 min] 🌍 Vidéo d'origine en « en » (« 0005_nooneentersviolence_oo.mp4 ») : TRADUITE avant le script (voix off Gemini, voix d'origine à peine audible, gros sous-titres en haut) → script écrit d'après la version traduite, extraits coupés dedans.
+[ 10.7 min] 
+[ 10.7 min] IA utilisées : Gemini ×7
+[ 10.7 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 10.7 min] 
+[ 10.7 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[ 10.7 min] |---|---|---:|---:|---:|---:|
+[ 10.7 min] | Gemini | gemini-3.8-flash | 7 | 27 801 | 18 281 | 13 074 |
+[ 10.7 min] | Gemini | gemini-3.8-flash-tts | 89 | 3 346 | 19 186 | 0 |
+[ 10.7 min] | Total | | 96 | 31 147 | 37 467 | 13 074 |
+[ 10.7 min] 
+[ 10.7 min] - Coût réel de ce run : 0.28 $ (Gemini au tarif payant)
+[ 10.7 min] - Si tout passait par Gemini payant : 0.13 $ en 2.5 Flash, 0.41 $ en 3.5 Flash (dont 2 recherche(s) Google)
+[ 10.7 min] 
