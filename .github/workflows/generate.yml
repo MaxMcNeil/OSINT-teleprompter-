@@ -481,6 +481,16 @@ jobs:
       # 🔒 Vid-o-presse-finder n'est plus lancé automatiquement (Gemini réservé au script) : tu fournis toi-même
       #    articles, vidéos et photos au montage.
       # le Montage (mode commentaire) lit ce fichier : la liste exacte des passages, dans l'ordre de tes « écoutez ça »
+      # essai sur une branche : la vidéo traduite est gardée 3 jours dans les « artifacts » du run (pour la regarder)
+      - name: Commentaire — vidéo traduite (essai sur une branche)
+        if: always() && startsWith(inputs.mode, 'commentaire') && github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-traduite
+          path: ${{ runner.temp }}/commentee/*__*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
       # 🌍 vidéo commentée TRADUITE (langue ≠ ton script) : la version traduite va dans montage-joints (le Montage coupe
       #    ses extraits dedans) AVANT la liste des passages ; l'originale est rangée dans montage-joints-utilises/vo-…
       #    (jamais supprimée) pour qu'elle ne soit pas reprise par erreur dans le montage

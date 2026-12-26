@@ -36,7 +36,7 @@ CPS = {"fr": 14.5, "en": 14.5, "it": 14.5, "es": 14.5, "de": 13.5, "pt": 14.5, "
 NOMS = {"fr": "français", "en": "anglais", "it": "italien", "es": "espagnol", "de": "allemand", "pt": "portugais",
         "ar": "arabe"}
 VOIX = {"h": ["Charon", "Orus", "Fenrir", "Iapetus", "Algenib"], "f": ["Kore", "Aoede", "Leda", "Despina", "Callirrhoe"]}
-_TTS = [None]
+_TTS = [None]       # liste des modèles de voix (remplie au 1er appel)
 
 
 def _run(cmd, **kw):
@@ -145,27 +145,44 @@ Réponds UNIQUEMENT en JSON : [{{"i": 0, "trad": "..."}}, …]""", temperature=0
 
 
 # ------------------------------------------------------------------ 2. voix (Gemini TTS)
-def _modele_tts() -> str:
-    if _TTS[0]:
-        return _TTS[0]
-    forced = os.getenv("GEMINI_TTS_MODEL", "").strip()
-    found = []
-    if not forced:
+_VERROU = __import__("threading").Lock()
+_API = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _modeles_tts() -> list:
+    """Modèles de voix Gemini disponibles pour la clé, du meilleur choix au moins bon (appel REST v1beta, comme la doc)."""
+    with _VERROU:
+        if _TTS[0] is not None:
+            return _TTS[0]
+        import requests
+        forced = os.getenv("GEMINI_TTS_MODEL", "").strip()
+        found = []
         try:
-            for m in llm.client(0).models.list():
-                n = (m.name or "").replace("models/", "")
-                if "tts" in n and "generateContent" in (getattr(m, "supported_actions", None) or []):
-                    found.append(n)
+            tok = ""
+            for _ in range(10):
+                r = requests.get(f"{_API}/models", params={"key": llm.keys()[0], "pageSize": 200, "pageToken": tok}, timeout=60)
+                j = r.json()
+                for m in j.get("models") or []:
+                    n = str(m.get("name") or "").replace("models/", "")
+                    if "tts" in n and "generateContent" in (m.get("supportedGenerationMethods") or []):
+                        found.append(n)
+                tok = j.get("nextPageToken") or ""
+                if not tok:
+                    break
         except Exception as e:  # noqa: BLE001
             print(f"   ! liste des voix indisponible ({str(e)[:80]})")
 
-    def rang(n):   # la plus récente d'abord ; flash (rapide, quotas larges) avant pro ; stable avant preview
-        v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
-        return (-(float(v.group(1)) if v else 0), "pro" in n, "preview" in n, n)
-    found.sort(key=rang)
-    _TTS[0] = forced or (found[0] if found else "gemini-2.5-flash-preview-tts")
-    print(f"   voix : {_TTS[0]}")
-    return _TTS[0]
+        def rang(n):   # la plus récente d'abord ; flash (rapide, quotas larges) avant pro ; stable avant preview
+            v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+            return (-(float(v.group(1)) if v else 0), "pro" in n, "preview" in n, n)
+        found.sort(key=rang)
+        liste = ([forced] if forced else []) + [m for m in found if m != forced]
+        for d in ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
+            if d not in liste:
+                liste.append(d)
+        _TTS[0] = liste
+        print(f"   modèles de voix : {', '.join(liste)}")
+        return liste
 
 
 def _style(tgt, genre):
@@ -176,33 +193,54 @@ def _style(tgt, genre):
         tgt, "Read like the voice-over of a news report, direct and natural tone:")
 
 
+_MORTS = set()
+
+
 def dire(texte, voix, tgt) -> bytes:
-    """PCM 24 kHz mono 16 bits. Réessais ; quota / panne prolongée → arrêt clair (jamais de voix de secours)."""
-    from google.genai import types
-    from . import cout_ia
-    modele = _modele_tts()
-    cfg = types.GenerateContentConfig(
-        response_modalities=["AUDIO"],
-        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
-            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voix))))
-    dernier = ""
-    for essai in range(7):
+    """PCM 24 kHz mono 16 bits (API REST v1beta, format de la doc Gemini TTS ; coût compté par cout_ia).
+    Modèle refusé (400 / 404) → modèle suivant tout de suite ; quota / surcharge → nouvel essai ; tout épuisé → arrêt clair
+    (jamais de voix de secours)."""
+    import base64
+    import requests
+    corps = {"contents": [{"parts": [{"text": f"{_style(tgt, '')} {texte}"}]}],
+             "generationConfig": {"responseModalities": ["AUDIO"],
+                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
+    dernier, attente = "", 0
+    for essai in range(12):
+        vivants = [m for m in _modeles_tts() if m not in _MORTS]
+        if not vivants:
+            break
+        modele = vivants[0]
         try:
-            r = llm.client(0).models.generate_content(model=modele, contents=f"{_style(tgt, '')} {texte}", config=cfg)
-            cout_ia.noter_genai(modele, r)
-            for p in (r.candidates[0].content.parts if r.candidates and r.candidates[0].content else []) or []:
-                d = getattr(getattr(p, "inline_data", None), "data", None)
-                if d:
-                    return d if isinstance(d, bytes) else __import__("base64").b64decode(d)
-            dernier = "réponse sans audio"
+            r = requests.post(f"{_API}/models/{modele}:generateContent", params={"key": llm.keys()[0]}, json=corps,
+                              timeout=180)
+            if r.status_code == 200:
+                for c in r.json().get("candidates") or []:
+                    for p in (c.get("content") or {}).get("parts") or []:
+                        d = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
+                        if d:
+                            return base64.b64decode(d)
+                dernier = "réponse sans audio"
+            else:
+                dernier = f"{r.status_code} {r.text[:200]}"
+                if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|billing", r.text, re.I):
+                    if llm.mode_payant():
+                        llm._payante_refusee()
+                if r.status_code in (400, 403, 404):
+                    with _VERROU:
+                        if modele not in _MORTS:
+                            _MORTS.add(modele)
+                            print(f"   ! voix {modele} refusée ({dernier[:120]}) : modèle suivant")
+                    continue
+                if r.status_code == 429 and re.search(r"per ?day", r.text, re.I):
+                    with _VERROU:
+                        _MORTS.add(modele)
+                    continue
         except Exception as e:  # noqa: BLE001
             dernier = str(e)
-            if llm.mode_payant() and (dernier[:3] == "402" or re.search(r"credits? (are )?depleted|prepayment|billing", dernier, re.I)):
-                llm._payante_refusee()
-            if re.search(r"per ?day", dernier, re.I):
-                break
-        time.sleep(min(40, 4 * 2 ** essai))
-    raise SystemExit(f"Voix off de la traduction impossible (Gemini TTS : {dernier[:160]}). Relance le prompteur plus tard "
+        attente += 1
+        time.sleep(min(40, 4 * 2 ** min(attente, 4)))
+    raise SystemExit(f"Voix off de la traduction impossible (Gemini TTS : {dernier[:200]}). Relance le prompteur plus tard "
                      "(quota journalier ? facturation ?) — rien de médiocre n'a été produit.")
 
 
