@@ -196,6 +196,7 @@ def _style(tgt, genre):
 
 _MORTS = set()
 _VUS = set()
+MODELE_DE = {}      # texte → modèle de voix qui l'a dit (pour garder UNE seule voix dans toute la vidéo)
 
 
 def _note(modele, msg):
@@ -233,6 +234,7 @@ def dire(texte, voix, tgt) -> bytes:
                     for p in (c.get("content") or {}).get("parts") or []:
                         d = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
                         if d:
+                            MODELE_DE[texte] = modele
                             return base64.b64decode(d)
                 fin = ",".join(str(c.get("finishReason")) for c in j.get("candidates") or []) or str(j.get("promptFeedback"))[:80]
                 dernier = f"réponse sans audio ({fin})"
@@ -454,6 +456,22 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
                 x["trad"] = courts[x["i"]]
             with ThreadPoolExecutor(3) as ex:
                 pcm.update(dict(ex.map(synth, refaire)))
+        # une seule « couleur » de voix dans la vidéo : si un quota a fait changer de modèle en route, les blocs dits
+        # par un autre modèle sont redits par le modèle final (quelques appels de plus)
+        faits = [MODELE_DE.get(x["trad"]) for x in items]
+        final = next((m for m in reversed(faits) if m and m not in _MORTS), None)
+        autres = [x for x, m in zip(items, faits) if final and m and m != final]
+        if autres and len(autres) < len(items):
+            print(f"   {len(autres)} bloc(s) redit(s) avec {final} (une seule voix dans toute la vidéo)")
+            with _VERROU:
+                for m in _modeles_tts():
+                    if m != final:
+                        _MORTS.add(m)
+            try:
+                with ThreadPoolExecutor(3) as ex:
+                    pcm.update(dict(ex.map(synth, autres)))
+            except SystemExit as e:   # le modèle final a lui aussi atteint son quota : on garde ce qui est déjà dit
+                print(f"   ! harmonisation de la voix impossible ({str(e)[:100]}) : voix déjà produites gardées")
         piste = bytearray(int(info["dur"] * SR) * 2)
         tempos = []
         for k, x in enumerate(items):
