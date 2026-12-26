@@ -598,6 +598,20 @@ def main():
             prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
             print(f"   ! découpage Shorts/vidéos ignoré ({str(e)[:80]}) → script sans passages marqués")
 
+    # 📊 SONDAGES DU LIVE (26/12/2026) : une ligne « ▶ 📊 Question ? | A | B » au début de chaque chapitre → l'appli Prompteur
+    # publie le vrai sondage YouTube dans le chat pendant le chapitre (src/sondages.py). Le Journal du NON seulement, pas les
+    # podcasts ; une seule question à l'IA ; jamais bloquant (échec → script sans sondage).
+    if lang["code"] == "fr" and not ctx.get("podcast") and not manquent and len(prompteur) == len(secs) and not late():
+        try:
+            from . import sondages, structure
+            SD = sondages.preparer([{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs],
+                                   structure.chaine(lang["code"]).get("nom", ""), llm.ask_json)
+            for i_, (q_, r_) in SD.items():
+                prompteur[i_] = f"{sondages.ligne(q_, r_)}\n\n{prompteur[i_]}"
+            print(f"   sondages : {len(SD)} chapitre(s) avec un sondage 📊")
+        except Exception as e:  # noqa: BLE001 - jamais bloquant
+            print(f"   ! sondages ignorés ({str(e)[:80]}) → script sans sondage")
+
     # repères des lives longs : 🌊 2e VAGUE et 🔋 RÉSERVE (lignes ▶ : affichées au prompteur, jamais lues)
     if len(prompteur) == len(secs):
         prompteur = [f"{s['marque']}\n\n{t}" if s.get("marque") else t for s, t in zip(secs, prompteur)]
