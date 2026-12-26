@@ -30,6 +30,8 @@ _verrou = threading.Lock()
 
 
 def _tarif(m):
+    if "tts" in str(m):       # voix Gemini (traduction de la vidéo commentée) : sortie = audio (≈ 25 jetons / s)
+        return (1.0, 20.0) if "pro" in str(m) else (0.5, 10.0)
     for k in sorted(TARIFS, key=len, reverse=True):
         if str(m).startswith(k):
             return TARIFS[k]
