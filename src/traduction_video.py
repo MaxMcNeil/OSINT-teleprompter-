@@ -195,48 +195,62 @@ def _style(tgt, genre):
 
 
 _MORTS = set()
+_VUS = set()
+
+
+def _note(modele, msg):
+    """Première erreur de chaque sorte, par modèle : visible dans le run (diagnostic), sans inonder le journal."""
+    k = (modele, msg[:40])
+    if k not in _VUS:
+        _VUS.add(k)
+        print(f"   ! voix {modele} : {' '.join(msg.split())[:260]}")
 
 
 def dire(texte, voix, tgt) -> bytes:
     """PCM 24 kHz mono 16 bits (API REST v1beta, format de la doc Gemini TTS ; coût compté par cout_ia).
-    Modèle refusé (400 / 404) → modèle suivant tout de suite ; quota / surcharge → nouvel essai ; tout épuisé → arrêt clair
-    (jamais de voix de secours)."""
+    • modèle refusé (400/403/404) ou quota du JOUR atteint → écarté, modèle suivant tout de suite ;
+    • réponse sans audio (le modèle a « répondu » au lieu de lire) → consigne reformulée, puis modèle suivant pour CETTE phrase ;
+    • quota à la minute / surcharge → pause puis nouvel essai ;
+    • tout épuisé → arrêt clair (jamais de voix de secours)."""
     import base64
     import requests
-    corps = {"contents": [{"parts": [{"text": f"{_style(tgt, '')} {texte}"}]}],
-             "generationConfig": {"responseModalities": ["AUDIO"],
-                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
-    dernier, attente = "", 0
-    for essai in range(12):
-        vivants = [m for m in _modeles_tts() if m not in _MORTS]
+    consignes = [f"{_style(tgt, '')} {texte}", f"Read aloud exactly, word for word, without adding anything:\n{texte}", texte]
+    dernier, attente, sans_audio = "", 0, {}
+    for essai in range(16):
+        vivants = [m for m in _modeles_tts() if m not in _MORTS and sans_audio.get(m, 0) < 3]
         if not vivants:
             break
         modele = vivants[0]
+        corps = {"contents": [{"parts": [{"text": consignes[min(sans_audio.get(modele, 0), 2)]}]}],
+                 "generationConfig": {"responseModalities": ["AUDIO"],
+                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
         try:
             r = requests.post(f"{_API}/models/{modele}:generateContent", params={"key": llm.keys()[0]}, json=corps,
                               timeout=180)
             if r.status_code == 200:
-                for c in r.json().get("candidates") or []:
+                j = r.json()
+                for c in j.get("candidates") or []:
                     for p in (c.get("content") or {}).get("parts") or []:
                         d = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
                         if d:
                             return base64.b64decode(d)
-                dernier = "réponse sans audio"
-            else:
-                dernier = f"{r.status_code} {r.text[:200]}"
-                if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|BILLING_DISABLED|billing (is |has been )?(not enabled|disabled)", r.text, re.I):
-                    if llm.mode_payant():
-                        llm._payante_refusee()
-                if r.status_code in (400, 403, 404):
-                    with _VERROU:
-                        if modele not in _MORTS:
-                            _MORTS.add(modele)
-                            print(f"   ! voix {modele} refusée ({dernier[:120]}) : modèle suivant")
-                    continue
-                if r.status_code == 429 and re.search(r"per ?day", r.text, re.I):
-                    with _VERROU:
+                fin = ",".join(str(c.get("finishReason")) for c in j.get("candidates") or []) or str(j.get("promptFeedback"))[:80]
+                dernier = f"réponse sans audio ({fin})"
+                _note(modele, dernier)
+                sans_audio[modele] = sans_audio.get(modele, 0) + 1
+                continue
+            dernier = f"{r.status_code} {r.text[:300]}"
+            if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|BILLING_DISABLED|billing (is |has been )?(not enabled|disabled)", r.text, re.I):
+                if llm.mode_payant():
+                    llm._payante_refusee()
+            if r.status_code in (400, 403, 404) or (r.status_code == 429 and re.search(r"PerDay|per day", r.text, re.I)):
+                _note(modele, dernier)
+                with _VERROU:
+                    if modele not in _MORTS:
                         _MORTS.add(modele)
-                    continue
+                        print(f"   ! voix {modele} écartée pour ce run : modèle suivant")
+                continue
+            _note(modele, dernier)
         except Exception as e:  # noqa: BLE001
             dernier = str(e)
         attente += 1
@@ -396,11 +410,6 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         items = traduire_textes(segs, tgt, src, audio)
         if len(items) < 0.9 * len(segs):
             raise SystemExit("Traduction incomplète de la vidéo commentée : relance le prompteur plus tard.")
-        # créneau de chaque phrase : de son début au début de la phrase suivante (ou fin de vidéo)
-        for k, x in enumerate(items):
-            fin = items[k + 1]["t0"] if k + 1 < len(items) else info["dur"]
-            x["creneau"] = max(0.6, fin - x["t0"] - 0.08)
-            x["max"] = max(12, int(x["creneau"] * CPS.get(tgt, 14)))
         # voix : une par personne (homme / femme), toujours la même pour la même personne
         rangs, voix_de = {}, {}
         for x in items:
@@ -411,6 +420,20 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
                 rangs[x["genre"]] = r + 1
             x["voix"] = voix_de[key]
         print("   voix : " + ", ".join(f"personne {l} ({'femme' if g == 'f' else 'homme'}) → {v}" for (g, l), v in voix_de.items()))
+        # phrases qui s'enchaînent sans pause, même personne : dites d'une traite (intonation naturelle, 2× moins d'appels)
+        grp = []
+        for x in items:
+            g = grp[-1] if grp else None
+            if g and g["voix"] == x["voix"] and x["t0"] - g["t1"] < 0.35 and x["t1"] - g["t0"] <= 16:
+                g.update(t1=x["t1"], trad=f"{g['trad']} {x['trad']}")
+            else:
+                grp.append(dict(x))
+        items = grp
+        # créneau de chaque phrase : de son début au début de la phrase suivante (ou fin de vidéo)
+        for k, x in enumerate(items):
+            fin = items[k + 1]["t0"] if k + 1 < len(items) else info["dur"]
+            x["creneau"] = max(0.6, fin - x["t0"] - 0.08)
+            x["max"] = max(12, int(x["creneau"] * CPS.get(tgt, 14)))
 
         def synth(x):
             return x["i"], dire(x["trad"], x["voix"], tgt)
@@ -444,7 +467,7 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         open(raw, "wb").write(bytes(piste))
         _run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", raw, "-ar", "48000", voix_wav])
         acc = [t for t in tempos if t > 1.02]
-        print(f"   {len(items)} phrases doublées" + (f", {len(acc)} légèrement accélérée(s) (max ×{max(acc):.2f})" if acc else ""))
+        print(f"   {len(items)} blocs de voix doublés ({len(segs)} phrases)" + (f", {len(acc)} légèrement accélérée(s) (max ×{max(acc):.2f})" if acc else ""))
         n = len(items)
         mots_t = None
     print("   montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…")
