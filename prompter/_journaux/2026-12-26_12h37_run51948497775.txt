@@ -1,0 +1,58 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 0005_nooneentersviolence_oo.mp4
+[  0.1 min]    transcription Groq : 1165 mots
+[  0.1 min]    🌍 vidéo en « en », ton script en « fr » : traduction de la vidéo d'abord
+[  0.1 min]    traduction de 62 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.9 min]    voix : personne 0 (femme) → Kore, personne 1 (homme) → Charon, personne 2 (femme) → Aoede
+[  0.9 min]    modèles de voix : gemini-3.8-flash-lite-tts, gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts
+[  1.0 min] ::error::IA payante indisponible (crédits Gemini épuisés ou clé refusée) : génération ARRÊTÉE, rien de médiocre produit. Recharge https://aistudio.google.com/projects puis relance.
+[  1.0 min] ::error::IA payante indisponible (crédits Gemini épuisés ou clé refusée) : génération ARRÊTÉE, rien de médiocre produit. Recharge https://aistudio.google.com/projects puis relance.
+[  1.1 min] Traceback (most recent call last):
+[  1.1 min]   File "<frozen runpy>", line 198, in _run_module_as_main
+[  1.1 min]   File "<frozen runpy>", line 88, in _run_code
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 717, in <module>
+[  1.1 min]     main()
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 450, in main
+[  1.1 min]     commentaire.run(a, v, os.getenv("VIDEO_COMMENTEE_NOM") or os.path.basename(v), a.out)
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/commentaire.py", line 781, in run
+[  1.1 min]     nv, mots_t, n_ph = traduction_video.traduire(video, words, src, lang["code"], phrases, transcrire,
+[  1.1 min]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 417, in traduire
+[  1.1 min]     pcm = dict(ex.map(synth, items))
+[  1.1 min]           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+[  1.1 min]     yield _result_or_cancel(fs.pop())
+[  1.1 min]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+[  1.1 min]     return fut.result(timeout)
+[  1.1 min]            ^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+[  1.1 min]     return self.__get_result()
+[  1.1 min]            ^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[  1.1 min]     raise self._exception
+[  1.1 min]   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+[  1.1 min]     result = self.fn(*self.args, **self.kwargs)
+[  1.1 min]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 415, in synth
+[  1.1 min]     return x["i"], dire(x["trad"], x["voix"], tgt)
+[  1.1 min]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 228, in dire
+[  1.1 min]     llm._payante_refusee()
+[  1.1 min]   File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/llm.py", line 87, in _payante_refusee
+[  1.1 min]     raise IAPayanteEpuisee(msg)
+[  1.1 min] src.llm.IAPayanteEpuisee: IA payante indisponible (crédits Gemini épuisés ou clé refusée) : génération ARRÊTÉE, rien de médiocre produit. Recharge https://aistudio.google.com/projects puis relance.
+[  1.1 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  1.1 min] 
+[  1.1 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  1.1 min] |---|---|---:|---:|---:|---:|
+[  1.1 min] | Gemini | gemini-3.8-flash | 1 | 17 414 | 8 548 | 5 887 |
+[  1.1 min] | Gemini | gemini-3.8-flash-lite-tts | 12 | 505 | 2 879 | 0 |
+[  1.1 min] | Total | | 13 | 17 919 | 11 427 | 5 887 |
+[  1.1 min] 
+[  1.1 min] - Coût réel de ce run : 0.07 $ (Gemini au tarif payant)
+[  1.1 min] - Si tout passait par Gemini payant : 0.03 $ en 2.5 Flash, 0.13 $ en 3.5 Flash
+[  1.1 min] 
