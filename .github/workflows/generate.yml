@@ -400,6 +400,43 @@ jobs:
           { echo "VIDEO_COMMENTEE=$RUNNER_TEMP/commentee/$NOM"; echo "VIDEO_COMMENTEE_NOM=$NOM"; } >> "$GITHUB_ENV"
           echo "### 🎬 Vidéo commentée : $NOM (lue dans Drive « $DOSSIER », laissée en place)" >> "$GITHUB_STEP_SUMMARY"
 
+      # 🌍 YouTube propose parfois la vidéo dans plusieurs langues (pistes audio doublées) : si une piste existe dans la
+      #    langue de TON script, elle sert de voix à la traduction (pas de voix de synthèse). Jamais bloquant.
+      - name: Commentaire — doublage YouTube dans ta langue (s'il existe)
+        if: startsWith(inputs.mode, 'commentaire') && env.VIDEO_COMMENTEE != ''
+        continue-on-error: true
+        env:
+          LIEN: ${{ inputs.video_commentee }}
+          LANGUE_SCRIPT: ${{ inputs.langue }}
+        run: |
+          T=$(printf '%s' "${LANGUE_SCRIPT:-auto}" | tr '[:upper:]' '[:lower:]' | cut -c1-2); [ "$T" = "au" ] && T=fr
+          ST="${VIDEO_COMMENTEE_NOM%.*}"; D="$RUNNER_TEMP/doublage"; mkdir -p "$D"
+          R="${DRIVE_DEST%%:*}"
+          # déposé par Termux (partage d'un lien YouTube) à côté de montage-joints
+          [ -n "$DRIVE_DEST" ] && timeout 120 rclone copy "$R:montage-joints-doublages" "$D" --include "$ST.doublage-$T.*" -q 2>/dev/null || true
+          F=$(find "$D" -type f | head -1)
+          L=$(printf '%s' "$LIEN" | grep -oE 'https?://[^ ]*youtu[^ ]*' | head -1)
+          if [ -z "$F" ] && [ -n "$L" ]; then
+            command -v yt-dlp >/dev/null || pip install -q -U "yt-dlp[default]"
+            FID=$(timeout 180 yt-dlp -J --no-playlist --no-warnings "$L" 2>/dev/null | python3 -c '
+          import json, sys
+          j = json.load(sys.stdin); t = sys.argv[1]
+          A = [f for f in j.get("formats", []) if f.get("vcodec") == "none" and f.get("acodec") not in (None, "none")]
+          lg = lambda f: str(f.get("language") or "")[:2].lower()
+          langs = {lg(f) for f in A if lg(f)}
+          orig = {lg(f) for f in A if "original" in str(f.get("format_note") or "").lower()}
+          c = sorted([f for f in A if lg(f) == t], key=lambda f: f.get("abr") or 0, reverse=True)
+          print(c[0]["format_id"] if len(langs) > 1 and c and t not in orig else "")' "$T" 2>/dev/null)
+            [ -n "$FID" ] && timeout 600 yt-dlp -q --no-playlist -f "$FID" -o "$D/$ST.doublage-$T.%(ext)s" "$L" || true
+            F=$(find "$D" -type f -size +10k | head -1)
+          fi
+          if [ -n "$F" ]; then
+            echo "VIDEO_DOUBLAGE=$F" >> "$GITHUB_ENV"
+            echo "### 🌍 Doublage YouTube en « $T » trouvé : il servira de voix si la vidéo doit être traduite" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Pas de doublage YouTube en « $T » (normal pour la plupart des vidéos)."
+          fi
+
       - name: Capture(s) d'écran des titres (Release)
         if: inputs.capture != ''
         continue-on-error: true      # capture introuvable : le run continue avec les titres/sujet tapés (et le dit)
@@ -444,6 +481,36 @@ jobs:
       # 🔒 Vid-o-presse-finder n'est plus lancé automatiquement (Gemini réservé au script) : tu fournis toi-même
       #    articles, vidéos et photos au montage.
       # le Montage (mode commentaire) lit ce fichier : la liste exacte des passages, dans l'ordre de tes « écoutez ça »
+      # essai sur une branche : la vidéo traduite est gardée 3 jours dans les « artifacts » du run (pour la regarder)
+      - name: Commentaire — vidéo traduite (essai sur une branche)
+        if: always() && startsWith(inputs.mode, 'commentaire') && github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-traduite
+          path: ${{ runner.temp }}/commentee/*__*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+      # 🌍 vidéo commentée TRADUITE (langue ≠ ton script) : la version traduite va dans montage-joints (le Montage coupe
+      #    ses extraits dedans) AVANT la liste des passages ; l'originale est rangée dans montage-joints-utilises/vo-…
+      #    (jamais supprimée) pour qu'elle ne soit pas reprise par erreur dans le montage
+      - name: Commentaire — déposer la vidéo TRADUITE (Drive montage-joints)
+        if: success() && startsWith(inputs.mode, 'commentaire') && env.DRIVE_DEST != '' && github.ref_name == 'main'
+        run: |
+          J=$(find prompter -mindepth 2 -maxdepth 2 -name video_traduite.json -newer "$RUNNER_TEMP/debut" | head -1)
+          [ -n "$J" ] || { echo "Vidéo dans la langue du script : pas de traduction (traitement classique)."; exit 0; }
+          F=$(jq -r .fichier "$J"); N=$(jq -r .fichier_nom "$J"); O=$(jq -r .origine "$J")
+          [ -s "$F" ] || { echo "::error title=Vidéo traduite absente::$F"; exit 1; }
+          ok=""; for i in 1 2 3; do rclone copyto "$F" "$DRIVE_DEST/$N" --retries 5 -q && { ok=1; break; }; sleep 10; done
+          [ -n "$ok" ] || { echo "::error title=Drive::vidéo traduite non déposée dans montage-joints ($N) — relance le prompteur."; exit 1; }
+          R="${DRIVE_DEST%%:*}"
+          if [ -n "$O" ] && [ "$O" != "$N" ] && rclone lsf "$DRIVE_DEST/$O" 2>/dev/null | grep -q .; then
+            rclone moveto "$DRIVE_DEST/$O" "$R:montage-joints-utilises/vo-$(date -u +%Y%m%d-%H%M)/$O" -q \
+              && echo "originale rangée : montage-joints-utilises/vo-…/$O" || echo "::warning::originale laissée dans montage-joints ($O)"
+          fi
+          { echo "### 🌍 Vidéo traduite déposée dans Drive montage-joints : $N"; echo
+            echo "Langue d'origine : $(jq -r .langue_origine "$J") · $(jq -r 'if .doublage_youtube then "doublage YouTube" else "voix off Gemini" end' "$J") · l'originale est rangée dans montage-joints-utilises/vo-…"; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commentaire — déposer la liste des passages pour le Montage (Drive montage-joints)
         # un essai lancé sur une BRANCHE ne dépose rien dans ton Drive (ton vrai montage-joints reste intact)
         if: success() && startsWith(inputs.mode, 'commentaire') && env.DRIVE_DEST != '' && github.ref_name == 'main'
