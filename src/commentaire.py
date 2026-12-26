@@ -84,6 +84,25 @@ def _local(video, lang_hint):
     return words, info.language
 
 
+# langue RÉELLE de la dernière transcription (ISO 639-1) : « transcrire » renvoie « fr » pour une langue qu'il ne connaît
+# pas (russe, chinois…) — sans ça une vidéo russe passait pour française et n'était ni traduite ni sous-titrée
+LANGUE_BRUTE = [""]
+TRADUCTION = {}     # rempli quand la vidéo commentée a été traduite (lu par l'étape Drive du workflow)
+_ISO = {"french": "fr", "english": "en", "italian": "it", "spanish": "es", "german": "de", "portuguese": "pt",
+        "arabic": "ar", "russian": "ru", "ukrainian": "uk", "chinese": "zh", "mandarin": "zh", "cantonese": "zh",
+        "japanese": "ja", "korean": "ko", "turkish": "tr", "persian": "fa", "hebrew": "he", "hindi": "hi", "urdu": "ur",
+        "dutch": "nl", "polish": "pl", "greek": "el", "swedish": "sv", "romanian": "ro", "czech": "cs",
+        "hungarian": "hu", "danish": "da", "finnish": "fi", "norwegian": "no", "indonesian": "id", "malay": "ms",
+        "vietnamese": "vi", "thai": "th", "bengali": "bn", "serbian": "sr", "croatian": "hr", "bulgarian": "bg",
+        "catalan": "ca", "tagalog": "tl", "swahili": "sw", "somali": "so", "pashto": "ps", "kurdish": "ku",
+        "armenian": "hy", "georgian": "ka", "azerbaijani": "az", "albanian": "sq", "berber": "ber"}
+
+
+def _iso(lang) -> str:
+    t = str(lang or "").strip().lower()
+    return _ISO.get(t) or (t if len(t) == 2 else t[:2])
+
+
 def transcrire(video: str, lang_hint: str = "auto") -> tuple[list, str]:
     """Mots horodatés de la vidéo + langue. Groq (gratuit, rapide) par morceaux de 10 min, sinon transcription locale."""
     tmp = tempfile.mkdtemp()
@@ -104,6 +123,7 @@ def transcrire(video: str, lang_hint: str = "auto") -> tuple[list, str]:
         print(f"   ! Groq indisponible ({str(e)[:120]}) : transcription locale (plus lente)")
         words, lang = _local(video, lang_hint)
         print(f"   transcription locale : {len(words)} mots")
+    LANGUE_BRUTE[0] = _iso(lang)
     code = (lang or "").lower()[:2]
     code = {"fr": "fr", "en": "en", "it": "it", "es": "es", "de": "de", "pt": "pt", "ar": "ar"}.get(code) or \
         {"french": "fr", "english": "en", "italian": "it", "spanish": "es", "german": "de", "portuguese": "pt",
@@ -748,7 +768,25 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     if (a.langue or "auto").lower() == "auto":
         a.langue = "fr"
     lang = dict(config.lang_cfg(a.langue, ""))
-    lang["video"] = (code or "?")[:2].lower()
+    lang["video"] = (LANGUE_BRUTE[0] or code or "?")[:2].lower()
+    # 🌍 (26/12/2026) LANGUE DIFFÉRENTE DE TON SCRIPT → la vidéo est d'abord TRADUITE (voix off dans ta langue, voix
+    # d'origine à peine audible, gros sous-titres en haut) ; le script est écrit d'après CE QU'ON ENTEND dans la version
+    # traduite, et le Montage coupe ses extraits dans la version traduite. Même langue : rien ne change.
+    TRADUCTION.clear()
+    if lang["video"] not in ("?", "") and lang["video"] != lang["code"] and os.getenv("TRADUCTION_AUTO", "oui") != "non":
+        from . import traduction_video
+        src = lang["video"]
+        print(f"   🌍 vidéo en « {src} », ton script en « {lang['code']} » : traduction de la vidéo d'abord")
+        dbl = os.getenv("VIDEO_DOUBLAGE", "")
+        nv, mots_t, n_ph = traduction_video.traduire(video, words, src, lang["code"], phrases, transcrire,
+                                                     dbl if dbl and os.path.exists(dbl) else None)
+        if len(mots_t) < 30:
+            raise SystemExit("Vidéo traduite : transcription vide ou presque — relance le prompteur.")
+        TRADUCTION.update({"origine": video_nom, "langue_origine": src, "fichier": nv, "phrases": n_ph,
+                           "doublage_youtube": bool(dbl and os.path.exists(dbl))})
+        video, video_nom, words = nv, os.path.basename(nv), mots_t
+        lang["video"] = lang["code"]          # on écoute maintenant la vidéo dans TA langue : pas de « traduction » à lire
+        lang["video_origine"] = src
     S = phrases(words)
     dur_v = words[-1]["t1"]
     print(f"   {len(S)} phrases, {_fmt(dur_v)}, vidéo en « {lang['video']} » → ton script en {lang['nom']}")
@@ -778,7 +816,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     print(f"   {1 + len(ouv.get('suite') or [])} ouverture(s) choc : " + ", ".join(f"{_fmt(o['start'])} ({o['end'] - o['start']:.0f} s)" for o in [ouv] + list(ouv.get("suite") or []))
           + f" — {len(ps)} passage(s) vérifié(s)")
     print("[3/4] Écriture de tes annonces et réactions…")
-    info = infos_video(video_nom)
+    info = infos_video(TRADUCTION.get("origine") or video_nom)   # titre / chaîne : d'après le nom d'ORIGINE (id YouTube)
     print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
     tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
                 len(str(structure.chaine(lang["code"]).get("accueil") or "").split()))
@@ -849,10 +887,17 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     json.dump(data, open(os.path.join(d, "passages.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"mode": "commentaire", "video": video_nom, "duree": a.duree, "langue": lang["code"]},
               open(os.path.join(d, "requete.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    if TRADUCTION:       # le workflow dépose la vidéo traduite dans Drive montage-joints (le Montage coupe là-dedans)
+        json.dump(dict(TRADUCTION, fichier_nom=video_nom), open(os.path.join(d, "video_traduite.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
     est = len(txt.split()) / a.wpm
     msg = (f"**Commentaire de « {video_nom} »**\n\nScript : {len(txt.split())} mots ≈ {est:.1f} min de parole "
            f"+ {sum(p['end'] - p['start'] for p in ps) / 60:.1f} min de passages · {len(ps)} « {dec} » · "
            f"ouverture choc à {_fmt(ouv['start'])} · {round(time.time() - t0)} s"
+           + (f"\n\n🌍 Vidéo d'origine en « {TRADUCTION['langue_origine']} » (« {TRADUCTION['origine']} ») : TRADUITE avant le script "
+              f"({'doublage YouTube' if TRADUCTION.get('doublage_youtube') else 'voix off Gemini'}, voix d'origine à peine audible, "
+              f"gros sous-titres en haut) → script écrit d'après la version traduite, extraits coupés dedans."
+              if TRADUCTION else "")
            + (f"\n\nIA utilisées : {llm.usage()}" if llm.usage() else ""))
     print("[4/4] " + msg.replace("**", ""))
     if os.getenv("GITHUB_STEP_SUMMARY"):
