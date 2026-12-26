@@ -1,0 +1,23 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 0005_nooneentersviolence_oo.mp4
+[  0.1 min]    transcription Groq : 1165 mots
+[  0.1 min]    🌍 vidéo en « en », ton script en « fr » : traduction de la vidéo d'abord
+[  0.1 min]    traduction de 62 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.9 min]    voix : personne 0 (femme) → Kore, personne 1 (homme) → Charon, personne 2 (femme) → Aoede
+[  0.9 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[ 11.2 min] Voix off de la traduction impossible (Gemini TTS : réponse sans audio). Relance le prompteur plus tard (quota journalier ? facturation ?) — rien de médiocre n'a été produit.
+[ 11.2 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 11.2 min] 
+[ 11.2 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[ 11.2 min] |---|---|---:|---:|---:|---:|
+[ 11.2 min] | Gemini | gemini-3.8-flash | 1 | 17 407 | 8 408 | 5 725 |
+[ 11.2 min] | Gemini | gemini-3.1-flash-tts-preview | 68 | 2 698 | 5 809 | 0 |
+[ 11.2 min] | Gemini | gemini-3.8-flash-tts | 4 | 141 | 748 | 0 |
+[ 11.2 min] | Total | | 73 | 20 246 | 14 965 | 5 725 |
+[ 11.2 min] 
+[ 11.2 min] - Coût réel de ce run : 0.11 $ (Gemini au tarif payant)
+[ 11.2 min] - Si tout passait par Gemini payant : 0.04 $ en 2.5 Flash, 0.17 $ en 3.5 Flash
+[ 11.2 min] 

@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 717, in <module>
+    main()
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 450, in main
+    commentaire.run(a, v, os.getenv("VIDEO_COMMENTEE_NOM") or os.path.basename(v), a.out)
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/commentaire.py", line 781, in run
+    nv, mots_t, n_ph = traduction_video.traduire(video, words, src, lang["code"], phrases, transcrire,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 418, in traduire
+    pcm = dict(ex.map(synth, items))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 416, in synth
+    return x["i"], dire(x["trad"], x["voix"], tgt)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/traduction_video.py", line 244, in dire
+    raise SystemExit(f"Voix off de la traduction impossible (Gemini TTS : {dernier[:200]}). Relance le prompteur plus tard "
+SystemExit: Voix off de la traduction impossible (Gemini TTS : réponse sans audio). Relance le prompteur plus tard (quota journalier ? facturation ?) — rien de médiocre n'a été produit.
