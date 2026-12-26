@@ -174,7 +174,7 @@ def _modeles_tts() -> list:
 
         def rang(n):   # la plus récente d'abord ; flash (rapide, quotas larges) avant pro ; stable avant preview
             v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
-            return (-(float(v.group(1)) if v else 0), "pro" in n, "preview" in n, n)
+            return ("lite" in n, -(float(v.group(1)) if v else 0), "pro" in n, "preview" in n, n)   # jamais « lite » d'abord
         found.sort(key=rang)
         liste = ([forced] if forced else []) + [m for m in found if m != forced]
         for d in ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
@@ -223,7 +223,7 @@ def dire(texte, voix, tgt) -> bytes:
                 dernier = "réponse sans audio"
             else:
                 dernier = f"{r.status_code} {r.text[:200]}"
-                if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|billing", r.text, re.I):
+                if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|BILLING_DISABLED|billing (is |has been )?(not enabled|disabled)", r.text, re.I):
                     if llm.mode_payant():
                         llm._payante_refusee()
                 if r.status_code in (400, 403, 404):

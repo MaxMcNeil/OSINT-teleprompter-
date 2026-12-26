@@ -355,7 +355,7 @@ def _ask_gemini(prompt, temperature: float = 0.7, json_mode: bool = False,
             last = e
             msg = str(e)
             head = msg[:80]
-            if mode_payant() and (head.startswith("402") or re.search(r"credits? (are )?depleted|prepayment|billing", msg, re.I)):
+            if mode_payant() and (head.startswith("402") or re.search(r"credits? (are )?depleted|prepayment|BILLING_DISABLED|billing (is |has been )?(not enabled|disabled)", msg, re.I)):
                 _payante_refusee()            # crédits épuisés : arrêt net (voir _payante_refusee)
             if ("API key" in msg and ("not valid" in msg or "expired" in msg)) or "PERMISSION_DENIED" in head \
                     or head.startswith("403") or "API_KEY_INVALID" in msg:
