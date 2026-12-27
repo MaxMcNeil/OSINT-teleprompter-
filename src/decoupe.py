@@ -204,9 +204,11 @@ def marquer(sections, choix, code):
             # si le Short du même chapitre commence dès la phrase 0 ou 1, ces phrases sont DÉJÀ à lire mot pour mot :
             # le repère 📼 ne couvre que ce qui précède le Short (jamais de repères imbriqués)
             der = s["de"] - 1 if s and s["de"] < 2 else min(1, len(ph) - 1)
+            avant[0].insert(0, _ligne(code, "VD", K))
             if der >= 0:
-                avant[0].insert(0, _ligne(code, "VD", K))
                 apres[der].append(_ligne(code, "VDf"))
+            # (27/12/2026) Short dès la 1re phrase : le repère 📼 DÉBUT est quand même posé (juste avant le 🎬) — sans lui,
+            # l'écran du live revenait après le Short et restait incrusté dans toute la vidéo (Première).
         lu, prompteur = [], []
         for k, (p, sep) in enumerate(ph):
             lu.append(p + sep)

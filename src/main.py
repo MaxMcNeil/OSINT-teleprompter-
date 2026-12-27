@@ -85,6 +85,27 @@ def _num(s):
     return float(str(s).replace(",", ".").strip())
 
 
+def _aerer(texte, mini=14, maxi=32):
+    """(27/12/2026) Prompteur AÉRÉ, comme les scripts écrits en chat : un paragraphe-bloc devient des lignes courtes
+    (1 à 3 phrases, ~14 à 32 mots), coupées seulement entre deux phrases. Les mots et leur ordre ne changent pas
+    (écrans OBS, découpe et après-live retrouvent le même texte) ; les lignes ▶ et la partie sources ne sont pas touchées."""
+    out = []
+    for l in texte.split("\n"):
+        if l.startswith("▶") or len(l.split()) <= maxi:
+            out.append(l)
+            continue
+        cur = []
+        for ph in re.split(r"(?<=[.!?…؟])\s+(?=\S)", l):
+            n = len(" ".join(cur).split())
+            if cur and n >= mini and n + len(ph.split()) > maxi:
+                out.append(" ".join(cur))
+                cur = []
+            cur.append(ph)
+        if cur:
+            out.append(" ".join(cur))
+    return "\n".join(out)
+
+
 def _w(path, text):
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -646,7 +667,7 @@ def main():
     final_words = len(re.sub(r"(?m)^▶[^\n]*$", "", clean_txt).split())
     stats = {"duree": a.duree, "mots": final_words, "n_sources": len(sources), "n_faits": len(facts)}
     # le script d'abord : plus rien d'après (liens, miniature, réseau lent) ne peut le faire perdre
-    _w(os.path.join(d, "script_teleprompter.txt"), clean_txt + "\n")
+    _w(os.path.join(d, "script_teleprompter.txt"), _aerer(clean_txt) + "\n")
     _w(os.path.join(d, "script_annote.md"), annot + "\n")
     if ctx.get("podcast"):   # 🎙️ chapitres YouTube estimés (recalés sur ta vraie voix au montage)
         t, rows = 0.0, []

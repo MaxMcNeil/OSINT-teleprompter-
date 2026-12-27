@@ -732,6 +732,21 @@ jobs:
           if a != b: sys.exit(f"::error::prompteur-ecrans.txt ne reprend pas mot pour mot le script ({len(a)} / {len(b)} mots) : rien livré")
           print(f"✅ texte lu identique ({len(a)} mots)")
           PY
+      # 🇫🇷 PAQUET « COMME EN CHAT » (27/12/2026) — chaîne FR : même standard que les lives préparés en chat et que la War Room :
+      # toi plein écran + écrans TRANSPARENTS (WAR ROOM VISIBLE), écran vide wr-90 pendant chaque Short 🎬 / vidéo 📼 (rien du live
+      # incrusté dans ce qui sera recoupé), miniature 16:9 avec TON visage, bandeau titre PNG pour OBS, post Communauté en IMAGE
+      # carrée + Short 🐑 moutons. Le texte lu ne change pas (garde-fou ci-dessus déjà passé). Chaîne arabe : inchangée (sans visage).
+      - name: Chaîne FR — écrans visibles, écran coupé pendant Shorts/vidéos
+        if: hashFiles('output/warroom/warroom.json') != ''
+        run: |
+          set -euo pipefail
+          grep -q '"lang": "ar"' output/warroom/warroom.json && { echo "Chaîne arabe : écrans opaques (sans visage), inchangé"; exit 0; }
+          node scripts/warroom/ecran-coupe.mjs "$D/prompteur-ecrans.txt"
+          T=$(head -1 "$D/description.txt" | sed 's/^=== .*//' | tr -d '\r')
+          [ -n "$T" ] || T=$(sed -n 's/^# //p' "$D/script_annote.md" | head -1)
+          sed -i "1i WAR ROOM VISIBLE — $(printf '%s' "$T" | sed 's/[\/&]/\\&/g')" "$D/prompteur-ecrans.txt"
+          echo "WARROOM_VISIBLE=1" >> "$GITHUB_ENV"
+          head -1 "$D/prompteur-ecrans.txt"
       - name: Écrans OBS (boucles de 20 s par repère)
         timeout-minutes: 50
         run: |
@@ -759,17 +774,44 @@ jobs:
           S=$(grep -m1 -oP '^\*\*Titre\*\* : \K.+' "$D/miniature.md" || true)
           [ "$S" = "$T" ] && S=""
           [ -n "$T" ] && (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" "$R/$D/miniature-carte.jpg" miniature "$T" "$S" "$R/chaines/ar/logo.png") || true
+      - name: Chaîne FR — miniature (ton visage) + bandeau titre OBS + post Communauté en image + Short 🐑 moutons
+        if: hashFiles('output/warroom/warroom.json') != ''
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          grep -q '"lang": "ar"' output/warroom/warroom.json && { echo "Chaîne arabe : miniature carte/drapeau (étape plus haut)"; exit 0; }
+          M=$(mktemp -d); cp output/warroom/warroom.json "$M/"; cp "$D/description.txt" "$M/youtube.txt"
+          timeout 180 node scripts/warroom/miniature.mjs "$M" || true
+          for f in miniature.jpg titre.png; do [ -f "$M/$f" ] && cp "$M/$f" "$D/$f" && echo "✅ $f"; done
+          # post Communauté : même carte et même Short moutons que la War Room (titre YouTube + chiffre le plus choc)
+          C=$(mktemp -d); cp "$D/post-communaute.txt" "$C/" 2>/dev/null || true
+          node -e '
+            const fs = require("fs"); const [w, d, out] = process.argv.slice(1);
+            const W = JSON.parse(fs.readFileSync(w, "utf8")); const L = fs.readFileSync(d, "utf8").split("\n").map((l) => l.trim());
+            const titre = L.find((l) => l && !l.startsWith("===")) || "";
+            const doss = (W.segments || []).filter((s) => s.type === "dossier");
+            const c = doss.find((x) => x.chiffre && x.chiffre.valeur);
+            const tags = ([...L].reverse().find((l) => !l.startsWith("#") && !/^(sources?|avertissement)\b/i.test(l) && (l.match(/,/g) || []).length >= 5) || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 6);
+            fs.writeFileSync(out, JSON.stringify({ lang: "fr", chaine: "Le Journal du NON", ligne: titre,
+              chiffre: c ? { valeur: c.chiffre.valeur, libelle: c.chiffre.libelle } : null, tags: [...tags, "Le Journal du NON"] }));
+          ' output/warroom/warroom.json "$D/description.txt" "$C/communaute.json"
+          timeout 150 node scripts/communaute/post.mjs carte "$C" || true
+          for f in communaute.json post-communaute.jpg post-communaute-moutons.mp4 post-communaute-moutons.json; do [ -f "$C/$f" ] && cp "$C/$f" "$D/$f" && echo "✅ $f"; done
       - name: Écrans prêts pour le paquet du run (+ prompteur-ecrans.txt rangé avec le script)
         run: |
           set -euo pipefail
-          ls output/warroom/ecrans/wr-*.mp4 >/dev/null
+          ls output/warroom/ecrans/wr-* >/dev/null
           mkdir -p "$RUNNER_TEMP/ecrans"
-          (cd output/warroom/ecrans && zip -q -0 "$RUNNER_TEMP/ecrans/WarRoom-ecrans.zip" *.mp4 $(ls *.webm 2>/dev/null))
-          cp "$D/prompteur-ecrans.txt" "$RUNNER_TEMP/ecrans/"; [ -f "$D/miniature-carte.jpg" ] && cp "$D/miniature-carte.jpg" "$RUNNER_TEMP/ecrans/" || true
+          (cd output/warroom/ecrans && zip -q -0 -r "$RUNNER_TEMP/ecrans/WarRoom-ecrans.zip" $(ls *.mp4 *.webm 2>/dev/null) $( [ -d secours ] && echo secours ))
+          cp "$D/prompteur-ecrans.txt" "$RUNNER_TEMP/ecrans/"
+          for f in miniature-carte.jpg miniature.jpg titre.png communaute.json post-communaute.jpg post-communaute-moutons.mp4 post-communaute-moutons.json; do
+            [ -f "$D/$f" ] && cp "$D/$f" "$RUNNER_TEMP/ecrans/" || true
+          done
           N=$(basename "$D")
           cd osint
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "prompter/$N/prompteur-ecrans.txt"; [ -f "prompter/$N/miniature-carte.jpg" ] && git add "prompter/$N/miniature-carte.jpg"
+          git add "prompter/$N/prompteur-ecrans.txt"
+          for f in miniature-carte.jpg miniature.jpg titre.png post-communaute.jpg; do [ -f "prompter/$N/$f" ] && git add "prompter/$N/$f"; done
           git commit -qm "prompter: écrans OBS — $N" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
       - uses: actions/upload-artifact@v6
@@ -820,10 +862,17 @@ jobs:
           - **prompteur-ecrans.txt** → à charger dans le Prompteur (texte du script + repères ▶ qui changent l'écran OBS) — sinon script_teleprompter.txt
           - **WarRoom-ecrans.zip** → à dézipper dans le dossier War Room du PC
           - **description.txt** → titres, description, tags, hashtags (YouTube) · **post-communaute.txt** → post 1 h avant le live
-          - **miniature.md / miniature-carte.jpg** → miniature · **decoupe.json / decoupe.md** → Shorts et vidéos (l'après-live les retrouve tout seul)
+          - **miniature.jpg** → miniature YouTube prête (FR : ton visage) · **titre.png** → bandeau titre à poser en haut dans OBS · **miniature.md** → prompt de secours
+          - **post-communaute.txt + post-communaute.jpg** → post Communauté ~1 h avant · **post-communaute-moutons.mp4** → Short 🐑 (programmé tout seul si le secret PUBLI_TOKEN est là)
+          - **decoupe.json / decoupe.md** → Shorts et vidéos (l'après-live les retrouve tout seul)
           - **sources.md, controle.md, journal.txt** → sources, contrôle qualité, journal du run
           EOT
           sed -i 's/^          //' "$RUNNER_TEMP/notes.md"
           gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" -t "📦 $N" -F "$RUNNER_TEMP/notes.md" "$P"/*
           echo "✅ Paquet complet : release $TAG ($(ls "$P" | wc -l) fichiers)" >> "$GITHUB_STEP_SUMMARY"
+          # 🐑 Short d'avant-live programmé dans l'heure (liveYOUTUBE-AUTO), comme la War Room — main seulement, jamais bloquant
+          if [ "${{ github.ref_name }}" = "main" ] && [ -f "$P/post-communaute-moutons.mp4" ]; then
+            curl -fsSL https://raw.githubusercontent.com/MaxMcNeil/Push-overlay/main/scripts/communaute/programmer-post.sh -o /tmp/pp.sh \
+              && REPO="$GITHUB_REPOSITORY" PUBLI_TOKEN="${{ secrets.PUBLI_TOKEN }}" DEPOT_PUBLICATION="MaxMcNeil/liveYOUTUBE-AUTO" bash /tmp/pp.sh "$TAG" "$P" fr || true
+          fi

@@ -170,8 +170,14 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
     POST_PODCAST[0] = bool(ctx.get("podcast"))
     POST.update({"code": code, "titre": titres[0], "accroche": base["accroche"], "decouvrir": base["decouvrir"][:5],
                  "choc": _ok(j.get("choc")) if isinstance(j, dict) else "", "teaser": _ok(j.get("teaser")) if isinstance(j, dict) else ""})
-    desc = [base["accroche"], ""]
-    if base["decouvrir"]:
+    desc = [base["accroche"]]
+    # (27/12/2026, standard des paquets écrits en chat) : la question ouverte du live juste sous l'accroche, puis les chapitres ;
+    # la liste « Dans ce live : ▸ … » ne sert plus que s'il n'y a pas assez de chapitres
+    q_ = POST.get("choc") or ""
+    if q_ and not ctx.get("podcast") and code == "fr":
+        desc += [q_ + " Dites-le dans le chat."]
+    desc += [""]
+    if base["decouvrir"] and len([x for x in secs if x.get("titre")]) < 5:
         epi = {"fr": "Dans cet épisode :", "en": "In this episode:", "it": "In questo episodio:", "ar": "في هذه الحلقة:"}
         lab = epi.get(code, lib["decouvrir"]) if ctx.get("podcast") else lib["decouvrir"]   # 🎙️ podcast : jamais « Dans ce live »
         desc += [lab] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]
