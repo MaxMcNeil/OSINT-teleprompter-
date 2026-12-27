@@ -629,7 +629,7 @@ jobs:
       - name: Enregistrer les fichiers dans prompter/ (branche main)
         if: always()
         env:
-          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || (startsWith(inputs.mode, '📓') && 'NotebookLM') || 'revue de presse (capture)' }}
+          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || (startsWith(inputs.mode, '📓') && 'NotebookLM') || (startsWith(inputs.mode, '📄') && 'document à commenter') || 'revue de presse (capture)' }}
           MODE_NLM: ${{ startsWith(inputs.mode, '📓') && 'oui' || 'non' }}
           OUT_DIR: prompter
         run: |
