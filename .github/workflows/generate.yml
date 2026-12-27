@@ -505,8 +505,9 @@ jobs:
           f = json.load(open(sys.argv[1])); voulu = [x.strip() for x in sys.argv[2].split("|") if x.strip()]
           ok = lambda n: re.search(r"\.(pdf|jpe?g|png|webp|heic|heif|bmp|tiff?)$", n, re.I) and not n.lower().startswith("moi")
           docs = [x for x in f if ok(x["Name"])]
-          if voulu:
-              sel = sorted(x["Name"] for x in docs if x["Name"] in voulu or any(x["Name"].startswith(v) for v in voulu))
+          if voulu:   # noms donnés (Termux) : pris même si l'extension a été abîmée — le vrai type est reconnu après copie
+              sel = sorted(x["Name"] for x in f if not x["Name"].lower().startswith("moi")
+                           and (x["Name"] in voulu or any(x["Name"].startswith(v) for v in voulu)))
           elif docs:
               t = lambda x: datetime.fromisoformat(re.sub(r"\.\d+", "", x["ModTime"]).replace("Z", "+00:00")).timestamp()
               der = max(docs, key=t)
@@ -517,14 +518,24 @@ jobs:
                                key=lambda n: (next(t(x) for x in docs if x["Name"] == n), n))
           else:
               sel = []
-          print("\n".join(sel))
+          if sel:
+              print("\n".join(sel))
           PY
             [ -s "$W/choisis.txt" ] || { echo "::error title=Aucun document à commenter::aucun PDF ni photo dans Drive « $DOSSIER » (hors fichiers « moi… »)${LIEN:+ correspondant à « $LIEN »}."; exit 1; }
             LISTE=""
             while IFS= read -r n; do
               [ -n "$n" ] || continue
-              rclone copyto "$R:$DOSSIER/$n" "$W/$n" -q --retries 5 && LISTE="$LISTE$W/$n"$'\n'
+              rclone copyto "$R:$DOSSIER/$n" "$W/$n" -q --retries 5 || { echo "::warning::copie impossible depuis Drive : $n"; continue; }
+              # type reconnu au CONTENU (27/12/2026 : « …_2.jp », extension coupée par un nom trop long → document ignoré)
+              case "$(file -b --mime-type "$W/$n")" in
+                application/pdf) E=pdf ;; image/jpeg) E=jpg ;; image/png) E=png ;; image/webp) E=webp ;; image/heic|image/heif) E=heic ;;
+                image/bmp|image/x-ms-bmp) E=bmp ;; image/tiff) E=tiff ;;
+                *) echo "::warning::$n n'est ni un PDF ni une image : ignoré"; continue ;;
+              esac
+              m="$n"; printf '%s' "$n" | grep -qiE "\.$E\$|\.jpeg\$|\.tif\$" || { m="${n%.*}.$E"; [ "$m" = ".$E" ] && m="$n.$E"; mv "$W/$n" "$W/$m"; }
+              LISTE="$LISTE$W/$m"$'\n'
             done < "$W/choisis.txt"
+            [ -n "$LISTE" ] || { echo "::error title=Aucun document lisible::les fichiers trouvés dans Drive « $DOSSIER » ne sont ni des PDF ni des images."; exit 1; }
             NOM=$(head -1 "$W/choisis.txt")
           fi
           { echo "DOCUMENT_NOM=$NOM"; echo "DOCUMENT_FICHIERS<<FIN_DOC"; printf '%s' "$LISTE" | sed '/^$/d'; echo; echo "FIN_DOC"; } >> "$GITHUB_ENV"
