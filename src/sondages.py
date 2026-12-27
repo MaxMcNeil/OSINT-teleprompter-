@@ -3,7 +3,8 @@
 L'appli Prompteur publie toute seule le VRAI sondage YouTube dans le chat quand tu commences à lire le chapitre ; il dure
 jusqu'au sondage suivant (ou au dossier suivant dans la version écrans) — workflow « sondage-live » de liveYOUTUBE-AUTO.
 Rien sur la vidéo. Jamais bloquant : IA indisponible ou réponse douteuse → le chapitre part sans sondage.
-Le Journal du NON seulement pour l'instant (pas les scripts arabes, pas les podcasts).
+Le Journal du NON seulement pour l'instant (pas les scripts arabes). Podcasts compris (27/12/2026) : utiles s'il est lu
+en live ; enregistré hors live, les lignes sont ignorées (rien ne part sans direct en cours, Push-overlay ne les lit pas).
 """
 from __future__ import annotations
 

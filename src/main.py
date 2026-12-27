@@ -599,9 +599,13 @@ def main():
             print(f"   ! découpage Shorts/vidéos ignoré ({str(e)[:80]}) → script sans passages marqués")
 
     # 📊 SONDAGES DU LIVE (26/12/2026) : une ligne « ▶ 📊 Question ? | A | B » au début de chaque chapitre → l'appli Prompteur
-    # publie le vrai sondage YouTube dans le chat pendant le chapitre (src/sondages.py). Le Journal du NON seulement, pas les
-    # podcasts ; une seule question à l'IA ; jamais bloquant (échec → script sans sondage).
-    if lang["code"] == "fr" and not ctx.get("podcast") and not manquent and len(prompteur) == len(secs) and not late():
+    # publie le vrai sondage YouTube dans le chat pendant le chapitre (src/sondages.py). Le Journal du NON seulement ; une seule
+    # question à l'IA ; jamais bloquant (échec → script sans sondage).
+    # 🎙️ PODCAST (27/12/2026) : sondages aussi. Lu en LIVE → tu les lances (« 📊 Lancer ») ; ENREGISTRÉ hors live → tu ignores
+    # le bandeau, et même touché par erreur rien ne part (sondage-live exige un direct en cours). Les lignes ▶ 📊 ne sont que
+    # dans script_teleprompter.txt : chapitres, MP3, description, Shorts et vidéo du podcast (Push-overlay) ne les lisent jamais.
+    if lang["code"] == "fr" and not manquent and len(prompteur) == len(secs) and \
+            (not late() or (ctx.get("podcast") and llm.elapsed() < llm.DEADLINE - 120)):
         try:
             from . import sondages, structure
             SD = sondages.preparer([{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs],
