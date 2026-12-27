@@ -349,11 +349,6 @@ def _description(ctx, titre, secs, facts, sources, d, problems):
         print("   description.txt écrit")
         try:    # post Communauté (à publier ~1 h avant le live) — facultatif
             pc = youtube.post_avant()
-            try:
-                from . import conformite
-                pc = conformite.nettoyer(pc)[0]
-            except Exception:  # noqa: BLE001
-                pass
             if pc:
                 _w(os.path.join(d, "post-communaute.txt"), pc)
                 print("   post-communaute.txt écrit (à poster ~1 h avant le live)")
