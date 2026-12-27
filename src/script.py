@@ -358,7 +358,28 @@ RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUE
         if out2.strip() and (_neutre(out2) <= _neutre(out)):
             out = out2
         if _neutre(out):
-            print(f"   ! {sec.get('titre', '')} : ouverture encore neutre après réécriture — relis-la avant le live")
+            # (27/12/2026, NotebookLM « austérité » : hook lu = 200 mots d'exposé « selon diverses enquêtes… de leur côté, le
+            # gouvernement… ») : jamais d'ouverture tiède à l'antenne. 1) on retire les phrases d'équilibre ; 2) s'il ne reste
+            # pas assez, une 3e écriture SANS la matière (seulement l'angle du live) ; 3) sinon on garde ce qui reste.
+            garde = [ph for ph in re.split(r"(?<=[.!?…])\s+", out) if ph.strip() and not _neutre(ph)]
+            try:     # 3e écriture SANS la matière (seulement le sujet et l'angle) : c'est la matière équilibrée qui contamine
+                p3 = (f"Écris en {ctx['lang']['nom']} {'3 à 6 phrases courtes' if kind == 'hook' else 'UNE phrase'} d'ouverture de live, "
+                      f"parlées, choc, indignées, qui PRENNENT POSITION (jamais « d'un côté… de l'autre », jamais « selon diverses "
+                      f"enquêtes », aucune source citée, aucun contrepoint) sur ce sujet : {ctx.get('sujet', '')}. Angle : "
+                      f"{ctx.get('these', '')}. N'invente aucun chiffre. Rien d'autre que le texte.")
+                out3 = garde_fou(_tidy(llm.text(llm.ask(p3, temperature=0.8)), set(ids)), budget, sec.get("titre", ""), kind == "programme")
+            except Exception as e:  # noqa: BLE001
+                if type(e).__name__ == "IAPayanteEpuisee":
+                    raise
+                out3 = ""
+            if out3.strip() and not _neutre(out3):
+                out = out3
+                print(f"   {sec.get('titre', '')} : ouverture neutre remplacée par une ouverture qui prend position")
+            elif len(garde) >= 2 and wc(" ".join(garde)) >= 20:
+                out = " ".join(garde)
+                print(f"   {sec.get('titre', '')} : phrases d'exposé neutre retirées de l'ouverture")
+            if _neutre(out):
+                print(f"   ! {sec.get('titre', '')} : ouverture encore neutre après réécriture — relis-la avant le live")
     return garde_fou(controle_langue(ctx, out, p, set(ids)), budget, sec.get("titre", ""), sec.get("kind") in ("citation", "programme"))
 
 
@@ -368,8 +389,13 @@ _NEUTRE = re.compile(r"d'un côté|de l'autre côté|d'un autre côté|en revanc
                      r"على الصعيد|ويُنظر إلى|بينما تعتبره", re.I)
 
 
+# formules de « plateau prudent » qui n'ont rien à faire dans une ouverture (27/12/2026)
+_PRUDENT = re.compile(r"selon diverses enquêtes|font l'objet de vives controverses|de leur côté, (les|le)|les détracteurs|les partisans de|"
+                      r"selon cette perspective|pour les critiques de|les représentants du gouvernement", re.I)
+
+
 def _neutre(t):
-    return len(_NEUTRE.findall(t or ""))
+    return len(_NEUTRE.findall(t or "")) + len(_PRUDENT.findall(t or ""))
 
 
 def _traducteur(ctx):
