@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Type de script : live (sujet, titres, capture) · 🕵️ dossier noir du Net = AUCUN numéro à donner : le workflow choisit lui-même l'épisode Darknet Diaries le plus choc pour la chaîne (jamais deux fois le même), raconte l'affaire en français avec la source citée, + l'écho en France ; laisse « sujet » vide (ou écris-y ton angle), mets le style « podcast » et 60–90 min pour un grand récit, ou « expert » et 35 min pour un live · commentaire d'une vidéo = ⚠ la vidéo à commenter va dans GOOGLE DRIVE → dossier « montage-joints » (PAS dans Releases) : la plus lourde du dossier est prise, hors ta vidéo « moi… », jamais supprimée ni déplacée"
+        description: "Type de script : live (sujet, titres, capture) · 🕵️ dossier noir du Net = AUCUN numéro à donner : le workflow choisit lui-même l'épisode Darknet Diaries le plus choc pour la chaîne (jamais deux fois le même), raconte l'affaire en français avec la source citée, + l'écho en France ; laisse « sujet » vide (ou écris-y ton angle), mets le style « podcast » et 60–90 min pour un grand récit, ou « expert » et 35 min pour un live · 📄 document à commenter = un PDF ou une ou plusieurs PHOTOS d'un document (rapport, loi, article de presse, courrier, étude…) : dépose-le dans GOOGLE DRIVE → « montage-joints » (le plus récent est pris ; plusieurs photos prises à la suite = les pages d'un même document) OU colle son lien dans le champ « video_commentee » ; ton script cite les passages les plus forts (tu les lis, le document s'affiche en grand, surligné au fil de ta voix), même style et mêmes règles qu'un commentaire de vidéo, puis tout part au montage et à la publication tout seul · commentaire d'une vidéo = ⚠ la vidéo à commenter va dans GOOGLE DRIVE → dossier « montage-joints » (PAS dans Releases) : la plus lourde du dossier est prise, hors ta vidéo « moi… », jamais supprimée ni déplacée"
         type: choice
         options:
           - live
           - commentaire d'une vidéo
           - 🕵️ dossier noir du Net (Darknet Diaries, choix auto)
           - 📓 NotebookLM (tes audios et textes du dossier NotebookLM/)
+          - 📄 document à commenter (PDF / photo)
         default: live
       video_commentee:
         description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (+ facultatif, après un espace : le lien de la SOURCE D'ORIGINE, ex. la vidéo YouTube du média que le TikTok a repris → le script cite ce média, jamais un média deviné) (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
@@ -453,6 +454,74 @@ jobs:
           ls -la "$RUNNER_TEMP/captures"
           n=$(find "$RUNNER_TEMP/captures" -type f | wc -l)
           if [ "$n" -eq 0 ]; then echo "::warning::Aucune image trouvée dans la Release « $TAG » : le script se base sur les titres/sujet tapés"; fi
+      # ---------------- 📄 mode « document à commenter » (27/12/2026) : PDF ou photo(s), lus dans Drive montage-joints ou au lien donné
+      - name: Document — trouver et lire le document à commenter (Drive montage-joints ou lien)
+        if: startsWith(inputs.mode, '📄')
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          DOSSIER: montage-joints
+          LIEN: ${{ inputs.video_commentee }}
+        run: |
+          pip install -q pymupdf opencv-python-headless pillow pillow-heif || pip install -q pymupdf opencv-python-headless pillow
+          R=""
+          if [ -n "$RCLONE_CONF" ]; then
+            for i in 1 2 3; do command -v rclone >/dev/null && break; curl -sSf --retry 3 https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || sleep 5; done
+            mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+            R=$(grep -m1 -oE '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]')
+            echo "DRIVE_DEST=$R:$DOSSIER" >> "$GITHUB_ENV"
+          fi
+          W="$RUNNER_TEMP/document"; rm -rf "$W"; mkdir -p "$W"
+          ext_ok='\.(pdf|jpe?g|png|webp|heic|heif|bmp|tiff?)$'
+          U=$(printf '%s' "$LIEN" | grep -oE 'https?://[^[:space:]"<>|]+' | head -n1 || true)
+          if [ -n "$U" ]; then
+            # lien direct d'un PDF ou d'une image (le type est reconnu même sans extension dans le lien)
+            N=$(basename "${U%%\?*}"); N=$(printf '%s' "$N" | tr -c 'A-Za-z0-9._-' '_' | cut -c1-80)
+            curl -fsSL --retry 3 -A "Mozilla/5.0" -o "$W/telecharge" "$U" || { echo "::error title=Document introuvable::téléchargement impossible : $U"; exit 1; }
+            T=$(file -b --mime-type "$W/telecharge")
+            case "$T" in
+              application/pdf) E=pdf ;; image/jpeg) E=jpg ;; image/png) E=png ;; image/webp) E=webp ;; image/heic|image/heif) E=heic ;;
+              *) echo "::error title=Ce lien n'est pas un document::le lien donne « $T » (une page web ?). Donne le lien DIRECT du PDF ou de l'image, ou dépose le fichier dans Drive « $DOSSIER »."; exit 1 ;;
+            esac
+            case "$N" in *.*) N="${N%.*}.$E" ;; *) N="document.$E" ;; esac
+            mv "$W/telecharge" "$W/$N"
+            if [ -n "$R" ] && [ "$GITHUB_REF_NAME" = main ]; then rclone copyto "$W/$N" "$R:$DOSSIER/$N" -q --retries 5 || true; fi
+            LISTE="$W/$N"; NOM="$N"
+          else
+            [ -n "$R" ] || { echo "::error title=Accès Drive manquant::secret RCLONE_CONF absent : donne le lien du document dans « video_commentee »."; exit 1; }
+            rclone lsjson "$R:$DOSSIER" --files-only --retries 5 > "$W/liste.json" || { echo "::error title=Drive illisible::dossier « $DOSSIER » illisible"; exit 1; }
+            # le champ peut donner un ou plusieurs noms de fichiers (séparés par |) ; vide = le document le plus RÉCENT du dossier :
+            # le PDF le plus récent, ou la dernière photo + les photos prises juste avant (≤ 20 min : les pages d'un même document)
+            python3 - "$W/liste.json" "$LIEN" > "$W/choisis.txt" <<'PY'
+          import json, re, sys
+          from datetime import datetime
+          f = json.load(open(sys.argv[1])); voulu = [x.strip() for x in sys.argv[2].split("|") if x.strip()]
+          ok = lambda n: re.search(r"\.(pdf|jpe?g|png|webp|heic|heif|bmp|tiff?)$", n, re.I) and not n.lower().startswith("moi")
+          docs = [x for x in f if ok(x["Name"])]
+          if voulu:
+              sel = sorted(x["Name"] for x in docs if x["Name"] in voulu or any(x["Name"].startswith(v) for v in voulu))
+          elif docs:
+              t = lambda x: datetime.fromisoformat(re.sub(r"\.\d+", "", x["ModTime"]).replace("Z", "+00:00")).timestamp()
+              der = max(docs, key=t)
+              if der["Name"].lower().endswith(".pdf"):
+                  sel = [der["Name"]]
+              else:
+                  sel = sorted([x["Name"] for x in docs if not x["Name"].lower().endswith(".pdf") and 0 <= t(der) - t(x) <= 1200],
+                               key=lambda n: (next(t(x) for x in docs if x["Name"] == n), n))
+          else:
+              sel = []
+          print("\n".join(sel))
+          PY
+            [ -s "$W/choisis.txt" ] || { echo "::error title=Aucun document à commenter::aucun PDF ni photo dans Drive « $DOSSIER » (hors fichiers « moi… »)${LIEN:+ correspondant à « $LIEN »}."; exit 1; }
+            LISTE=""
+            while IFS= read -r n; do
+              [ -n "$n" ] || continue
+              rclone copyto "$R:$DOSSIER/$n" "$W/$n" -q --retries 5 && LISTE="$LISTE$W/$n"$'\n'
+            done < "$W/choisis.txt"
+            NOM=$(head -1 "$W/choisis.txt")
+          fi
+          { echo "DOCUMENT_NOM=$NOM"; echo "DOCUMENT_FICHIERS<<FIN_DOC"; printf '%s' "$LISTE" | sed '/^$/d'; echo; echo "FIN_DOC"; } >> "$GITHUB_ENV"
+          { echo "### 📄 Document à commenter : $NOM"; echo; printf '%s' "$LISTE" | sed '/^$/d' | sed 's|.*/|- |'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Générer
         timeout-minutes: 235
         env:
@@ -520,10 +589,30 @@ jobs:
           rclone copyto "$P" "$DRIVE_DEST/commentaire-passages.json" -q
           echo "✅ Liste des passages déposée dans Drive : commentaire-passages.json (le Montage la lit tout seul)." >> "$GITHUB_STEP_SUMMARY"
 
+      # 📄 document : la liste des citations + les pages (images exactes) vont dans Drive pour le Montage (et le montage sans visage)
+      - name: Document — déposer citations et pages pour le Montage (Drive montage-joints / montage-documents)
+        if: success() && startsWith(inputs.mode, '📄') && env.DRIVE_DEST != '' && github.ref_name == 'main'
+        run: |
+          J=$(find prompter -mindepth 2 -maxdepth 2 -name document.json -newer "$RUNNER_TEMP/debut" | head -1)
+          [ -n "$J" ] || { echo "::error::document.json introuvable"; exit 1; }
+          D=$(dirname "$J"); R="${DRIVE_DEST%%:*}"; NOMD=$(basename "$D")
+          rclone copy "$D/pages" "$R:montage-documents/$NOMD" -q --retries 5 || { echo "::error title=Drive::pages du document non déposées"; exit 1; }
+          rclone copyto "$J" "$DRIVE_DEST/commentaire-document.json" -q --retries 5 || { echo "::error title=Drive::liste des citations non déposée"; exit 1; }
+          echo "✅ Citations (commentaire-document.json) et pages (montage-documents/$NOMD) déposées dans Drive : le Montage les lit tout seul." >> "$GITHUB_STEP_SUMMARY"
+      - name: Document — pages et citations (essai sur une branche)
+        if: always() && startsWith(inputs.mode, '📄') && github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-commente
+          path: |
+            prompter/*_commentaire-doc-*/
+          retention-days: 3
+          if-no-files-found: ignore
+
       # 📜 LIVE PENSÉ POUR ÊTRE RECOUPÉ : decoupe.json (passages 🎬 Shorts / 📼 reportages) déposé dans Drive decoupe-lives/ ;
       # Push-overlay → Video to Shorts → formule « depuis le script » le retrouve tout seul. Essai sur une branche : rien déposé.
       - name: Découpe — déposer decoupe.json pour Video to Shorts (Drive decoupe-lives)
-        if: success() && !startsWith(inputs.mode, 'commentaire') && github.ref_name == 'main'
+        if: success() && !startsWith(inputs.mode, 'commentaire') && !startsWith(inputs.mode, '📄') && github.ref_name == 'main'
         continue-on-error: true
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
@@ -540,7 +629,7 @@ jobs:
       - name: Enregistrer les fichiers dans prompter/ (branche main)
         if: always()
         env:
-          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || (startsWith(inputs.mode, '📓') && 'NotebookLM') || 'revue de presse (capture)' }}
+          SUJET: ${{ inputs.sujet || inputs.titres || (startsWith(inputs.mode, '🕵') && 'dossier noir du Net (Darknet Diaries)') || (startsWith(inputs.mode, '📓') && 'NotebookLM') || (startsWith(inputs.mode, '📄') && 'document à commenter') || 'revue de presse (capture)' }}
           MODE_NLM: ${{ startsWith(inputs.mode, '📓') && 'oui' || 'non' }}
           OUT_DIR: prompter
         run: |
