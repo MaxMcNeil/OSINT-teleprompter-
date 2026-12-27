@@ -442,6 +442,13 @@ def main():
         os.environ["HARD_STOP_MIN"] = f"{dl + 5:.0f}"
         print(f"   délai du run : {dl:.0f} min (arrêt de sécurité à {dl + 5:.0f} min)")
     hard = _installer_securite()
+    if os.getenv("MODE", "").strip().lower().startswith(("📄", "document")):     # 📄 mode « document à commenter » (27/12/2026)
+        from . import commentaire_doc
+        fs = [f for f in (os.getenv("DOCUMENT_FICHIERS", "") or "").split("\n") if f.strip() and os.path.exists(f.strip())]
+        if not fs:
+            raise SystemExit("Mode document : aucun PDF ni photo trouvé (dépose-le dans Drive montage-joints, ou donne son lien).")
+        commentaire_doc.run(a, [f.strip() for f in fs], os.getenv("DOCUMENT_NOM") or os.path.basename(fs[0]), a.out)
+        return
     if os.getenv("MODE", "").strip().lower().startswith("comment"):     # mode « commentaire d'une vidéo »
         from . import commentaire
         v = os.getenv("VIDEO_COMMENTEE", "")
