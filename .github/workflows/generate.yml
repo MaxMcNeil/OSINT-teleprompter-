@@ -498,7 +498,7 @@ jobs:
           ok = lambda n: re.search(r"\.(pdf|jpe?g|png|webp|heic|heif|bmp|tiff?)$", n, re.I) and not n.lower().startswith("moi")
           docs = [x for x in f if ok(x["Name"])]
           if voulu:
-              sel = [x["Name"] for x in docs if x["Name"] in voulu or any(x["Name"].startswith(v) for v in voulu)]
+              sel = sorted(x["Name"] for x in docs if x["Name"] in voulu or any(x["Name"].startswith(v) for v in voulu))
           elif docs:
               t = lambda x: datetime.fromisoformat(re.sub(r"\.\d+", "", x["ModTime"]).replace("Z", "+00:00")).timestamp()
               der = max(docs, key=t)
