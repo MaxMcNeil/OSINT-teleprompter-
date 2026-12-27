@@ -284,14 +284,14 @@ def write_section(ctx, sec, budget, facts_by_id, prev_tail="", done_titles=(), e
                 "Aucune phrase qui relativise ou détourne l'angle. Puis lance le premier chapitre.",
         "chapter": f"CHAPITRE « {sec['titre']} » — angle : {sec.get('angle', '')}. Procédé de rythme : {device}.",
         "outro": "CONCLUSION : rappelle en rafale, SANS citer aucune source, les chiffres les plus lourds (un par personne ou point), reviens à l'angle exact de la requête, "
-                 "chute la plus noire et la plus drôle du live, phrase de sortie mémorable, appel court et sarcastique à s'abonner et partager. Pas de nouveau fait hors liste.",
+                 "chute la plus noire et la plus drôle du live, phrase de sortie mémorable, puis UNE question finale OUVERTE au public (jamais « abonnez-vous / partagez / likez », jamais « tapez 1 / écrivez X si… »). Pas de nouveau fait hors liste.",
     }[kind]
     extras = []
     if said:
         extras.append("FORMULES ET PUNCHLINES DÉJÀ UTILISÉES DANS CE LIVE (interdit de les reprendre, même reformulées : invente du neuf) : "
                       + " | ".join(said))
     if ctx["interactions"] and kind == "chapter":
-        extras.append("Intègre un appel naturel au chat (question ou vote) sans casser le rythme.")
+        extras.append("Intègre une question OUVERTE au public, naturelle, sans casser le rythme (jamais de vote « tapez 1 / tapez 2 », jamais « écrivez X si… », jamais « likez / abonnez-vous »).")
     if not ctx["defense"]:
         extras.append("Ignore la règle 6 : ne développe pas les faits 'contre'.")
     current = sec.get("text")
