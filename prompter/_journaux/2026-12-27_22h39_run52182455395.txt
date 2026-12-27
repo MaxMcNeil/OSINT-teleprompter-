@@ -1,0 +1,2 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] Mode document : aucun PDF ni photo trouvé (dépose-le dans Drive montage-joints, ou donne son lien).
