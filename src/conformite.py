@@ -22,8 +22,8 @@ INVITE = re.compile(
     r"iscrivetevi|mettete\s+(un\s+)?like|scrivete\s+nei\s+commenti|"
     r"اشتركوا|اشترك\s+في\s+القناة|فعّ?لوا\s+الجرس|اكتبوا\s+في\s+التعليقات|ضعوا\s+(لايك|إعجاب)|علّ?قوا)",
     re.I)
-ARRIVE = re.compile(r"(pour\s+ceux\s+qui\s+(viennent\s+d'arriver|arrivent|nous\s+rejoignent|vous\s+rejoignent)|vous\s+arrivez\s*\?|"
-                    r"vous\s+venez\s+d'arriver|je\s+le\s+redis\s+pour\s+ceux|for\s+those\s+just\s+joining|لمن\s+(وصل|انضم)\s+(للتو|الآن))",
+ARRIVE = re.compile(r"(pour\s+ceux\s+qui\s+(viennent\s+d['’]arriver|arrivent|nous\s+rejoignent|vous\s+rejoignent)|vous\s+arrivez\s*\?|"
+                    r"vous\s+venez\s+d['’]arriver|je\s+le\s+redis\s+pour\s+ceux|for\s+those\s+just\s+joining|لمن\s+(وصل|انضم)\s+(للتو|الآن))",
                     re.I)
 _PHRASES = re.compile(r"[^.!?…؟]+(?:[.!?…؟]+[»”\"]?|$)", re.S)
 
