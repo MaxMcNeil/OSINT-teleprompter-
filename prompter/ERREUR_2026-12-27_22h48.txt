@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 777, in <module>
+    main()
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 470, in main
+    raise SystemExit("Mode document : aucun PDF ni photo trouvé (dépose-le dans Drive montage-joints, ou donne son lien).")
+SystemExit: Mode document : aucun PDF ni photo trouvé (dépose-le dans Drive montage-joints, ou donne son lien).
