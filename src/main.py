@@ -349,6 +349,11 @@ def _description(ctx, titre, secs, facts, sources, d, problems):
         print("   description.txt écrit")
         try:    # post Communauté (à publier ~1 h avant le live) — facultatif
             pc = youtube.post_avant()
+            try:
+                from . import conformite
+                pc = conformite.nettoyer(pc)[0]
+            except Exception:  # noqa: BLE001
+                pass
             if pc:
                 _w(os.path.join(d, "post-communaute.txt"), pc)
                 print("   post-communaute.txt écrit (à poster ~1 h avant le live)")
@@ -566,6 +571,19 @@ def main():
             print("   " + controle.controler(secs, facts, a.sujet, titre, lang["nom"], bool(ctx.get("podcast")), llm, d))
         except Exception as e:  # noqa: BLE001 - jamais bloquant
             print(f"   ! contrôle qualité ignoré ({str(e)[:80]})")
+    # ✅ CONFORMITÉ FINALE (27/12/2026, sans IA) : invitations « d'ado » (tapez 1, écrivez X si…, likez…) et rappels « pour ceux
+    # qui viennent d'arriver » retirés phrase par phrase, AVANT la découpe (Shorts / vidéos identiques au prompteur)
+    try:
+        from . import conformite
+        n_conf = 0
+        for s_ in secs:
+            if s_.get("text"):
+                s_["text"], c_ = conformite.nettoyer(s_["text"])
+                n_conf += c_
+        if n_conf:
+            print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s) (invitation d'ado / « ceux qui arrivent »)")
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! conformité ignorée ({str(e)[:80]})")
     # écriture coupée (quota / délai) : repère pour la reprise auto — relancer avec les MÊMES champs réécrit le script
     # complet à partir des faits déjà vérifiés, sans refaire la recherche ; repère effacé dès qu'un script est complet
     marque = os.path.join(d, "ECRITURE_INCOMPLETE.txt")
@@ -698,6 +716,7 @@ def main():
         llm.DEADLINE = max(llm.DEADLINE, grace)
     _STOP["protege"] = False       # miniature : interrompable (elle est facultative, protégée par son propre try)
     _miniature(a, ctx, sources, facts, queries, titre, d, problems)
+    ctx["wpm"] = a.wpm                       # chapitres horodatés estimés de la description
     _description(ctx, titre, secs, facts, sources, d, problems)
     _STOP["protege"] = True
     lc = ctx.get("langue_corrections")

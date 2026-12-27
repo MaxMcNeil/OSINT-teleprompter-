@@ -175,11 +175,18 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
         epi = {"fr": "Dans cet épisode :", "en": "In this episode:", "it": "In questo episodio:", "ar": "في هذه الحلقة:"}
         lab = epi.get(code, lib["decouvrir"]) if ctx.get("podcast") else lib["decouvrir"]   # 🎙️ podcast : jamais « Dans ce live »
         desc += [lab] + [f"▸ {x}" for x in base["decouvrir"][:6]] + [""]
-    if ctx.get("podcast"):   # 🎙️ chapitres YouTube (estimés ; recalés sur ta voix au montage)
-        t, ch_ = 0.0, []
-        for s_ in secs:
-            ch_.append((f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{int(t % 60):02d}" if t >= 3600 else f"{int(t // 60):02d}:{int(t % 60):02d}") + f" {s_['titre']}")
-            t += len(script.clean(s_.get("text") or "").split()) / float(os.getenv("WPM_PODCAST") or 145) * 60
+    # 📑 chapitres horodatés (règle du 23/12/2026, live ET podcast) : estimés d'après la longueur lue ; le replay les recale
+    #    ensuite sur ta vraie voix. Hook, citation et accueil fondus dans le 1er chapitre (00:00).
+    wpm = float(os.getenv("WPM_PODCAST") or 145) if ctx.get("podcast") else float(ctx.get("wpm") or os.getenv("WPM") or 150)
+    t, ch_ = 0.0, []
+    for s_ in secs:
+        tit = re.sub(r"^(chapitre|chapter|الفصل)\s*\d+\s*[:.\-–—]\s*", "", str(s_.get("titre") or ""), flags=re.I).strip()[:80]
+        if tit and not (ch_ and re.match(r"^(hook|citation|accueil|intro)", tit, re.I)):
+            if not ch_ and re.match(r"^(hook|citation|accueil|intro)", tit, re.I):
+                tit = titres[0] if titres else tit
+            ch_.append((f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{int(t % 60):02d}" if t >= 3600 else f"{int(t // 60):02d}:{int(t % 60):02d}") + f" {tit}")
+        t += len(script.clean(s_.get("text") or "").split()) / wpm * 60
+    if len(ch_) >= 3:
         desc += ch_ + [""]
     if pubs:
         desc += [f"{lib['sources']} : " + ", ".join(pubs) + "."]
@@ -193,5 +200,6 @@ Format : {{"titres": [str], "accroche": str, "decouvrir": [str], "tags": [str], 
             print("   référencement : " + " · ".join(notes))
     except Exception as e:  # noqa: BLE001
         print(f"   ! référencement ignoré ({str(e)[:60]})")
-    out = [f"=== {lib['titres']} ===", ""] + titres + ["", f"=== {lib['desc']} ===", "", texte, ""]
-    return "\n".join(out)
+    # 📋 UN SEUL BLOC à copier (règle du 09/12/2026) : le meilleur titre, puis la description (tags et hashtags inclus),
+    #    sans étiquette ni liste de titres au choix
+    return "\n".join([titres[0] if titres else titre, "", texte, ""])

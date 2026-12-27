@@ -451,6 +451,10 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     os.makedirs(os.path.join(d, "pages"), exist_ok=True)
     tete_l = {"ar": "▶ 🎙 COMMENTAIRE · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج"}.get(
         code, "▶ 🎙 COMMENTAIRE · lis jusqu'au bout : ton enregistrement (caméra du téléphone) part tout seul au montage")
+    from . import conformite                     # ✅ conformité finale (27/12/2026) : jamais d'invitation d'ado
+    txt, n_conf = conformite.nettoyer(txt)
+    if n_conf:
+        print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s)")
     open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(tete_l + "\n\n" + txt)
     open(os.path.join(d, "script_annote.md"), "w", encoding="utf-8").write("\n".join(ann) + "\n")
     # pages utilisées (images + positions) — celles-là exactement : le Montage n'a rien à recalculer
