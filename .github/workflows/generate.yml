@@ -686,7 +686,7 @@ jobs:
   # Il ne touche NI au script lu (mêmes mots ; seules des lignes « ▶ » non lues sont ajoutées), NI à decoupe.json, NI au Drive.
   # Livre dans une release « ecrans-… » : WarRoom-ecrans.zip (à dézipper dans le dossier War Room du PC, comme d'habitude),
   # prompteur-ecrans.txt (à charger dans le Prompteur À LA PLACE de script_teleprompter.txt), et pour la chaîne arabe
-  # miniature-carte.jpg (carte réelle du pays + vrai drapeau, sans visage). Chaîne arabe : la fenêtre caméra (vide en sans
+  # miniature.jpg (carte réelle du pays + vrai drapeau, sans visage). Chaîne arabe : la fenêtre caméra (vide en sans
   # visage) montre la carte du pays qui respire au lieu d'un cadre noir. Pas pour : commentaire, podcast, « miniature seule ».
   ecrans:
     needs: generate
@@ -773,16 +773,20 @@ jobs:
           T=$(grep -m1 -oP 'TEXT ON THE IMAGE[^"]*"\K[^"]+' "$D/miniature.md" || true)
           S=$(grep -m1 -oP '^\*\*Titre\*\* : \K.+' "$D/miniature.md" || true)
           [ "$S" = "$T" ] && S=""
-          [ -n "$T" ] && (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" "$R/$D/miniature-carte.jpg" miniature "$T" "$S" "$R/chaines/ar/logo.png") || true
-      - name: Chaîne FR — miniature (ton visage) + bandeau titre OBS + post Communauté en image + Short 🐑 moutons
+          [ -n "$T" ] && (cd /tmp/geo && node "$R/scripts/osint-ecrans/carte.mjs" "$PAYS" "$R/$D/miniature.jpg" miniature "$T" "$S" "$R/chaines/ar/logo.png") || true
+      - name: Bandeau titre OBS (FR et AR) + chaîne FR — miniature (ton visage) + post Communauté en image + Short 🐑 moutons
         if: hashFiles('output/warroom/warroom.json') != ''
         continue-on-error: true
         run: |
           set -uo pipefail
-          grep -q '"lang": "ar"' output/warroom/warroom.json && { echo "Chaîne arabe : miniature carte/drapeau (étape plus haut)"; exit 0; }
+          # NOMS FIXES, les mêmes partout (chat, War Room, OSINT, FR et AR) : titre.png, miniature.jpg, WarRoom-ecrans.zip,
+          # post-communaute.jpg — ta source OBS pointe toujours sur le même fichier, tu remplaces et ça suit tout seul
           M=$(mktemp -d); cp output/warroom/warroom.json "$M/"; cp "$D/description.txt" "$M/youtube.txt"
           timeout 180 node scripts/warroom/miniature.mjs "$M" || true
-          for f in miniature.jpg titre.png; do [ -f "$M/$f" ] && cp "$M/$f" "$D/$f" && echo "✅ $f"; done
+          [ -f "$M/titre.png" ] && cp "$M/titre.png" "$D/titre.png" && echo "✅ titre.png"
+          if grep -q '"lang": "ar"' output/warroom/warroom.json; then LG=ar; CHN="Gulf Think-Tank"; echo "Chaîne arabe : miniature = carte + drapeau (étape plus haut)"
+          else LG=fr; CHN="Le Journal du NON"; [ -f "$M/miniature.jpg" ] && cp "$M/miniature.jpg" "$D/miniature.jpg" && echo "✅ miniature.jpg"; fi
+          export LG CHN
           # post Communauté : même carte et même Short moutons que la War Room (titre YouTube + chiffre le plus choc)
           C=$(mktemp -d); cp "$D/post-communaute.txt" "$C/" 2>/dev/null || true
           node -e '
@@ -792,8 +796,8 @@ jobs:
             const doss = (W.segments || []).filter((s) => s.type === "dossier");
             const c = doss.find((x) => x.chiffre && x.chiffre.valeur);
             const tags = ([...L].reverse().find((l) => !l.startsWith("#") && !/^(sources?|avertissement)\b/i.test(l) && (l.match(/,/g) || []).length >= 5) || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 6);
-            fs.writeFileSync(out, JSON.stringify({ lang: "fr", chaine: "Le Journal du NON", ligne: titre,
-              chiffre: c ? { valeur: c.chiffre.valeur, libelle: c.chiffre.libelle } : null, tags: [...tags, "Le Journal du NON"] }));
+            fs.writeFileSync(out, JSON.stringify({ lang: process.env.LG, chaine: process.env.CHN, ligne: titre,
+              chiffre: c ? { valeur: c.chiffre.valeur, libelle: c.chiffre.libelle } : null, tags: [...tags, process.env.CHN] }));
           ' output/warroom/warroom.json "$D/description.txt" "$C/communaute.json"
           timeout 150 node scripts/communaute/post.mjs carte "$C" || true
           for f in communaute.json post-communaute.jpg post-communaute-moutons.mp4 post-communaute-moutons.json; do [ -f "$C/$f" ] && cp "$C/$f" "$D/$f" && echo "✅ $f"; done
@@ -804,14 +808,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ecrans"
           (cd output/warroom/ecrans && zip -q -0 -r "$RUNNER_TEMP/ecrans/WarRoom-ecrans.zip" $(ls *.mp4 *.webm 2>/dev/null) $( [ -d secours ] && echo secours ))
           cp "$D/prompteur-ecrans.txt" "$RUNNER_TEMP/ecrans/"
-          for f in miniature-carte.jpg miniature.jpg titre.png communaute.json post-communaute.jpg post-communaute-moutons.mp4 post-communaute-moutons.json; do
+          for f in miniature.jpg titre.png communaute.json post-communaute.jpg post-communaute-moutons.mp4 post-communaute-moutons.json; do
             [ -f "$D/$f" ] && cp "$D/$f" "$RUNNER_TEMP/ecrans/" || true
           done
           N=$(basename "$D")
           cd osint
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "prompter/$N/prompteur-ecrans.txt"
-          for f in miniature-carte.jpg miniature.jpg titre.png post-communaute.jpg; do [ -f "prompter/$N/$f" ] && git add "prompter/$N/$f"; done
+          for f in miniature.jpg titre.png post-communaute.jpg; do [ -f "prompter/$N/$f" ] && git add "prompter/$N/$f"; done
           git commit -qm "prompter: écrans OBS — $N" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
       - uses: actions/upload-artifact@v6
@@ -862,7 +866,7 @@ jobs:
           - **prompteur-ecrans.txt** → à charger dans le Prompteur (texte du script + repères ▶ qui changent l'écran OBS) — sinon script_teleprompter.txt
           - **WarRoom-ecrans.zip** → à dézipper dans le dossier War Room du PC
           - **description.txt** → titres, description, tags, hashtags (YouTube) · **post-communaute.txt** → post 1 h avant le live
-          - **miniature.jpg** → miniature YouTube prête (FR : ton visage) · **titre.png** → bandeau titre à poser en haut dans OBS · **miniature.md** → prompt de secours
+          - **miniature.jpg** → miniature YouTube prête (FR : ton visage ; AR : carte + drapeau) · **titre.png** → bandeau titre à poser en haut dans OBS · **miniature.md** → prompt de secours
           - **post-communaute.txt + post-communaute.jpg** → post Communauté ~1 h avant · **post-communaute-moutons.mp4** → Short 🐑 (programmé tout seul si le secret PUBLI_TOKEN est là)
           - **decoupe.json / decoupe.md** → Shorts et vidéos (l'après-live les retrouve tout seul)
           - **sources.md, controle.md, journal.txt** → sources, contrôle qualité, journal du run
