@@ -53,6 +53,10 @@ on:
         description: "Reprise d'un run coupé : auto = même sujet sans script (≤ 4 jours), non = tout refaire, ou nom du dossier prompter/"
         required: false
         default: "auto"
+      heure_live:
+        description: "🔴 Live FR : heure annoncée sur YouTube (ex. 21:30, heure de Paris). Vide = environ 1 h 15 après la fin du run. L'annonce (page « À venir », notification, titre, miniature) est créée toute seule ; « Start Streaming » dans OBS lance CE direct, même plus tôt ou plus tard"
+        required: false
+        default: ""
       miniature_seule:
         description: "Refaire SEULEMENT le document titre + miniature d'un live déjà écrit : nom (ou début) du dossier prompter/ — vide sinon"
         required: false
@@ -101,6 +105,10 @@ on:
         type: string
         required: false
         default: auto
+      heure_live:
+        type: string
+        required: false
+        default: ""
       miniature_seule:
         type: string
         required: false
@@ -879,4 +887,13 @@ jobs:
           if [ "${{ github.ref_name }}" = "main" ] && [ -f "$P/post-communaute-moutons.mp4" ]; then
             curl -fsSL https://raw.githubusercontent.com/MaxMcNeil/Push-overlay/main/scripts/communaute/programmer-post.sh -o /tmp/pp.sh \
               && REPO="$GITHUB_REPOSITORY" PUBLI_TOKEN="${{ secrets.PUBLI_TOKEN }}" DEPOT_PUBLICATION="MaxMcNeil/liveYOUTUBE-AUTO" bash /tmp/pp.sh "$TAG" "$P" fr || true
+          fi
+          # 🔴 ANNONCE DU DIRECT (live FR avec OBS) : page « À venir » + notification + titre + miniature, rattachée à ta clé de flux
+          # (liveYOUTUBE-AUTO « Direct OBS programmé ») — main seulement, jamais bloquant
+          if [ "${{ github.ref_name }}" = "main" ] && head -1 "$P/prompteur-ecrans.txt" 2>/dev/null | grep -q "^WAR ROOM VISIBLE" \
+             && [ -f "$P/description.txt" ] && [ -n "${{ secrets.PUBLI_TOKEN }}" ]; then
+            GH_TOKEN="${{ secrets.PUBLI_TOKEN }}" gh workflow run direct-obs.yml -R MaxMcNeil/liveYOUTUBE-AUTO \
+              -f depot="$GITHUB_REPOSITORY" -f tag="$TAG" -f quand="${{ inputs.heure_live }}" \
+              && echo "🔴 Annonce du direct demandée (liveYOUTUBE-AUTO → Direct OBS programmé)" >> "$GITHUB_STEP_SUMMARY" \
+              || echo "::warning::Annonce du direct non lancée (jeton PUBLI_TOKEN ?) : crée le direct à la main dans YouTube Studio"
           fi
