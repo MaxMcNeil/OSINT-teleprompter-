@@ -875,6 +875,10 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     # enregistrement (caméra du téléphone) → fond vert si besoin → Montage en mode commentaire (24/12/2026)
     tete = {"ar": "▶ 🎙 COMMENTAIRE · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج",
             }.get(lang["code"], "▶ 🎙 COMMENTAIRE · lis jusqu'au bout : ton enregistrement (caméra du téléphone) part tout seul au montage")
+    from . import conformite                     # ✅ conformité finale (27/12/2026) : jamais d'invitation d'ado
+    txt, n_conf = conformite.nettoyer(txt)
+    if n_conf:
+        print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s)")
     open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(tete + "\n\n" + txt)
     open(os.path.join(d, "script_annote.md"), "w", encoding="utf-8").write("\n".join(ann) + "\n")
     data = {"version": 1, "video": video_nom, "langue": lang["code"], "declencheur": dec,
