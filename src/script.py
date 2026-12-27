@@ -539,9 +539,9 @@ def generate(ctx, facts, words):
         actes = [c["titre"] for c in chapters]
         # sections fixes plafonnées en mots : sur un long format (podcast 1 h 30), 6 % de conclusion = 800 mots → l'IA
         # remplissait en résumant tous les chapitres ; les mots libérés vont aux chapitres (le fond)
-        pre = [{"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": min(350, max(35, round(words * 0.035)))}]
-        if cit:
-            pre.append({"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 45})
+        # (27/12/2026) ORDRE DES LIVES ÉCRITS EN CHAT, partout : la CITATION d'abord (+ son pont), puis le hook choc, puis l'accueil
+        pre = [{"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 45}] if cit else []
+        pre.append({"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": min(350, max(35, round(words * 0.035)))})
         pre.append({"kind": "programme", "titre": "Accueil et programme", "fact_ids": [], "budget": 30,   # 1 phrase (mesuré : le public swipe)
                     "actes": actes, "teaser": ctx.get("teaser", ""), "accueil": accueil})
         if len(chapters) > 1 or ctx.get("titres"):
