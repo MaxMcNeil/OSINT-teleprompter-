@@ -1,0 +1,62 @@
+{
+ "sujet": "Austérité brutale : l'État sacrifie les plus vulnérables tout en dilapidant des milliards",
+ "these": "L'État français organise sciemment la destruction de l'hôpital public et le dépouillement des citoyens les plus fragiles, tout en perpétuant un gaspillage massif et opaque de l'argent public au profit de structures privilégiées.",
+ "langue": "fr",
+ "court": "austérité hôpital public dépenses milliards",
+ "demontrer": "L'État français organise délibérément la destruction de l'hôpital public et la précarisation des plus vulnérables tout en dilapidant des milliards d'euros d'argent public au profit de structures privilégiées.",
+ "raisonnement": [
+  "L'État applique des coupes budgétaires strictes aux services publics essentiels, en premier lieu l'hôpital public.",
+  "Ces restrictions frappent en priorité les citoyens les plus fragiles en réduisant l'accès aux soins et aux aides sociales.",
+  "En parallèle, des milliards d'euros continuent d'être injectés sans contrôle suffisant dans des cabinets de conseil et des aides aux grandes entreprises.",
+  "Ce double standard démontre un arbitrage politique assumé en faveur d'intérêts privés au détriment de la population."
+ ],
+ "cibles": [
+  "L'État français et le gouvernement",
+  "Le ministère de l'Économie et des Finances",
+  "Le ministère de la Santé",
+  "Les cabinets de conseil privés (notamment McKinsey)",
+  "Les grandes entreprises bénéficiaires d'aides publiques non conditionnées"
+ ],
+ "points": [
+  {
+   "id": "P1",
+   "intitule": "La réduction continue des moyens et les fermetures de lits dans les hôpitaux publics.",
+   "requetes": [
+    "fermetures lits hopital public chiffres drees",
+    "budget hopitaux publics deficit ondam",
+    "french public hospitals bed closures data",
+    "rapport cour des comptes urgences hopital"
+   ]
+  },
+  {
+   "id": "P2",
+   "intitule": "Le durcissement des aides sociales et la précarisation accrue des populations vulnérables.",
+   "requetes": [
+    "reforme rsa chomage impact precarite insee",
+    "evolution taux pauvrete france drees",
+    "france social welfare cuts poverty statistics",
+    "rapport secours catholique pauvrete france"
+   ]
+  },
+  {
+   "id": "P3",
+   "intitule": "Les dépenses massives de l'État consacrées aux cabinets de conseil privés.",
+   "requetes": [
+    "rapport senat cabinets conseil recours etat",
+    "depenses ministeres mckinsey montant total",
+    "french government consulting firms spending senate report",
+    "enquete pnf cabinets de conseil etat"
+   ]
+  },
+  {
+   "id": "P4",
+   "intitule": "L'ampleur et l'évaluation contestée des aides publiques et des niches fiscales accordées aux entreprises.",
+   "requetes": [
+    "montant aides publiques entreprises cour des comptes",
+    "efficacite cice credit impot recherche rapport",
+    "france corporate subsidies public expenditure evaluation",
+    "cout total niches fiscales budget etat"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+[  0.0 min]    délai du run : 110 min (arrêt de sécurité à 115 min)
+[  0.0 min] [0/5] NotebookLM : lecture de ta matière (dossier NotebookLM/)…
+[  0.0 min]    texte : Todo.txt — 2063 mots
+[  0.0 min]    audio : Soignants_sacrifies_et_milliards_evapores.m4a → transcription…
+[  0.1 min]    transcription Groq : 1575 mots
+[  0.1 min]      1575 mots (fr)
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.2 min]    2 fichier(s) · sujet : Austérité brutale : l'État sacrifie les plus vulnérables tout en dilapidant des milliards
+[  0.2 min]    angle : L'État français organise sciemment la destruction de l'hôpital public et le dépouillement des citoyens les plus fragiles, tout en perpétuant un gaspillage massif et opaque de l'argent public au profit de structures privilégiées. · langue fr
+[  0.2 min] [1/5] Cible : 60.0 min = 8700 mots (145 mots/min), langue français, style expert
+[  0.2 min] [2/5] Collecte multi-sources…
+[  0.5 min]    raisonnement : L'État applique des coupes budgétaires strictes aux services publics essentiels, en premier lieu l'hôpital public. -> Ces restrictions frappent en priorité les citoyens les plus fragiles en réduisant l'accès aux soins et aux aides sociales. -> En parallèle, des milliards d'euros continuent d'être injectés sans contrôle suffisant dans des cabinets de conseil et des aides aux grandes entreprises. -> Ce double standard démontre un arbitrage politique assumé en faveur d'intérêts privés au détriment de la population.
+[  0.5 min]    requête décomposée en 4 point(s) ; recherche courte : « austérité hôpital public dépenses milliards »
+[  0.5 min]      P1 : La réduction continue des moyens et les fermetures de lits dans les hôpitaux publics.
+[  0.5 min]      P2 : Le durcissement des aides sociales et la précarisation accrue des populations vulnérables.
+[  0.5 min]      P3 : Les dépenses massives de l'État consacrées aux cabinets de conseil privés.
+[  0.5 min]      P4 : L'ampleur et l'évaluation contestée des aides publiques et des niches fiscales accordées aux entreprises.
+[  0.7 min]    requêtes : fermetures lits hopital public chiffres drees | reforme rsa chomage impact precarite insee | rapport senat cabinets conseil recours etat | montant aides publiques entreprises cour des comptes | budget hopitaux publics deficit ondam | french public hospitals bed closures data | rapport cour des comptes urgences hopital | evolution taux pauvrete france drees | france social welfare cuts poverty statistics | rapport secours catholique pauvrete france | depenses ministeres mckinsey montant total | french government consulting firms spending senate report | enquete pnf cabinets de conseil etat | efficacite cice credit impot recherche rapport | france corporate subsidies public expenditure evaluation | cout total niches fiscales budget etat | rapport cour des comptes budget hopitaux | aides publiques entreprises sans contreparties rapport | suppression lits hopital public chiffres officiels | scandale cabinets conseil depenses etat senat | france public spending cuts healthcare crisis | france corporate subsidies vs austerity measures
+[  0.8 min]    flux hors grands médias : 2043 articles de 161 sources
+[  2.0 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[  2.0 min]   ! collecte: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:2581)
+[  3.6 min]    gdelt « fermetures lits hopital public chiffres » : aucun article (0 article, 0 article, 0 article)
+[  7.3 min]    ! gdelt « reforme rsa » : toujours refusé (429, 429, 429) — IP du serveur GitHub saturée chez GDELT
+[  7.4 min]    gdelt : requêtes suivantes sautées (refus persistant), les autres sources suffisent
+[  7.4 min]    collecte brute : presse 135, web 91, bing 78, youtube 9
+[  7.4 min]    237 sources uniques ; récupération des textes…
+[  7.5 min]    textes complets récupérés : 84/237 sources
+[  7.5 min]    + 6 partie(s) de ta matière NotebookLM
+[  7.5 min] [3/5] Extraction et vérification des faits…
+[ 10.5 min]    92 faits retenus (4 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 10.5 min]    matière insuffisante (92/228) -> recherche approfondie 1/2
+[ 12.5 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 12.5 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 12.5 min]    gdelt : requêtes suivantes sautées (refus persistant), les autres sources suffisent
+[ 12.5 min]    collecte brute : web 75, bing 12, presse 12
+[ 12.6 min]    textes complets récupérés : 38/62 sources
+[ 14.3 min]    43 faits retenus (1 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 14.3 min]    matière insuffisante (135/228) -> recherche approfondie 2/2
+[ 16.1 min]   ! collecte: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2581)
+[ 16.1 min]    gdelt : requêtes suivantes sautées (refus persistant), les autres sources suffisent
+[ 16.1 min]    collecte brute : web 65, presse 27, bing 11, youtube 8
+[ 16.4 min]    textes complets récupérés : 45/85 sources
+[ 19.2 min]    58 faits retenus (3 chiffres corrigés d'après la source, 3 écartés car introuvables)
+[ 19.2 min]    faits et sources sauvegardés dans prompter/2026-12-27_17h57_austerite-hopital-public-depenses-milliards/donnees.json (récupérables même si la suite échoue)
+[ 19.2 min] [4/5] Écriture du script…
+[ 19.2 min]    193 faits retenus pour 8700 mots (0 en réserve) — style expert
+[ 20.6 min]    citation : « C'est de l'enfer des pauvres qu'est fait le paradis des riches. » — Victor Hugo (vérifiée)
+[ 20.6 min]    écriture : Hook (305 mots)
+[ 21.2 min]    ! Hook : ouverture encore neutre après réécriture — relis-la avant le live
+[ 21.2 min]    écriture : Citation (45 mots)
+[ 21.4 min]    écriture : Accueil et programme (30 mots)
+[ 21.6 min]    écriture : Hécatombe aux urgences : quand le manque de lits tue en silence (562 mots)
+[ 22.0 min]    écriture : L'asphyxie programmée : 100 000 lits rayés de la carte et T2A destructrice (968 mots)
+[ 22.5 min]    écriture : Hôpitaux en faillite : l'État assigné pour homicides et abandon de poste (722 mots)
+[ 22.9 min]    écriture : Soignants sacrifiés, psychiatrie démantelée : le mirage des milliards du Ségur (577 mots)
+[ 23.2 min]    écriture : La taxe sur la souffrance : franchises et ponctions sur les malades (711 mots)
+[ 23.7 min]    écriture : L'offensive contre les vulnérables : flicage par algorithme et casse du RSA (577 mots)
+[ 24.0 min]    écriture : France de la misère : non-recours institutionnalisé et enfants à la rue (741 mots)
+[ 24.4 min]    écriture : La nébuleuse McKinsey : l'État sous perfusion de cabinets privés (320 mots)
+[ 24.5 min]    écriture : Le gouffre sans fond : 211 milliards d'aides aux entreprises sans aucun contrôle (342 mots)
+[ 24.9 min]    écriture : L'arnaque des niches et de l'apprentissage : le festin des profiteurs de crise (354 mots)
+[ 25.1 min]    écriture : Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande fraude (473 mots)
+[ 25.4 min]    écriture : La purge finale : 58 milliards de rigueur, gabegie d'État et résistance populaire (1042 mots)
+[ 25.8 min]    écriture : Je relie les points (600 mots)
+[ 26.3 min]    écriture : Conclusion (300 mots)
+[ 26.5 min]    anti-répétition : 8 formule(s) déjà dite(s) supprimée(s)
+[ 26.5 min]    calage 1: 8300/8700 mots
+[ 26.5 min]    matière épuisée : 8300 mots gardés tels quels (≈ 57 min), sans remplissage
+[ 27.2 min]    précédents historiques : 24 phrase(s) contrôlée(s), 24 retirée(s) (jugé)
+[ 29.3 min]    contrôle qualité : 0 dernière(s) nouvelle(s), 2 correction(s) → controle.md
+[ 29.9 min]    découpe : vidéo écartée (section 6) : 747 mots, trop longue sans écran en live
+[ 29.9 min]    découpage préparé : 6 short(s), 1 vidéo(s) marqués au prompteur
+[ 30.7 min]    sondages : 12 chapitre(s) avec un sondage 📊
+[ 30.7 min] [5/5] Documents de sortie…
+[ 30.7 min]    script enregistré : 7818 mots
+[ 31.1 min]    liens des sources citées : 17/17 décodés
+[ 31.1 min]    liens des sources ajoutés à la fin du script
+[ 31.1 min]    Titre + miniature (analyse du top 3 YouTube)…
+[ 31.1 min]    YouTube (analyse concurrence) : 48 vidéo(s) candidate(s) pour ['austérité hôpital public dépenses milliards', 'fermetures lits hopital public chiffres drees', 'reforme rsa chomage impact precarite insee', 'austérité hôpital']
+[ 31.8 min]    YouTube : 30 candidate(s), 25 sur le sujet → top 3
+[ 32.1 min]    titre : Hôpital : le massacre silencieux | ok
+[ 32.1 min]    Titres + description YouTube…
+[ 32.5 min]    référencement : villes (fr) : Paris, Marseille, Lyon
+[ 32.5 min]    description.txt écrit
+[ 32.5 min]    post-communaute.txt écrit (à poster ~1 h avant le live)
+[ 32.5 min] 
+[ 32.5 min] Austérité brutale : l'État sacrifie les plus vulnérables tout en dilapidant des milliards
+[ 32.5 min] 
+[ 32.5 min] Script : 7818 mots ≈ 53.9 min (cible 60.0) · 390 sources · 193 faits vérifiés · 1947 s
+[ 32.5 min] 
+[ 32.5 min] IA utilisées : Gemini ×82
+[ 32.5 min] Fichiers : prompter/2026-12-27_17h57_austerite-hopital-public-depenses-milliards
+[ 32.5 min] ::warning::Run coûteux : 1.14 $ d'IA (seuil 1 $) — le run continue
+[ 32.5 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 32.5 min] 
+[ 32.5 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[ 32.5 min] |---|---|---:|---:|---:|---:|
+[ 32.5 min] | Gemini | gemini-3.8-flash | 82 | 330 557 | 236 690 | 150 249 |
+[ 32.5 min] | Total | | 82 | 330 557 | 236 690 | 150 249 |
+[ 32.5 min] 
+[ 32.5 min] > ⚠️ Run coûteux : 1.14 $ (seuil 1 $). Le run continue (qualité d'abord) ; regarde la colonne « réflexion » pour voir où part l'argent.
+[ 32.5 min] 
+[ 32.5 min] - Coût réel de ce run : 1.14 $ (Gemini au tarif payant)
+[ 32.5 min] - Si tout passait par Gemini payant : 1.43 $ en 2.5 Flash, 3.37 $ en 3.5 Flash (dont 53 recherche(s) Google)
+[ 32.5 min] 

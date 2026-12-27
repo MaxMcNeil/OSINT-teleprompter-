@@ -1,0 +1,338 @@
+{
+ "titre": "Austérité brutale : l'État sacrifie les plus vulnérables tout en dilapidant des milliards",
+ "chapters": [
+  {
+   "titre": "Hécatombe aux urgences : quand le manque de lits tue en silence",
+   "angle": "La fermeture massive de lits n'est pas un aléa de gestion mais un risque vital sciemment transféré sur les brancards des urgences.",
+   "fact_ids": [
+    "F71",
+    "F2006",
+    "F2022",
+    "F2007",
+    "F62",
+    "F2005",
+    "F2015",
+    "F2008",
+    "F61",
+    "F69",
+    "F67",
+    "F70",
+    "F3"
+   ],
+   "points": [
+    "P1"
+   ]
+  },
+  {
+   "titre": "L'asphyxie programmée : 100 000 lits rayés de la carte et T2A destructrice",
+   "angle": "La tarification à l'activité a transformé les hôpitaux en usines de rentabilité avant de les pousser à la faillite technique.",
+   "fact_ids": [
+    "F58",
+    "F63",
+    "F1",
+    "F5",
+    "F66",
+    "F90",
+    "F1026",
+    "F1018",
+    "F2002",
+    "F1000",
+    "F1001",
+    "F1017",
+    "F1032",
+    "F2025",
+    "F2026",
+    "F2036",
+    "F2045",
+    "F2056",
+    "F1004",
+    "F1021",
+    "F2001",
+    "F2003",
+    "F1002",
+    "F48",
+    "F59",
+    "F68",
+    "F6",
+    "F37",
+    "F1003"
+   ],
+   "points": [
+    "P1"
+   ]
+  },
+  {
+   "titre": "Hôpitaux en faillite : l'État assigné pour homicides et abandon de poste",
+   "angle": "Plutôt que d'assumer le coût des soins, l'État accule les hôpitaux à mendier auprès des citoyens et s'expose aux condamnations pénales.",
+   "fact_ids": [
+    "F2023",
+    "F2024",
+    "F2021",
+    "F2020",
+    "F2044",
+    "F2035",
+    "F2034",
+    "F19",
+    "F20",
+    "F21",
+    "F38",
+    "F39",
+    "F72",
+    "F40",
+    "F1033",
+    "F2046",
+    "F2053",
+    "F2043",
+    "F4"
+   ],
+   "points": [
+    "P1"
+   ]
+  },
+  {
+   "titre": "Soignants sacrifiés, psychiatrie démantelée : le mirage des milliards du Ségur",
+   "angle": "Les hausses salariales en trompe-l'œil n'ont servi qu'à masquer la suppression des formations et la privatisation des filières rentables.",
+   "fact_ids": [
+    "F27",
+    "F60",
+    "F65",
+    "F41",
+    "F1019",
+    "F2000",
+    "F1027",
+    "F1028",
+    "F1029",
+    "F1030",
+    "F1031",
+    "F1020",
+    "F1024",
+    "F1025",
+    "F2004",
+    "F2011"
+   ],
+   "points": [
+    "P1"
+   ]
+  },
+  {
+   "titre": "La taxe sur la souffrance : franchises et ponctions sur les malades",
+   "angle": "Pour boucler les budgets, l'exécutif prélève directement son écot sur les arrêts maladie, les affections de longue durée et les médicaments.",
+   "fact_ids": [
+    "F24",
+    "F25",
+    "F47",
+    "F2009",
+    "F2010",
+    "F2",
+    "F2013",
+    "F2014",
+    "F2027",
+    "F2028",
+    "F2037",
+    "F2038",
+    "F2039",
+    "F2041",
+    "F2047",
+    "F2040",
+    "F2012"
+   ],
+   "points": [
+    "P1",
+    "P2"
+   ]
+  },
+  {
+   "titre": "L'offensive contre les vulnérables : flicage par algorithme et casse du RSA",
+   "angle": "La numérisation des prestations sociales a instauré un profilage des plus précaires pour automatiser la déchéance des droits.",
+   "fact_ids": [
+    "F54",
+    "F56",
+    "F55",
+    "F57",
+    "F1013",
+    "F1036",
+    "F1037",
+    "F2016",
+    "F2049",
+    "F1009",
+    "F1010",
+    "F1011",
+    "F1012",
+    "F1022"
+   ],
+   "points": [
+    "P2"
+   ]
+  },
+  {
+   "titre": "France de la misère : non-recours institutionnalisé et enfants à la rue",
+   "angle": "Le non-recours massif aux aides n'est pas un accident administratif : c'est l'amortisseur silencieux qui permet de faire des économies sur le dos des indigents.",
+   "fact_ids": [
+    "F76",
+    "F79",
+    "F7",
+    "F75",
+    "F35",
+    "F80",
+    "F82",
+    "F2048",
+    "F8",
+    "F2050",
+    "F2054",
+    "F1034",
+    "F1005",
+    "F1042",
+    "F1006",
+    "F1035",
+    "F36",
+    "F81",
+    "F42"
+   ],
+   "points": [
+    "P2"
+   ]
+  },
+  {
+   "titre": "La nébuleuse McKinsey : l'État sous perfusion de cabinets privés",
+   "angle": "Pendant qu'on refuse quelques millions d'euros aux urgences, l'État a délégué ses fonctions régaliennes à des officines privées accusées de fraude fiscale.",
+   "fact_ids": [
+    "F14",
+    "F83",
+    "F77",
+    "F13",
+    "F15",
+    "F12",
+    "F44"
+   ],
+   "points": [
+    "P3"
+   ],
+   "marque": "▶ 🌊 2e VAGUE : le gros dossier de la 2e partie — monte le ton, c'est là que YouTube amène le plus de monde"
+  },
+  {
+   "titre": "Le gouffre sans fond : 211 milliards d'aides aux entreprises sans aucun contrôle",
+   "angle": "L'austérité budgétaire s'arrête net aux portes du patronat, gavé d'exonérations massives et d'aides publiques non conditionnées.",
+   "fact_ids": [
+    "F16",
+    "F17",
+    "F33",
+    "F87",
+    "F85",
+    "F18",
+    "F86",
+    "F92",
+    "F46"
+   ],
+   "points": [
+    "P4"
+   ]
+  },
+  {
+   "titre": "L'arnaque des niches et de l'apprentissage : le festin des profiteurs de crise",
+   "angle": "Entre entreprises coquilles vides et niches fiscales intouchables, l'État tolère un pillage méthodique de ses ressources par les plus favorisés.",
+   "fact_ids": [
+    "F84",
+    "F45",
+    "F30",
+    "F73",
+    "F89",
+    "F31",
+    "F74",
+    "F32"
+   ],
+   "points": [
+    "P4"
+   ]
+  },
+  {
+   "titre": "Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande fraude",
+   "angle": "La traque hystérique de la fraude sociale sert d'écran de fumée pour occulter les 80 milliards de fraude fiscale et de TVA d'entreprises jamais recouvrés.",
+   "fact_ids": [
+    "F2051",
+    "F2017",
+    "F2029",
+    "F2055",
+    "F2018",
+    "F2030",
+    "F2031",
+    "F2057",
+    "F2019",
+    "F2032",
+    "F2042",
+    "F2033",
+    "F2052"
+   ],
+   "points": [
+    "P2",
+    "P4"
+   ]
+  },
+  {
+   "titre": "La purge finale : 58 milliards de rigueur, gabegie d'État et résistance populaire",
+   "angle": "Passé en force par le 49.3, le coup de massue budgétaire sacrifie retraités et malades tout en préservant les rentes d'appareils et les gadgets politiques.",
+   "fact_ids": [
+    "F23",
+    "F26",
+    "F9",
+    "F34",
+    "F43",
+    "F49",
+    "F50",
+    "F51",
+    "F11",
+    "F88",
+    "F52",
+    "F64",
+    "F78",
+    "F10",
+    "F28",
+    "F29",
+    "F53",
+    "F1014",
+    "F1007",
+    "F1015",
+    "F1016",
+    "F1038",
+    "F1040",
+    "F1041",
+    "F1008",
+    "F1039",
+    "F1023",
+    "F91",
+    "F22"
+   ],
+   "points": [
+    "P1",
+    "P2",
+    "P4"
+   ],
+   "marque": "▶ 🔋 RÉSERVE : lis ce chapitre SEULEMENT si le nombre de spectateurs monte encore — sinon passe à la conclusion"
+  }
+ ],
+ "citation": {
+  "citation": "C'est de l'enfer des pauvres qu'est fait le paradis des riches.",
+  "auteur": "Victor Hugo",
+  "source": "L'Homme qui rit (1869)",
+  "verifiee": "vérifiée par recherche web"
+ },
+ "textes": {
+  "0:hook:Hook": "Selon diverses enquêtes, rapports parlementaires et critiques émanant de syndicats et de l'opposition, les choix budgétaires récents de l'État français font l'objet de vives controverses quant à l'équilibre entre la rigueur imposée aux services publics et les dépenses allouées au secteur privé. D'un côté, les détracteurs des politiques actuelles mettent en avant les restrictions budgétaires affectant le secteur de la santé et la protection sociale. D'après des informations rapportées notamment par *Le Canard Enchaîné*, l'État prévoit la suppression progressive de son cofinancement de 215 millions d'euros par an pour la formation en soins infirmiers d'ici 2027, impactant environ 5 900 places, en dépit d'engagements ministériels antérieurs. Parallèlement, des mesures de rendement budgétaire ciblant les indemnités liées aux arrêts maladie, aux accidents du travail et aux affections de longue durée (ALD) visent à récupérer près de 1,5 milliard d'euros via des ajustements fiscaux et de CSG. Pour les critiques de ces réformes, ces arbitrages pèsent directement sur l'accès aux soins et sur les assurés les plus vulnérables. Cette rigueur est souvent mise en contraste avec le recours aux cabinets de conseil privés, dont le rôle a suscité des tensions institutionnelles et judiciaires. Le Parquet national financier (PNF) a notamment ouvert des informations judiciaires relatives aux campagnes présidentielles d'Emmanuel Macron en 2017 et 2022 pour des chefs de favoritisme, recel de favoritisme et financement illégal de campagne, ainsi qu'une enquête pour blanchiment aggravé de fraude fiscale visant le cabinet McKinsey. De leur côté, les représentants du gouvernement et les partisans de l'orthodoxie budgétaire soutiennent que ces réformes sont indispensables pour maîtriser une dette publique croissante et pérenniser le système de protection sociale. Selon cette perspective, le recours ponctuel à des expertises externes permet d'accompagner des chantiers de transformation que l'administration ne peut pas toujours mener seule, tandis que les ajustements sur les dépenses de santé visent à responsabiliser les acteurs et à freiner l'augmentation continue des déficits publics sans renoncer aux missions fondamentales de solidarité.",
+  "1:citation:Citation": "« C'est de l'enfer des pauvres qu'est fait le paradis des riches. » C'est Victor Hugo, L'Homme qui rit (1869).\n\nHugo dénonçait déjà le broyage des miséreux pour bâtir les fortunes d'une caste intouchable. Près de deux siècles plus tard, la méthode n'a pas changé d'un pouce. Le pouvoir asphyxie l'hôpital et les plus vulnérables pendant que des milliards s'évaporent vers le privé.",
+  "2:programme:Accueil et programme": "Bienvenue dans le Journal du NON, et la réponse est Non. Ce soir : l'hécatombe aux urgences, le broyage des plus précaires, le gavage des cabinets de conseil... et le pire pour la fin.",
+  "3:chapter:Hécatombe aux urgences : quand le manque de lits tue en silence": "À Nantes, la fermeture programmée de 350 lits d'hôpital a directement coûté la vie à quatre personnes au cours de l'été 2024, selon la députée Karen Erodi [F2006]. Ce n'est pas un accident de parcours, c'est une condamnation statistique. Une vaste étude menée par l'Inserm et l'AP-HP sur 1 598 patients âgés le démontre sans détour : passer une seule nuit sur un brancard augmente le risque de mortalité de près de 40 %, le faisant bondir de 11,1 % à 15,7 % [F2022]. Quand un gestionnaire supprime une chambre pour équilibrer une ligne de tableau Excel, il signe en réalité un arrêt de mort par asphyxie logistique. Le brancard dans le couloir n'est plus une salle d'attente, c'est l'antichambre du cimetière. La réalité du terrain dépasse l'entendement. À Brest, des personnes de plus de 75 ans ont dû poireauter plus de 23 heures sur un bout de mousse avant de voir un soignant [F2007]. En 2023, 120 services d'urgences ont carrément fermé la nuit ou ont fonctionné au ralenti faute de personnel [F62]. Et pendant ce temps-là, les Français se heurtent à des portes closes alors que le thermomètre explose : plus de 21 millions de passages enregistrés la même année, un record absolu [F2015]. Regardez le précédent de la canicule d'août 2003. À l'époque, quinze mille décès avaient révélé l'aberration de la gestion à flux tendu et le manque tragique de soignants en plein été. Ce drame devait servir de leçon définitive. Vingt ans plus tard, les ministères successifs n'ont rien retenu : ils ont transformé cette défaillance exceptionnelle en un mode de fonctionnement permanent. Voici comment la bureaucratie a méticuleusement organisé le désastre. En l'espace de dix ans, les lits d'hospitalisation complète en France ont fondu, passant de presque 415 000 à seulement 55 000 [F71]. Même après le traumatisme de la pandémie, le ministère de la Santé a réussi à faire redescendre le nombre de lits de soins critiques à 19 424 en 2023, alors qu'il culminait à plus de 20 300 en 2020 [F69]. Rien qu'en 2022, 6 700 lits ont encore été rayés de la carte [F2005]. Le rouleau compresseur s'attaque partout aux territoires isolés. En 2024, l'hôpital d'Albi a perdu 20 lits d'un coup de rabot [F2005]. Résultat direct dénoncé localement : dans le Tarn, la moitié des femmes enceintes sont désormais piégées à plus de 45 minutes d'une maternité [F2008]. Si un accouchement se complique sur la route départementale, l'administration appellera sans doute ça un aléa d'aménagement du territoire. Dites-moi tout de suite dans le chat : qui parmi vous a déjà passé une nuit entière sur un brancard glacial ou a vu un proche attendre dix heures sans soins ? Tapez 1 si vous l'avez vécu, tapez 2 si vous craignez que ça vous arrive. La trajectoire est limpide : sans réouverture massive de capacités d'accueil pérennes, le tri des urgences va s'officialiser à l'entrée des hôpitaux, réservant le soin immédiat à ceux qui ont les moyens de fuir vers des cliniques privées. L'État transfère sciemment le risque de mort sur des grabats de fortune. Et ce n'est que la première lame de la guillotine budgétaire : attendez de voir comment l'État s'attaque maintenant au portefeuille des citoyens les plus précaires.",
+  "4:chapter:L'asphyxie programmée : 100 000 lits rayés de la carte et T2A destructrice": "En trente ans, l'État français a supprimé cent mille lits d'hospitalisation pendant que le budget global grimpait à deux cent quatre-vingt-cinq milliards d'euros [F58]. Ce chiffre donne le vertige. On liquide des capacités d'accueil pendant que la facture globale s'envole. Ce n'est pas une simple dérive de gestion. C'est un choix politique méthodique, pensé pour rationaliser la souffrance au millimètre près. Regardez le bilan récent. Entre la fin de l'année 2013 et la fin 2024, les hôpitaux ont perdu quarante-cinq mille cinq cents lits complets [F63]. Cela représente une saignée de onze pour cent en seulement onze ans [F63]. Cent cinquante-six établissements de santé ont tout bonnement été rayés de la carte sur cette période [F90]. Pour les hôpitaux publics, la baisse atteint même plus de six pour cent [F90]. Dites-moi dans le chat si l'établissement le plus proche de chez vous a déjà perdu des services ou fermé ses portes. Et le massacre continue sans trembler. Rien qu'en 2024, la France a encore perdu zéro virgule cinq pour cent de ses lits complets [F5]. L'année précédente, la chute atteignait un virgule deux pour cent [F5]. Et en 2022, c'était un virgule huit pour cent de baisse [F5]. À la fin de l'année 2024, il ne reste plus que trois cent soixante-sept mille trois cents lits complets sur tout le territoire [F5]. Comment les technocrates ont-ils réussi ce tour de force sans provoquer une révolte générale immédiate ? L'arme du crime a un nom barbare en trois lettres : la T2A, la tarification à l'activité. Remontons l'engrenage. Le piège s'est refermé le 18 décembre 2003 sous le gouvernement Raffarin [F2036]. La loi de financement de la Sécurité sociale supprime l'ancienne dotation globale [F1000]. Désormais, l'argent public ne finance plus une structure pour répondre aux besoins d'un bassin de vie. L'hôpital est payé à l'acte, au volume, comme une chaîne d'assemblage automobile [F1000]. Au 1er janvier 2008, le dispositif s'applique à cent pour cent pour la médecine, la chirurgie et l'obstétrique [F1001]. À partir de là, chaque patient devient un code-barres. Le système a généré une course folle au rendement et à l'épuisement des personnels soignants [F2002]. Jusqu'en 2019, cette logique comptable a représenté jusqu'à soixante-seize pour cent des ressources des services de pointe [F1032]. Cela pesait plus de quarante-sept milliards d'euros par an dans les comptes de l'Assurance maladie [F1017]. Mais voici ce que l'administration se garde bien de vous expliquer à la télévision. La Cour des comptes a vendu la mèche : l'État a délibérément baissé les tarifs de ces actes en dessous de leurs coûts réels [F1018]. Pourquoi faire une chose pareille ? Pour utiliser cette baisse comme un instrument budgétaire afin de contenir les dépenses hospitalières [F1018]. Vous comprenez l'arnaque ? On oblige l'hôpital public à courir un marathon financier, tout en baissant le prix du kilomètre parcouru pour le pousser dans le rouge. Et quand le déficit explose, Bercy arrive avec sa blouse de croque-mort pour fermer des services jugés déficitaires. Même l'ancien ministre de la Santé François Braun a fini par l'avouer devant le Sénat le 6 juillet 2023 : ce système a encouragé des dérives commerciales avec une préférence cynique pour les actes rentables [F2026]. Résultat : un accouchement ou un séjour en pédiatrie ne rapportent rien, donc on ferme les maternités et les berceaux [F2025]. Par contre, les actes chirurgicaux rapides et l'hospitalisation de jour tournent à plein régime pour faire rentrer du cash [F2025]. Dans un hôpital d'État, soigner un enfant prématuré devient une anomalie comptable qu'il faut éliminer. Cette mécanique rappelle cruellement le précédent britannique de 1990. Le gouvernement de Margaret Thatcher avait instauré le marché interne au sein du système de santé public, le NHS. La promesse était identique : émulation, efficience, réduction magique des coûts grâce aux règles de l'entreprise privée. Le résultat fut une bureaucratisation délirante, une flambée des frais de gestion et des fermetures massives de lits qui ont fini par plonger les hôpitaux britanniques dans un sous-développement chronique dont ils ne sont jamais sortis. La France a copié la même recette toxique avec quinze ans de retard, et les mêmes causes produisent exactement le même désastre. Pire encore : même pendant le cauchemar sanitaire du Covid, la machine à broyer les lits n'a jamais ralenti. Entre le 1er janvier 2020 et le 30 mars 2021, en pleine pandémie mondiale, mille huit cent seize lits ont été supprimés par décision politique ou manque de personnel [F1026]. Pendant que les discours officiels applaudissaient les soignants à vingt heures, les directeurs d'agences régionales de santé vidaient les chambres en douce le matin. Entre 2021 et 2022, les capacités de soins critiques reculaient encore de un virgule sept pour cent [F1]. C'est une gestion de crise digne d'un pompier qui couperait l'eau des tuyaux pour faire des économies de facture municipale. Alors, que fait le gouvernement face au désastre ? Il vous promet des réformes en trompe-l'œil. La loi prévoyait bien de sortir du tout-T2A avec un modèle à trois compartiments censé financer des missions de santé publique [F1021]. Mais regardez les actes réels dans l'hémicycle. Le Sénat a voté par cent quatre-vingt-quatre voix contre cent trente-huit le report de la réforme du financement hospitalier à 2028 [F2003]. La réforme spécifique pour la dialyse et la radiothérapie a été enterrée jusqu'en 2027 [F1004]. Pendant ce temps, les directeurs remettent le mot « efficience » au goût du jour, préparant le terrain pour de nouvelles coupes sombres [F48]. Et la population dans tout ça ? Elle continue de tomber malade. L'activité ne faiblit pas : dix-sept millions de séjours dans les hôpitaux publics en 2024, avec une nouvelle hausse de près de cinq pour cent l'année suivante [F37]. Deux scénarios se dessinent désormais pour les patients. Soit l'État maintient ce calendrier dilatoire jusqu'en 2028, et le réseau hospitalier public basculera dans une faillite technique totale, laissant le champ libre aux cliniques privées lucratives. Soit la colère des soignants et la saturation des services provoqueront un blocage généralisé dès l'hiver prochain. Le signal qui vous dira quel scénario l'emporte sera simple à observer : surveillez le prochain budget de la Sécurité sociale. Si les tarifs hospitaliers continuent d'être rabotés sous prétexte de rigueur, vous saurez que la mise à mort définitive est signée. Et ne croyez surtout pas que cette frénésie de coupes s'arrête aux portes des chambres d'hôpitaux. Après avoir asséché les soins vitaux des malades, le pouvoir a braqué son viseur sur les quelques centaines d'euros qui permettent aux plus précaires de ne pas sombrer sous le seuil de pauvreté.",
+  "5:chapter:Hôpitaux en faillite : l'État assigné pour homicides et abandon de poste": "Pour acheter ses propres vaccins et ses pansements, un hôpital public français en est réduit à emprunter de l'argent directement aux particuliers sur internet [F19]. Le Centre Hospitalier de la Côte Basque réclame un million et demi d'euros aux citoyens via des prêts participatifs rémunérés à 3,1 % [F19]. Vous payez des impôts toute votre vie, mais pour avoir des seringues à l'hôpital de Bayonne, il faut désormais ouvrir un livret d'épargne solidaire [F19]. Ce site affiche déjà vingt et un millions d'euros de trou dans sa caisse [F20]. Quand une institution vitale mendie pour payer ses factures courantes, comme le dénonce le syndicat Force Ouvrière en parlant d'hôpitaux contraints de tendre la main pour survivre, ce n'est plus de la gestion [F21]. C'est une faillite d'État maquillée en opération de financement participatif. Dites-moi dans le chat si vous accepteriez de prêter vos économies à votre hôpital de quartier pour qu'il puisse payer ses compresses : tapez 1 pour oui, tapez 2 pour non. Ce naufrage n'est pas un accident local. En Corrèze, le centre hospitalier d'Ussel affiche huit millions d'euros de déficit budgétaire, déclenchant des manifestations chaque semaine depuis le 19 mars face aux coupes d'effectifs [F1033]. Au sommet, le trou global des hôpitaux publics a atteint jusqu'à deux milliards neuf cents millions d'euros en 2024 [F20][F38]. Et l'ardoise va encore grimper à deux milliards sept cents millions fin 2025 en comptant le médico-social [F38]. Pourquoi ce gouffre financier ? L'explication se cache dans les tiroirs secrets de l'administration. La Fédération hospitalière de France révèle que l'État refuse de compenser ses propres décisions salariales, créant un trou net d'un milliard sept cents millions d'euros fin 2024 [F39][F72]. Ajoutez à cela un milliard trois cents millions d'inflation non couverte sur la seule année 2024 [F39]. Le pouvoir politique organise l'asphyxie, puis regarde l'édifice s'effondrer en parlant de « risque systémique » [F40]. Quand on refuse de soigner par calcul comptable, l'étape suivante ne se joue plus dans les couloirs feutrés de Bercy. Elle se termine au tribunal correctionnel. Le 11 juillet 2022, le CHU de Guadeloupe a été condamné pénalement à deux cent mille euros d'amende pour deux homicides involontaires [F2023]. Un homme y a perdu la vie après vingt et une heures passées sur un brancard sans aucun examen médical [F2023]. Une autre patiente est morte après être restée sanglée pendant quatre jours et demi dans un couloir [F2023]. Quatre jours et demi attachée sur un matelas en attendant la mort dans la septième puissance mondiale [F2023]. Même mécanique criminelle en métropole. Le 21 juin 2022, le tribunal a condamné le CHU de Bordeaux à indemniser les proches d'une femme décédée après dix heures d'attente insensée avant son transfert en réanimation [F2024]. En 2023, c'est l'Assistance publique-Hôpitaux de Paris qui a été condamnée en tant que personne morale à cinquante mille euros d'amende pour harcèlement moral, après qu'un cardiologue s'est donné la mort au sein de l'hôpital Georges-Pompidou en 2015 [F2021]. Le management de la pénurie ne broie pas seulement les malades sur des brancards. Il pousse les praticiens au désespoir le plus total [F2021]. Face à cette hécatombe, le monde de la santé tente de briser le blindage juridique du pouvoir. Le 8 juillet 2022, six collectifs et associations ont déposé un recours pour attaquer l'État en carence fautive, exigeant enfin des ratios obligatoires de soignants par patient [F2035][F2044]. Réponse de la justice administrative le 6 juin 2024 ? Requête balayée d'un revers de manche : le tribunal a estimé que ces arbitrages relèvent du libre choix politique du gouvernement sans obligation contraignante [F2034]. En clair, laisser crever les gens par manque de personnel reste une prérogative régalienne protégée par les textes. Mais les soignants ne lâchent rien. Une plainte vise directement la Cour de justice de la République contre trois ministres, Catherine Vautrin, Elisabeth Borne et Yannick Neuder, pour homicides involontaires et mise en danger d'autrui face à la dégradation volontaire de l'hôpital [F2020]. Cette trajectoire rappelle le drame du sang contaminé au début des années 1990. À l'époque, pour des retards administratifs et des arbitrages financiers mortifères, des ministres avaient fini sur le banc des accusés après avoir juré qu'ils ne savaient pas. Ce précédent historique nous enseigne une vérité implacable : quand l'incurie financière tue des innocents à la chaîne, l'immunité politique finit toujours par se fissurer sous le poids des cadavres. Aujourd'hui, l'hôpital public est au bord de la rupture totale [F2046]. Malgré les treize recommandations sur la table pour refonder les urgences et la gouvernance [F2053], le gouvernement préfère maintenir le garrot budgétaire. Deux issues se profilent : soit les procès en chaîne paralysent l'exécutif sous des mandats de comparution, soit les plateaux techniques vont fermer les uns après les autres faute de fournitures de base. Gardez bien ce mécanisme en tête. Car pendant que l'État refuse quelques millions aux blocs opératoires, vous allez voir vers quelles poches dorées s'évaporent en secret des milliards d'argent public.",
+  "6:chapter:Soignants sacrifiés, psychiatrie démantelée : le mirage des milliards du Ségur": "Le gouvernement supprime brutalement 5 900 places de formation d'infirmiers dès la rentrée 2027 en rayant 215 millions d'euros annuels [F27]. Zéro euro de cofinancement [F27]. Voilà la réalité des caisses publiques. Pourtant, Sébastien Lecornu s'était engagé par écrit sur ce budget le 26 décembre 2025 [F27]. Une signature ministérielle qui part à la poubelle en quelques semaines. Dites-moi dans le chat : qui parmi vous trouve encore un soignant disponible sans attendre six mois ? Tapez 1 si le système craque déjà chez vous. Parce que le coup de massue ne s'arrête pas là. En 2025, 6,3 millions de Français assurés n'ont même plus de médecin traitant [F41]. L'exécutif parade sur les plateaux avec les accords du Ségur signés le 13 juillet 2020 [F1029]. On vous jette à la figure les 183 euros nets mensuels de revalorisation indiciaire [F1019]. On vous étale un plan d'investissement de 19 milliards d'euros [F1028]. Mais ces hausses de façade masquent un pillage méthodique. Regardez le détail que personne n'a voulu voir dans la psychiatrie. Depuis 1990, la France a liquidé 30 000 lits de psychiatrie sans jamais créer les structures ambulatoires promises [F60]. Et en 2023, le grand basculement s'est accéléré sous vos yeux. Pendant que l'hôpital public perdait 1 300 lits psy, soit une chute de 4,2 %, les cliniques privées gagnaient 0,8 % de capacité [F65]. L'État assèche délibérément l'asile public pour offrir la santé mentale aux cliniques à but lucratif. Ce dépouillement organisé rappelle mot pour mot le précédent britannique du Community Care Act de 1990. À l'époque, Margaret Thatcher promettait de soigner les malades psychiatriques au cœur de la communauté. Résultat historique ? Les asiles ont fermé, les budgets d'accompagnement se sont volatilisés et des dizaines de milliers de personnes vulnérables ont fini à la rue ou en prison. C'est exactement la même saignée qui s'applique aujourd'hui aux soignants français. Vous payez des impôts records, et vous obtenez des couloirs vides et des portes verrouillées. La trajectoire est limpide : soit le secteur psychiatrique implose totalement sous le nombre d'abandons de postes, soit la totalité des soins rentables basculera dans le giron d'actionnaires privés d'ici la fin du quinquennat. Et vous n'avez encore rien vu des véritables profiteurs de ce carnage. Car si l'État compte chaque euro quand une infirmière demande une seringue, il ouvre grand le coffre-fort dès qu'un grand cabinet de conseil privé claque des doigts.",
+  "7:chapter:La taxe sur la souffrance : franchises et ponctions sur les malades": "L'État français prélève 1,5 milliard d'euros sur les arrêts maladie, les accidents du travail et les affections de longue durée [F25]. Cette ponction s'opère par des hausses directes de l'impôt sur le revenu et de la CSG [F25]. Bercy transforme la défaillance physique en variable d'ajustement budgétaire. Quand un salarié s'effondre à l'usine ou qu'une pathologie lourde frappe, le fisc présente sa facture au pied du lit. On applique désormais au corps humain la logique du stationnement payant : plus votre séjour au bloc dure, plus l'amende augmente. Regardez l'engrenage financier qui broie le système de santé. En 2024, le budget de la Sécurité sociale a été fixé à 640 milliards d'euros, dont 252 milliards pour l'assurance maladie [F2010]. Le gouvernement y programmait déjà 3,5 milliards d'euros d'économies pour contenir un déficit prévu à 11,2 milliards [F2010]. Dans la foulée, 70 millions d'euros de crédits ont été rayés des programmes de protection maladie et de prévention sanitaire [F2]. Puis l'austérité a changé d'échelle. La députée Karen Erodi a dénoncé plus de 15 milliards d'euros d'économies programmés dans le budget de la Sécurité sociale pour 2025 [F2009]. Le budget 2026 impose encore 5 milliards d'euros d'économies directes sur la santé [F47]. Et pour le budget 2027, le plan prévoit 1,2 milliard d'euros de coupes sèches pour l'hôpital public, sur plus de 3 milliards d'économies globales dans la santé [F24]. Ce même texte instaure un forfait non remboursé pour chaque passage aux urgences sans nuitée [F24]. Voici le mécanisme occulte que le pouvoir garde sous silence. Le ministère de la Santé a relevé le plafond des franchises et des participations forfaitaires [F2028]. Ce tour de vis alourdit le reste à charge annuel de 100 à 140 euros pour les personnes en affection de longue durée [F2028]. Les rapports officiels de la DREES affichent une dépense moyenne par habitant de 3 150 euros en 2023 pour un reste à charge direct moyen de 150 euros [F2038]. Cette moyenne générale masque un fossé immense. Ce reste à charge monte à 290 euros pour les personnes de 70 ans et plus [F2013][F2038]. Il atteint ou dépasse 910 euros par an pour les 10 % de citoyens les plus malades [F2013][F2038]. La réalité vécue est un gouffre. Une enquête de terrain menée auprès de 3 100 usagers atteints de maladies chroniques révèle un reste à charge invisible moyen de 1 560 euros par an [F2027]. Pour les personnes en ALD, cette charge occulte monte à 1 623 euros par an [F2037]. Ce surcoût massif provient principalement des dépassements d'honoraires médicaux qui ne sont jamais remboursés [F2047]. Conséquence directe : 53 % des personnes interrogées renoncent à des soins [F2027]. Ce taux grimpe à 69 % chez les personnes gagnant moins de 2 000 euros par mois [F2027]. Les dépenses de santé et de mutuelle dévorent 4 à 5 % des revenus des ménages les plus modestes [F2014][F2039]. Les ménages les plus aisés n'y consacrent que 2 % [F2014][F2039]. Deux millions et demi de Français ne possèdent aucune complémentaire santé [F2041]. Ces personnes subissent chaque hausse de ticket modérateur sans aucun bouclier [F2041]. Ce dépouillement ciblé rappelle le tournant français du plan Juppé en 1995. Les ministres de l'époque affirmaient assainir les finances publiques sans pénaliser les soins vitaux. L'issue historique a démontré l'exact inverse : la création de taxes directes sur les assurés et un transfert massif des coûts vers des assurances complémentaires de plus en plus chères. Le précédent de 1995 nous apprend une vérité mécanique : chaque recul du remboursement public enrichit le marché privé des mutuelles en appauvrissant les ménages malades. Dites-moi dans le chat : avez-vous déjà renoncé à une consultation ou à des lunettes à cause de la facture finale ? La trajectoire est limpide. Deux issues se dessinent : soit une révolte citoyenne bloque ces forfaits punitifs, soit l'accès aux thérapies lourdes devient un privilège réservé aux comptes bancaires bien garnis. Vous découvrez comment l'État traque le moindre centime sur un lit de souffrance. Regardez maintenant où partent réellement ces milliards arrachés aux malades.",
+  "8:chapter:L'offensive contre les vulnérables : flicage par algorithme et casse du RSA": "L'algorithme de la CNAF passe au crible trente-deux millions d'usagers et calcule chaque mois treize millions de scores pour traquer les allocataires [F1036]. Ce n'est pas un film de science-fiction dystopique. C'est la gestion quotidienne de la misère par l'État. Dans le secret des serveurs, la machine tourne à plein régime. Ses critères de suspicion ? Avoir de très faibles revenus, être sans emploi ou toucher le RSA ou l'AAH [F1037]. Plus votre situation est précaire, plus le logiciel déclenche automatiquement un contrôle fiscal sur votre vie [F1037]. Quinze organisations ont dû attaquer cette machine infernale devant le Conseil d'État [F1036]. Pendant ce temps, le Défenseur des droits dénonce l'industrialisation brutale de cette traque administrative [F2049]. Le projet de loi sur la fraude pousse l'aberration encore plus loin : suspendre les allocations chômage sur la base de simples indices ou soupçons, avant même le moindre jugement définitif [F2016]. La présomption d'innocence disparaît dès que vous touchez une prestation sociale. Regardez comment le piège s'est refermé. Le gouvernement a testé le conditionnement du RSA à quinze heures d'activité hebdomadaire dans dix-huit territoires début 2023 [F54][F55]. Il a élargi le laboratoire à quarante-sept zones en mars 2024, avant de viser la généralisation au plus tard en janvier 2025 [F55]. La loi pour le plein emploi, promulguée le 18 décembre 2023, a gravé ce travail forcé au rabais dans le marbre [F54]. Depuis le 1er janvier 2025, chaque bénéficiaire du RSA, chaque conjoint, chaque jeune suivi en mission locale est inscrit d'office chez France Travail [F56]. Une transition de deux ans en métropole et trois ans outre-mer sert simplement à faire entrer tout le monde dans l'entonnoir [F57]. Et la guillotine financière tombe au moindre faux pas. Si vous refusez de signer le contrat d'engagement ou manquez un rendez-vous, le président du département ou France Travail suspend votre allocation sans motif légitime [F1013]. Un manquement persistant ou un refus de contrôle, et votre RSA est purement et simplement supprimé [F1013]. On retire le pain de la bouche à ceux qui n'ont déjà plus rien. Dites-moi franchement dans le chat : connaissez-vous une seule personne qui s'en sort dignement avec les allocations actuelles ? Ce broyage bureaucratique par les écrans n'est pas une nouveauté. C'est exactement le précédent de la plateforme ANEF imposée aux étrangers. Dès le 3 juin 2022, le Conseil d'État jugeait déjà illégale l'obligation du rendez-vous tout-numérique sans alternative physique et annulait partiellement le décret [F1022]. Pourtant, l'administration a continué d'ignorer la justice. Résultat mesuré entre 2020 et 2025 : les réclamations liées aux étrangers sont passées de 10 % à plus de 40 % de l'ensemble des dossiers de la Défenseure des droits [F1010]. Le 5 mai 2026, la plus haute juridiction administrative a dû récidiver en sommant l'État de réparer sa plateforme défaillante pour garantir l'accès réel aux droits [F1009]. Elle a fixé un ultimatum de six mois pour délivrer les attestations de prolongation d'instruction [F1011]. Car sans ce papier, que les textes refusent de reconnaître pour le logement ou les aides [F1012], des milliers de travailleurs perdent leur contrat, leur toit et basculent dans la clandestinité [F1011]. L'ordinateur n'est pas en panne, il fonctionne exactement comme prévu : fabriquer du non-recours et rayer les pauvres des statistiques budgétaires. Le signal ne trompe pas. Quand la machine s'acharne sur les centimes des plus démunis, c'est toujours pour détourner les yeux d'une saignée bien plus colossale. Attendez de découvrir où filent réellement les milliards que l'État prétend économiser sur votre dos.",
+  "9:chapter:France de la misère : non-recours institutionnalisé et enfants à la rue": "Plus de 2 300 enfants dorment ce soir sur le pavé en France, soit un bond de 42 % depuis 2022 [F76]. C’était précisément l'année où le gouvernement promettait solennellement « zéro enfant à la rue » [F76]. L'INSEE recense désormais 343 000 personnes sans-domicile dans le pays [F79]. L'Unicef alerte sur les séquelles destructrices de cette détresse et des violences sur la santé mentale des mineurs [F2050]. À force de gérer la misère comme un fichier Excel, l'État transforme les trottoirs en dortoirs pour orphelins de l'assistance publique. Regardez le tableau d'ensemble. En France métropolitaine, 9,8 millions de personnes vivent désormais sous le seuil de pauvreté monétaire [F7]. C'est 15,4 % de la population qui tente de survivre avec moins de 1 337 euros par mois [F7]. D'après l'Observatoire des inégalités, ce taux a atteint son niveau le plus haut depuis plus de vingt ans [F75]. La pauvreté frappe de plein fouet 36,1 % des chômeurs et 34 % des familles monoparentales [F8]. Au Secours catholique, 95 % des personnes accueillies sont sous le seuil de pauvreté [F80]. Leur revenu médian a dégringolé à 568 euros par mois, contre 670 euros dix ans plus tôt [F35]. Plus de 27 % d'entre elles ne disposent d'absolument aucune ressource [F35]. Une explosion de 60 % en une décennie [F35]. Des départements entiers comme l'Aude ou les Pyrénées-Orientales s'enfoncent dans la misère de masse [F82]. Juliette, en situation de handicap, a raconté devoir tenir son mois entier avec seulement 11 euros pour manger [F2048]. On en est là : forcer des citoyens fragiles à choisir entre acheter une boîte d'œufs ou s'éclairer. Mais posez-vous la vraie question : à qui profite ce désastre ? Voici le cœur de l'arnaque d'État. Ce carnage social génère une cagnotte clandestine gigantesque grâce au non-recours. Selon la DREES, 34 % des personnes éligibles ne touchent pas le RSA [F1005]. Pour le minimum vieillesse, c'est la moitié des personnes âgées concernées qui ne le perçoivent jamais [F1034]. Même constat pour la prime d'activité : 50 % de renoncement [F1005]. Cela monte à 30 % pour l'assurance-chômage et jusqu'à 72 % pour la complémentaire santé solidaire contributive [F1005]. Ce n'est pas un bug technique. C'est le régulateur secret de la dépense publique. Quatre personnes sur dix renoncent simplement faute d'information claire sur leurs droits [F1042]. 23 % jettent l'éponge devant le labyrinthe des formalités [F1042]. 18 % abandonnent par crainte de représailles ou de contrôles abusifs [F1042]. Le ministère gagne des milliards d'euros en bâtissant une forteresse bureaucratique imprenable. Et que verse l'État pour corriger l'hémorragie ? Une aumône de 18 millions d'euros sur trois ans pour une poignée de 39 territoires témoins [F1006]. Six millions d'euros par an pour tout le pays [F1006]. C'est l'équivalent de jeter un verre d'eau sur un feu de forêt pour prouver qu'on agit. Ce verrouillage cynique rappelle un sombre précédent historique : la réforme anglaise des lois sur les pauvres en 1834. À l'époque, le Parlement britannique avait délibérément rendu l'aide publique si infamante et pénible que les indigents préféraient mourir de privations plutôt que de franchir le seuil d'un hospice. Deux siècles plus tard, la méthode s'est numérisée, mais la logique reste identique : décourager les nécessiteux pour soulager les comptes des caisses publiques. Dites-moi tout de suite dans le chat : avez-vous déjà renoncé à une aide légitime face à la lourdeur des démarches ? Mettez un 1 pour oui, un 2 pour non, qu'on mesure la réalité du terrain. L'institut Ipsos constatait encore en septembre 2026 une précarité qui s'enracine partout [F2054]. Pourtant, plus de 80 % des Français savent parfaitement que ces minima sociaux restent vitaux [F81]. L'État préfère maintenir ce rideau de fumée pour siphonner les droits des plus modestes sans faire de vagues. Et vous n'avez pas encore vu où finissent réellement ces milliards économisés sur le dos des affamés. La suite va vous faire bondir.",
+  "10:chapter:La nébuleuse McKinsey : l'État sous perfusion de cabinets privés": "Pendant que le ministère compte chaque compresse aux urgences, le Parquet national financier a fait saisir soixante-cinq millions d'euros en Belgique sur les comptes de McKinsey pour fraude fiscale [F77][F83]. Vous avez bien entendu : l'officine privée préférée des ministères planquait son trésor à l'étranger pendant qu'on lui confiait les clés de l'action publique. Le Sénat l'a révélé dès la mi-mars 2022 : les contrats passés avec ces consultants ont plus que doublé entre 2018 et 2021, qualifiés directement de « phénomène tentaculaire » [F13]. En clair, l'administration a délibérément sous-traité sa propre pensée à des consultants payés des fortunes la journée. D'où sort cette dépossession méthodique ? Dans les années quatre-vingt-dix, l'externalisation massive en Grande-Bretagne sous le modèle néolibéral a siphonné les compétences de Whitehall pour engraisser les mêmes cabinets anglo-saxons, laissant un appareil d'État amnésique et incapable d'écrire une loi sans payer une facture d'honoraires. La France reproduit bêtement cette hémorragie. Même un rapport d'experts mandaté par six pays à l'Unesco s'alarme d'une véritable dépendance toxique des gouvernements envers ces firmes privées [F44]. Et la justice gratte là où ça fait mal. Le PNF a ouvert deux informations judiciaires sur les campagnes électorales de 2017 et 2022 pour favoritisme, recel et financement illégal, en plus du blanchiment aggravé de fraude fiscale visant McKinsey [F14]. Même Bruno Le Maire a fini par lâcher en 2022 qu'il y avait eu des « abus » et une « dérive » [F15]. Dites-moi en direct dans le chat : qui parmi vous accepterait de payer des impôts pour qu'une multinationale américaine rédige les circulaires de son propre pays ? Le piège est limpide : détruire la compétence interne pour rendre le recours au privé obligatoire, peu importe le coût. Si la justice ne sanctionne pas ces collusions au sommet, le pilotage de l'État finira entièrement privatisé au profit d'actionnaires anonymes. Mais cette saignée des cabinets de conseil n'est que l'arbre qui cache la forêt : gardez les yeux ouverts, parce que les cadeaux fiscaux accordés sans la moindre contrepartie aux géants du CAC 40 atteignent des sommes qui donnent le vertige.",
+  "11:chapter:Le gouffre sans fond : 211 milliards d'aides aux entreprises sans aucun contrôle": "Deux cent onze milliards d'euros versés aux entreprises en une seule année : voilà l'incroyable ardoise payée par les contribuables français, révélée en juillet 2025 par le rapport du sénateur Fabien Gay [F17]. Pendant qu'on refuse un lit d'hôpital à des personnes âgées sous prétexte de rigueur budgétaire, l'argent public coule à flots continus vers le secteur privé. Le ministère des Comptes publics tente de noyer le poisson : il évalue ces aides entre 60 milliards d'euros en version minimale — avec 27 milliards d'avantages fiscaux, 24 milliards de subventions et 4 milliards de garanties — et 166 milliards d'euros quand on intègre 65 milliards d'allègements de cotisations, 23 milliards de taux réduits de TVA et 19 milliards de formation professionnelle [F16]. Fabien Gay, lui, monte à 211 milliards pour l'année 2023 en ajoutant notamment les 41 milliards d'interventions de Bpifrance [F17]. Même le Haut-Commissariat à la Stratégie et au Plan a dû dégainer son propre rapport ce 17 juillet pour tenter de cartographier cette nébuleuse [F92]. Regardez l'arnaque de la réindustrialisation. Les aides publiques à l'industrie ont bondi de 11,5 milliards d'euros par an sur la période 2015-2019 à près de 16 milliards annuels entre 2020 et 2024 [F33]. Le résultat ? La part de l'industrie dans l'économie française s'est écroulée de 10,3 % en 2015 à 10 % en 2025, à des années-lumière de l'objectif officiel des 15 % [F33]. Même la Cour des comptes qualifie cette efficacité de « limitée » [F33]. Rappelez-vous le précédent du CICE en 2013 : des dizaines de milliards distribués contre la promesse solennelle d'un million d'emplois, pour un bilan d'embauches quasi nul et des exonérations définitivement gravées dans le marbre. Un rapport parlementaire dénonce un système totalement opaque où les multinationales déploient de véritables armées de fiscalistes pour rafler la mise aux dépens des PME [F87]. Rien que sur le crédit d'impôt recherche, les économistes Pierre Courtioux et François Métivier estiment qu'on pourrait récupérer 1 milliard d'euros sans difficulté [F46]. Dites-moi en direct dans le chat : connaissez-vous un seul artisan ou petit commerçant qui touche un centime de ce gavage fiscal ? Face au scandale, la commission d'enquête sénatoriale sur les aides aux entreprises a aligné 58 auditions, 87 heures d'interrogatoires et fait défiler 33 patrons du CAC 40 en 2025 [F85]. En panique, le projet de budget 2027 annonce pour la première fois une annexe dédiée [F86] et l'obligation légale de publier un chiffrage annuel officiel [F18]. Les Français subissent la purge, les actionnaires empochent la rente.",
+  "12:chapter:L'arnaque des niches et de l'apprentissage : le festin des profiteurs de crise": "Trente-cinq mille cent sept entreprises sans aucun salarié tournent aujourd'hui grâce à des apprentis payés par l'argent public [F31]. Vous avez bien entendu : des sociétés sans le moindre employé officiel exploitent des jeunes subventionnés par vos impôts [F31]. Plus d'un millier de ces structures en embauchent même plus de trois en même temps [F31]. L'effet domino est dévastateur pour les comptes de l'État. En 2018, une réforme libéralise totalement le secteur [F74]. Résultat direct : la dépense nationale pour l'apprentissage explose, passant de 5,8 milliards d'euros à 16 milliards d'euros en 2024 [F74][F30]. Dans son rapport du mercredi 25 novembre, la Cour des comptes a mis le doigt sur la plaie béante [F89]. Les magistrats financiers estiment que les fraudes et les abus siphonnent entre 10 % et 20 % de cette enveloppe, soit 1,5 à 3 milliards d'euros jetés par les fenêtres chaque année [F30][F73]. C'est le paradis des boîtes aux lettres : l'État verse des primes aveugles sans vérifier si une vraie formation existe derrière. Ce pillage organisé rappelle trait pour trait la fraude colossale à la taxe carbone des années 2008 et 2009. Le ministère avait alors ouvert un marché spéculatif sans vérifier les identités, laissant des coquilles vides dérober 1,6 milliard d'euros d'argent public en quelques mois. Ce précédent prouve une règle constante : dès que l'État distribue des milliards sans contrôle initial pour doper artificiellement des statistiques, les réseaux opportunistes s'engouffrent dans la brèche et le contribuable assume la note. Et pendant qu'on chasse la moindre demi-part des retraités, le banquet fiscal bat son plein. En 2025, les 474 niches fiscales maintenues par le gouvernement ont coûté la bagatelle de 105,6 milliards d'euros au budget national [F84]. Bercy prévoit déjà que cette facture atteindra encore 91,9 milliards d'euros en 2027 [F45]. Dites-moi dans le chat si l'administration fiscale vous a déjà réclamé un justificatif pour cinquante euros oubliés. La machine administrative s'acharne sur les petits montants mais ferme les yeux quand des milliards s'évaporent vers des sociétés fantômes. Restez très attentifs, le prochain chapitre montre le visage de ceux qui tirent les ficelles de cette mécanique.",
+  "13:chapter:Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande fraude": "La fraude fiscale coûte au bas mot 80 milliards d'euros par an à la France, soit six à neuf fois plus que la fraude sociale [F2051]. Pourtant, le pouvoir politique a choisi sa cible. En 2024, l'État a détecté 15,2 milliards d'euros de fraude fiscale, contre à peine 602 millions pour la fraude sociale [F2017]. Les plateaux télé hurlent sur les chômeurs, mais les chiffres officiels racontent l'inverse. Voici le premier fait que le pouvoir enterre : la fraude sociale n'est pas le fait des pauvres. Selon la note du Haut Conseil du financement de la protection sociale de janvier 2026, les entreprises représentent 52 % du total avec 7,3 milliards d'euros de cotisations non payées et de travail dissimulé [F2029]. Les allocataires ne pèsent que pour 36 % [F2029]. Mieux encore : sur 723 millions d'euros de fraudes repérées par l'Assurance maladie en 2025, 84 % provenaient des professionnels de santé et des centres de soins, pas des assurés [F2031]. Deuxième secret d'État : la France refuse volontairement de mesurer le pillage d'en haut. Dans son rapport de décembre 2025, la Cour des comptes le confirme noir sur blanc : l'administration ne produit aucun chiffrage officiel global de la fraude fiscale et ses contrôles ne distinguent même pas l'erreur involontaire de la triche organisée [F2032]. Pendant ce temps, le manque à gagner sur la seule TVA d'entreprises atteint 6 à 10 milliards d'euros chaque année [F2019]. Comment ce braquage légal fonctionne-t-il sur le terrain ? Par l'impunité totale des montages financiers. Sur 14 milliards d'euros de fraude sociale estimée pour 2024, l'État n'a réussi à récupérer que 680 millions, soit un misérable 4,8 % [F2018][F2055]. L'URSSAF n'a gratté que 120 millions d'euros face à des sociétés expertes pour organiser leur insolvabilité [F2055]. En 2025, alors que les détections contre les allocataires grimpaient de 15,6 %, les fraudes patronales redressées par l'URSSAF chutaient de 5,2 % [F2030]. La Fondation IFRAP note une hausse globale de 4 % de la fraude sociale détectée [F2052], mais la chasse épargne le sommet. Côté impôts, la DGFiP a notifié 17,1 milliards d'euros de droits et pénalités en 2025, mais n'en a encaissé que 11,4 milliards [F2033]. En réalité, ce montant recouvré stagne depuis dix ans [F2042]. Rappelez-vous le scandale Cahuzac en 2013 : le ministre du Budget planquait son compte en Suisse pendant qu'il exigeait la rigueur des contribuables. Ce précédent a prouvé une règle immuable : l'austérité n'est jamais un manque d'argent, c'est un choix délibéré sur qui doit payer la note. Écrivez dans le chat qui, d'après vous, subira le prochain contrôle renforcé de l'administration : votre voisin au RSA ou la multinationale du coin ? L'histoire va vite trancher. Si le gouvernement refuse toujours d'aligner les moyens de contrôle sur le grand banditisme fiscal, c'est la Sécurité sociale tout entière qui servira de variable d'ajustement. Vous allez voir immédiatement comment ce racket organisé finance les caprices des puissants.",
+  "14:chapter:La purge finale : 58 milliards de rigueur, gabegie d'État et résistance populaire": "Le gouvernement de Sébastien Lecornu vient de faire passer en force par le 49.3 un budget 2027 qui inflige 58 milliards d'euros de coupes sombres et de hausses d'impôts [F23]. Cinquante-huit milliards [F23]. Pourquoi ce chiffre est un coup de massue absolu ? Parce qu'on ne parle pas d'ajustements techniques, mais d'une saignée ciblée sur ceux qui n'ont plus rien à négocier [F26]. Les retraités se prennent 5 milliards d'impôts supplémentaires dans les dents, le minimum vieillesse est rogné pour ceux qui logent chez leurs enfants, les APL sont gelées et les aides aux familles pauvres sont amputées de 180 euros par enfant [F26]. Pendant ce temps, le projet de financement de la Sécu pour 2026 verrouille la hausse des dépenses de santé à un misérable 1,6 % [F64], signant l'arrêt de mort des derniers services d'urgence encore debout. Réclamer ce niveau de sacrifice à des gens qui sautent déjà des repas pour payer leur électricité, c'est comme ordonner aux naufragés d'avaler l'eau de mer pour faire baisser le niveau de l'océan. Et Sébastien Lecornu a le culot d'affirmer qu'il s'agit d'un simple budget de « rigueur » et absolument pas d'austérité [F49], s'engageant à sabrer 54 milliards de dépenses [F43]. Le député Arthur Delaporte résume la supercherie en qualifiant cette potion d'« insoutenable » et d'« irresponsable » [F50]. Mais regardez où l'argent continue de couler à flots sans que personne ne vienne fermer le robinet. Voici deux scandales financiers que le pouvoir garde bien sous silence. Premier secret bien gardé : le gouffre du Conseil économique, social et environnemental [F29]. Cette assemblée consultative coûte plus de 34 millions d'euros par an d'argent public [F29]. Vous avez là 175 conseillers payés entre 3 000 et 4 500 euros brut par mois, dix mille euros pour la présidente, le tout pour une moyenne de quatre jours de travail par mois [F29]. Bilan de leur labeur entre 2024 et 2025 ? Dix-sept petits rapports [F29]. Deux millions d'euros le rapport consultatif pour quatre matins de présence mensuelle pendant qu'on retire 180 euros par gosse aux ménages au RSA [F26][F29]. Deuxième trou noir que personne ne contrôle : les subventions associatives [F28]. Sur les 120 milliards d'euros du budget annuel des associations, l'Inspection générale des finances a calculé que 53,4 milliards d'euros proviennent directement de l'argent public [F28]. Des dizaines de milliards versés en commandes, subventions et niches, sans aucun registre centralisé de suivi [F28]. Personne ne sait exactement qui touche quoi, ni pour quels résultats [F28]. On traque la facture d'un bénéficiaire des minima sociaux au centime près, mais on déverse 53 milliards sans registre national [F26][F28]. Écrivez-moi « Rente » dans le chat si vous pensez que ces comités de notables devraient être supprimés avant de toucher au portefeuille des retraités. Comment la France a-t-elle basculé dans cet étranglement ? La dette publique approche les 120 % du PIB sous la pression des retraites et d'une croissance en panne [F88]. En 2024, le déficit public a dérapé à 5,8 % du PIB, creusant un trou colossal de 168,6 milliards d'euros [F11]. L'exécutif a alors paniqué, cherchant d'abord vingt milliards d'urgence [F78], avant que le projet 2025 n'impose un effort brutal de 60 milliards [F51]. François Bayrou a débarqué avec son plan de réduction des dépenses publiques de 43,8 milliards d'euros [F9]. Sa trouvaille ? Supprimer deux jours fériés, tailler dans les effectifs publics, et bloquer l'indexation sur l'inflation des prestations sociales et du barème de l'impôt sur le revenu [F9][F34]. Pour faire passer la pilule, il a agité une contribution temporaire de solidarité sur les plus riches et une coupe sur les frais professionnels des retraités [F10][F34], tout en annonçant une hausse des budgets militaires [F10]. Tout le monde a vu la ficelle : on ponctionne massivement la base pour préserver les structures de pouvoir. Le symbole parfait de ce gaspillage idéologique porte trois lettres : le SNU [F1014]. La Cour des comptes a dynamité ce Service National Universel dans un rapport au vitriol [F1014]. Elle a dénoncé un coût financier largement sous-estimé pour un outil qu'elle juge inutile et coûteux [F1040][F1041]. Entre 5 et 10 milliards d'euros dépensés pour un dispositif aux objectifs jamais atteints [F1014]. Le séjour de cohésion a coûté 2 900 euros par jeune au lieu des 2 300 euros prévus sur le papier [F1016]. La Cour a estimé sa généralisation à 800 000 jeunes à près de 10 milliards d'euros [F1007], tandis qu'un rapport sénatorial parlait déjà de milliards par an [F1038]. Et pour quel bilan ? La mixité sociale promise s'est transformée en farce intégrale [F1008]. En 2023, 46 % des volontaires avaient des parents militaires, policiers ou pompiers [F1008][F1015]. Quatre-vingt-quatre pour cent venaient de filières générales et technologiques [F1015]. Les jeunes des quartiers prioritaires ? À peine 5 % des effectifs [F1015][F1039]. Un quart des inscrits a tout simplement laissé tomber [F1039]. Face à cette débâcle à plusieurs milliards [F1014], Matignon a fini par annoncer la suppression au premier janvier de la délégation générale chargée du SNU pour le remplacer par un service militaire volontaire [F1023]. Dix milliards de brûlés pour des uniformes et des stages d'estrade [F1014], au moment même où les directeurs d'hôpitaux comptent leurs seringues à l'unité [F64]. Ce type de braquage étatique rappelle furieusement l'automne 1995. À l'époque, le plan Juppé voulait redresser les comptes de la Sécurité sociale en bloquant les salaires et en massacrant les régimes sociaux. Ce précédent prouve une règle constante de l'histoire politique française : dès qu'un gouvernement cherche à combler un gouffre financier en frappant les malades et les travailleurs tout en protégeant les privilèges d'appareil, la rue finit par tout embraser. En 1995, la France s'était figée pendant des semaines jusqu'au recul du pouvoir. La colère actuelle suit exactement cette trajectoire. Samedi 17 octobre, des centaines de milliers de citoyens ont envahi les rues contre la vie chère et le saccage méthodique des services publics [F91]. La contestation contre le budget a mobilisé entre 195 000 manifestants selon la police et plus de 600 000 selon la CGT [F22]. La suite se joue maintenant selon deux trajectoires très claires. Premier scénario : le gouvernement s'obstine, impose ses coupes par décrets et franchit le cap des 8 milliards d'euros prélevés sur les agences publiques [F53], provoquant une paralysie complète du pays par la grève. Deuxième scénario : la pression sociale devient incontrôlable, les digues cèdent et l'exécutif doit abandonner son budget en rase campagne politique, plongeant l'État dans une crise institutionnelle ouverte. Le signal concret à surveiller dans les prochains jours, c'est la jonction entre les syndicats de la fonction publique et les mouvements citoyens contre l'austérité budgétaire. Ce hold-up perpétuel sur vos impôts ne sert qu'à maintenir les rentes des puissants pendant que l'on liquide les hôpitaux. Vous allez découvrir maintenant l'impact direct de ces choix sur votre quotidien.",
+  "15:liens:Je relie les points": "Et maintenant, je relie les points. Premier point : l'État assèche délibérément les effectifs de la santé publique. Le gouvernement supprime 5 900 places de formation en soins infirmiers dès la rentrée 2027 en ramenant son enveloppe de cofinancement de 215 millions d'euros par an à zéro euro [F27]. Et cela malgré un engagement écrit de Sébastien Lecornu daté du 26 décembre 2025 [F27]. L'engagement d'un ministre a visiblement la durée de vie d'une promesse de campagne. Moins de soignants formés demain, c'est l'assurance mathématique d'urgences encore plus saturées et d'attentes mortelles sur des brancards. On organise la pénurie de blouses blanches tout en prétendant sauver le système de santé. Deuxième point : l'austérité frappe directement les corps brisés. L'État prélève 1,5 milliard d'euros en alourdissant l'impôt sur le revenu et la CSG sur les arrêts maladie, les victimes d'accidents du travail et les patients en affection de longue durée [F25]. Vous êtes cloué au lit par une pathologie grave ou blessé à l'usine ? L'administration transforme vos indemnités de survie en variable d'ajustement budgétaire. C'est le renversement total des priorités publiques : faire les poches des malades pour combler les déficits. Troisième point : pendant que les hôpitaux manquent d'argent et que les malades payent, les fonds publics coulent à flots vers les réseaux d'influence et le secteur privé. Le Parquet national financier a ouvert deux informations judiciaires sur les campagnes électorales de 2017 et 2022 d'Emmanuel Macron pour des soupçons d'intervention de cabinets de conseil portant sur du favoritisme, recel de favoritisme et financement illégal de campagne, sans oublier une enquête pour blanchiment aggravé de fraude fiscale visant McKinsey [F14]. Au même moment, le ministère des Comptes publics évalue les aides publiques aux entreprises en 2024 entre 60 milliards d'euros en périmètre strict — dont 27 milliards d'avantages fiscaux, 24 milliards de subventions et 4 milliards de garanties — et 166 milliards d'euros en périmètre large, en intégrant 65 milliards d'allègements de cotisations, 23 milliards de taux réduits de TVA et 19 milliards pour la formation [F16]. Cent soixante-six milliards injectés sans condition d'emploi, sans obligation de résultat et sans sanction réelle en cas d'échec. Cette mécanique a un précédent historique limpide : la Grèce de 2010. Sous la pression des créanciers, le gouvernement grec avait sabré les budgets hospitaliers et réduit les prestations sociales au nom de la rigueur. Le résultat concret ? Les services publics se sont effondrés, la surmortalité a grimpé en flèche, pendant que les milliards débloqués repartaient directement vers les créanciers privés et les banques. Ce précédent prouve une réalité amère : les purges budgétaires ne redressent pas un pays, elles transfèrent simplement la richesse publique vers des acteurs privés protégés. Le mécanisme du pouvoir est limpide : étrangler les services essentiels, culpabiliser les plus fragiles, puis distribuer des dizaines de milliards à des structures privées sans exiger de comptes. Le signal concret à surveiller dans les prochains mois sera le refus persistant d'auditer ces 166 milliards d'aides aux entreprises [F16] pendant que la coupe budgétaire à zéro euro sur la formation des infirmiers restera gravée dans le marbre [F27]. L'austérité ne s'applique pas à tout le monde : elle frappe ceux qui souffrent pour engraisser ceux qui conseillent.",
+  "16:outro:Conclusion": "Victor Hugo écrivait que l'enfer des pauvres fabrique le paradis des riches. En France, aujourd'hui, cet enfer n'a plus rien d'une métaphore : c'est une feuille de route budgétaire votée ligne par ligne. L'État a transformé le service public en une gigantesque pompe aspirante. Chaque brancard abandonné dans un couloir d'urgence et chaque euro arraché aux malades servent désormais à gaver des consultants privés et à financer des niches fiscales sans contrepartie.\n\nLe pays ne manque pas d'argent. Il crève littéralement de ses arbitrages. Traquer les plus démunis avec des algorithmes tout en arrosant les grandes entreprises de centaines de milliards sans exiger le moindre compte, ce n'est plus de la gestion publique. C'est un démantèlement méthodique des conquêtes sociales, exécuté sous le masque hypocrite de la responsabilité financière. Les Français financent de leurs poches le délabrement de leurs propres hôpitaux.\n\nCe pouvoir ne traverse pas une crise, il organise sciemment votre dépossession pour préserver les privilèges d'une minorité intouchable.\n\nQuand vous mesurez l'ampleur de ce grand écart entre l'agonie programmée des services publics et ces fortunes déversées les yeux fermés, quel sentiment prend le dessus chez vous ?\n\nOn se retrouve très vite dans le Journal du NON.\nTant qu'ils feront les poches des mourants pour engraisser les nantis, la colère sera la seule réponse légitime."
+ },
+ "mots": 8700
+}

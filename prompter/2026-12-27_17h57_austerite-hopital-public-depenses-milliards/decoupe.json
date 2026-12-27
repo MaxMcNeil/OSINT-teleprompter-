@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "source": "osint",
+ "lang": "fr",
+ "titre": "Austérité brutale : l'État sacrifie les plus vulnérables tout en dilapidant des milliards",
+ "chaine": "Le Journal du NON",
+ "run": {
+  "depot": "MaxMcNeil/OSINT-teleprompter-",
+  "id": "52147708011"
+ },
+ "date": "2026-12-27T18:20:04.289931+00:00",
+ "shorts": [
+  {
+   "id": "S1",
+   "section": 4,
+   "titre_section": "Hécatombe aux urgences : quand le manque de lits tue en silence",
+   "texte": "À Nantes, la fermeture programmée de 350 lits d'hôpital a directement coûté la vie à quatre personnes au cours de l'été 2024, selon la députée Karen Erodi. Ce n'est pas un accident de parcours, c'est une condamnation statistique. Une vaste étude menée par l'Inserm et l'AP-HP sur 1 598 patients âgés le démontre sans détour : passer une seule nuit sur un brancard augmente le risque de mortalité de près de 40 %, le faisant bondir de 11,1 % à 15,7 %. Quand un gestionnaire supprime une chambre pour équilibrer une ligne de tableau Excel, il signe en réalité un arrêt de mort par asphyxie logistique. Le brancard dans le couloir n'est plus une salle d'attente, c'est l'antichambre du cimetière.",
+   "titre": "Urgences : passer la nuit sur un brancard augmente la mortalité de 40 %",
+   "description": "Une étude de l'Inserm prouve qu'une nuit sur un brancard d'urgence fait bondir le risque de mortalité de près de 40 %. Derrière les fermetures de lits d'hôpitaux, ce sont des vies brisées au nom d'arbitrages comptables.",
+   "hashtags": [
+    "#Urgences",
+    "#HôpitalPublic",
+    "#Santé",
+    "#France"
+   ],
+   "tags": [
+    "urgences",
+    "hôpital",
+    "santé",
+    "manque de lits",
+    "décès urgences",
+    "inserm",
+    "crise hospitalière",
+    "soignants"
+   ]
+  },
+  {
+   "id": "S2",
+   "section": 6,
+   "titre_section": "Hôpitaux en faillite : l'État assigné pour homicides et abandon de poste",
+   "texte": "Pour acheter ses propres vaccins et ses pansements, un hôpital public français en est réduit à emprunter de l'argent directement aux particuliers sur internet. Le Centre Hospitalier de la Côte Basque réclame un million et demi d'euros aux citoyens via des prêts participatifs rémunérés à 3,1 %. Vous payez des impôts toute votre vie, mais pour avoir des seringues à l'hôpital de Bayonne, il faut désormais ouvrir un livret d'épargne solidaire. Ce site affiche déjà vingt et un millions d'euros de trou dans sa caisse. Quand une institution vitale mendie pour payer ses factures courantes, comme le dénonce le syndicat Force Ouvrière en parlant d'hôpitaux contraints de tendre la main pour survivre, ce n'est plus de la gestion. C'est une faillite d'État maquillée en opération de financement participatif.",
+   "titre": "Un hôpital français emprunte aux particuliers pour acheter des seringues",
+   "description": "À Bayonne, l'hôpital public doit lancer un financement participatif auprès des citoyens pour financer son matériel de base. Avec 21 millions d'euros de déficit, l'institution en est réduite à mendier pour continuer de soigner.",
+   "hashtags": [
+    "#Hôpital",
+    "#Scandale",
+    "#Santé",
+    "#Faillite"
+   ],
+   "tags": [
+    "hôpital public",
+    "Bayonne",
+    "déficit hospitalier",
+    "financement participatif",
+    "santé",
+    "soins",
+    "crise de la santé",
+    "austérité"
+   ]
+  },
+  {
+   "id": "S3",
+   "section": 8,
+   "titre_section": "La taxe sur la souffrance : franchises et ponctions sur les malades",
+   "texte": "L'État français prélève 1,5 milliard d'euros sur les arrêts maladie, les accidents du travail et les affections de longue durée. Cette ponction s'opère par des hausses directes de l'impôt sur le revenu et de la CSG. Bercy transforme la défaillance physique en variable d'ajustement budgétaire. Quand un salarié s'effondre à l'usine ou qu'une pathologie lourde frappe, le fisc présente sa facture au pied du lit. On applique désormais au corps humain la logique du stationnement payant : plus votre séjour au bloc dure, plus l'amende augmente.",
+   "titre": "Bercy taxe la maladie : 1,5 milliard prélevé sur les arrêts de travail",
+   "description": "L'État récupère 1,5 milliard d'euros directement sur les arrêts maladie et les accidents du travail. Le fisc traite désormais la santé physique des Français comme une simple variable d'ajustement budgétaire.",
+   "hashtags": [
+    "#Santé",
+    "#Impôts",
+    "#SécuritéSociale",
+    "#Bercy"
+   ],
+   "tags": [
+    "arrêts maladie",
+    "CSG",
+    "impôts",
+    "Bercy",
+    "ALD",
+    "franchises médicales",
+    "austérité",
+    "pouvoir d'achat"
+   ]
+  },
+  {
+   "id": "S4",
+   "section": 10,
+   "titre_section": "France de la misère : non-recours institutionnalisé et enfants à la rue",
+   "texte": "Plus de 2 300 enfants dorment ce soir sur le pavé en France, soit un bond de 42 % depuis 2022. C’était précisément l'année où le gouvernement promettait solennellement « zéro enfant à la rue ». L'INSEE recense désormais 343 000 personnes sans-domicile dans le pays. L'Unicef alerte sur les séquelles destructrices de cette détresse et des violences sur la santé mentale des mineurs. À force de gérer la misère comme un fichier Excel, l'État transforme les trottoirs en dortoirs pour orphelins de l'assistance publique.",
+   "titre": "Plus de 2 300 enfants à la rue : l'échec d'une promesse d'État",
+   "description": "En France, plus de 2 300 enfants dorment désormais sur les trottoirs, marquant une hausse brutale de 42 % depuis 2022. La promesse gouvernementale de zéro enfant sans abri s'est transformée en un record historique de précarité.",
+   "hashtags": [
+    "#SansAbri",
+    "#Précarité",
+    "#Enfants",
+    "#France",
+    "#Pauvreté"
+   ],
+   "tags": [
+    "enfants à la rue",
+    "sans-domicile",
+    "pauvreté",
+    "INSEE",
+    "Unicef",
+    "précarité",
+    "aide sociale",
+    "crise du logement"
+   ]
+  },
+  {
+   "id": "S5",
+   "section": 11,
+   "titre_section": "La nébuleuse McKinsey : l'État sous perfusion de cabinets privés",
+   "texte": "Pendant que le ministère compte chaque compresse aux urgences, le Parquet national financier a fait saisir soixante-cinq millions d'euros en Belgique sur les comptes de McKinsey pour fraude fiscale. Vous avez bien entendu : l'officine privée préférée des ministères planquait son trésor à l'étranger pendant qu'on lui confiait les clés de l'action publique. Le Sénat l'a révélé dès la mi-mars 2022 : les contrats passés avec ces consultants ont plus que doublé entre 2018 et 2021, qualifiés directement de « phénomène tentaculaire ». En clair, l'administration a délibérément sous-traité sa propre pensée à des consultants payés des fortunes la journée.",
+   "titre": "65 millions saisis chez McKinsey : l'État sous perfusion privée",
+   "description": "Le Parquet national financier a saisi 65 millions d'euros en Belgique sur les comptes de McKinsey pour fraude fiscale. L'État a pourtant doublé ses contrats avec ces cabinets privés pour sous-traiter ses décisions publiques.",
+   "hashtags": [
+    "#McKinsey",
+    "#PNF",
+    "#Scandale",
+    "#ArgentPublic"
+   ],
+   "tags": [
+    "McKinsey",
+    "cabinets de conseil",
+    "fraude fiscale",
+    "PNF",
+    "dépenses publiques",
+    "ministères",
+    "scandale d'État",
+    "consultants"
+   ]
+  },
+  {
+   "id": "S6",
+   "section": 14,
+   "titre_section": "Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande fraude",
+   "texte": "La fraude fiscale coûte au bas mot 80 milliards d'euros par an à la France, soit six à neuf fois plus que la fraude sociale. Pourtant, le pouvoir politique a choisi sa cible. En 2024, l'État a détecté 15,2 milliards d'euros de fraude fiscale, contre à peine 602 millions pour la fraude sociale. Les plateaux télé hurlent sur les chômeurs, mais les chiffres officiels racontent l'inverse. Voici le premier fait que le pouvoir enterre : la fraude sociale n'est pas le fait des pauvres. Selon la note du Haut Conseil du financement de la protection sociale de janvier 2026, les entreprises représentent 52 % du total avec 7,3 milliards d'euros de cotisations non payées et de travail dissimulé. Les allocataires ne pèsent que pour 36 %.",
+   "titre": "80 milliards d'évasion fiscale : la grande hypocrisie de la fraude",
+   "description": "La fraude fiscale coûte 80 milliards d'euros par an, soit six à neuf fois plus que la fraude sociale. Pourtant, les contrôles s'acharnent sur les allocataires alors que 52 % des fraudes sociales viennent des entreprises.",
+   "hashtags": [
+    "#FraudeFiscale",
+    "#FraudeSociale",
+    "#JusticeFiscale",
+    "#Économie"
+   ],
+   "tags": [
+    "fraude fiscale",
+    "fraude sociale",
+    "chômage",
+    "URSSAF",
+    "entreprises",
+    "justice fiscale",
+    "cotisations",
+    "impôts"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "VA",
+   "section": 14,
+   "titre_section": "Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande fraude",
+   "debut": "La fraude fiscale coûte au bas mot 80 milliards d'euros par an à la France, soit six à neuf fois plus que la fraude sociale. Pourtant, le pouvoir politique a choisi sa cible.",
+   "fin": "Tandis que la fraude patronale et l'évasion fiscale privent la collectivité de dizaines de milliards chaque année, la traque administrative s'acharne sur les plus précaires. Cette politique du deux poids deux mesures est-elle encore tenable ?",
+   "texte": "La fraude fiscale coûte au bas mot 80 milliards d'euros par an à la France, soit six à neuf fois plus que la fraude sociale. Pourtant, le pouvoir politique a choisi sa cible. En 2024, l'État a détecté 15,2 milliards d'euros de fraude fiscale, contre à peine 602 millions pour la fraude sociale. Les plateaux télé hurlent sur les chômeurs, mais les chiffres officiels racontent l'inverse. Voici le premier fait que le pouvoir enterre : la fraude sociale n'est pas le fait des pauvres. Selon la note du Haut Conseil du financement de la protection sociale de janvier 2026, les entreprises représentent 52 % du total avec 7,3 milliards d'euros de cotisations non payées et de travail dissimulé. Les allocataires ne pèsent que pour 36 %. Mieux encore : sur 723 millions d'euros de fraudes repérées par l'Assurance maladie en 2025, 84 % provenaient des professionnels de santé et des centres de soins, pas des assurés. Deuxième secret d'État : la France refuse volontairement de mesurer le pillage d'en haut. Dans son rapport de décembre 2025, la Cour des comptes le confirme noir sur blanc : l'administration ne produit aucun chiffrage officiel global de la fraude fiscale et ses contrôles ne distinguent même pas l'erreur involontaire de la triche organisée. Pendant ce temps, le manque à gagner sur la seule TVA d'entreprises atteint 6 à 10 milliards d'euros chaque année. Comment ce braquage légal fonctionne-t-il sur le terrain ? Par l'impunité totale des montages financiers. Sur 14 milliards d'euros de fraude sociale estimée pour 2024, l'État n'a réussi à récupérer que 680 millions, soit un misérable 4,8 %. L'URSSAF n'a gratté que 120 millions d'euros face à des sociétés expertes pour organiser leur insolvabilité. En 2025, alors que les détections contre les allocataires grimpaient de 15,6 %, les fraudes patronales redressées par l'URSSAF chutaient de 5,2 %. La Fondation IFRAP note une hausse globale de 4 % de la fraude sociale détectée, mais la chasse épargne le sommet. Côté impôts, la DGFiP a notifié 17,1 milliards d'euros de droits et pénalités en 2025, mais n'en a encaissé que 11,4 milliards. En réalité, ce montant recouvré stagne depuis dix ans. Écrivez dans le chat qui, d'après vous, subira le prochain contrôle renforcé de l'administration : votre voisin au RSA ou la multinationale du coin ? L'histoire va vite trancher. Si le gouvernement refuse toujours d'aligner les moyens de contrôle sur le grand banditisme fiscal, c'est la Sécurité sociale tout entière qui servira de variable d'ajustement. Vous allez voir immédiatement comment ce racket organisé finance les caprices des puissants. Tandis que la fraude patronale et l'évasion fiscale privent la collectivité de dizaines de milliards chaque année, la traque administrative s'acharne sur les plus précaires. Cette politique du deux poids deux mesures est-elle encore tenable ?",
+   "titre": "Fraude : chasse aux chômeurs, impunité pour les milliardaires ?",
+   "description": "La fraude fiscale engloutit au moins 80 milliards d'euros par an sans chiffrage officiel rigoureux, pendant que l'État focalise son attention sur les minima sociaux. Les données officielles prouvent pourtant que la majorité des fraudes provient des entreprises et des structures privées.",
+   "hashtags": [
+    "#FraudeFiscale",
+    "#FraudeSociale",
+    "#JusticeFiscale",
+    "#Bercy"
+   ],
+   "tags": [
+    "fraude fiscale",
+    "fraude sociale",
+    "URSSAF",
+    "Cour des comptes",
+    "DGFiP",
+    "contrôle fiscal",
+    "justice sociale",
+    "impôts",
+    "TVA"
+   ]
+  }
+ ],
+ "chapitres": [
+  {
+   "titre": "Hécatombe aux urgences : quand le manque de lits tue en silence",
+   "debut": "À Nantes, la fermeture programmée de 350 lits d'hôpital a directement coûté la vie à quatre personnes au cours de l'été 2024, selon la députée Karen Erodi. Ce n'est pas un accident de parcours, c'est une condamnation statistique. Une vaste étude menée par l'Inserm et"
+  },
+  {
+   "titre": "L'asphyxie programmée : 100 000 lits rayés de la carte et T2A destructrice",
+   "debut": "En trente ans, l'État français a supprimé cent mille lits d'hospitalisation pendant que le budget global grimpait à deux cent quatre-vingt-cinq milliards d'euros. Ce chiffre donne le vertige. On liquide des capacités d'accueil pendant que la facture globale s'envole. Ce n'est pas une simple dérive"
+  },
+  {
+   "titre": "Hôpitaux en faillite : l'État assigné pour homicides et abandon de poste",
+   "debut": "Pour acheter ses propres vaccins et ses pansements, un hôpital public français en est réduit à emprunter de l'argent directement aux particuliers sur internet. Le Centre Hospitalier de la Côte Basque réclame un million et demi d'euros aux citoyens via des prêts participatifs rémunérés à"
+  },
+  {
+   "titre": "Soignants sacrifiés, psychiatrie démantelée : le mirage des milliards du Ségur",
+   "debut": "Le gouvernement supprime brutalement 5 900 places de formation d'infirmiers dès la rentrée 2027 en rayant 215 millions d'euros annuels. Zéro euro de cofinancement. Voilà la réalité des caisses publiques. Pourtant, Sébastien Lecornu s'était engagé par écrit sur ce budget le 26 décembre 2025. Une"
+  },
+  {
+   "titre": "La taxe sur la souffrance : franchises et ponctions sur les malades",
+   "debut": "L'État français prélève 1,5 milliard d'euros sur les arrêts maladie, les accidents du travail et les affections de longue durée. Cette ponction s'opère par des hausses directes de l'impôt sur le revenu et de la CSG. Bercy transforme la défaillance physique en variable d'ajustement budgétaire."
+  },
+  {
+   "titre": "L'offensive contre les vulnérables : flicage par algorithme et casse du RSA",
+   "debut": "L'algorithme de la CNAF passe au crible trente-deux millions d'usagers et calcule chaque mois treize millions de scores pour traquer les allocataires. C'est la gestion quotidienne de la misère par l'État. Dans le secret des serveurs, la machine tourne à plein régime. Ses critères de"
+  },
+  {
+   "titre": "France de la misère : non-recours institutionnalisé et enfants à la rue",
+   "debut": "Plus de 2 300 enfants dorment ce soir sur le pavé en France, soit un bond de 42 % depuis 2022. C’était précisément l'année où le gouvernement promettait solennellement « zéro enfant à la rue ». L'INSEE recense désormais 343 000 personnes sans-domicile dans le"
+  },
+  {
+   "titre": "La nébuleuse McKinsey : l'État sous perfusion de cabinets privés",
+   "debut": "Pendant que le ministère compte chaque compresse aux urgences, le Parquet national financier a fait saisir soixante-cinq millions d'euros en Belgique sur les comptes de McKinsey pour fraude fiscale. Vous avez bien entendu : l'officine privée préférée des ministères planquait son trésor à l'étranger pendant"
+  },
+  {
+   "titre": "Le gouffre sans fond : 211 milliards d'aides aux entreprises sans aucun contrôle",
+   "debut": "Deux cent onze milliards d'euros versés aux entreprises en une seule année : voilà l'incroyable ardoise payée par les contribuables français, révélée en juillet 2025 par le rapport du sénateur Fabien Gay. Pendant qu'on refuse un lit d'hôpital à des personnes âgées sous prétexte de"
+  },
+  {
+   "titre": "L'arnaque des niches et de l'apprentissage : le festin des profiteurs de crise",
+   "debut": "Trente-cinq mille cent sept entreprises sans aucun salarié tournent aujourd'hui grâce à des apprentis payés par l'argent public. Vous avez bien entendu : des sociétés sans le moindre employé officiel exploitent des jeunes subventionnés par vos impôts. Plus d'un millier de ces structures en embauchent"
+  },
+  {
+   "titre": "Le deux poids deux mesures fiscal : chasse aux chômeurs, impunité pour la grande",
+   "debut": "La fraude fiscale coûte au bas mot 80 milliards d'euros par an à la France, soit six à neuf fois plus que la fraude sociale. Pourtant, le pouvoir politique a choisi sa cible. En 2024, l'État a détecté 15,2 milliards d'euros de fraude fiscale, contre"
+  },
+  {
+   "titre": "La purge finale : 58 milliards de rigueur, gabegie d'État et résistance populair",
+   "debut": "Le gouvernement de Sébastien Lecornu vient de faire passer en force par le 49.3 un budget 2027 qui inflige 58 milliards d'euros de coupes sombres et de hausses d'impôts. Cinquante-huit milliards. Pourquoi ce chiffre est un coup de massue absolu ? Parce qu'on ne parle"
+  },
+  {
+   "titre": "Je relie les points",
+   "debut": "Et maintenant, je relie les points. Premier point : l'État assèche délibérément les effectifs de la santé publique. Et cela malgré un engagement écrit de Sébastien Lecornu daté du 26 décembre 2025. L'engagement d'un ministre a visiblement la durée de vie d'une promesse de campagne."
+  },
+  {
+   "titre": "Conclusion",
+   "debut": "Victor Hugo écrivait que l'enfer des pauvres fabrique le paradis des riches. En France, aujourd'hui, cet enfer n'a plus rien d'une métaphore : c'est une feuille de route budgétaire votée ligne par ligne. L'État a transformé le service public en une gigantesque pompe aspirante. Chaque"
+  }
+ ],
+ "podcast": false
+}
