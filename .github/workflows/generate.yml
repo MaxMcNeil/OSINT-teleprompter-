@@ -903,7 +903,7 @@ jobs:
           # (liveYOUTUBE-AUTO « Direct OBS programmé ») — main seulement, jamais bloquant
           if [ "${{ github.ref_name }}" = "main" ] && head -1 "$P/prompteur-ecrans.txt" 2>/dev/null | grep -q "^WAR ROOM VISIBLE" \
              && [ -f "$P/description.txt" ] && [ -n "${{ secrets.PUBLI_TOKEN }}" ]; then
-            GH_TOKEN="${{ secrets.PUBLI_TOKEN }}" gh workflow run direct-obs.yml -R MaxMcNeil/liveYOUTUBE-AUTO \
+            GH_TOKEN="${{ secrets.PUBLI_TOKEN }}" gh workflow run direct-obs.yml -R MaxMcNeil/liveYOUTUBE-AUTO --ref main \
               -f depot="$GITHUB_REPOSITORY" -f tag="$TAG" -f quand="${{ inputs.heure_live }}" \
               && echo "🔴 Annonce du direct demandée (liveYOUTUBE-AUTO → Direct OBS programmé)" >> "$GITHUB_STEP_SUMMARY" \
               || echo "::warning::Annonce du direct non lancée (jeton PUBLI_TOKEN ?) : crée le direct à la main dans YouTube Studio"
