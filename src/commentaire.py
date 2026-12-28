@@ -44,7 +44,7 @@ def _keys(*names):
     return out
 
 
-def _groq(audio_dir, parts, lang_hint):
+def _groq(audio_dir, parts, lang_hint, modele="whisper-large-v3-turbo"):
     import requests
     keys = _keys("GROQ_API_KEYS", "GROQ_API_KEY", "GROQ_API_KEYS_PLUS")
     if not keys:
@@ -54,7 +54,7 @@ def _groq(audio_dir, parts, lang_hint):
         for attempt in range(6):
             key = keys[(k + attempt) % len(keys)]
             with open(path, "rb") as fh:
-                data = {"model": "whisper-large-v3-turbo", "response_format": "verbose_json",
+                data = {"model": modele, "response_format": "verbose_json",
                         "timestamp_granularities[]": ["word", "segment"]}
                 if lang_hint and lang_hint != "auto":
                     data["language"] = lang_hint
@@ -119,6 +119,10 @@ def transcrire(video: str, lang_hint: str = "auto") -> tuple[list, str]:
     try:
         words, lang = _groq(tmp, parts, lang_hint)
         print(f"   transcription Groq : {len(words)} mots")
+        n0 = len(words)
+        words = completer(video, dur, words, lang, tmp)
+        if len(words) > n0:
+            print(f"   réécoute des passages manquants : +{len(words) - n0} mots (total {len(words)})")
     except Exception as e:  # noqa: BLE001
         print(f"   ! Groq indisponible ({str(e)[:120]}) : transcription locale (plus lente)")
         words, lang = _local(video, lang_hint)
@@ -129,6 +133,59 @@ def transcrire(video: str, lang_hint: str = "auto") -> tuple[list, str]:
         {"french": "fr", "english": "en", "italian": "it", "spanish": "es", "german": "de", "portuguese": "pt",
          "arabic": "ar"}.get((lang or "").lower(), "fr")
     return words, code
+
+
+# Whisper « saute » parfois des minutes entières (musique, bruit) : 49 s transcrites sur 4 min le 28/12. Tout trou qui
+# contient du son est donc réécouté par petits morceaux, avec le grand modèle.
+TROU_MAX, MORCEAU = 6.0, 28.0
+INVENTE = re.compile(r"(?i)sottotitoli|sous-titr|amara\.org|thanks for watching|qtss|اشتركوا|ترجمة نانسي")
+
+
+def trous(words: list, dur: float) -> list:
+    """Intervalles de plus de TROU_MAX secondes sans aucun mot."""
+    out, fin = [], 0.0
+    for w in sorted(words, key=lambda w: w["t0"]):
+        if w["t0"] - fin > TROU_MAX:
+            out.append((fin, w["t0"]))
+        fin = max(fin, w["t1"])
+    if dur - fin > TROU_MAX:
+        out.append((fin, dur))
+    return out
+
+
+def _du_son(video: str, a: float, b: float) -> bool:
+    r = subprocess.run(["ffmpeg", "-v", "info", "-nostdin", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", video, "-vn",
+                        "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr)
+    return bool(m) and float(m.group(1)) > -45.0
+
+
+def completer(video: str, dur: float, words: list, lang: str, tmp: str) -> list:
+    """Réécoute les trous sonores de la première transcription."""
+    hint = _iso(lang)
+    k = 0
+    for a, b in trous(words, dur):
+        t = a
+        while t < b - 1.0:
+            fin = min(b, t + MORCEAU)
+            if _du_son(video, t, fin):
+                p = os.path.join(tmp, f"t{k:03d}.mp3")
+                k += 1
+                deb = max(0.0, t - 0.5)
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{deb:.2f}", "-t", f"{fin + 0.5 - deb:.2f}", "-i",
+                                video, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", p], check=True)
+                try:
+                    neufs, _ = _groq(tmp, [(p, deb)], hint, modele="whisper-large-v3")
+                except Exception as e:  # noqa: BLE001
+                    print(f"   ! réécoute {_fmt(t)}–{_fmt(fin)} impossible ({str(e)[:80]})")
+                    neufs = []
+                if not INVENTE.search(" ".join(w["w"] for w in neufs)):
+                    words = words + [w for w in neufs if t <= (w["t0"] + w["t1"]) / 2 < fin]
+            t = fin
+    reste = [(a, b) for a, b in trous(words, dur) if _du_son(video, a, b)]
+    if reste:
+        print("   ⚠ son sans paroles reconnues (musique ?) : " + ", ".join(f"{_fmt(a)}–{_fmt(b)}" for a, b in reste))
+    return sorted(words, key=lambda w: w["t0"])
 
 
 def _milieu(t: str) -> bool:
@@ -160,7 +217,8 @@ def _fmt(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
 
-def choisir(S: list, lang: dict, n_voulu: int, these: str = "") -> tuple[dict | None, list]:
+def choisir(S: list, lang: dict, n_voulu: int, these: str = "",
+            une_ouverture: bool = False) -> tuple[dict | None, list]:
     """(ouverture, passages dans l'ordre de la vidéo) — tous vérifiés."""
     lignes = "\n".join(f"[{s['i']}] {_fmt(s['t0'])} ({max(1, round(s['t1'] - s['t0']))}s) {s['text'][:300]}" for s in S)
     prompt = f"""Tu prépares une vidéo YouTube où un commentateur RÉAGIT à une vidéo. Le commentateur parle {lang['nom']} ;
@@ -251,9 +309,8 @@ TRANSCRIPTION :
         o = ok(x or {})
         if o and not any(min(o["end"], q["end"]) - max(o["start"], q["start"]) > 0 for q in ouvs):
             ouvs.append(o)
-    court_seul = n_voulu == 1        # Short : UNE seule ouverture est jouée → les autres ne doivent rien bloquer
     reserve = ouvs[1:]
-    if court_seul:
+    if une_ouverture:   # Short : UNE seule ouverture est jouée → les autres ne doivent rien bloquer
         ouvs = ouvs[:1]
     ouv = ouvs[0] if ouvs else None
     ps = []
@@ -828,7 +885,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     from . import commentaire_short as court
     if court.actif():       # ⚡ SHORT : ouverture choc + un passage, script d'une minute, montage 9:16
         print("[2/4] Short : choix de l'ouverture choc et du passage le plus fort…")
-        ouv, ps = choisir(S, lang, 1, a.these)
+        ouv, ps = choisir(S, lang, court.PASSAGES_MAX, a.these, une_ouverture=True)
         return court.video(a, out_root, lang, S, words, ouv, ps, infos_video(TRADUCTION.get("origine") or video_nom),
                            video_nom, DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"]), TRADUCTION, t0)
     n = max(4, min(14, round(a.duree / 2)))           # ≈ un passage toutes les 2 min de ton commentaire
