@@ -75,7 +75,7 @@ def de_rue(texte: str) -> str:
     lignes « ▶ » intactes, textes non français intacts. La consigne donnée à l'IA reste ; ceci rattrape ses oublis."""
     if not texte or not _francais(texte):
         return texte
-    return "\n".join(l if l.lstrip().startswith("▶") else
+    return "\n".join(l if l.lstrip().startswith(("▶", "[")) else   # « [ ne pas lire … ] » : jamais touché
                      "".join(p if _CITATION.fullmatch(p) else _rue(p) for p in _CITATION.split(l))
                      for l in texte.split("\n"))
 

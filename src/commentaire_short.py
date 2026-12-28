@@ -1,5 +1,5 @@
 """⚡ COMMENTAIRE EN SHORT (28/12/2026) : la même vidéo / le même document, le même style de chaîne et la même structure
-(extrait choc → citation célèbre → ta réaction à chaud → « écoutez ça » → ta réaction → question ouverte), en une minute.
+(extrait choc → citation célèbre → ta réaction à chaud → « écoutez ça » → ta réaction → question ouverte), en alternance toi / la vidéo, 1 à 2 minutes.
 Le Montage lit "format": "short" dans la liste et monte en 9:16. Choix « format = short » du workflow (FORMAT_VIDEO)."""
 from __future__ import annotations
 
@@ -11,7 +11,8 @@ import time
 
 from . import config, conformite, document, hors_contexte, llm, structure, verif_commentaire
 
-OUV_MAX, PASSAGE_MAX = 8.0, 14.0
+OUV_MAX, PASSAGE_MAX = 8.0, 11.0
+PASSAGES_MAX = 3                   # après l'ouverture : 1 à 3 extraits selon le contenu, TOI entre chacun
 
 
 def actif() -> bool:
@@ -32,9 +33,10 @@ def raccourcir(x: dict, words: list, maxi: float) -> dict:
 
 
 def ecrire(lang: dict, style: str, these: str, source: str, entendu: list, contexte: str) -> dict:
-    """Textes courts, dans le style de la chaîne. entendu : [citation d'ouverture, passage (facultatif)]."""
-    passage = entendu[1] if len(entendu) > 1 else ""
-    prompt = f"""Tu écris le texte d'un SHORT YouTube (une minute) où un commentateur RÉAGIT, en {lang['nom']}, dans le style de sa
+    """Textes courts, dans le style de la chaîne. entendu : [citation d'ouverture, extrait 1, extrait 2…]."""
+    extraits = entendu[1:]
+    n = len(extraits)
+    prompt = f"""Tu écris le texte d'un SHORT YouTube (1 à 2 minutes) où un commentateur RÉAGIT, en {lang['nom']}, dans le style de sa
 chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{', satire mordante' if style == 'satirique' else ''}.
 LANGAGE COURANT, parlé, comme à des gens chez lui ; jamais le phrasé d'un présentateur de JT ; en arabe : arabe parlé très
 simple. Phrases COURTES : 14 mots au plus. Chaque seconde compte : zéro salutation, zéro transition molle.{structure.regles_public(lang['code'])}
@@ -45,38 +47,37 @@ question ; tu n'inventes aucun fait, aucun chiffre, aucun lien. Jamais « nous /
 Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation célèbre (ajoutée automatiquement, n'en écris pas).
 Écris :
 - "hook" : 2 phrases, 25 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
-{'- "annonce" : 12 mots au plus, qui donne envie d’entendre le second extrait (sans le citer) ;' if passage else '- "annonce" : chaîne vide ;'}
-- "reaction" : {'45 à 55' if passage else '55 à 70'} mots : pourquoi c'est grave, UNE chose que le spectateur ignorait (seulement si elle est certaine), et une
-  phrase finale qui claque ;
+{('- "blocs" : EXACTEMENT ' + str(n) + ' objets, un par extrait à venir, dans l’ordre. Le public alterne entre toi et la vidéo : tu dois parler PLUS que les extraits (contenu transformé, pas une rediffusion). Chaque objet : "annonce" (12 mots au plus, donne envie d’entendre CET extrait sans le citer) et "reaction" (30 à 40 mots, APRÈS cet extrait : pourquoi c’est grave, une chose que le spectateur ignorait seulement si elle est certaine, une phrase qui claque ; jamais deux fois la même idée) ;') if n else '- "blocs" : un seul objet, "annonce" vide, "reaction" de 55 à 70 mots : pourquoi c’est grave et une phrase finale qui claque ;'}
 - "conclusion" : 25 mots au plus : le verdict, puis une question OUVERTE qui divise ;
 - "accroche" : 3 à 6 mots, le titre choc affiché à l'écran ;
 - "titre" : titre YouTube, 80 caractères au plus, provocateur, original, fidèle ;
 - "description" : 2 ou 3 phrases, puis 3 hashtags, puis les mots-clés séparés par des virgules (sans écrire le mot « tags ») ;
 - "tags" : 12 à 18 mots-clés de recherche, dont les 3 principales villes du ou des pays du sujet ;
 - "sujet" : une phrase.
-{('SECOND EXTRAIT : « ' + passage[:400] + ' »') if passage else ''}
+{chr(10).join(f'EXTRAIT {k} : « {x[:300]} »' for k, x in enumerate(extraits, 1))}
 SOURCE (pour comprendre ; n'en cite rien d'autre) :
 {contexte[:4000]}
-Réponds UNIQUEMENT en JSON : {{"sujet": "", "accroche": "", "titre": "", "description": "", "tags": [], "hook": "", "annonce": "",
-"reaction": "", "conclusion": ""}}"""
+Réponds UNIQUEMENT en JSON : {{"sujet": "", "accroche": "", "titre": "", "description": "", "tags": [], "hook": "",
+"blocs": [{{"annonce": "", "reaction": ""}}], "conclusion": ""}}"""
     for _ in range(3):
         j = llm.ask_json(prompt, temperature=0.8) or {}
-        if j.get("hook") and j.get("reaction") and j.get("conclusion") and (j.get("annonce") or not passage):
+        bl = [x for x in j.get("blocs") or [] if isinstance(x, dict)][:max(1, n)]
+        if j.get("hook") and j.get("conclusion") and len(bl) == max(1, n) \
+                and all(x.get("reaction") and (x.get("annonce") or not n) for x in bl):
             break
     else:
         raise SystemExit("Short : script non écrit (réponse IA incomplète 3 fois) — relance.")
-    for k in ("hook", "annonce", "reaction", "conclusion"):
-        if j.get(k):
-            j[k], _r = hors_contexte.corriger(str(j[k]), lang["code"], llm.ask_json)
+    corr = lambda t: hors_contexte.corriger(str(t or ""), lang["code"], llm.ask_json)[0] if t else ""   # noqa: E731
+    j["blocs"] = [{"annonce": corr(x.get("annonce")), "reaction": corr(x["reaction"])} for x in bl]
+    j.update(hook=corr(j["hook"]), conclusion=corr(j["conclusion"]))
     return j
 
 
 def finir(j: dict, lang: dict, source_txt: str, video_ou_doc: str, these: str):
     """Faits vérifiés sur le web + citation célèbre. Renvoie (textes de tête, faits)."""
-    tx = {"hook": j["hook"], "intro": "", "conclusion": j["conclusion"],
-          "blocs": [{"annonce": j.get("annonce") or "", "reaction": j["reaction"]}]}
+    tx = {"hook": j["hook"], "intro": "", "conclusion": j["conclusion"], "blocs": [dict(x) for x in j["blocs"]]}
     faits = verif_commentaire.relire_tx(tx, source_txt, lang, llm)
-    j.update(hook=tx["hook"], conclusion=tx["conclusion"], annonce=tx["blocs"][0]["annonce"], reaction=tx["blocs"][0]["reaction"])
+    j.update(hook=tx["hook"], conclusion=tx["conclusion"], blocs=tx["blocs"])
     ctx = {"sujet": j.get("sujet") or video_ou_doc, "these": these or "", "lang": lang, "points": [{"intitule": j.get("accroche") or ""}]}
     try:
         cit = structure.citation_text(structure.citation(ctx), lang["code"])
@@ -95,7 +96,7 @@ def youtube(j: dict, source: str) -> dict:
 def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, nom_json: str, requete: dict, t0: float) -> None:
     code = lang["code"]
     tete = {"ar": "▶ 🎙 COMMENTAIRE SHORT · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج"}.get(
-        code, "▶ 🎙 COMMENTAIRE SHORT (1 minute) · lis jusqu'au bout : ton enregistrement part tout seul au montage")
+        code, "▶ 🎙 COMMENTAIRE SHORT (1 à 2 minutes) · lis jusqu'au bout : ton enregistrement part tout seul au montage")
     txt, n = conformite.nettoyer("\n".join(lignes).strip() + "\n")
     try:
         from . import charte
@@ -123,25 +124,28 @@ def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, no
 def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, traduction, t0) -> str:
     ouv = raccourcir(ouv, words, OUV_MAX)
     ouv["suite"] = []
-    p = raccourcir(ps[0], words, PASSAGE_MAX) if ps else None
-    if not p:
+    ps = [raccourcir(x, words, PASSAGE_MAX) for x in ps[:PASSAGES_MAX]]
+    if not ps:
         raise SystemExit("Short : aucun passage fort trouvé dans la vidéo.")
     source = f"la chaîne « {info['chaine']} »" if info.get("chaine") else "l'auteur de cette vidéo"
     tout = " ".join(x["text"] for x in S)
-    print("[3/4] Short : écriture du script d'une minute…")
-    j = ecrire(lang, a.style, a.these, source, [ouv["citation"], p["citation"]], f"Titre : {info.get('titre')}\n{tout}")
+    print(f"[3/4] Short : écriture du script ({len(ps)} extrait(s) après l'ouverture)…")
+    j = ecrire(lang, a.style, a.these, source, [ouv["citation"]] + [p["citation"] for p in ps], f"Titre : {info.get('titre')}\n{tout}")
     cit, faits = finir(j, lang, tout, video_nom, a.these)
     dec = declencheur.upper()
     lignes = [x for t in (cit, j["hook"]) if t for x in (t, "")]
-    lignes += [j["annonce"], "", f"🎬 {dec} !", "", f"[ ne pas lire — on entend : « {p['citation'][:320]} » ]", "",
-               j["reaction"], "", j["conclusion"]]
+    for p, bl in zip(ps, j["blocs"]):
+        lignes += [bl["annonce"], "", f"🎬 {dec} !", "", f"[ ne pas lire — on entend : « {p['citation'][:320]} » ]", "",
+                   bl["reaction"], ""]
+    lignes += [j["conclusion"]]
     nom = re.sub(r"[^\w-]+", "-", os.path.splitext(video_nom)[0])[:40].strip("-") or "video"
     d = os.path.join(out_root, time.strftime("%Y-%m-%d_%Hh%M") + f"_commentaire-short-{nom}")
     os.makedirs(d, exist_ok=True)
     champs = ("start", "end", "titre", "citation")
     data = {"version": 1, "format": "short", "video": video_nom, "langue": lang["code"], "declencheur": declencheur,
             "ouverture": {k: ouv[k] for k in champs}, "ouvertures": [{k: ouv[k] for k in champs}],
-            "passages": [{"n": 1, **{k: p[k] for k in champs}, "annonce": j["annonce"]}],
+            "passages": [{"n": i, **{k: p[k] for k in champs}, "annonce": bl["annonce"]}
+                         for i, (p, bl) in enumerate(zip(ps, j["blocs"]), 1)],
             "youtube": youtube(j, str(info.get("chaine") or "")), "transcription": words}
     ecrire_dossier(d, lignes, faits, lang, data, "passages.json",
                    {"mode": "commentaire", "format": "short", "video": video_nom, "duree": 1, "langue": lang["code"]}, t0)
@@ -155,23 +159,26 @@ def doc(a, out_root, lang, D, R, src, nom, travail, tete_cit, fin_cit, t0) -> st
     court = lambda x: len(str(x.get("lu") or "").split())   # noqa: E731
     ouv = min(R["ouvertures"], key=court)
     autres = [x for x in R["passages"] if x["citation"] != ouv["citation"] and court(x) <= 35]
-    p = autres[0] if autres else None
+    ps = autres[:PASSAGES_MAX]
     meta = R["meta"]
     source = str(meta.get("source") or "ce document")
     texte = document.texte_pages(D, 20000)
-    print("[3/5] Short : écriture du script d'une minute…")
-    j = ecrire(lang, a.style, a.these, source, [ouv["lu"]] + ([p["lu"]] if p else []), texte)
+    print("[3/5] Short : écriture du script du Short…")
+    j = ecrire(lang, a.style, a.these, source, [ouv["lu"]] + [p["lu"] for p in ps], texte)
     cit, faits = finir(j, lang, texte, nom, a.these)
     T, F = tete_cit.get(lang["code"], tete_cit["fr"]), fin_cit.get(lang["code"], fin_cit["fr"])
     lignes = [T, "", f"« {ouv['lu']} »", "", F, ""]
     lignes += [x for t in (cit, j["hook"]) if t for x in (t, "")]
-    if p:
-        lignes += [j["annonce"], "", T, "", f"« {p['lu']} »", "", F, ""]
-    lignes += [j["reaction"], "", j["conclusion"]]
+    if ps:
+        for p, bl in zip(ps, j["blocs"]):
+            lignes += [bl["annonce"], "", T, "", f"« {p['lu']} »", "", F, "", bl["reaction"], ""]
+    else:
+        lignes += [j["blocs"][0]["reaction"], ""]
+    lignes += [j["conclusion"]]
     base = re.sub(r"[^\w-]+", "-", str(meta.get("titre") or os.path.splitext(nom)[0]))[:40].strip("-") or "document"
     d = os.path.join(out_root, time.strftime("%Y-%m-%d_%Hh%M") + f"_commentaire-doc-short-{base}")
     os.makedirs(os.path.join(d, "pages"), exist_ok=True)
-    utiles = [ouv] + ([p] if p else [])
+    utiles = [ouv] + ps
     pages = []
     from PIL import Image
     for pn in sorted({x["page"] for x in utiles}):
@@ -185,7 +192,7 @@ def doc(a, out_root, lang, D, R, src, nom, travail, tete_cit, fin_cit, t0) -> st
     data = {"version": 1, "format": "short", "mode": "document", "langue": lang["code"], "langue_document": src,
             "document": {"nom": nom, "fichiers": [os.path.basename(f) for f in a.fichiers_doc],
                          **{k: meta.get(k) or "" for k in ("type", "titre", "source", "date")}, "officiel": bool(meta.get("officiel"))},
-            "pages": pages, "ouvertures": [cle(ouv)], "passages": [cle(p)] if p else [], "renvois": [],
+            "pages": pages, "ouvertures": [cle(ouv)], "passages": [cle(p) for p in ps], "renvois": [],
             "youtube": youtube(j, source), "dossier": os.path.basename(d)}
     ecrire_dossier(d, lignes, faits, lang, data, "document.json",
                    {"mode": "commentaire-document", "format": "short", "document": nom, "duree": 1, "langue": lang["code"]}, t0)
