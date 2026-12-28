@@ -706,12 +706,12 @@ jobs:
   # Livre dans une release « ecrans-… » : WarRoom-ecrans.zip (à dézipper dans le dossier War Room du PC, comme d'habitude),
   # prompteur-ecrans.txt (à charger dans le Prompteur À LA PLACE de script_teleprompter.txt), et pour la chaîne arabe
   # miniature.jpg (carte réelle du pays + vrai drapeau, sans visage). Chaîne arabe : la fenêtre caméra (vide en sans
-  # visage) montre la carte du pays qui respire au lieu d'un cadre noir. Pas pour : commentaire, podcast, « miniature seule ».
+  # visage) montre la carte du pays qui respire au lieu d'un cadre noir. Pas pour : commentaire (vidéo ou document), podcast, « miniature seule ».
   ecrans:
     needs: generate
     if: >-
       success() && needs.generate.outputs.dossier != '' && !startsWith(inputs.mode, 'commentaire')
-      && !startsWith(inputs.style, 'podcast') && inputs.miniature_seule == ''
+      && !startsWith(inputs.mode, '📄') && !startsWith(inputs.style, 'podcast') && inputs.miniature_seule == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     continue-on-error: true
