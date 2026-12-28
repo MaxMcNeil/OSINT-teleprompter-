@@ -1,0 +1,35 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/5] Document à commenter : document-20261228-0148-01-Screenshot_20261227_233628_com_brave_browser_Chrom.jpg (1 fichier(s))
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.1 min]    photo « document-20261228-0148-01-Screenshot_20261227_233628_com_brave_browser_Chrom.jpg » : 14 ligne(s) lue(s)
+[  0.1 min]    1 page(s), 334 caractères lus (1 page(s) lue(s) par Gemini)
+[  0.1 min] [2/5] Choix de l'ouverture choc et de ~3 passages…
+[  0.5 min]    ! 1 passage(s) retrouvé(s) mot pour mot sur ~3 : nouvel essai
+[  0.7 min]    ! 1 passage(s) retrouvé(s) mot pour mot sur ~3 : nouvel essai
+[  1.0 min]    ! 1 passage(s) retrouvé(s) mot pour mot sur ~3 : nouvel essai
+[  1.0 min]    document : Publication sur un réseau social (X / Twitter) — « ? » (Bernie Sanders) · langue « en » → ton script en français
+[  1.0 min]    1 ouverture(s) choc, 1 passage(s) vérifié(s) mot pour mot
+[  1.2 min] [3/5] Écriture de ton hook, de tes annonces et réactions…
+[  1.7 min]    1 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  1.9 min] [4/5] Renvois au document (ce que tu cites s'affiche)…
+[  2.2 min]    6 renvoi(s) au document (« quand tu parles de X, X s'affiche ») vérifié(s)
+[  2.7 min]    citation : « De l'enfer des pauvres est fait le paradis des riches. » — Victor Hugo (vérifiée)
+[  2.7 min] [5/5] Commentaire du document « document-20261228-0148-01-Screenshot_20261227_233628_com_brave_browser_Chrom.jpg »
+[  2.7 min] 
+[  2.7 min] Publication sur un réseau social (X / Twitter) — Bernie Sanders · 1 page(s) lue(s) · langue « en » (citations traduites)
+[  2.7 min] 
+[  2.7 min] Script : 573 mots ≈ 4.0 min · 1 ouverture(s) choc · 1 citation(s) vérifiée(s) mot pour mot · 6 renvoi(s) au document · 165 s
+[  2.7 min] 
+[  2.7 min] IA utilisées : Gemini ×11
+[  2.7 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  2.7 min] 
+[  2.7 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  2.7 min] |---|---|---:|---:|---:|---:|
+[  2.7 min] | Gemini | gemini-3.8-flash | 11 | 7 945 | 17 209 | 13 711 |
+[  2.7 min] | Total | | 11 | 7 945 | 17 209 | 13 711 |
+[  2.7 min] 
+[  2.7 min] - Coût réel de ce run : 0.07 $ (Gemini au tarif payant)
+[  2.7 min] - Si tout passait par Gemini payant : 0.06 $ en 2.5 Flash, 0.18 $ en 3.5 Flash (dont 1 recherche(s) Google)
+[  2.7 min] 

@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "mode": "document",
+ "langue": "fr",
+ "langue_document": "en",
+ "document": {
+  "nom": "document-20261228-0148-01-Screenshot_20261227_233628_com_brave_browser_Chrom.jpg",
+  "fichiers": [
+   "document-20261228-0148-01-Screenshot_20261227_233628_com_brave_browser_Chrom.jpg"
+  ],
+  "type": "Publication sur un réseau social (X / Twitter)",
+  "titre": "",
+  "source": "Bernie Sanders",
+  "date": "",
+  "officiel": true
+ },
+ "pages": [
+  {
+   "n": 1,
+   "image": "page-001.jpg",
+   "w": 720,
+   "h": 625
+  }
+ ],
+ "ouvertures": [
+  {
+   "page": 1,
+   "citation": "Why are Altman and other billionaires preparing for doomsday? What do they know that we don't know?",
+   "lu": "Pourquoi Altman et d'autres milliardaires se préparent-ils à la fin du monde ? Que savent-ils que nous ne savons pas ?",
+   "lignes": [
+    {
+     "i": 10,
+     "b": [
+      0.177,
+      0.347,
+      0.891,
+      0.379
+     ]
+    },
+    {
+     "i": 11,
+     "b": [
+      0.18,
+      0.387,
+      0.919,
+      0.418
+     ]
+    },
+    {
+     "i": 12,
+     "b": [
+      0.179,
+      0.426,
+      0.679,
+      0.452
+     ]
+    }
+   ],
+   "titre": ""
+  }
+ ],
+ "passages": [
+  {
+   "page": 1,
+   "citation": "OpenAI CEO Sam Altman has stockpiled guns, gold, antibiotics & gas masks.",
+   "lu": "Le PDG d'OpenAI, Sam Altman, a stocké des armes, de l'or, des antibiotiques et des masques à gaz.",
+   "lignes": [
+    {
+     "i": 5,
+     "b": [
+      0.179,
+      0.129,
+      0.946,
+      0.158
+     ]
+    },
+    {
+     "i": 6,
+     "b": [
+      0.179,
+      0.168,
+      0.8756,
+      0.199
+     ]
+    }
+   ],
+   "titre": "L'arsenal de survie de Sam Altman",
+   "n": 1,
+   "annonce": "Regardez bien ce qui est écrit noir sur blanc sur cette capture, en plein cœur de la publication de Bernie Sanders. Les mots utilisés dépassent l'entendement pour un patron de la tech."
+  }
+ ],
+ "renvois": [
+  {
+   "dit": "post sur X de Bernie Sanders",
+   "page": 1,
+   "extrait": "Bernie Sanders @BernieS...",
+   "lignes": [
+    {
+     "i": 4,
+     "b": [
+      0.179,
+      0.09,
+      0.7468,
+      0.119
+     ]
+    }
+   ]
+  },
+  {
+   "dit": "Des flingues, de l'or",
+   "page": 1,
+   "extrait": "guns, gold,",
+   "lignes": [
+    {
+     "i": 6,
+     "b": [
+      0.179,
+      0.168,
+      0.437,
+      0.199
+     ]
+    }
+   ]
+  },
+  {
+   "dit": "Que savent ces gens que le reste",
+   "page": 1,
+   "extrait": "What do they know that we don't know?",
+   "lignes": [
+    {
+     "i": 11,
+     "b": [
+      0.6727,
+      0.387,
+      0.919,
+      0.418
+     ]
+    },
+    {
+     "i": 12,
+     "b": [
+      0.179,
+      0.426,
+      0.679,
+      0.452
+     ]
+    }
+   ]
+  },
+  {
+   "dit": "accumulent des stocks",
+   "page": 1,
+   "extrait": "has stockpiled",
+   "lignes": [
+    {
+     "i": 5,
+     "b": [
+      0.6903,
+      0.129,
+      0.946,
+      0.158
+     ]
+    }
+   ]
+  },
+  {
+   "dit": "affronter l'apocalypse",
+   "page": 1,
+   "extrait": "preparing for doomsday?",
+   "lignes": [
+    {
+     "i": 11,
+     "b": [
+      0.18,
+      0.387,
+      0.6521,
+      0.418
+     ]
+    }
+   ]
+  },
+  {
+   "dit": "panique des milliardaires",
+   "page": 1,
+   "extrait": "other billionaires",
+   "lignes": [
+    {
+     "i": 10,
+     "b": [
+      0.653,
+      0.347,
+      0.891,
+      0.379
+     ]
+    }
+   ]
+  }
+ ],
+ "dossier": "2026-12-28_00h52_commentaire-doc-document-20261228-0148-01-Screenshot_202"
+}
