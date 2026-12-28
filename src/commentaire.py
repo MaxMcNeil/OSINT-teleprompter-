@@ -885,6 +885,11 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             }.get(lang["code"], "▶ 🎙 COMMENTAIRE · lis jusqu'au bout : ton enregistrement (caméra du téléphone) part tout seul au montage")
     from . import conformite                     # ✅ conformité finale (27/12/2026) : jamais d'invitation d'ado
     txt, n_conf = conformite.nettoyer(txt)
+    try:
+        from . import charte
+        charte.verifier(txt, lang["code"], d, genre="commentaire")
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! contrôle charte ignoré ({str(e)[:80]})")
     if n_conf:
         print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s)")
     if not faits["ok"]:
