@@ -827,6 +827,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             reste += r
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases (réécriture IA refusée) — relis-les")
+    from . import verif_commentaire      # ✅ faits ajoutés vérifiés sur le web avant le prompteur (28/12/2026)
+    faits = verif_commentaire.relire_tx(tx, " ".join(x["text"] for x in S), lang, llm)
     for p, b in zip(ps, tx["blocs"]):   # titre réécrit d'après le passage FINAL (bornes vérifiées) : toujours fidèle
         if b.get("titre"):
             p["titre"] = b["titre"]
@@ -879,7 +881,10 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     txt, n_conf = conformite.nettoyer(txt)
     if n_conf:
         print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s)")
+    if not faits["ok"]:
+        tete += "\n\n" + verif_commentaire.ALERTE.get(lang["code"], verif_commentaire.ALERTE["fr"])
     open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(tete + "\n\n" + txt)
+    open(os.path.join(d, "verification.md"), "w", encoding="utf-8").write(verif_commentaire.rapport(faits))
     open(os.path.join(d, "script_annote.md"), "w", encoding="utf-8").write("\n".join(ann) + "\n")
     data = {"version": 1, "video": video_nom, "langue": lang["code"], "declencheur": dec,
             "ouverture": {k: ouv[k] for k in ("start", "end", "titre", "citation")},

@@ -1,0 +1,111 @@
+"""✅ FAITS DES COMMENTAIRES (28/12/2026) : ce que l'IA AJOUTE autour des citations (contexte, histoire, noms, dates) est
+vérifié sur le web avant d'arriver au prompteur — vidéo ET document.
+
+Constat (commentaire du post de B. Sanders, 28/12) : les citations étaient vérifiées mot pour mot, mais rien ne relisait
+le reste (« chlorhydrate d'iodure de potassium », portrait « passé inaperçu » alors qu'il a été très repris).
+
+Une passe Gemini avec la recherche Google : chaque affirmation absente de la source est jugée confirmée / contredite /
+introuvable. Contredite → phrase corrigée ; introuvable → détail retiré. Seules des phrases EXACTES du script sont
+remplacées ; citations jamais touchées. Recherche impossible → script gardé, et le prompteur le DIT (ligne ▶ non lue)."""
+from __future__ import annotations
+
+from .controle import _motif
+
+ALERTE = {"fr": "▶ ⚠ FAITS AJOUTÉS NON VÉRIFIÉS (recherche web indisponible) : hors citations, reste prudent sur les noms, dates et chiffres",
+          "ar": "▶ ⚠ لم يتم التحقق من المعلومات المضافة : انتبه للأسماء والتواريخ والأرقام",
+          "en": "▶ ⚠ ADDED FACTS NOT VERIFIED (web search unavailable): be careful with names, dates and figures",
+          "it": "▶ ⚠ FATTI AGGIUNTI NON VERIFICATI (ricerca web non disponibile): prudenza su nomi, date e cifre"}
+
+
+def _prompt(textes: dict, source: str, lang_nom: str) -> str:
+    bloc = "\n".join(f"=== {k}\n{v}" for k, v in textes.items() if v)
+    return f"""Tu es vérificateur des faits. Voici le texte qu'un commentateur va LIRE en vidéo (en {lang_nom}), et la SOURCE
+qu'il commente. Le ton indigné, les questions au public, l'humour et les hypothèses annoncées comme telles (« mon analyse »,
+« soit… soit… ») sont voulus : n'y touche pas.
+Relève CHAQUE affirmation factuelle du texte qui n'est PAS écrite dans la SOURCE : noms, dates, chiffres, lieux, achats,
+événements, « qui a dit / fait quoi », termes techniques, et aussi « personne n'en parle », « passé inaperçu », « les médias
+se taisent ». CHERCHE SUR LE WEB chacune, puis juge-la :
+- "confirme" : des sources fiables la disent telle quelle (détails compris) ;
+- "contredit" : des sources fiables disent autrement, ou un détail est déformé (mauvais terme, mauvaise date, exagération) ;
+- "introuvable" : rien de fiable ne la confirme.
+Pour "contredit" et "introuvable" : "avant" = la phrase ENTIÈRE copiée EXACTEMENT du texte ; "apres" = la même phrase,
+même langue, même ton, rendue exacte (détail faux corrigé, détail introuvable retiré) ; "" si rien ne reste à dire.
+N'ajoute aucun fait nouveau.
+Réponds UNIQUEMENT en JSON : {{"affirmations": [{{"cle": "nom du bloc après ===", "avant": "...", "verdict":
+"confirme|contredit|introuvable", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}
+
+SOURCE :
+{source[:12000]}
+
+TEXTE DU COMMENTATEUR :
+{bloc}"""
+
+
+def appliquer(textes: dict, affirmations: list) -> list:
+    """Remplace (sur place) les phrases contredites / introuvables, retrouvées EXACTEMENT. Renvoie les corrections faites."""
+    faites = []
+    for c in affirmations:
+        if not isinstance(c, dict) or str(c.get("verdict") or "").lower()[:6] not in ("contre", "introu"):
+            continue
+        k, avant = str(c.get("cle") or "").strip(), str(c.get("avant") or "").strip()
+        apres = " ".join(str(c.get("apres") or "").split())
+        m = _motif(avant) if avant else None
+        if not m or avant == apres or len(apres) > 2 * len(avant) + 200:
+            continue
+        for cle in [k] + [x for x in textes if x != k]:           # bloc mal nommé par l'IA : phrase cherchée partout
+            t = textes.get(cle) or ""
+            trouve = m.search(t)
+            if trouve:
+                textes[cle] = " ".join((t[:trouve.start()] + apres + t[trouve.end():]).split())
+                faites.append({**c, "cle": cle, "avant": avant, "apres": apres})
+                break
+    return faites
+
+
+def verifier(textes: dict, source: str, lang_nom: str, llm) -> dict:
+    """{"ok": bool, "textes": {...}, "faites": [...], "vues": n}. ok=False : aucune recherche web → textes inchangés."""
+    textes = dict(textes)
+    for essai in range(2):
+        try:
+            r = llm.ask(_prompt(textes, source, lang_nom), temperature=0.1, search=True, fatal=False)
+            g = getattr((getattr(r, "candidates", None) or [None])[0], "grounding_metadata", None)
+            if not getattr(g, "web_search_queries", None):
+                print("   ! vérification des faits : réponse sans recherche web, refusée")
+                continue
+            j = llm.parse_json(llm.text(r))
+            aff = j.get("affirmations") if isinstance(j, dict) else None
+            if aff is None:
+                continue
+            return {"ok": True, "textes": textes, "faites": appliquer(textes, aff), "vues": len(aff)}
+        except Exception as e:  # noqa: BLE001 - jamais bloquant (crédits épuisés = BaseException, arrêt net comme ailleurs)
+            print(f"   ! vérification des faits impossible ({str(e)[:90]})")
+    return {"ok": False, "textes": textes, "faites": [], "vues": 0}
+
+
+def relire_tx(tx: dict, source: str, lang: dict, llm) -> dict:
+    """Vérifie hook, intro, conclusion, annonces et réactions de tx (sur place)."""
+    textes = {k: tx.get(k) or "" for k in ("hook", "intro", "conclusion")}
+    for i, b in enumerate(tx["blocs"]):
+        textes.update({f"annonce{i}": b.get("annonce") or "", f"reaction{i}": b.get("reaction") or ""})
+    res = verifier(textes, source, lang["nom"], llm)
+    t = res["textes"]
+    for k in ("hook", "intro", "conclusion"):
+        tx[k] = t[k]
+    for i, b in enumerate(tx["blocs"]):
+        b["annonce"], b["reaction"] = t[f"annonce{i}"], t[f"reaction{i}"]
+    if res["ok"]:
+        print(f"   ✅ faits : {res['vues']} affirmation(s) vérifiée(s) sur le web, {len(res['faites'])} corrigée(s) ou retirée(s)")
+    else:
+        print("   ⚠ faits ajoutés NON vérifiés : signalé en tête du prompteur")
+    return res
+
+
+def rapport(res: dict) -> str:
+    L = ["# Vérification des faits ajoutés", ""]
+    if not res["ok"]:
+        return "\n".join(L + ["⚠ Recherche web indisponible : rien n'a été vérifié."]) + "\n"
+    L += [f"{res['vues']} affirmation(s) examinée(s), {len(res['faites'])} corrigée(s) ou retirée(s).", ""]
+    for c in res["faites"]:
+        L += [f"- **{c.get('verdict')}** — {c.get('raison', '')} ({c.get('source', '')})",
+              f"  - avant : {c['avant']}", f"  - après : {c['apres'] or '(supprimé)'}"]
+    return "\n".join(L) + "\n"

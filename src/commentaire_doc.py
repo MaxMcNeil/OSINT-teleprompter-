@@ -23,7 +23,7 @@ import shutil
 import time
 
 from . import commentaire as C
-from . import config, document, hors_contexte, llm, oral, structure
+from . import config, document, hors_contexte, llm, oral, structure, verif_commentaire
 
 MOTS_MIN, MOTS_MAX = 10, 75          # une citation : assez longue pour avoir du sens, assez courte pour rester percutante
 TETE_CITATION = {"fr": "▶ 📄 À LIRE MOT POUR MOT ⬇ (le document s'affiche en grand, surligné au fil de ta voix)",
@@ -412,6 +412,7 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
             reste += r
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases — relis-les")
+    faits = verif_commentaire.relire_tx(tx, document.texte_pages(D, 20000), lang, llm)
     print("[4/5] Renvois au document (ce que tu cites s'affiche)…")
     RV = renvois(D, tx, R, lang)
     ctx = {"sujet": tx.get("sujet") or R["meta"].get("titre") or nom, "these": a.these or "", "lang": lang,
@@ -455,7 +456,10 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     txt, n_conf = conformite.nettoyer(txt)
     if n_conf:
         print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s)")
+    if not faits["ok"]:
+        tete_l += "\n\n" + verif_commentaire.ALERTE.get(code, verif_commentaire.ALERTE["fr"])
     open(os.path.join(d, "script_teleprompter.txt"), "w", encoding="utf-8").write(tete_l + "\n\n" + txt)
+    open(os.path.join(d, "verification.md"), "w", encoding="utf-8").write(verif_commentaire.rapport(faits))
     open(os.path.join(d, "script_annote.md"), "w", encoding="utf-8").write("\n".join(ann) + "\n")
     # pages utilisées (images + positions) — celles-là exactement : le Montage n'a rien à recalculer
     utiles = sorted({x["page"] for x in R["ouvertures"] + R["passages"] + RV})
