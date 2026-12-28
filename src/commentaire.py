@@ -791,6 +791,12 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     dur_v = words[-1]["t1"]
     print(f"   {len(S)} phrases, {_fmt(dur_v)}, vidéo en « {lang['video']} » → ton script en {lang['nom']}")
     mots = round(a.duree * a.wpm)
+    from . import commentaire_short as court
+    if court.actif():       # ⚡ SHORT : ouverture choc + un passage, script d'une minute, montage 9:16
+        print("[2/4] Short : choix de l'ouverture choc et du passage le plus fort…")
+        ouv, ps = choisir(S, lang, 1, a.these)
+        return court.video(a, out_root, lang, S, words, ouv, ps, infos_video(TRADUCTION.get("origine") or video_nom),
+                           video_nom, DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"]), TRADUCTION, t0)
     n = max(4, min(14, round(a.duree / 2)))           # ≈ un passage toutes les 2 min de ton commentaire
     n = min(n, max(3, round(dur_v / 35)))              # …mais jamais plus que la vidéo commentée n'en contient de forts
                                                        # (vidéo de 3 min : 5 au plus — sinon blagues et apartés y passent)
