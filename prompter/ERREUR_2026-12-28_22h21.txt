@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 788, in <module>
+    main()
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/main.py", line 478, in main
+    commentaire.run(a, v, os.getenv("VIDEO_COMMENTEE_NOM") or os.path.basename(v), a.out)
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/commentaire.py", line 797, in run
+    ouv, ps = choisir(S, lang, 1, a.these)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/OSINT-teleprompter-/OSINT-teleprompter-/src/commentaire.py", line 283, in choisir
+    raise SystemExit("Vidéo commentée trop courte : aucun passage en plus de l'ouverture choc.")
+SystemExit: Vidéo commentée trop courte : aucun passage en plus de l'ouverture choc.

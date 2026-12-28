@@ -1,0 +1,33 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 402K_views_8.3K_reactions_La_scusa_dell_altitudine_e-1853424459253898.mp4
+[  0.0 min]    transcription Groq : 100 mots
+[  0.0 min]    🌍 vidéo en « it », ton script en « fr » : traduction de la vidéo d'abord
+[  0.0 min]    traduction de 16 phrases (it → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.3 min]    voix : personne 0 (homme) → Charon
+[  0.3 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  0.4 min]    ! voix gemini-3.8-flash-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  0.7 min]    13 phrase(s) trop longue(s) pour leur créneau : raccourcies (tour 1)
+[  1.9 min]    13 phrase(s) trop longue(s) pour leur créneau : raccourcies (tour 2)
+[  3.6 min]    14 blocs de voix doublés (16 phrases), 13 légèrement accélérée(s) (max ×1.30)
+[  3.6 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  4.2 min]    transcription Groq : 165 mots
+[  4.2 min]    vidéo traduite : 402K_views_8.3K_reactions_La_scusa_dell_altitudine_e-1853424459253898__FR.mp4 (249 s)
+[  4.2 min]    8 phrases, 0:49, vidéo en « fr » → ton script en français
+[  4.2 min] [2/4] Short : choix de l'ouverture choc et du passage le plus fort…
+[  4.3 min]    0/1 passage(s) valable(s) (refusés : chevauchement) : l'IA en propose d'autres
+[  4.6 min]    0/1 passage(s) valable(s) (refusés : chevauchement) : l'IA en propose d'autres
+[  4.8 min] Vidéo commentée trop courte : aucun passage en plus de l'ouverture choc.
+[  4.8 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  4.8 min] 
+[  4.8 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  4.8 min] |---|---|---:|---:|---:|---:|
+[  4.8 min] | Gemini | gemini-3.8-flash | 6 | 8 329 | 12 211 | 11 217 |
+[  4.8 min] | Gemini | gemini-3.8-flash-tts | 40 | 1 143 | 6 528 | 0 |
+[  4.8 min] | Total | | 46 | 9 472 | 18 739 | 11 217 |
+[  4.8 min] 
+[  4.8 min] - Coût réel de ce run : 0.12 $ (Gemini au tarif payant)
+[  4.8 min] - Si tout passait par Gemini payant : 0.05 $ en 2.5 Flash, 0.18 $ en 3.5 Flash
+[  4.8 min] 
