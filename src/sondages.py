@@ -1,7 +1,7 @@
-"""📊 SONDAGES DU LIVE (26/12/2026) — une ligne « ▶ 📊 Question ? | Réponse A | Réponse B » au début de chaque chapitre.
+"""📊 SONDAGE DU LIVE (28/12/2026) — UN SEUL par live, sur le sujet le plus chaud : ligne « ▶ 📊 Question ? | A | B » tout au début.
 
 L'appli Prompteur publie toute seule le VRAI sondage YouTube dans le chat quand tu commences à lire le chapitre ; il dure
-jusqu'au sondage suivant (ou au dossier suivant dans la version écrans) — workflow « sondage-live » de liveYOUTUBE-AUTO.
+jusqu'à la fin du direct — workflow « sondage-live » de liveYOUTUBE-AUTO.
 Rien sur la vidéo. Jamais bloquant : IA indisponible ou réponse douteuse → le chapitre part sans sondage.
 Le Journal du NON seulement pour l'instant (pas les scripts arabes). Podcasts compris (27/12/2026) : utiles s'il est lu
 en live ; enregistré hors live, les lignes sont ignorées (rien ne part sans direct en cours, Push-overlay ne les lit pas).
@@ -45,17 +45,18 @@ Voici les chapitres du live (titre puis début du texte lu à l'antenne) :
 
 {blocs}
 
-Pour CHAQUE chapitre, écris UN sondage :
-- la question oblige le public à PRENDRE POSITION sur CE chapitre : tranchée, choc, indignée, en français parlé simple (pas de jargon) ;
+Écris UN SEUL sondage pour TOUT le live (il reste affiché du début à la fin), sur le sujet LE PLUS CHAUD parmi ces chapitres
+(celui qui choque et divise le plus) :
+- la question oblige le public à PRENDRE POSITION sur ce sujet : tranchée, choc, indignée, en français parlé simple (pas de jargon) ;
 - 45 caractères MAXIMUM pour la question (espaces compris), elle finit par « ? » ; exemple de ton : « Dettes, pourquoi aucun politique jugé ? » ;
 - 2 à 4 réponses de 25 caractères MAXIMUM chacune, de vraies positions différentes (dont au moins une qui accuse le système, les élites ou les responsables) ; jamais « je ne sais pas », jamais deux réponses qui disent la même chose ;
 - parler de « la France », « les Français », jamais « nous » ni « on » pour la France ;
 - aucune invitation du type « likez », « abonnez-vous », « écrivez » ;
 - ne jamais affirmer qu'une personne nommée a commis un délit qui n'est pas jugé : la question porte sur les responsabilités, le système, ce que les Français acceptent ou refusent ;
 - ne jamais utiliser les mots « dossier », « ouverture », « clôture », « commentaire » ;
-- rester strictement sur ce que dit le chapitre (aucun fait inventé).
+- rester strictement sur ce que dit ce chapitre (aucun fait inventé).
 
-Réponds en JSON valide uniquement : {{"sondages": [{{"n": numéro du chapitre, "question": "…", "reponses": ["…", "…", "…"]}}, …]}}"""
+Réponds en JSON valide uniquement : {{"sondages": [{{"n": numéro du chapitre choisi, "question": "…", "reponses": ["…", "…", "…"]}}]}}"""
 
 
 def preparer(sections: list[dict], chaine: str, ask_json) -> dict[int, tuple[str, list[str]]]:
@@ -77,4 +78,5 @@ def preparer(sections: list[dict], chaine: str, ask_json) -> dict[int, tuple[str
         s = nettoyer(x.get("question"), x.get("reponses"))
         if s:
             res[idx[n]] = s
+            break                       # un seul sondage par live
     return res
