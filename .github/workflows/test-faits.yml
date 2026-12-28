@@ -21,6 +21,6 @@ jobs:
           src = "Post X de Bernie Sanders : " + " ".join(x["citation"] for x in D["ouvertures"] + D["passages"]) + " " + " ".join(r["extrait"] for r in D["renvois"])
           paras = [p.strip() for p in open(d + "/script_teleprompter.txt").read().split("\n") if p.strip() and p.strip()[0] not in "▶«"]
           res = V.verifier({f"p{i}": p for i, p in enumerate(paras)}, src, "français", llm)
-          print(V.rapport(res))
+          print(V.rapport(res)); print(res["vues"], "vues")
           PY
           PYTHONPATH=. python /tmp/t.py

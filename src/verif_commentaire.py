@@ -17,28 +17,38 @@ ALERTE = {"fr": "▶ ⚠ FAITS AJOUTÉS NON VÉRIFIÉS (recherche web indisponib
           "it": "▶ ⚠ FATTI AGGIUNTI NON VERIFICATI (ricerca web non disponibile): prudenza su nomi, date e cifre"}
 
 
-def _prompt(textes: dict, source: str, lang_nom: str) -> str:
+def _extraire(textes: dict, source: str, lang_nom: str) -> str:
     bloc = "\n".join(f"=== {k}\n{v}" for k, v in textes.items() if v)
-    return f"""Tu es vérificateur des faits. Voici le texte qu'un commentateur va LIRE en vidéo (en {lang_nom}), et la SOURCE
-qu'il commente. Le ton indigné, les questions au public, l'humour et les hypothèses annoncées comme telles (« mon analyse »,
-« soit… soit… ») sont voulus : n'y touche pas.
-Relève CHAQUE affirmation factuelle du texte qui n'est PAS écrite dans la SOURCE : noms, dates, chiffres, lieux, achats,
+    return f"""Texte qu'un commentateur va lire en vidéo (en {lang_nom}) et la SOURCE qu'il commente.
+Liste CHAQUE affirmation factuelle du texte qui n'est PAS écrite dans la SOURCE : noms, dates, chiffres, lieux, achats,
 événements, « qui a dit / fait quoi », termes techniques, et aussi « personne n'en parle », « passé inaperçu », « les médias
-se taisent ». CHERCHE SUR LE WEB chacune, puis juge-la :
-- "confirme" : des sources fiables la disent telle quelle (détails compris) ;
-- "contredit" : des sources fiables disent autrement, ou un détail est déformé (mauvais terme, mauvaise date, exagération) ;
-- "introuvable" : rien de fiable ne la confirme.
-Pour "contredit" et "introuvable" : "avant" = la phrase ENTIÈRE copiée EXACTEMENT du texte ; "apres" = la même phrase,
-même langue, même ton, rendue exacte (détail faux corrigé, détail introuvable retiré) ; "" si rien ne reste à dire.
-N'ajoute aucun fait nouveau.
-Réponds UNIQUEMENT en JSON : {{"affirmations": [{{"cle": "nom du bloc après ===", "avant": "...", "verdict":
-"confirme|contredit|introuvable", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}
+se taisent ». Pas les opinions, questions, images, ni les hypothèses annoncées comme telles (« mon analyse », « soit… soit… »).
+"cle" = nom du bloc après ===, "avant" = la phrase ENTIÈRE copiée EXACTEMENT, "quoi" = le ou les faits à vérifier.
+Réponds en JSON : {{"affirmations": [{{"cle": "...", "avant": "...", "quoi": "..."}}]}}
 
 SOURCE :
 {source[:12000]}
 
-TEXTE DU COMMENTATEUR :
+TEXTE :
 {bloc}"""
+
+
+def _chercher(affirmations: list, lang_nom: str) -> str:
+    liste = "\n".join(f"[{n}] {c.get('quoi', '')} — phrase : « {c.get('avant', '')} »" for n, c in enumerate(affirmations))
+    return f"""Fais des recherches Google MAINTENANT (ne réponds jamais de mémoire) pour vérifier chacune de ces affirmations,
+détail par détail, sur des sources fiables.
+{liste}
+
+Verdict pour chacune : "confirme" (dite telle quelle par des sources, détails compris) ; "contredit" (les sources disent
+autrement, ou un détail est déformé : mauvais terme, mauvaise date, exagération) ; "introuvable" (rien de fiable).
+Pour "contredit" et "introuvable" : "apres" = la même phrase en {lang_nom}, même ton indigné et parlé, rendue exacte (détail
+faux corrigé, détail introuvable retiré) ; "" s'il ne reste rien à dire. N'ajoute aucun fait nouveau.
+Réponds UNIQUEMENT en JSON : {{"verdicts": [{{"n": 0, "verdict": "...", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}"""
+
+
+def _a_cherche(r) -> bool:
+    g = getattr((getattr(r, "candidates", None) or [None])[0], "grounding_metadata", None)
+    return bool(getattr(g, "web_search_queries", None) or getattr(g, "grounding_chunks", None))
 
 
 def appliquer(textes: dict, affirmations: list) -> list:
@@ -65,21 +75,29 @@ def appliquer(textes: dict, affirmations: list) -> list:
 def verifier(textes: dict, source: str, lang_nom: str, llm) -> dict:
     """{"ok": bool, "textes": {...}, "faites": [...], "vues": n}. ok=False : aucune recherche web → textes inchangés."""
     textes = dict(textes)
-    for essai in range(2):
+    rate = {"ok": False, "textes": textes, "faites": [], "vues": 0}
+    try:
+        j = llm.ask_json(_extraire(textes, source, lang_nom), temperature=0.1) or {}
+        aff = [c for c in j["affirmations"] if isinstance(c, dict) and c.get("avant")][:40]
+    except Exception as e:  # noqa: BLE001 - jamais bloquant (crédits épuisés = BaseException, arrêt net comme ailleurs)
+        print(f"   ! liste des affirmations impossible ({str(e)[:90]})")
+        return rate
+    if not aff:
+        return {**rate, "ok": True}
+    for essai in range(3):
         try:
-            r = llm.ask(_prompt(textes, source, lang_nom), temperature=0.1, search=True, fatal=False)
-            g = getattr((getattr(r, "candidates", None) or [None])[0], "grounding_metadata", None)
-            if not getattr(g, "web_search_queries", None):
+            r = llm.ask(_chercher(aff, lang_nom), temperature=0.1 + 0.2 * essai, search=True, fatal=False)
+            if not _a_cherche(r):
                 print("   ! vérification des faits : réponse sans recherche web, refusée")
                 continue
-            j = llm.parse_json(llm.text(r))
-            aff = j.get("affirmations") if isinstance(j, dict) else None
-            if aff is None:
+            verdicts = llm.parse_json(llm.text(r))["verdicts"]
+            juges = [{**aff[int(v["n"])], **v} for v in verdicts if 0 <= int(v.get("n", -1)) < len(aff)]
+            if not juges:
                 continue
-            return {"ok": True, "textes": textes, "faites": appliquer(textes, aff), "vues": len(aff)}
-        except Exception as e:  # noqa: BLE001 - jamais bloquant (crédits épuisés = BaseException, arrêt net comme ailleurs)
+            return {"ok": True, "textes": textes, "faites": appliquer(textes, juges), "vues": len(juges)}
+        except Exception as e:  # noqa: BLE001
             print(f"   ! vérification des faits impossible ({str(e)[:90]})")
-    return {"ok": False, "textes": textes, "faites": [], "vues": 0}
+    return rate
 
 
 def relire_tx(tx: dict, source: str, lang: dict, llm) -> dict:
