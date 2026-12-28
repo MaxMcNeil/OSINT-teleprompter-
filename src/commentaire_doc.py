@@ -401,6 +401,10 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
           f"({R['meta'].get('source') or 'source non écrite'}) · langue « {src} » → ton script en {lang['nom']}")
     print(f"   {len(R['ouvertures'])} ouverture(s) choc, {len(R['passages'])} passage(s) vérifié(s) mot pour mot")
     traduire(R["ouvertures"] + R["passages"], src, lang)
+    from . import commentaire_short as court
+    if court.actif():       # ⚡ SHORT : une citation choc (+ une seconde), script d'une minute, montage 9:16
+        a.fichiers_doc = fichiers
+        return court.doc(a, out_root, lang, D, R, src, nom, travail, TETE_CITATION, FIN_CITATION, t0)
     print("[3/5] Écriture de ton hook, de tes annonces et réactions…")
     ch = structure.chaine(lang["code"])
     tx = ecrire(lang, a.style, a.these, R, round(a.duree * a.wpm), a.wpm, len(str(ch.get("accueil") or "").split()),

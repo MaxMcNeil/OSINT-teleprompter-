@@ -29,6 +29,13 @@ on:
         description: "Capture(s) d'écran des titres : tag de la Release qui les contient, ou « derniere » (vide = aucune)"
         required: false
         default: ""
+      format:
+        description: "Commentaire (vidéo ou document) : long = comme d'habitude · short = ⚡ SHORT d'une minute, même style, monté en 9:16 avec sous-titres géants et effets, publié en Short (la durée est ignorée)"
+        type: choice
+        options:
+          - long
+          - short
+        default: long
       style:
         description: "Style du script — 🎙️ podcast (grand dossier) = épisode long écrit pour l'écoute, en chapitres (mets la durée à 60–120 min, toutes langues)"
         type: choice
@@ -85,6 +92,10 @@ on:
         type: string
         required: false
         default: ""
+      format:
+        type: string
+        required: false
+        default: long
       style:
         type: string
         required: false
@@ -565,6 +576,7 @@ jobs:
           JOURNAL: ${{ runner.temp }}/journal.txt
           OUT_DIR: prompter
           MODE: ${{ inputs.mode }}
+          FORMAT_VIDEO: ${{ inputs.format || 'long' }}
         run: python -m src.main --sujet "$SUJET" --titres "$TITRES" --captures "$CAPTURES" --style "$STYLE" --duree "$DUREE" --these "$THESE" --langue "$LANGUE"
       # 🔒 Vid-o-presse-finder n'est plus lancé automatiquement (Gemini réservé au script) : tu fournis toi-même
       #    articles, vidéos et photos au montage.
