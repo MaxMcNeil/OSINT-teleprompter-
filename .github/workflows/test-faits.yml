@@ -1,0 +1,26 @@
+name: test-faits (temporaire)
+on: { push: { branches: [commentaire-faits] } }
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GEMINI_PAYANTE: ${{ secrets.GEMINI_PAYANTE }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - run: |
+          cat > /tmp/t.py <<'PY'
+          import glob, json, re
+          from src import llm, verif_commentaire as V
+          d = sorted(glob.glob("prompter/2026-12-28_00h52_commentaire-doc-*"))[0]
+          D = json.load(open(d + "/document.json"))
+          src = "Post X de Bernie Sanders : " + " ".join(x["citation"] for x in D["ouvertures"] + D["passages"]) + " " + " ".join(r["extrait"] for r in D["renvois"])
+          paras = [p.strip() for p in open(d + "/script_teleprompter.txt").read().split("\n") if p.strip() and p.strip()[0] not in "▶«"]
+          res = V.verifier({f"p{i}": p for i, p in enumerate(paras)}, src, "français", llm)
+          print(V.rapport(res))
+          PY
+          PYTHONPATH=. python /tmp/t.py
