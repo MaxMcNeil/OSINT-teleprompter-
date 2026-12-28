@@ -9,7 +9,7 @@ introuvable. Contredite → phrase corrigée ; introuvable → détail retiré. 
 remplacées ; citations jamais touchées. Recherche impossible → script gardé, et le prompteur le DIT (ligne ▶ non lue)."""
 from __future__ import annotations
 
-from .controle import _motif
+from .controle import _motif, chercher_web
 
 ALERTE = {"fr": "▶ ⚠ FAITS AJOUTÉS NON VÉRIFIÉS (recherche web indisponible) : hors citations, reste prudent sur les noms, dates et chiffres",
           "ar": "▶ ⚠ لم يتم التحقق من المعلومات المضافة : انتبه للأسماء والتواريخ والأرقام",
@@ -33,22 +33,27 @@ TEXTE :
 {bloc}"""
 
 
-def _chercher(affirmations: list, lang_nom: str) -> str:
-    liste = "\n".join(f"[{n}] {c.get('quoi', '')} — phrase : « {c.get('avant', '')} »" for n, c in enumerate(affirmations))
-    return f"""Fais des recherches Google MAINTENANT (ne réponds jamais de mémoire) pour vérifier chacune de ces affirmations,
-détail par détail, sur des sources fiables.
-{liste}
+def _question(affirmations: list) -> str:
+    liste = "\n".join(f"{n}. {c.get('quoi') or c.get('avant')}" for n, c in enumerate(affirmations))
+    return f"""Fais des recherches Google pour vérifier chacun de ces points, et dis pour chacun ce que disent exactement les
+sources fiables (détails, termes, dates, chiffres), en citant le média. Signale ce que tu ne trouves pas.
+{liste}"""
 
-Verdict pour chacune : "confirme" (dite telle quelle par des sources, détails compris) ; "contredit" (les sources disent
-autrement, ou un détail est déformé : mauvais terme, mauvaise date, exagération) ; "introuvable" (rien de fiable).
+
+def _juger(affirmations: list, recherche: str, lang_nom: str) -> str:
+    liste = "\n".join(f"[{n}] {c.get('quoi', '')} — phrase : « {c.get('avant', '')} »" for n, c in enumerate(affirmations))
+    return f"""Juge chaque affirmation UNIQUEMENT d'après le compte rendu de recherche ci-dessous (jamais de mémoire).
+Verdict : "confirme" (les sources la disent telle quelle, détails compris) ; "contredit" (elles disent autrement, ou un détail
+est déformé : mauvais terme, mauvaise date, exagération) ; "introuvable" (rien dans le compte rendu).
 Pour "contredit" et "introuvable" : "apres" = la même phrase en {lang_nom}, même ton indigné et parlé, rendue exacte (détail
 faux corrigé, détail introuvable retiré) ; "" s'il ne reste rien à dire. N'ajoute aucun fait nouveau.
-Réponds UNIQUEMENT en JSON : {{"verdicts": [{{"n": 0, "verdict": "...", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}"""
+Réponds en JSON : {{"verdicts": [{{"n": 0, "verdict": "...", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}
 
+COMPTE RENDU DE RECHERCHE :
+{recherche[:20000]}
 
-def _a_cherche(r) -> bool:
-    g = getattr((getattr(r, "candidates", None) or [None])[0], "grounding_metadata", None)
-    return bool(getattr(g, "web_search_queries", None) or getattr(g, "grounding_chunks", None))
+AFFIRMATIONS :
+{liste}"""
 
 
 def appliquer(textes: dict, affirmations: list) -> list:
@@ -84,17 +89,15 @@ def verifier(textes: dict, source: str, lang_nom: str, llm) -> dict:
         return rate
     if not aff:
         return {**rate, "ok": True}
-    for essai in range(3):
+    recherche = chercher_web(_question(aff), llm)
+    if not recherche:
+        return rate
+    for essai in range(2):
         try:
-            r = llm.ask(_chercher(aff, lang_nom), temperature=0.1 + 0.2 * essai, search=True, fatal=False)
-            if not _a_cherche(r):
-                print("   ! vérification des faits : réponse sans recherche web, refusée")
-                continue
-            verdicts = llm.parse_json(llm.text(r))["verdicts"]
+            verdicts = (llm.ask_json(_juger(aff, recherche, lang_nom), temperature=0.1) or {})["verdicts"]
             juges = [{**aff[int(v["n"])], **v} for v in verdicts if 0 <= int(v.get("n", -1)) < len(aff)]
-            if not juges:
-                continue
-            return {"ok": True, "textes": textes, "faites": appliquer(textes, juges), "vues": len(juges)}
+            if juges:
+                return {"ok": True, "textes": textes, "faites": appliquer(textes, juges), "vues": len(juges)}
         except Exception as e:  # noqa: BLE001
             print(f"   ! vérification des faits impossible ({str(e)[:90]})")
     return rate
