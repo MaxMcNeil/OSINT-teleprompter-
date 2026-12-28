@@ -651,9 +651,9 @@ def main():
             from . import sondages, structure
             SD = sondages.preparer([{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs],
                                    structure.chaine(lang["code"]).get("nom", ""), llm.ask_json)
-            for i_, (q_, r_) in SD.items():
-                prompteur[i_] = f"{sondages.ligne(q_, r_)}\n\n{prompteur[i_]}"
-            print(f"   sondages : {len(SD)} chapitre(s) avec un sondage 📊")
+            for q_, r_ in list(SD.values())[:1]:   # un seul, lancé dès le début du live
+                prompteur[0] = f"{sondages.ligne(q_, r_)}\n\n{prompteur[0]}"
+            print(f"   sondage du live : {'1 📊 (au début du script)' if SD else 'aucun'}")
         except Exception as e:  # noqa: BLE001 - jamais bloquant
             print(f"   ! sondages ignorés ({str(e)[:80]}) → script sans sondage")
 
