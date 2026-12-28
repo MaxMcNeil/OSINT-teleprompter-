@@ -9,6 +9,8 @@ introuvable. Contredite → phrase corrigée ; introuvable → détail retiré. 
 remplacées ; citations jamais touchées. Recherche impossible → script gardé, et le prompteur le DIT (ligne ▶ non lue)."""
 from __future__ import annotations
 
+import re
+
 from .controle import _motif, chercher_web
 
 ALERTE = {"fr": "▶ ⚠ FAITS AJOUTÉS NON VÉRIFIÉS (recherche web indisponible) : hors citations, reste prudent sur les noms, dates et chiffres",
@@ -46,7 +48,8 @@ def _juger(affirmations: list, recherche: str, lang_nom: str) -> str:
 Verdict : "confirme" (les sources la disent telle quelle, détails compris) ; "contredit" (elles disent autrement, ou un détail
 est déformé : mauvais terme, mauvaise date, exagération) ; "introuvable" (rien dans le compte rendu).
 Pour "contredit" et "introuvable" : "apres" = la même phrase en {lang_nom}, même ton indigné et parlé, rendue exacte (détail
-faux corrigé, détail introuvable retiré) ; "" s'il ne reste rien à dire. N'ajoute aucun fait nouveau.
+faux corrigé, détail introuvable retiré — TOUS les détails faux de la phrase à la fois) ; "" s'il ne reste rien à dire. N'ajoute aucun
+fait nouveau.
 Réponds en JSON : {{"verdicts": [{{"n": 0, "verdict": "...", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}
 
 COMPTE RENDU DE RECHERCHE :
@@ -54,6 +57,11 @@ COMPTE RENDU DE RECHERCHE :
 
 AFFIRMATIONS :
 {liste}"""
+
+
+# « passé inaperçu » : suspense que l'IA ajoute et qu'aucune recherche ne prouve → retiré d'office (le reste de la phrase reste)
+INAPERCU = re.compile(r"(?i),?\s+(?:(?:qui\s+(?:est|était)\s+)?(?:totalement |quasiment |presque |largement )?pass[ée]e?s?\s+"
+                      r"(?:totalement |quasiment |presque |largement )?inaperçue?s?)(?:\s+à l['’]époque)?(?=[\s,.;:!?…])")
 
 
 def appliquer(textes: dict, affirmations: list) -> list:
@@ -79,7 +87,7 @@ def appliquer(textes: dict, affirmations: list) -> list:
 
 def verifier(textes: dict, source: str, lang_nom: str, llm) -> dict:
     """{"ok": bool, "textes": {...}, "faites": [...], "vues": n}. ok=False : aucune recherche web → textes inchangés."""
-    textes = dict(textes)
+    textes = {k: INAPERCU.sub("", v or "") for k, v in textes.items()}
     rate = {"ok": False, "textes": textes, "faites": [], "vues": 0}
     try:
         j = llm.ask_json(_extraire(textes, source, lang_nom), temperature=0.1) or {}
