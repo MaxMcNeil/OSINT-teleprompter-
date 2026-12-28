@@ -33,23 +33,40 @@ def _motif(phrase: str):
     return re.compile(sep.join(re.escape(m) for m in mots))
 
 
+def chercher_web(question: str, llm) -> str:
+    """Compte rendu d'une recherche Google RÉELLE (texte libre), ou "". Gemini ne lance la recherche que sur une demande
+    simple : avec une consigne « réponds en JSON » il répond de mémoire (constaté le 28/12/2026)."""
+    for essai in range(3):
+        try:
+            r = llm.ask(question, temperature=0.1 + 0.2 * essai, search=True, fatal=False)
+            g = getattr((getattr(r, "candidates", None) or [None])[0], "grounding_metadata", None)
+            if getattr(g, "web_search_queries", None) or getattr(g, "grounding_chunks", None):
+                return llm.text(r) or ""
+            print("   ! réponse sans recherche web : refusée")
+        except Exception as e:  # noqa: BLE001
+            print(f"   ! recherche web impossible ({str(e)[:80]})")
+    return ""
+
+
 def dernieres_nouvelles(sujet: str, titre: str, lang_nom: str, llm) -> list:
     """[{date, fait, source}] des 120 derniers jours (recherche Google via Gemini). [] si rien ou panne."""
     auj = dt.date.today().isoformat()
-    prompt = f"""Nous sommes le {auj}. Recherche sur le web les DERNIERS développements (120 derniers jours, les plus récents
-d'abord) de cette affaire et de ses protagonistes principaux : arrestation, fuite, procès, appel, condamnation, libération,
-extradition, décès, nouvelles révélations, sanctions, chiffres officiels mis à jour.
+    texte = chercher_web(f"""Nous sommes le {auj}. Fais des recherches Google : quels sont les derniers développements (120 derniers
+jours) de cette affaire et de ses protagonistes (arrestations, procès, condamnations, décès, révélations, sanctions, chiffres
+officiels mis à jour) ? Donne pour chacun la date et le média.
 Affaire : {titre}
-Sujet : {sujet}
-Réponds UNIQUEMENT en JSON : {{"nouvelles": [{{"date": "AAAA-MM-JJ", "fait": "une phrase factuelle précise en {lang_nom}",
-"source": "média"}}]}} — au plus 10 éléments, uniquement des faits trouvés dans des sources réelles et datées ; liste vide
-s'il n'y a rien de nouveau."""
+Sujet : {sujet}""", llm)
+    if not texte:
+        return []
     try:
-        r = llm.parse_json(llm.text(llm.ask(prompt, temperature=0.1, search=True, fatal=False)))
+        r = llm.ask_json(f"""Mets ce compte rendu en JSON, sans rien ajouter : {{"nouvelles": [{{"date": "AAAA-MM-JJ",
+"fait": "une phrase factuelle en {lang_nom}", "source": "média"}}]}} — au plus 10, les plus récentes d'abord.
+
+{texte[:15000]}""", temperature=0.1)
         out = [n for n in (r or {}).get("nouvelles", []) if isinstance(n, dict) and str(n.get("fait", "")).strip()]
         return out[:10]
     except Exception as e:  # noqa: BLE001
-        print(f"   ! dernières nouvelles : recherche impossible ({str(e)[:80]})")
+        print(f"   ! dernières nouvelles illisibles ({str(e)[:80]})")
         return []
 
 

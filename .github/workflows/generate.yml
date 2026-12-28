@@ -857,7 +857,7 @@ jobs:
   # du run. Tourne même si les écrans ont échoué (paquet sans écrans, signalé). Jamais bloquant pour l'après-live (qui ne lit pas ici).
   paquet:
     needs: [generate, ecrans]
-    if: always() && needs.generate.outputs.dossier != ''
+    if: always() && needs.generate.outputs.dossier != '' && github.ref_name == 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     continue-on-error: true
