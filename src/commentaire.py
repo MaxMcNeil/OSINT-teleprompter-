@@ -251,6 +251,10 @@ TRANSCRIPTION :
         o = ok(x or {})
         if o and not any(min(o["end"], q["end"]) - max(o["start"], q["start"]) > 0 for q in ouvs):
             ouvs.append(o)
+    court_seul = n_voulu == 1        # Short : UNE seule ouverture est jouée → les autres ne doivent rien bloquer
+    reserve = ouvs[1:]
+    if court_seul:
+        ouvs = ouvs[:1]
     ouv = ouvs[0] if ouvs else None
     ps = []
 
@@ -279,8 +283,9 @@ Donne jusqu'à {n_voulu - len(ps)} AUTRES passages, SEULEMENT s'ils sont forts e
                           temperature=0.4) or {}
         prendre(j2.get("passages"))
     ps.sort(key=lambda p: p["start"])
-    if not ps and ouv:   # vidéo très courte : tout tient dans l'ouverture → l'ouverture est jouée seule, sans reprise
-        raise SystemExit("Vidéo commentée trop courte : aucun passage en plus de l'ouverture choc.")
+    if not ps and ouv:   # vidéo très courte : les ouvertures ont tout pris → le run ne doit JAMAIS échouer pour ça
+        ouvs, ps = _partager(S, ouvs, reserve)
+        ouv = ouvs[0]
     if not ps:
         raise SystemExit("Aucun passage exploitable dans la vidéo commentée (transcription vide ou IA indisponible).")
     if not ouv:
@@ -288,6 +293,34 @@ Donne jusqu'à {n_voulu - len(ps)} AUTRES passages, SEULEMENT s'ils sont forts e
         ouvs = [ouv]
     ouv = dict(ouv, suite=ouvs[1:])       # ouvertures 2 et 3 (si le contenu le justifie), jouées juste après la 1re
     return ouv, ps
+
+
+def _partager(S: list, ouvs: list, reserve: list) -> tuple[list, list]:
+    """Aucun passage libre : en trouver un quand même. Dans l'ordre : une autre ouverture ; les phrases qui restent
+    avant / après l'ouverture ; l'ouverture coupée en deux ; sinon le même extrait réécouté (vidéo d'une seule phrase)."""
+    def bloc(a, b, titre):
+        return {"a": a, "b": b, "start": round(S[a]["t0"], 3), "end": round(S[b]["t1"], 3), "titre": titre,
+                "citation": " ".join(x["text"] for x in S[a:b + 1])}
+    if len(ouvs) > 1:
+        return ouvs[:1], ouvs[1:]
+    o = ouvs[0]
+    for x in reserve:
+        if not min(x["end"], o["end"]) - max(x["start"], o["start"]) > 0:
+            return ouvs, [x]
+    restes = []
+    for a, fin in ((o["b"] + 1, len(S) - 1), (0, o["a"] - 1)):
+        if a <= fin:
+            b = a
+            while b < fin and S[b + 1]["t1"] - S[a]["t0"] <= P_MAX:
+                b += 1
+            if S[b]["t1"] - S[a]["t0"] >= 3:
+                restes.append(bloc(a, b, o["titre"]))
+    if restes:
+        return ouvs, [max(restes, key=lambda x: x["end"] - x["start"])]
+    if o["b"] > o["a"]:
+        m = (o["a"] + o["b"] + 1) // 2
+        return [bloc(o["a"], m - 1, o["titre"])], [bloc(m, o["b"], o["titre"])]
+    return ouvs, [dict(o)]
 
 
 # ------------------------------------------------------------------ écriture
@@ -765,6 +798,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     words, code = transcrire(video, "auto")
     if len(words) < 30:
         raise SystemExit("Transcription de la vidéo commentée vide ou presque : vidéo sans parole ?")
+    print(f"   transcription : {len(words)} mots, parole jusqu'à {_fmt(words[-1]['t1'])}")
     if (a.langue or "auto").lower() == "auto":
         a.langue = "fr"
     lang = dict(config.lang_cfg(a.langue, ""))
