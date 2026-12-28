@@ -14,13 +14,21 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: |
           cat > /tmp/t.py <<'PY'
-          import glob, json, re
-          from src import llm, verif_commentaire as V
-          d = sorted(glob.glob("prompter/2026-12-28_00h52_commentaire-doc-*"))[0]
-          D = json.load(open(d + "/document.json"))
-          src = "Post X de Bernie Sanders : " + " ".join(x["citation"] for x in D["ouvertures"] + D["passages"]) + " " + " ".join(r["extrait"] for r in D["renvois"])
-          paras = [p.strip() for p in open(d + "/script_teleprompter.txt").read().split("\n") if p.strip() and p.strip()[0] not in "▶«"]
-          res = V.verifier({f"p{i}": p for i, p in enumerate(paras)}, src, "français", llm)
-          print(V.rapport(res)); print(res["vues"], "vues")
+          import os
+          from google import genai
+          from google.genai import types
+          c = genai.Client(api_key=os.getenv("GEMINI_PAYANTE") or os.getenv("GEMINI_API_KEY"))
+          Q = ["Fais une recherche Google : que dit exactement le portrait de Sam Altman dans le New Yorker (2016) sur ses réserves (armes, or, potassium iodide) ?",
+               "Qui a remporté la dernière élection présidentielle au Chili ? Cherche sur Google."]
+          for m in ["gemini-3.8-flash", "gemini-2.5-flash"]:
+              for q in Q:
+                  try:
+                      r = c.models.generate_content(model=m, contents=q, config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())], temperature=0.1))
+                      g = r.candidates[0].grounding_metadata
+                      print("##", m, "| requetes:", getattr(g, "web_search_queries", None), "| sources:", len(getattr(g, "grounding_chunks", None) or []), "| meta:", g is not None)
+                      print((r.text or "")[:500])
+                      print("usage:", r.usage_metadata.tool_use_prompt_token_count)
+                  except Exception as e:
+                      print("##", m, "ERREUR", str(e)[:300])
           PY
-          PYTHONPATH=. python /tmp/t.py
+          python /tmp/t.py
