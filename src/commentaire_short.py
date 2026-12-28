@@ -97,6 +97,11 @@ def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, no
     tete = {"ar": "▶ 🎙 COMMENTAIRE SHORT · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج"}.get(
         code, "▶ 🎙 COMMENTAIRE SHORT (1 minute) · lis jusqu'au bout : ton enregistrement part tout seul au montage")
     txt, n = conformite.nettoyer("\n".join(lignes).strip() + "\n")
+    try:
+        from . import charte
+        charte.verifier(txt, code, d, genre="commentaire")
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! contrôle charte ignoré ({str(e)[:80]})")
     if n:
         print(f"   conformité : {n} phrase(s) retirée(s) ou raccourcie(s)")
     if not faits["ok"]:

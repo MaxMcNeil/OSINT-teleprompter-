@@ -600,6 +600,12 @@ def main():
             print(f"   conformité : {n_conf} phrase(s) retirée(s) ou raccourcie(s) (invitation d'ado / « ceux qui arrivent »)")
     except Exception as e:  # noqa: BLE001 - jamais bloquant
         print(f"   ! conformité ignorée ({str(e)[:80]})")
+    try:        # 🗺️ feuille de route garantie (avant la découpe : même texte au prompteur et dans les vidéos)
+        from . import charte
+        if charte.feuille_de_route(secs, lang["code"]):
+            print("   feuille de route ajoutée après l'accueil")
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! feuille de route ignorée ({str(e)[:80]})")
     # écriture coupée (quota / délai) : repère pour la reprise auto — relancer avec les MÊMES champs réécrit le script
     # complet à partir des faits déjà vérifiés, sans refaire la recherche ; repère effacé dès qu'un script est complet
     marque = os.path.join(d, "ECRITURE_INCOMPLETE.txt")
@@ -676,6 +682,11 @@ def main():
             t += len(script.clean(s_["text"]).split()) / a.wpm * 60
         _w(os.path.join(d, "chapitres.txt"), "\n".join(rows) + "\n")
     print(f"   script enregistré : {final_words} mots")
+    try:
+        from . import charte
+        charte.verifier(clean_txt, lang["code"], d)
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! contrôle charte ignoré ({str(e)[:80]})")
     try:        # liens du commentaire épinglé : on décode les liens Google News des sources citées, en temps limité
         budget = time.monotonic() + float(os.getenv("GNEWS_BUDGET_S", "150"))
         if hard > 0:

@@ -65,6 +65,8 @@ def _rue(s: str) -> str:
     s = re.sub(r"\bNe (\w)", lambda m: m.group(1).upper(), s)
     s = re.sub(r"\bne (?=[a-zàâéèêîôûç])", "", s)
     s = re.sub(r"\bn['’](?!importe|empêche|est-ce)(?=[a-zàâéèêîôû])", "", s)
+    s = re.sub(r"\bselon (?!qu)", "d'après ", s)
+    s = re.sub(r"\bSelon (?!qu)", "D'après ", s)
     return re.sub(r"\bcela\b", "ça", s).replace("Cela ", "Ça ")
 
 
