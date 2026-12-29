@@ -15,6 +15,8 @@ import json
 import os
 import re
 
+from . import regle_short
+
 SEP = re.compile(r"(?<=[.!?…؟])(\s+)")
 LETTRES = "ABCD"
 AR = {"A": "أ", "B": "ب", "C": "ج", "D": "د"}
@@ -88,13 +90,13 @@ découpés dans l'enregistrement de ce {"podcast" if podcast else "live"}. Voici
 {liste}
 
 1) SHORTS : autant que le CONTENU le mérite, jamais un nombre fixe (24/12/2026) — seulement les passages VRAIMENT choc (au plus un par section) ;
-   jamais un passage moyen pour faire du nombre, 0 si rien n'est assez fort ; chacun = phrases CONSÉCUTIVES d'une même section, 70 à 140 mots au
-   total (30 à 55 s). Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
+   jamais un passage moyen pour faire du nombre, 0 si rien n'est assez fort ; chacun = phrases CONSÉCUTIVES d'une même section, 60 à 130 mots au
+   total (20 à 50 s). UNE seule idée, aucun bonjour ni introduction, jamais d'appel à s'abonner. Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
    chute forte (chiffre, question, accusation attribuée). Si sa 1re phrase dépend du contexte (« il », « ce pays », « cette
    affaire »), donne "debut_autonome" : la même phrase réécrite pour être comprise seule, SANS AUCUN fait nouveau.
 {VID}
 3) Pour chaque Short et chaque vidéo : "titre" (provocateur et original, 70 caractères max, {langue}), "description" (2 phrases,
-   {langue}), "hashtags" (3 à 6 : pays et sujet RÉELS DU PASSAGE seulement, jamais de tendance hors sujet{" ; un pays du Golfe UNIQUEMENT s'il est concerné par ce passage, et alors dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
+   {langue}), "hashtags" (4 à 6, et pour un Short le titre est une question ou une analyse : pays et sujet RÉELS DU PASSAGE seulement, jamais de tendance hors sujet{" ; un pays du Golfe UNIQUEMENT s'il est concerné par ce passage, et alors dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
    "tags" (8 à 12 mots-clés de recherche, sans #).
 Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "debut_autonome": "", "titre": "…", "description": "…",
 "hashtags": ["#…"], "tags": ["…"]}}], "videos": [{{"section": n, "fin": "…", "titre": "…", "description": "…", "hashtags": ["#…"], "tags": ["…"]}}]}}"""
@@ -109,13 +111,29 @@ Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "deb
         return None
     if podcast and isinstance(j, dict):
         j["videos"] = []                    # l'épisode EST la vidéo longue : jamais de 📼 reportage à recouper
-    return valider(j, sections)
+    refus = []
+    choix = valider(j, sections, refus)
+    if refus:           # l'IA corrige ses passages non conformes (une seule fois) ; on ne garde la 2e réponse que si elle est meilleure
+        print("   découpe : nouvel essai pour " + " · ".join(refus))
+        try:
+            j2 = ask_json(p + "\n\nTA RÉPONSE PRÉCÉDENTE A DES SHORTS REFUSÉS, choisis d'autres bornes de phrases : " + " ; ".join(refus))
+            if podcast and isinstance(j2, dict):
+                j2["videos"] = []
+            c2 = valider(j2, sections)
+            n1, n2 = (len((c or {}).get("shorts") or []) for c in (choix, c2))
+            if n2 > n1:
+                choix = {"shorts": c2["shorts"], "videos": (choix or {}).get("videos") or c2["videos"]}
+        except (Exception, SystemExit) as e:  # noqa: BLE001 - la 1re réponse reste valable
+            if type(e).__name__ == "IAPayanteEpuisee":
+                raise
+            print(f"   découpe : 2e essai impossible ({str(e)[:60]}), 1re réponse gardée")
+    return choix
 
 
 VIDEO_MOTS_MAX = 700        # ≈ 5 min de lecture : au-delà, trop longtemps sans écran en live (mesuré le 25/12 : 8 min de caméra seule → audience divisée par 2)
 
 
-def valider(j, sections):
+def valider(j, sections, refus=None):
     shorts, videos, pris = [], [], set()
     j = j if isinstance(j, dict) else {}
     for s in j.get("shorts") or []:
@@ -128,9 +146,11 @@ def valider(j, sections):
         ph = _phrases(sections[i]["text"])
         if not (0 <= de <= a < len(ph)):
             continue
-        n = _mots(" ".join(p for p, _ in ph[de:a + 1]))
-        if n < 45 or n > 190:
-            print(f"   découpe : short écarté (section {i + 1}) : {n} mots")
+        raison = regle_short.passage_ok(" ".join(p for p, _ in ph[de:a + 1]))
+        if raison:
+            print(f"   découpe : short écarté (section {i + 1}) : {raison}")
+            if refus is not None:
+                refus.append(f"section {i + 1}, phrases {de} à {a} : {raison}")
             continue
         pris.add(i)
         debut = str(s.get("debut_autonome") or "").strip()
