@@ -1,0 +1,35 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-011548.mp4
+[  0.0 min]    transcription Groq : 238 mots
+[  0.0 min]    transcription : 238 mots, parole jusqu'à 2:12
+[  0.0 min]    19 phrases, 2:12, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  0.6 min]    1 ouverture(s) choc : 0:00 (14 s) — 3 passage(s) vérifié(s)
+[  0.6 min] [3/4] Écriture de tes annonces et réactions…
+[  0.6 min]    vidéo : « tiktok-011548 » — chaîne inconnue
+[  1.2 min]    ⏱ rythme prévu : extrait 1 à 1:07, extrait 2 à 2:06, extrait 3 à 3:05
+[  1.2 min]    sujet retenu : L'expulsion par OQTF d'un étudiant étranger diplômé d'un master en santé publique admis en doctorat sous prétexte d'un parcours jugé non sérieux.
+[  1.3 min]    1 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  4.0 min]    ✅ faits : 4 affirmation(s) vérifiée(s) sur le web, 1 corrigée(s) ou retirée(s)
+[  4.4 min]    citation : « On devait avoir calomnié Joseph K., car, sans qu'il eût rien fait de mal, il fut arrêté un matin. » — Franz Kafka (vérifiée)
+[  4.4 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:15, extrait 2 à 2:14, extrait 3 à 3:17
+[  4.4 min]    CONTRÔLE CHARTE : 1 point(s) à corriger ❌
+[  4.4 min] ::warning title=CHARTE::négation avec « ne » : 3 fois
+[  4.4 min] [4/4] Commentaire de « tiktok-011548.mp4 »
+[  4.4 min] 
+[  4.4 min] Script : 813 mots ≈ 5.6 min de parole + 1.0 min de passages · 3 « écoutez ça » · ouverture choc à 0:00 · 264 s
+[  4.4 min] 
+[  4.4 min] IA utilisées : Gemini ×8
+[  4.4 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  4.4 min] 
+[  4.4 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  4.4 min] |---|---|---:|---:|---:|---:|
+[  4.4 min] | Gemini | gemini-3.8-flash | 8 | 12 680 | 36 678 | 32 681 |
+[  4.4 min] | Total | | 8 | 12 680 | 36 678 | 32 681 |
+[  4.4 min] 
+[  4.4 min] - Coût réel de ce run : 0.15 $ (Gemini au tarif payant)
+[  4.4 min] - Si tout passait par Gemini payant : 0.21 $ en 2.5 Flash, 0.46 $ en 3.5 Flash (dont 8 recherche(s) Google)
+[  4.4 min] 
