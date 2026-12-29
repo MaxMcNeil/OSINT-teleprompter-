@@ -82,7 +82,7 @@ DOCUMENT :
     if not meilleur or not meilleur["passages"]:
         raise SystemExit("Aucun passage du document retrouvé mot pour mot (document illisible, ou IA indisponible).")
     if not meilleur["ouvertures"]:
-        meilleur["ouvertures"] = [meilleur["passages"].pop(0)] if len(meilleur["passages"]) > 2 else [dict(meilleur["passages"][0])]
+        meilleur["ouvertures"] = [meilleur["passages"].pop(0)] if len(meilleur["passages"]) > 1 else [dict(meilleur["passages"][0])]
     return meilleur
 
 
