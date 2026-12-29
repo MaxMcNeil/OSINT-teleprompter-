@@ -1,5 +1,5 @@
 """⚡ COMMENTAIRE EN SHORT (28/12/2026) : la même vidéo / le même document, le même style de chaîne et la même structure
-(extrait choc → citation célèbre → ta réaction à chaud → « écoutez ça » → ta réaction → question ouverte), en alternance toi / la vidéo, 1 à 2 minutes.
+(extrait choc → citation célèbre → ta réaction à chaud → « écoutez ça » → ta réaction → question ouverte), en alternance toi / la vidéo, 20 à 55 secondes.
 Le Montage lit "format": "short" dans la liste et monte en 9:16. Choix « format = short » du workflow (FORMAT_VIDEO)."""
 from __future__ import annotations
 
@@ -10,9 +10,10 @@ import shutil
 import time
 
 from . import config, conformite, document, hors_contexte, llm, structure, verif_commentaire
+from . import regle_short
 
-OUV_MAX, PASSAGE_MAX = 8.0, 11.0
-PASSAGES_MAX = 3                   # après l'ouverture : 1 à 3 extraits selon le contenu, TOI entre chacun
+OUV_MAX, PASSAGE_MAX = 6.0, 9.0   # Short de 20 à 55 s au total, ta voix comprise
+PASSAGES_MAX = 1                   # après l'ouverture : 1 à 3 extraits selon le contenu, TOI entre chacun
 
 
 def actif() -> bool:
@@ -36,7 +37,7 @@ def ecrire(lang: dict, style: str, these: str, source: str, entendu: list, conte
     """Textes courts, dans le style de la chaîne. entendu : [citation d'ouverture, extrait 1, extrait 2…]."""
     extraits = entendu[1:]
     n = len(extraits)
-    prompt = f"""Tu écris le texte d'un SHORT YouTube (1 à 2 minutes) où un commentateur RÉAGIT, en {lang['nom']}, dans le style de sa
+    prompt = f"""Tu écris le texte d'un SHORT YouTube (20 à 55 SECONDES, extraits compris) où un commentateur RÉAGIT, en {lang['nom']}, dans le style de sa
 chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{', satire mordante' if style == 'satirique' else ''}.
 LANGAGE COURANT, parlé, comme à des gens chez lui ; jamais le phrasé d'un présentateur de JT ; en arabe : arabe parlé très
 simple. Phrases COURTES : 14 mots au plus. Chaque seconde compte : zéro salutation, zéro transition molle.{structure.regles_public(lang['code'])}
@@ -46,12 +47,12 @@ question ; tu n'inventes aucun fait, aucun chiffre, aucun lien. Jamais « nous /
 {('Angle : ' + these) if these else ''}
 Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation célèbre (ajoutée automatiquement, n'en écris pas).
 Écris :
-- "hook" : 2 phrases, 25 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
-{('- "blocs" : EXACTEMENT ' + str(n) + ' objets, un par extrait à venir, dans l’ordre. Le public alterne entre toi et la vidéo : tu dois parler PLUS que les extraits (contenu transformé, pas une rediffusion). Chaque objet : "annonce" (12 mots au plus, donne envie d’entendre CET extrait sans le citer) et "reaction" (30 à 40 mots, APRÈS cet extrait : pourquoi c’est grave, une chose que le spectateur ignorait seulement si elle est certaine, une phrase qui claque ; jamais deux fois la même idée) ;') if n else '- "blocs" : un seul objet, "annonce" vide, "reaction" de 55 à 70 mots : pourquoi c’est grave et une phrase finale qui claque ;'}
-- "conclusion" : 25 mots au plus : le verdict, puis une question OUVERTE qui divise ;
+- "hook" : 2 phrases, 18 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
+{('- "blocs" : EXACTEMENT ' + str(n) + ' objets, un par extrait à venir, dans l’ordre. Le public alterne entre toi et la vidéo : tu dois parler PLUS que les extraits (contenu transformé, pas une rediffusion). Chaque objet : "annonce" (12 mots au plus, donne envie d’entendre CET extrait sans le citer) et "reaction" (18 à 25 mots, APRÈS cet extrait : pourquoi c’est grave, une chose que le spectateur ignorait seulement si elle est certaine, une phrase qui claque ; jamais deux fois la même idée) ;') if n else '- "blocs" : un seul objet, "annonce" vide, "reaction" de 40 à 55 mots : pourquoi c’est grave et une phrase finale qui claque ;'}
+- "conclusion" : 18 mots au plus : le verdict, puis une question OUVERTE qui divise et renvoie au début (boucle) ;
 - "accroche" : 3 à 6 mots, le titre choc affiché à l'écran ;
-- "titre" : titre YouTube, 80 caractères au plus, provocateur, original, fidèle ;
-- "description" : 2 ou 3 phrases, puis 3 hashtags, puis les mots-clés séparés par des virgules (sans écrire le mot « tags ») ;
+- "titre" : titre YouTube, 80 caractères au plus, en question ou analyse (« Pourquoi… ? »), provocateur, fidèle ;
+- "description" : 2 ou 3 phrases, puis 4 à 6 hashtags (sujet + noms clés), puis les mots-clés séparés par des virgules (sans écrire le mot « tags ») ;
 - "tags" : 12 à 18 mots-clés de recherche, dont les 3 principales villes du ou des pays du sujet ;
 - "sujet" : une phrase.
 {chr(10).join(f'EXTRAIT {k} : « {x[:300]} »' for k, x in enumerate(extraits, 1))}
@@ -59,17 +60,32 @@ SOURCE (pour comprendre ; n'en cite rien d'autre) :
 {contexte[:4000]}
 Réponds UNIQUEMENT en JSON : {{"sujet": "", "accroche": "", "titre": "", "description": "", "tags": [], "hook": "",
 "blocs": [{{"annonce": "", "reaction": ""}}], "conclusion": ""}}"""
-    for _ in range(3):
-        j = llm.ask_json(prompt, temperature=0.8) or {}
+    # RÉDACTION CONTRÔLÉE (cahier des charges Short) : chaque règle est vérifiée par le code ; l'IA réécrit ce qui manque
+    meilleur, retour = None, ""
+    for _ in range(4):
+        j = llm.ask_json(prompt + retour, temperature=0.8) or {}
         bl = [x for x in j.get("blocs") or [] if isinstance(x, dict)][:max(1, n)]
-        if j.get("hook") and j.get("conclusion") and len(bl) == max(1, n) \
-                and all(x.get("reaction") and (x.get("annonce") or not n) for x in bl):
+        if not (j.get("hook") and j.get("conclusion") and len(bl) == max(1, n)
+                and all(x.get("reaction") and (x.get("annonce") or not n) for x in bl)):
+            continue
+        j["blocs"] = bl
+        defauts = regle_short.defauts_commentaire(j)
+        if meilleur is None or len(defauts) < meilleur[0]:
+            meilleur = (len(defauts), j)
+        if not defauts:
             break
-    else:
-        raise SystemExit("Short : script non écrit (réponse IA incomplète 3 fois) — relance.")
+        print("   réécriture : " + " · ".join(defauts))
+        retour = "\n\nTA RÉPONSE PRÉCÉDENTE NE RESPECTE PAS CES RÈGLES, corrige-les toutes : " + " ; ".join(defauts)
+    if meilleur is None:
+        raise SystemExit("Short : script non écrit (réponse IA incomplète) — relance.")
+    j, bl = meilleur[1], meilleur[1]["blocs"]
     corr = lambda t: hors_contexte.corriger(str(t or ""), lang["code"], llm.ask_json)[0] if t else ""   # noqa: E731
     j["blocs"] = [{"annonce": corr(x.get("annonce")), "reaction": corr(x["reaction"])} for x in bl]
     j.update(hook=corr(j["hook"]), conclusion=corr(j["conclusion"]))
+    # filet final, sans IA : salutation d'ouverture et appels à s'abonner retirés
+    j["hook"] = regle_short.nettoyer(j["hook"]) or j["hook"]
+    j["conclusion"] = regle_short.nettoyer(j["conclusion"]) or j["conclusion"]
+    j["blocs"] = [{"annonce": x["annonce"], "reaction": regle_short.nettoyer(x["reaction"]) or x["reaction"]} for x in j["blocs"]]
     return j
 
 
@@ -96,7 +112,7 @@ def youtube(j: dict, source: str) -> dict:
 def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, nom_json: str, requete: dict, t0: float) -> None:
     code = lang["code"]
     tete = {"ar": "▶ 🎙 COMMENTAIRE SHORT · اقرأ حتى النهاية : تسجيلك يذهب وحده إلى المونتاج"}.get(
-        code, "▶ 🎙 COMMENTAIRE SHORT (1 à 2 minutes) · lis jusqu'au bout : ton enregistrement part tout seul au montage")
+        code, "▶ 🎙 COMMENTAIRE SHORT (20 à 55 secondes) · lis jusqu'au bout : ton enregistrement part tout seul au montage")
     txt, n = conformite.nettoyer("\n".join(lignes).strip() + "\n")
     try:
         from . import charte
@@ -158,7 +174,7 @@ def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, tr
 def doc(a, out_root, lang, D, R, src, nom, travail, tete_cit, fin_cit, t0) -> str:
     court = lambda x: len(str(x.get("lu") or "").split())   # noqa: E731
     ouv = min(R["ouvertures"], key=court)
-    autres = [x for x in R["passages"] if x["citation"] != ouv["citation"] and court(x) <= 35]
+    autres = [x for x in R["passages"] if x["citation"] != ouv["citation"] and court(x) <= 22]          # 55 s au total
     ps = autres[:PASSAGES_MAX]
     meta = R["meta"]
     source = str(meta.get("source") or "ce document")
