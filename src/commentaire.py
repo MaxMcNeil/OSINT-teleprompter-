@@ -309,6 +309,39 @@ TRANSCRIPTION :
         o = ok(x or {})
         if o and not any(min(o["end"], q["end"]) - max(o["start"], q["start"]) > 0 for q in ouvs):
             ouvs.append(o)
+    # ⚡ LE HOOK (29/12/2026) : un jugement À PART, qui ne fait QUE chercher les moments les plus choc et les note ;
+    # le plus fort ouvre la vidéo, un 2e / 3e seulement s'il est lui aussi très fort (≥ 8/10), 30 s au plus au total
+    forts = []
+    try:
+        jh = llm.ask_json(f"""Voici la transcription d'une vidéo, en phrases numérotées. Trouve les moments les PLUS CHOQUANTS
+de TOUTE la vidéo (du début à la fin) : ceux qui font s'arrêter net quelqu'un qui scrolle (injustice flagrante, chiffre
+terrible, aveu, accusation grave, détresse). Une mise en place (« je n'aurais jamais cru faire cette vidéo ») n'est PAS
+un choc. Chaque moment : phrases consécutives, {P_MIN:.0f} à 15 secondes, compréhensible seul, idées différentes.
+Note chacun de 0 à 10. Titres en {lang['nom']}. start / end = NUMÉROS des phrases.
+JSON : {{"moments": [{{"start": n, "end": n, "titre": "...", "note": n}}]}} (6 au plus, le plus fort d'abord)
+
+TRANSCRIPTION :
+{lignes}""", temperature=0.2) or {}
+        notes = []
+        for x in (jh.get("moments") or [])[:8]:
+            o = ok(x or {})
+            if o:
+                try:
+                    notes.append((float(x.get("note") or 0), o))
+                except (TypeError, ValueError):
+                    notes.append((0.0, o))
+        total = 0.0
+        for note, o in sorted(notes, key=lambda v: -v[0]):
+            d = o["end"] - o["start"]
+            if forts and (note < 8 or total + d > OUV_MAX_TOTAL):
+                continue
+            if len(forts) < 3 and not any(min(o["end"], q["end"]) - max(o["start"], q["start"]) > 0 for q in forts):
+                forts.append(o)
+                total += d
+    except Exception as e:  # noqa: BLE001 - repli sur les ouvertures de la 1re réponse
+        print(f"   ! choix du hook à part impossible ({str(e)[:60]})")
+    if forts:
+        ouvs = forts
     reserve = ouvs[1:]
     if une_ouverture:   # Short : UNE seule ouverture est jouée → les autres ne doivent rien bloquer
         ouvs = ouvs[:1]
@@ -345,8 +378,9 @@ Donne jusqu'à {n_voulu - len(ps)} AUTRES passages, SEULEMENT s'ils sont forts e
         ouv = ouvs[0]
     if not ps:
         raise SystemExit("Aucun passage exploitable dans la vidéo commentée (transcription vide ou IA indisponible).")
-    if not ouv:
-        ouv = dict(ps[0])
+    if not ouv:       # aucune ouverture retenue : on en DÉPLACE une depuis les passages (jamais le même extrait 2 fois)
+        k = max(range(len(ps)), key=lambda i: (ps[i]["end"] - ps[i]["start"]) if i else 0)
+        ouv = ps.pop(k) if len(ps) > 1 else dict(ps[0])
         ouvs = [ouv]
     ouv = dict(ouv, suite=ouvs[1:])       # ouvertures 2 et 3 (si le contenu le justifie), jouées juste après la 1re
     return ouv, ps
