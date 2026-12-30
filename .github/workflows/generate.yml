@@ -233,6 +233,10 @@ jobs:
             if ! printf '%s' "${LIEN%%\?*}" | grep -qiE '\.(mp4|mov|m4v|webm|mkv)$'; then
               pip install -q -U "yt-dlp[default,curl-cffi]" >/dev/null 2>&1 || pip install -q -U yt-dlp >/dev/null 2>&1 || pip install -q yt-dlp
               ID=$(printf '%s' "$LIEN" | md5sum | cut -c1-8)
+              FB=""; if printf '%s' "$LIEN" | grep -qiE '(facebook\.com|fb\.watch|fb\.com)/'; then
+                FB=1; V0=$(timeout 60 python3 src/facebook_video.py lien "$LIEN" 2>/dev/null || true)      # « /share/r/… » → vrai lien
+                case "$V0" in http*) LIEN="$V0"; echo "Vrai lien Facebook : $LIEN" ;; esac
+              fi
               OK=""
               XA=()   # YouTube bloque souvent les serveurs GitHub : tes cookies (secret YT_COOKIES, facultatif) + jeton PO
               if printf '%s' "$LIEN" | grep -qiE 'youtu\.?be'; then
@@ -258,6 +262,10 @@ jobs:
                 if dl "${V[@]}"; then OK=1; break; fi
                 sleep $((essai * 8))
               done
+              if [ -z "$OK" ] && [ -n "$FB" ]; then      # Facebook : lecteur public, sans compte
+                mkdir -p "$RUNNER_TEMP/commentee"
+                python3 src/facebook_video.py telecharger "$LIEN" "$RUNNER_TEMP/commentee/Facebook_$ID.mp4" && OK=1 || true
+              fi
               # YouTube refuse encore (« not a bot ») : une autre adresse internet, Cloudflare WARP (gratuit, sans compte)
               if [ -z "$OK" ] && printf '%s' "$LIEN" | grep -qiE 'youtu\.?be' && grep -qiE 'not a bot|sign in|403' "$RUNNER_TEMP/ytdlp.err"; then
                 K=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
