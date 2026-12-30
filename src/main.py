@@ -341,6 +341,16 @@ def _miniature(a, ctx, sources, facts, queries, titre, d, problems):
     try:
         top_facts = sorted(facts, key=script.score, reverse=True)[:5]
         L, at, am, top3, note = thumb.build(ctx, sources, queries, titre, top_facts)
+        try:      # même prompt ultra travaillé que les autres workflows, nourri de l'analyse des 3 vidéos les plus vues
+            from . import llm as _llm, prompt_miniature
+            ctx_m = ("Faits : " + " ; ".join(f["fact"] for f in top_facts) + f". Sujet : {a.sujet}. Ce qui marche chez les concurrents : "
+                     + f"{at.get('ce_qui_fait_la_difference') or ''} {am.get('ce_qui_fait_la_difference') or ''} {' ; '.join(map(str, am.get('motifs_communs') or []))}")
+            r_m = prompt_miniature.fabriquer(lambda q: _llm.parse_json(_llm.text(_llm.ask(q, temperature=0.9, json_mode=True, fatal=False, gemini_d_abord=True))),
+                                             L.get("titre") or titre, ctx_m, str(ctx["lang"].get("code") or "").lower().startswith("ar"))
+            if r_m["ia"]:
+                L["_prompt"] = r_m["texte"]
+        except Exception as e:  # noqa: BLE001 - l'ancien prompt reste
+            print(f"   ! prompt de miniature : version simple gardée ({str(e)[:80]})")
         _w(os.path.join(d, "miniature.md"), thumb.render(a.sujet, titre, L, at, am, top3, note))
         print("   titre :", L.get("titre"), "|", note or "ok")
     except BaseException as e:  # ne jamais perdre le script pour la miniature
