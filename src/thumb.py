@@ -246,8 +246,8 @@ def render(sujet, titre_live, L, at, am, top3, note, img=None) -> str:
          f"**Titre** : {L.get('titre', '')}"]
     if L.get("titres_alternatifs"):
         o.append("**Variantes** : " + " · ".join(L["titres_alternatifs"]))
-    o += ["", "**À copier-coller dans ChatGPT, Gemini ou Ideogram** (miniature complète, texte compris) :", "",
-          "```", prompt_complet(L), "```", ""]
+    o += ["", "**À copier-coller dans Gemini, ChatGPT ou Grok** (miniature complète, texte compris) :", "",
+          "```", L.get("_prompt") or prompt_complet(L), "```", ""]
     if note:
         o += [f"> {note}", ""]
     return "\n".join(o) + "\n"
