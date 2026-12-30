@@ -1,0 +1,35 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : 23K_reactions_7.2K_shares_Bonjour_a_tous_moi_c_est_Cha-1689157542660596.mp4
+[  0.0 min]    transcription Groq : 407 mots
+[  0.0 min]    transcription : 407 mots, parole jusqu'à 2:57
+[  0.0 min]    39 phrases, 2:57, vidéo en « fr » → ton script en français
+[  0.0 min] [2/4] Choix de l'ouverture et de 4 passages…
+[  0.0 min]   1 clé Gemini PAYANTE chargée
+[  0.0 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.0 min]   > clé n°1 / gemini-3.8-flash
+[  0.8 min]    passage 2:22 écarté : extraits > 25% de ton commentaire (règles YouTube)
+[  0.8 min]    2 ouverture(s) choc : 1:38 (14 s), 0:22 (11 s) — 3 passage(s) vérifié(s)
+[  0.8 min] [3/4] Écriture de tes annonces et réactions…
+[  0.8 min]    vidéo : « 23K reactions 7.2K shares Bonjour a tous moi c est Cha-1689157542660596 » — chaîne inconnue
+[  1.3 min]    ⏱ rythme prévu : extrait 1 à 1:10, extrait 2 à 2:05, extrait 3 à 3:03
+[  1.3 min]    sujet retenu : La précarité explosive des retraités modestes en France face à la flambée du coût de la vie.
+[  3.2 min]    ✅ faits : 11 affirmation(s) vérifiée(s) sur le web, 2 corrigée(s) ou retirée(s)
+[  3.6 min]    citation : « C'est de l'enfer des pauvres qu'est fait le paradis des riches. » — Victor Hugo (vérifiée)
+[  3.6 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:15, extrait 2 à 2:11, extrait 3 à 3:09
+[  3.6 min]    CONTRÔLE CHARTE : 1 point(s) à corriger ❌
+[  3.6 min] ::warning title=CHARTE::négation avec « ne » : 3 fois
+[  3.6 min] [4/4] Commentaire de « 23K_reactions_7.2K_shares_Bonjour_a_tous_moi_c_est_Cha-1689157542660596.mp4 »
+[  3.6 min] 
+[  3.6 min] Script : 847 mots ≈ 5.8 min de parole + 1.0 min de passages · 3 « écoutez ça » · ouverture choc à 1:38 · 218 s
+[  3.6 min] 
+[  3.6 min] IA utilisées : Gemini ×9
+[  3.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  3.6 min] 
+[  3.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  3.6 min] |---|---|---:|---:|---:|---:|
+[  3.6 min] | Gemini | gemini-3.8-flash | 9 | 17 336 | 26 356 | 20 346 |
+[  3.6 min] | Total | | 9 | 17 336 | 26 356 | 20 346 |
+[  3.6 min] 
+[  3.6 min] - Coût réel de ce run : 0.11 $ (Gemini au tarif payant)
+[  3.6 min] - Si tout passait par Gemini payant : 0.23 $ en 2.5 Flash, 0.42 $ en 3.5 Flash (dont 11 recherche(s) Google)
+[  3.6 min] 
