@@ -32,6 +32,9 @@ SR = 24000                      # voix Gemini : PCM 16 bits mono 24 kHz
 VOL_ORIGINE = float(os.getenv("TRAD_VOL_ORIGINE", "0.10"))   # voix d'origine « à peine audible » (≈ −20 dB)
 TEMPO_MAX = 1.18                # au-delà, la phrase est raccourcie (nouvel appel), jamais une voix « accélérée »
 TEMPO_ABSOLU = 1.3
+BLOC_MAX = 8.0                  # (30/12) un bloc de voix : 8 s au plus, jamais par-dessus une vraie pause (avant : 16 s → la
+PAUSE = 0.28                    # voix off dérivait des lèvres) ; PAUSE = silence de la personne qui sépare deux blocs
+TEMPO_LENT = 0.90               # voix plus courte que la parole : ralentie un peu, pour finir avec la personne
 # caractères que la voix Gemini dit par seconde à débit vif (mesuré le 26/12 : 14,5 était trop → 34 phrases sur 62 accélérées)
 CPS = {"fr": 12.0, "en": 12.5, "it": 12.5, "es": 12.5, "de": 11.5, "pt": 12.5, "ar": 10.0}
 NOMS = {"fr": "français", "en": "anglais", "it": "italien", "es": "espagnol", "de": "allemand", "pt": "portugais",
@@ -88,6 +91,8 @@ Règles :
 - PARLÉ, naturel, comme on le dirait vraiment à voix haute ; phrases complètes.
 - LONGUEUR : chaque phrase doit tenir dans sa durée (\"max\" = nombre de caractères au plus). Si besoin, condense sans
   perdre l'information.
+- Une phrase longue peut être découpée en MORCEAUX aux pauses de la personne (un morceau sans point final continue dans le
+  suivant) : traduis morceau par morceau ; lus à la suite, ils forment une phrase naturelle, sans répétition.
 - Noms propres, lieux, sigles : exacts.{ar}"""
 
 
@@ -143,6 +148,57 @@ Réponds UNIQUEMENT en JSON : [{{"i": 0, "trad": "..."}}, …]""", temperature=0
     if isinstance(rep, dict):
         rep = next((v for v in rep.values() if isinstance(v, list)), [])
     return {int(x["i"]): str(x["trad"]).strip() for x in rep or [] if isinstance(x, dict) and str(x.get("trad") or "").strip()}
+
+
+# ------------------------------------------------------------------ 1b. le rythme de la personne
+def silences(video) -> list:
+    """[(début, fin)] des vraies pauses, mesurées sur le son (bande de la voix, seuil calé sur le volume de la vidéo)."""
+    try:
+        b = "highpass=f=180,lowpass=f=4000"
+
+        def ff(af):
+            return subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", video, "-vn", "-af", af, "-f", "null", "-"],
+                                  capture_output=True, text=True, timeout=900).stderr
+        moy = float(re.search(r"mean_volume:\s*(-?[\d.]+)", ff(b + ",volumedetect")).group(1))
+        r = ff(f"{b},silencedetect=n={max(-60, moy - 14):.1f}dB:d={PAUSE}")
+        d = [float(x) for x in re.findall(r"silence_start:\s*(-?[\d.]+)", r)]
+        f = [float(x) for x in re.findall(r"silence_end:\s*(-?[\d.]+)", r)]
+        return [(max(0.0, x), y) for x, y in zip(d, f + [1e9] * (len(d) - len(f)))]
+    except Exception:  # noqa: BLE001 - confort : sans mesure, les horaires des mots suffisent
+        return []
+
+
+def au_rythme(words, segs, sil) -> list:
+    """Phrases recoupées aux VRAIES pauses de la personne et recalées sur l'instant où elle reprend la parole."""
+    def pause(a, b):              # trou dans les horaires des mots, ou silence mesuré entre les deux
+        if b["t0"] - a["t1"] >= PAUSE + 0.1:
+            return True
+        m0, m1 = (a["t0"] + a["t1"]) / 2, (b["t0"] + b["t1"]) / 2
+        return any(min(m1, y) - max(m0, x) >= PAUSE * 0.8 for x, y in sil)
+    out = []
+    for s in segs:
+        mots = [w for w in words if w["t0"] >= s["t0"] - 0.01 and w["t1"] <= s["t1"] + 0.01]
+        if s["t1"] - s["t0"] <= 4.0 or len(mots) < 6:
+            out.append(dict(s))
+            continue
+        cur, lots = [mots[0]], []
+        for a, b in zip(mots, mots[1:]):
+            if len(cur) >= 3 and a["t1"] - cur[0]["t0"] >= 1.6 and mots[-1]["t1"] - b["t0"] >= 1.4 and pause(a, b):
+                lots.append(cur)
+                cur = []
+            cur.append(b)
+        lots.append(cur)
+        if len(lots) == 1:
+            out.append(dict(s))
+        else:
+            out += [{"i": 0, "t0": x[0]["t0"], "t1": x[-1]["t1"],
+                     "text": re.sub(r"\s+([,.;:!?؟،])", r"\1", " ".join(w["w"] for w in x))} for x in lots]
+    for i, s in enumerate(out):
+        s["i"] = i
+        e = next((y for x, y in sil if s["t0"] - 0.35 <= y <= s["t0"] + 0.6 and y < s["t1"] - 0.3), None)
+        if e is not None and (i == 0 or e >= out[i - 1]["t1"] - 0.6):
+            s["t0"] = round(e, 3)
+    return out
 
 
 # ------------------------------------------------------------------ 2. voix (Gemini TTS)
@@ -261,7 +317,7 @@ def dire(texte, voix, tgt) -> bytes:
                      "(quota journalier ? facturation ?) — rien de médiocre n'a été produit.")
 
 
-def _nettoyer_et_caler(pcm: bytes, creneau: float, tmp: str, k: int) -> tuple[bytes, float]:
+def _nettoyer_et_caler(pcm: bytes, creneau: float, tmp: str, k: int, parole: float = 0.0) -> tuple[bytes, float]:
     """Silences de début/fin retirés ; accélération douce si besoin. → (pcm, tempo appliqué)."""
     a, b = os.path.join(tmp, f"v{k}.raw"), os.path.join(tmp, f"v{k}b.raw")
     open(a, "wb").write(pcm)
@@ -274,6 +330,9 @@ def _nettoyer_et_caler(pcm: bytes, creneau: float, tmp: str, k: int) -> tuple[by
     tempo = 1.0
     if creneau > 0.3 and dur > creneau:
         tempo = min(TEMPO_ABSOLU, dur / creneau)
+    elif parole > 1.2 and 0.3 < dur < parole * 0.95:       # elle finirait avant la personne : un peu plus posée
+        tempo = max(TEMPO_LENT, dur / parole)
+    if tempo != 1.0:
         _run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", b, "-af",
               f"atempo={tempo:.4f}", "-f", "s16le", "-ar", str(SR), "-ac", "1", a])
         pcm = open(a, "rb").read()
@@ -350,6 +409,24 @@ def _polices(tgt):
     return "Noto Sans Arabic" if tgt == "ar" else "Noto Sans"
 
 
+def _detecteur_pret() -> None:
+    """Le détecteur de texte n'est installé que pour une vidéo à traduire (les autres runs n'attendent rien)."""
+    try:
+        import cv2  # noqa: F401
+        import rapidocr_onnxruntime  # noqa: F401
+    except ImportError:
+        import importlib
+        import sys
+        pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check"]
+        try:
+            _run(pip + ["--no-deps", "rapidocr-onnxruntime==1.4.4"], timeout=240)
+            _run(pip + ["opencv-python-headless", "onnxruntime", "numpy", "pyclipper", "shapely", "six", "pillow", "pyyaml",
+                        "tqdm"], timeout=400)
+            importlib.invalidate_caches()
+        except Exception as e:  # noqa: BLE001
+            print(f"   ! détecteur de sous-titres non installé ({type(e).__name__}) : ceux d'origine ne seront pas floutés")
+
+
 def assembler(video, voix_wav, evts_phr, tgt, sortie, tmp, info):
     W, H = info["w"] or 1080, info["h"] or 1920
     W, H = W - W % 2, H - H % 2
@@ -364,6 +441,10 @@ def assembler(video, voix_wav, evts_phr, tgt, sortie, tmp, info):
     ass = os.path.join(tmp, "st.ass")
     ecrire_ass(evenements(evts_phr, max_car, info["dur"]), W, H, bandeau, police, taille, max_car, ass)
     hv = H - bandeau
+    # sous-titres d'origine incrustés (autre langue) : floutés, pour ne jamais avoir deux langues à l'écran
+    _detecteur_pret()
+    from . import soustitres_origine as SO
+    masque = SO.preparer(video, info["dur"], tmp, log=lambda m: print("   " + m))
     vf = (f"[0:v]setsar=1,split[a][b];"
           f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},scale={max(2, W // 8)}:{max(2, H // 8)},"
           f"boxblur=6:2,scale={W}:{H},eq=brightness=-0.18:saturation=0.6[fond];"
@@ -378,11 +459,20 @@ def assembler(video, voix_wav, evts_phr, tgt, sortie, tmp, info):
               f"[o][t]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
     else:
         af = "[1:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
-    _run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", voix_wav, "-filter_complex", vf + ";" + af,
-          "-map", "[v]", "-map", "[a]", "-t", f"{info['dur']:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-          "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart",
-          "-metadata", f"comment=Traduit (voix off {tgt}) — sous-titres incrustés", "-metadata:s:a:0", f"language={tgt}",
-          sortie], timeout=3600)
+
+    def rendre(filtres):
+        _run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", voix_wav, "-filter_complex", filtres + ";" + af,
+              "-map", "[v]", "-map", "[a]", "-t", f"{info['dur']:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+              "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart",
+              "-metadata", f"comment=Traduit (voix off {tgt}) — sous-titres incrustés", "-metadata:s:a:0", f"language={tgt}",
+              sortie], timeout=3600)
+    try:
+        rendre(SO.filtre(masque, "[0:v]", "[propre]") + ";" + vf.replace("[0:v]", "[propre]", 1) if masque else vf)
+    except subprocess.SubprocessError:
+        if not masque:
+            raise
+        print("   ! rendu avec les sous-titres d'origine floutés impossible → refait sans les flouter")
+        rendre(vf)
 
 
 # ------------------------------------------------------------------ point d'entrée
@@ -407,6 +497,10 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         n = len(phr)
     else:
         segs = phrases_fn(words)
+        n0 = len(segs)
+        segs = au_rythme(words, segs, silences(video)) or segs
+        if len(segs) != n0:
+            print(f"   rythme : {n0} phrases recoupées en {len(segs)} morceaux aux pauses de la personne")
         audio = _audio_pour_gemini(video, tmp)
         print(f"   traduction de {len(segs)} phrases ({src} → {tgt})" + (" — Gemini écoute la vidéo (voix homme/femme)" if audio else ""))
         items = traduire_textes(segs, tgt, src, audio)
@@ -426,7 +520,7 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         grp = []
         for x in items:
             g = grp[-1] if grp else None
-            if g and g["voix"] == x["voix"] and x["t0"] - g["t1"] < 0.35 and x["t1"] - g["t0"] <= 16:
+            if g and g["voix"] == x["voix"] and x["t0"] - g["t1"] < PAUSE and x["t1"] - g["t0"] <= BLOC_MAX:
                 g.update(t1=x["t1"], trad=f"{g['trad']} {x['trad']}")
             else:
                 grp.append(dict(x))
@@ -475,7 +569,7 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         piste = bytearray(int(info["dur"] * SR) * 2)
         tempos = []
         for k, x in enumerate(items):
-            p, tempo = _nettoyer_et_caler(pcm[x["i"]], x["creneau"], tmp, k)
+            p, tempo = _nettoyer_et_caler(pcm[x["i"]], x["creneau"], tmp, k, x["t1"] - x["t0"])
             tempos.append(tempo)
             a = int(x["t0"] * SR) * 2
             p = p[: max(0, len(piste) - a)]
