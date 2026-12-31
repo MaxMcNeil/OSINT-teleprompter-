@@ -17,6 +17,10 @@ on:
         description: "Mode commentaire — 📋 COLLE ICI LE LIEN de la vidéo (+ facultatif, après un espace : le lien de la SOURCE D'ORIGINE, ex. la vidéo YouTube du média que le TikTok a repris → le script cite ce média, jamais un média deviné) (TikTok → Partager → Copier le lien ; marche aussi avec YouTube, X, Instagram, Facebook ; le texte complet copié par TikTok marche aussi) : elle est téléchargée ici et déposée toute seule dans Google Drive → montage-joints pour le Montage. VIDE = la vidéo la plus RÉCENTE déposée dans montage-joints (hors ta vidéo « moi… »). Ou le nom exact d'un fichier de montage-joints"
         required: false
         default: ""
+      video_2:
+        description: "⚔ Mode commentaire, FACULTATIF — lien (ou nom de fichier Drive) d'une 2e VIDÉO à confronter à la première. La 1re reste le fil conducteur ; à chaque point, l'IA cherche dans la 2e ce qui lui répond (contradiction, même personne qui se contredit, personne mise en cause, preuve, confirmation…). Vide = commentaire d'une seule vidéo, comme d'habitude"
+        required: false
+        default: ""
       sujet:
         description: "Sujet du live (facultatif si tu donnes des titres ou une capture)"
         required: false
@@ -77,6 +81,10 @@ on:
         required: false
         default: live
       video_commentee:
+        type: string
+        required: false
+        default: ""
+      video_2:
         type: string
         required: false
         default: ""
@@ -428,6 +436,42 @@ jobs:
           { echo "VIDEO_COMMENTEE=$RUNNER_TEMP/commentee/$NOM"; echo "VIDEO_COMMENTEE_NOM=$NOM"; } >> "$GITHUB_ENV"
           echo "### 🎬 Vidéo commentée : $NOM (lue dans Drive « $DOSSIER », laissée en place)" >> "$GITHUB_STEP_SUMMARY"
 
+      # ⚔ 2e VIDÉO à confronter à la première (31/12/2026) : nom d'un fichier de Drive « montage-joints-croise » (partage Termux) ou lien.
+      #    Introuvable = le run s'arrête et le dit : jamais un commentaire d'une seule vidéo à la place, en silence.
+      - name: Commentaire croisé — 2e vidéo
+        if: startsWith(inputs.mode, 'commentaire') && inputs.video_2 != ''
+        env:
+          LIEN2: ${{ inputs.video_2 }}
+        run: |
+          D="$RUNNER_TEMP/commentee2"; mkdir -p "$D"; R="${DRIVE_DEST%%:*}"; OK=""
+          U=$(printf '%s' "$LIEN2" | grep -oE 'https?://[^[:space:]"<>|]+' | head -n1 || true)
+          if [ -z "$U" ]; then
+            [ -n "$R" ] || { echo "::error title=Accès Drive manquant::secret RCLONE_CONF absent : impossible de lire la 2e vidéo « $LIEN2 »."; exit 1; }
+            N=$(basename "$LIEN2")
+            for dos in montage-joints-croise montage-joints; do rclone copyto "$R:$dos/$N" "$D/$N" --retries 5 -q 2>/dev/null && [ -s "$D/$N" ] && { OK=1; break; }; done
+          else
+            command -v yt-dlp >/dev/null || pip install -q -U "yt-dlp[default,curl-cffi]" || pip install -q yt-dlp
+            case "$U" in *facebook.com*|*fb.watch*|*fb.com*) V0=$(timeout 60 python3 src/facebook_video.py lien "$U" 2>/dev/null || true); case "$V0" in http*) U="$V0" ;; esac ;; esac
+            for V in "" "--extractor-args youtube:player_client=tv" "--extractor-args youtube:player_client=mweb" "--proxy socks5://127.0.0.1:40000"; do
+              case "$V" in *proxy*) command -v warp-cli >/dev/null || continue ;; esac
+              yt-dlp --no-playlist --no-warnings -q --retries 5 --restrict-filenames $V -f "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4 \
+                -o "$D/%(extractor_key)s_%(uploader_id|uploader|inconnu).40s_%(id)s.%(ext)s" "$U" 2> "$RUNNER_TEMP/ytdlp2.err" && { OK=1; break; }
+              sleep 6
+            done
+            case "$U" in *facebook.com*|*fb.watch*|*fb.com*) [ -n "$OK" ] || { python3 src/facebook_video.py telecharger "$U" "$D/Facebook_2.mp4" && OK=1 || true; } ;; esac
+            case "$U" in *tiktok.com*) [ -n "$OK" ] || {
+              J=$(curl -s --max-time 40 --get --data-urlencode "url=$U" --data "hd=1" https://www.tikwm.com/api/ || true)
+              P=$(printf '%s' "$J" | jq -r '.data.hdplay // .data.play // empty' 2>/dev/null || true); case "$P" in ""|http*) ;; *) P="https://www.tikwm.com$P" ;; esac
+              [ -n "$P" ] && curl -fsSL --max-time 300 --retry 3 -o "$D/TikTok_2.mp4" "$P" && OK=1 || true; } ;; esac
+          fi
+          F=$(find "$D" -type f -size +50k | head -1)
+          if [ -z "$OK" ] || [ -z "$F" ]; then
+            echo "::error title=2e vidéo introuvable::« $LIEN2 » — $(tail -c 200 "$RUNNER_TEMP/ytdlp2.err" 2>/dev/null | tr '\n' ' '). Partage la 1re vidéo à nouveau depuis Termux et colle le lien de la 2e : ton téléphone, lui, sait la télécharger."
+            exit 1
+          fi
+          { echo "VIDEO_2=$F"; echo "VIDEO_2_NOM=$(basename "$F")"; } >> "$GITHUB_ENV"
+          echo "### ⚔ 2e vidéo à confronter : $(basename "$F")" >> "$GITHUB_STEP_SUMMARY"
+
       # 🌍 YouTube propose parfois la vidéo dans plusieurs langues (pistes audio doublées) : si une piste existe dans la
       #    langue de TON script, elle sert de voix à la traduction (pas de voix de synthèse). Jamais bloquant.
       - name: Commentaire — doublage YouTube dans ta langue (s'il existe)
@@ -595,7 +639,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video-traduite
-          path: ${{ runner.temp }}/commentee/*__*.mp4
+          path: |
+            ${{ runner.temp }}/commentee/*__*.mp4
+            ${{ runner.temp }}/commentee/croise_*.mp4
           retention-days: 3
           if-no-files-found: ignore
 
@@ -615,6 +661,10 @@ jobs:
           if [ -n "$O" ] && [ "$O" != "$N" ] && rclone lsf "$DRIVE_DEST/$O" 2>/dev/null | grep -q .; then
             rclone moveto "$DRIVE_DEST/$O" "$R:montage-joints-utilises/vo-$(date -u +%Y%m%d-%H%M)/$O" -q \
               && echo "originale rangée : montage-joints-utilises/vo-…/$O" || echo "::warning::originale laissée dans montage-joints ($O)"
+          fi
+          if [ "$(jq -r '.croise // 0' "$J")" != 0 ]; then
+            echo "### ⚔ Deux vidéos croisées : extraits réunis dans « $N » (Drive montage-joints), dans l'ordre de ton script. Le Montage la lit tout seul." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           { echo "### 🌍 Vidéo traduite déposée dans Drive montage-joints : $N"; echo
             echo "Langue d'origine : $(jq -r .langue_origine "$J") · $(jq -r 'if .doublage_youtube then "doublage YouTube" else "voix off Gemini" end' "$J") · l'originale est rangée dans montage-joints-utilises/vo-…"; } >> "$GITHUB_STEP_SUMMARY"

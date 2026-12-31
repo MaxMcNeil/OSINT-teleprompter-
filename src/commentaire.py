@@ -217,38 +217,8 @@ def _fmt(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
 
-def choisir(S: list, lang: dict, n_voulu: int, these: str = "",
-            une_ouverture: bool = False) -> tuple[dict | None, list]:
-    """(ouverture, passages dans l'ordre de la vidéo) — tous vérifiés."""
-    lignes = "\n".join(f"[{s['i']}] {_fmt(s['t0'])} ({max(1, round(s['t1'] - s['t0']))}s) {s['text'][:300]}" for s in S)
-    prompt = f"""Tu prépares une vidéo YouTube où un commentateur RÉAGIT à une vidéo. Le commentateur parle {lang['nom']} ;
-la vidéo commentée peut être dans une autre langue (code détecté : {lang.get('video', '?')}) : les TITRES sont écrits en
-{lang['nom']}, quelle que soit la langue de la vidéo.
-Voici la transcription de la vidéo commentée, en phrases numérotées : [numéro] horaire (durée) texte.
-
-1. OUVERTURES : les passages LES PLUS CHOQUANTS / controversés / forts de toute la vidéo, DU PLUS FORT AU MOINS FORT. Ils
-   ouvriront la vidéo, avant tout, l'un après l'autre. Combien : 1, 2 ou 3 SELON LE CONTENU — un seul s'il n'y a qu'un
-   moment vraiment choc ; 2 ou 3 seulement si chacun est aussi fort et apporte un choc DIFFÉRENT (jamais deux fois la même
-   idée, jamais un passage moyen pour faire nombre). Phrases entières ; À ELLES TOUTES 30 SECONDES AU PLUS
-   (règles YouTube : extraits courts, le commentaire domine) — avec 2 ou 3 ouvertures, chacune courte (8 à 15 s).
-2. PASSAGES : AU PLUS {n_voulu} passages à faire écouter (MOINS s'il n'y en a pas assez de vraiment forts : la qualité
-   prime), DANS L'ORDRE DE LA VIDÉO, qui portent le SUJET de la vidéo : faits, accusations, chiffres, déclarations fortes,
-   contradictions. JAMAIS : une blague, un jeu de mots, une digression, un aparté, une référence incompréhensible hors
-   contexte (ex. « une sorte de balibakayoko inversé », « je vais faire un petit bracelet électronique »), une moquerie
-   gratuite, une transition. Un passage s'arrête AVANT une digression ou une blague qui suit. Chaque passage : phrases CONSÉCUTIVES, de {P_MIN:.0f} à
-   {P_MAX:.0f} secondes au total (additionne les durées), compréhensible seul, qui commence au début d'une phrase et finit à
-   la fin d'une phrase. Les passages ne se chevauchent pas. Aucun passage ne reprend une ouverture (déjà entendue).
-3. Pour chaque passage : un titre court (3 à 7 mots) qui annonce ce qui va suivre, fidèle à ce qui est dit.
-{('Angle du commentateur : ' + these) if these else ''}
-start / end = NUMÉROS des phrases entre crochets (pas des horaires).
-Réponds UNIQUEMENT en JSON : {{"ouvertures": [{{"start": n, "end": n, "titre": "..."}}],
-"passages": [{{"start": n, "end": n, "titre": "..."}}]}}
-
-TRANSCRIPTION :
-{lignes}"""
-    j = llm.ask_json(prompt, temperature=0.3) or {}
-    rejets: list = []
-
+def borneur(S: list, rejets: list):
+    """Rend ok(x) : l'extrait {"start", "end", "titre"} proposé par l'IA → passage vérifié (phrases entières, durée), ou None."""
     def idx(v, fin=False):
         """Numéro de phrase. Tolère une réponse en horaire (« 1:27 », 87.5) : la phrase qui contient cet instant."""
         if isinstance(v, str) and ":" in v:
@@ -302,6 +272,42 @@ TRANSCRIPTION :
         return {"a": a, "b": b, "start": round(S[a]["t0"], 3), "end": round(S[b]["t1"], 3),
                 "titre": " ".join(str(x.get("titre") or "").split())[:70],
                 "citation": " ".join(s["text"] for s in S[a:b + 1])}
+    return ok
+
+
+def choisir(S: list, lang: dict, n_voulu: int, these: str = "",
+            une_ouverture: bool = False) -> tuple[dict | None, list]:
+    """(ouverture, passages dans l'ordre de la vidéo) — tous vérifiés."""
+    lignes = "\n".join(f"[{s['i']}] {_fmt(s['t0'])} ({max(1, round(s['t1'] - s['t0']))}s) {s['text'][:300]}" for s in S)
+    prompt = f"""Tu prépares une vidéo YouTube où un commentateur RÉAGIT à une vidéo. Le commentateur parle {lang['nom']} ;
+la vidéo commentée peut être dans une autre langue (code détecté : {lang.get('video', '?')}) : les TITRES sont écrits en
+{lang['nom']}, quelle que soit la langue de la vidéo.
+Voici la transcription de la vidéo commentée, en phrases numérotées : [numéro] horaire (durée) texte.
+
+1. OUVERTURES : les passages LES PLUS CHOQUANTS / controversés / forts de toute la vidéo, DU PLUS FORT AU MOINS FORT. Ils
+   ouvriront la vidéo, avant tout, l'un après l'autre. Combien : 1, 2 ou 3 SELON LE CONTENU — un seul s'il n'y a qu'un
+   moment vraiment choc ; 2 ou 3 seulement si chacun est aussi fort et apporte un choc DIFFÉRENT (jamais deux fois la même
+   idée, jamais un passage moyen pour faire nombre). Phrases entières ; À ELLES TOUTES 30 SECONDES AU PLUS
+   (règles YouTube : extraits courts, le commentaire domine) — avec 2 ou 3 ouvertures, chacune courte (8 à 15 s).
+2. PASSAGES : AU PLUS {n_voulu} passages à faire écouter (MOINS s'il n'y en a pas assez de vraiment forts : la qualité
+   prime), DANS L'ORDRE DE LA VIDÉO, qui portent le SUJET de la vidéo : faits, accusations, chiffres, déclarations fortes,
+   contradictions. JAMAIS : une blague, un jeu de mots, une digression, un aparté, une référence incompréhensible hors
+   contexte (ex. « une sorte de balibakayoko inversé », « je vais faire un petit bracelet électronique »), une moquerie
+   gratuite, une transition. Un passage s'arrête AVANT une digression ou une blague qui suit. Chaque passage : phrases CONSÉCUTIVES, de {P_MIN:.0f} à
+   {P_MAX:.0f} secondes au total (additionne les durées), compréhensible seul, qui commence au début d'une phrase et finit à
+   la fin d'une phrase. Les passages ne se chevauchent pas. Aucun passage ne reprend une ouverture (déjà entendue).
+3. Pour chaque passage : un titre court (3 à 7 mots) qui annonce ce qui va suivre, fidèle à ce qui est dit.
+{('Angle du commentateur : ' + these) if these else ''}
+start / end = NUMÉROS des phrases entre crochets (pas des horaires).
+Réponds UNIQUEMENT en JSON : {{"ouvertures": [{{"start": n, "end": n, "titre": "..."}}],
+"passages": [{{"start": n, "end": n, "titre": "..."}}]}}
+
+TRANSCRIPTION :
+{lignes}"""
+    j = llm.ask_json(prompt, temperature=0.3) or {}
+    rejets: list = []
+
+    ok = borneur(S, rejets)
     # 1 à 3 ouvertures choc, du plus fort au moins fort, sans chevauchement (ancienne forme « ouverture » acceptée)
     brut = j.get("ouvertures") if isinstance(j.get("ouvertures"), list) else [j.get("ouverture") or {}]
     ouvs: list = []
@@ -442,6 +448,7 @@ def infos_video(video_nom: str) -> dict:
             if sn:
                 info["titre"] = sn.get("title") or info["titre"]
                 info["chaine"] = re.sub(r"\s+-\s*([^-]{3,})$", r" (\1)", sn.get("channelTitle") or "").strip()
+                info["date"] = str(sn.get("publishedAt") or "")[:10]
             else:                   # ce n'était pas un identifiant YouTube : nom du fichier entier
                 info["titre"], info["id"] = re.sub(r"[_\s]+", " ", base).strip(" -_"), ""
         except Exception as e:
@@ -651,7 +658,7 @@ def _rythme_temps(c: dict, ps: list, hook: str, intro: str, blocs: dict, citatio
 
 
 def ecrire(lang: dict, style: str, these: str, ouv: dict, ps: list, mots_cible: int, info: dict | None = None,
-           transcription: str = "", wpm: float = 0, accueil_mots: int = 0) -> dict:
+           transcription: str = "", wpm: float = 0, accueil_mots: int = 0, croise: dict | None = None) -> dict:
     dec = DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"])
     info = info or {}
     src = (f"la chaîne « {info['chaine']} »" if info.get("chaine") else "l'auteur de cette vidéo")
@@ -696,7 +703,7 @@ dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SA
 s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(PRECEDENTS_SURS)}. N'invente JAMAIS une
 affaire, un « club », un « plan » ou un scandale (toute autre référence est retirée du script) ; dans le doute, une question à la
 place. Zéro phrase neutre.
-Écris :
+{croise["consigne"] if croise else ""}Écris :
 - "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
   inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
@@ -729,7 +736,7 @@ PASSAGES :
 {liste}
 
 TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
-{transcription[:3000]}"""
+{croise["contexte"] if croise else transcription[:3000]}"""
     cib = _rythme_cibles(ps, wpm or config.WPM, accueil_mots, lang["code"] == "fr")
     if cib:     # 📏 un extrait commenté CHAQUE minute pendant les 3 premières minutes (hors ouverture choc)
         prompt = prompt.replace('- "hook" : 3 à 6 phrases COURTES', '- "hook" : 3 à 4 phrases COURTES')
@@ -917,6 +924,28 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     print(f"   {len(S)} phrases, {_fmt(dur_v)}, vidéo en « {lang['video']} » → ton script en {lang['nom']}")
     mots = round(a.duree * a.wpm)
     from . import commentaire_short as court
+    # ⚔ (31/12/2026) DEUX VIDÉOS : la 1re est le référentiel, la 2e lui répond point par point. Les extraits choisis sont réunis dans
+    # UN fichier, dans l'ordre du script : la suite de la chaîne le traite comme une vidéo commentée ordinaire
+    cr, v2 = None, os.getenv("VIDEO_2", "")
+    if v2:
+        if not os.path.exists(v2):
+            raise SystemExit(f"2e vidéo introuvable : {v2}")
+        from . import croise
+        cr = croise.preparer(a, video, video_nom, words, S, lang, v2, os.getenv("VIDEO_2_NOM") or os.path.basename(v2))
+        if cr:
+            TRADUCTION.clear()
+            TRADUCTION.update({"origine": cr["origines"][0], "langue_origine": "deux vidéos", "fichier": cr["video"], "phrases": 0,
+                               "doublage_youtube": False, "croise": cr["paires"]})
+            video, video_nom, words, S = cr["video"], cr["nom"], cr["words"], cr["S"]
+        else:
+            avis = ("⚠ DEUXIÈME VIDÉO NON UTILISÉE : l'IA n'a trouvé aucun passage qui réponde vraiment à la première (rien n'est inventé). "
+                    "Le script commente la première vidéo seule.")
+            print("   " + avis)
+            if os.getenv("GITHUB_STEP_SUMMARY"):
+                open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(f"### {avis}\n\n")
+    if court.actif() and cr:
+        return court.video(a, out_root, lang, S, words, cr["ouv"], cr["ps"], cr["info"], video_nom, DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"]),
+                           TRADUCTION, t0, cr)
     if court.actif():       # ⚡ SHORT : ouverture choc + un passage, script d'une minute, montage 9:16
         print("[2/4] Short : choix de l'ouverture choc et du passage le plus fort…")
         ouv, ps = choisir(S, lang, court.PASSAGES_MAX, a.these, une_ouverture=True)
@@ -925,8 +954,11 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     n = max(4, min(14, round(a.duree / 2)))           # ≈ un passage toutes les 2 min de ton commentaire
     n = min(n, max(3, round(dur_v / 35)))              # …mais jamais plus que la vidéo commentée n'en contient de forts
                                                        # (vidéo de 3 min : 5 au plus — sinon blagues et apartés y passent)
-    print(f"[2/4] Choix de l'ouverture et de {n} passages…")
-    ouv, ps = choisir(S, lang, n, a.these)
+    if cr:                                             # deux vidéos croisées : déjà choisi, vérifié et limité
+        ouv, ps = cr["ouv"], cr["ps"]
+    else:
+        print(f"[2/4] Choix de l'ouverture et de {n} passages…")
+        ouv, ps = choisir(S, lang, n, a.these)
     # RÈGLES YOUTUBE (contenu réutilisé / droits d'auteur) : TON commentaire doit dominer, les extraits restent courts.
     #  • ouvertures enchaînées : 30 s au total au plus (la 1re, la plus forte, est toujours gardée) ;
     #  • tous les extraits réunis : au plus 25 % de la durée de ton commentaire (les derniers passages sautent sinon).
@@ -936,8 +968,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             suite.append(o); tot += o["end"] - o["start"]
         else:
             print(f"   ouverture {_fmt(o['start'])} écartée : plus de {OUV_MAX_TOTAL:.0f} s d'extraits d'affilée (règles YouTube)")
-    ouv["suite"] = suite
-    cap = max(60.0, EXTRAITS_MAX_PART * a.duree * 60)
+    ouv["suite"] = suite if not cr else ouv.get("suite") or []
+    cap = float("inf") if cr else max(60.0, EXTRAITS_MAX_PART * a.duree * 60)
     while len(ps) > 3 and tot + sum(p["end"] - p["start"] for p in ps) > cap:   # 3 gardés : un extrait par minute au début
         x = ps.pop()
         print(f"   passage {_fmt(x['start'])} écarté : extraits > {EXTRAITS_MAX_PART:.0%} de ton commentaire (règles YouTube)")
@@ -947,10 +979,10 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     print(f"   {1 + len(ouv.get('suite') or [])} ouverture(s) choc : " + ", ".join(f"{_fmt(o['start'])} ({o['end'] - o['start']:.0f} s)" for o in [ouv] + list(ouv.get("suite") or []))
           + f" — {len(ps)} passage(s) vérifié(s)")
     print("[3/4] Écriture de tes annonces et réactions…")
-    info = infos_video(TRADUCTION.get("origine") or video_nom)   # titre / chaîne : d'après le nom d'ORIGINE (id YouTube)
+    info = cr["info"] if cr else infos_video(TRADUCTION.get("origine") or video_nom)   # titre / chaîne : d'après le nom d'ORIGINE (id YouTube)
     print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
     tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
-                len(str(structure.chaine(lang["code"]).get("accueil") or "").split()))
+                len(str(structure.chaine(lang["code"]).get("accueil") or "").split()), cr)
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
@@ -983,7 +1015,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
            "## Citation, hook, accueil", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(ps, tx["blocs"])):
         L += [b["annonce"] or f"{p['titre']}.", "", f"🎬 {DEC} !", "", (f"[ ne pas lire — on entend (VO) : « {_court(p['citation'], 320)} » — en clair : « {_court(b['traduction'], 360)} » ]"
-                 if b.get("traduction") else f"[ ne pas lire — on entend : « {_court(p['citation'], 320)} » ]"), "",
+                 if b.get("traduction") else f"[ ne pas lire — on entend{' (' + p['source'] + ')' if p.get('source') else ''} : « {_court(p['citation'], 320)} » ]"), "",
               b["reaction"] or "[ ta réaction, librement ]", ""]
         ann += [f"## {k + 1}. {p['titre']}  ({_fmt(p['start'])} → {_fmt(p['end'])}, {p['end'] - p['start']:.0f} s)", "",
                 b["annonce"], "", f"> 🎬 **{DEC} !** — « {p['citation']} »" + (f"\n>\n> *{b['traduction']}*" if b.get("traduction") else ""), "", b["reaction"], ""]
@@ -1025,8 +1057,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     data = {"version": 1, "video": video_nom, "langue": lang["code"], "declencheur": dec,
             "ouverture": {k: ouv[k] for k in ("start", "end", "titre", "citation")},
             # 1 à 3 ouvertures choc (du plus fort au moins fort) : le montage les enchaîne toutes au début, dans cet ordre
-            "ouvertures": [{k: o[k] for k in ("start", "end", "titre", "citation")} for o in [ouv] + list(ouv.get("suite") or [])],
-            "passages": [{"n": k + 1, **{x: p[x] for x in ("start", "end", "titre", "citation")},
+            "ouvertures": [{k: o[k] for k in ("start", "end", "titre", "citation", "source") if k in o} for o in [ouv] + list(ouv.get("suite") or [])],
+            "passages": [{"n": k + 1, **{x: p[x] for x in ("start", "end", "titre", "citation")}, **({"source": p["source"]} if p.get("source") else {}),
                           "annonce": tx["blocs"][k]["annonce"]} for k, p in enumerate(ps)],
             "transcription": words}
     json.dump(data, open(os.path.join(d, "passages.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -1042,7 +1074,11 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
            + (f"\n\n🌍 Vidéo d'origine en « {TRADUCTION['langue_origine']} » (« {TRADUCTION['origine']} ») : TRADUITE avant le script "
               f"({'doublage YouTube' if TRADUCTION.get('doublage_youtube') else 'voix off Gemini'}, voix d'origine à peine audible, "
               f"gros sous-titres en haut) → script écrit d'après la version traduite, extraits coupés dedans."
-              if TRADUCTION else "")
+              if TRADUCTION and not cr else "")
+           + ("\n\n⚔ DEUX VIDÉOS CROISÉES — " + cr["plan"]["comp"].get("rapport", "") + "".join(
+               f"\n- {_fmt(p['p1']['source_start'])} (1re vidéo)" + (f" ↔ {_fmt(p['p2']['source_start'])} (2e vidéo) : **{p['lien'].replace('_', ' ')}** — {p['pourquoi']}"
+                                                                   if p["p2"] else " : pas de réponse solide dans la 2e vidéo, commenté seul")
+               for p in cr["plan"]["points"]) if cr else "")
            + (f"\n\nIA utilisées : {llm.usage()}" if llm.usage() else ""))
     print("[4/4] " + msg.replace("**", ""))
     if os.getenv("GITHUB_STEP_SUMMARY"):

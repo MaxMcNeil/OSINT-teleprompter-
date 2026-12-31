@@ -33,7 +33,7 @@ def raccourcir(x: dict, words: list, maxi: float) -> dict:
     return dict(x, end=mots[-1]["t1"] + 0.15, citation=" ".join(str(w["w"]).strip() for w in mots))
 
 
-def ecrire(lang: dict, style: str, these: str, source: str, entendu: list, contexte: str) -> dict:
+def ecrire(lang: dict, style: str, these: str, source: str, entendu: list, contexte: str, consigne: str = "") -> dict:
     """Textes courts, dans le style de la chaîne. entendu : [citation d'ouverture, extrait 1, extrait 2…]."""
     extraits = entendu[1:]
     n = len(extraits)
@@ -44,7 +44,7 @@ simple. Phrases COURTES : 14 mots au plus. Chaque seconde compte : zéro salutat
 PROTECTION : ce qui vient de la source est ATTRIBUÉ (« selon {source} ») ; une accusation est une affirmation de la source, ou une
 question ; tu n'inventes aucun fait, aucun chiffre, aucun lien. Jamais « nous / notre / on » pour parler de la France. Jamais
 « écrivez X », « likez », « partagez », « abonnez-vous ».
-{('Angle : ' + these) if these else ''}
+{('Angle : ' + these) if these else ''}{consigne}
 Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation célèbre (ajoutée automatiquement, n'en écris pas).
 Écris :
 - "hook" : 2 phrases, 18 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
@@ -137,16 +137,16 @@ def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, no
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(msg + "\n\n" + txt + "\n")
 
 
-def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, traduction, t0) -> str:
-    ouv = raccourcir(ouv, words, OUV_MAX)
+def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, traduction, t0, croise=None) -> str:
+    ouv = dict(ouv) if croise else raccourcir(ouv, words, OUV_MAX)
     ouv["suite"] = []
-    ps = [raccourcir(x, words, PASSAGE_MAX) for x in ps[:PASSAGES_MAX]]
+    ps = ps[:2] if croise else [raccourcir(x, words, PASSAGE_MAX) for x in ps[:PASSAGES_MAX]]   # croisé : la phrase, puis sa réponse
     if not ps:
         raise SystemExit("Short : aucun passage fort trouvé dans la vidéo.")
     source = f"la chaîne « {info['chaine']} »" if info.get("chaine") else "l'auteur de cette vidéo"
     tout = " ".join(x["text"] for x in S)
     print(f"[3/4] Short : écriture du script ({len(ps)} extrait(s) après l'ouverture)…")
-    j = ecrire(lang, a.style, a.these, source, [ouv["citation"]] + [p["citation"] for p in ps], f"Titre : {info.get('titre')}\n{tout}")
+    j = ecrire(lang, a.style, a.these, source, [ouv["citation"]] + [p["citation"] for p in ps], croise["contexte"] if croise else f"Titre : {info.get('titre')}\n{tout}", croise["consigne"] if croise else "")
     cit, faits = finir(j, lang, tout, video_nom, a.these)
     dec = declencheur.upper()
     lignes = [x for t in (cit, j["hook"]) if t for x in (t, "")]
@@ -159,8 +159,8 @@ def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, tr
     os.makedirs(d, exist_ok=True)
     champs = ("start", "end", "titre", "citation")
     data = {"version": 1, "format": "short", "video": video_nom, "langue": lang["code"], "declencheur": declencheur,
-            "ouverture": {k: ouv[k] for k in champs}, "ouvertures": [{k: ouv[k] for k in champs}],
-            "passages": [{"n": i, **{k: p[k] for k in champs}, "annonce": bl["annonce"]}
+            "ouverture": {k: ouv[k] for k in champs}, "ouvertures": [{k: ouv[k] for k in (*champs, "source") if k in ouv}],
+            "passages": [{"n": i, **{k: p[k] for k in champs}, **({"source": p["source"]} if p.get("source") else {}), "annonce": bl["annonce"]}
                          for i, (p, bl) in enumerate(zip(ps, j["blocs"]), 1)],
             "youtube": youtube(j, str(info.get("chaine") or "")), "transcription": words}
     ecrire_dossier(d, lignes, faits, lang, data, "passages.json",
