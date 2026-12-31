@@ -252,6 +252,7 @@ def _style(tgt, genre):
 
 _MORTS = set()
 _VUS = set()
+_FORMAT = {}        # modèle → rang de la demande acceptée
 MODELE_DE = {}      # texte → modèle de voix qui l'a dit (pour garder UNE seule voix dans toute la vidéo)
 
 
@@ -263,6 +264,45 @@ def _note(modele, msg):
         print(f"   ! voix {modele} : {' '.join(msg.split())[:260]}")
 
 
+def _verbatim(modele) -> bool:
+    """Gemini 3.8 et plus : le champ « text » est lu MOT POUR MOT (doc Google) ; le style va dans speech_metadata.
+    31/12/2026 : la consigne était dans le texte → la voix disait « Lis comme un doublage de reportage… » dans la vidéo."""
+    m = re.search(r"gemini-(\d+)(?:\.(\d+))?", modele)
+    return bool(m) and (int(m.group(1)), int(m.group(2) or 0)) >= (3, 8)
+
+
+def _demandes(modele, texte, tgt) -> list:
+    """Les demandes possibles pour ce modèle, de la meilleure à la plus simple : (morceau, format de la voix)."""
+    if _verbatim(modele):
+        t = re.sub(r"[<>]", " ", texte)                       # <…> = effets sonores pour ce modèle
+        style = {"style": "news report voice-over, brisk pace, direct, natural"}
+        return [({"text": t, "speech_metadata": style}, "voice"), ({"text": t, "speech_metadata": style}, "prebuilt"), ({"text": t}, "prebuilt")]
+    return [({"text": f"{_style(tgt, '')} {texte}"}, "prebuilt"),
+            ({"text": f"Read aloud exactly, word for word, without adding anything:\n{texte}"}, "prebuilt"), ({"text": texte}, "prebuilt")]
+
+
+def _pcm(d: bytes) -> bytes:
+    """Le modèle 3.8 rend un fichier WAV, les autres du son brut : toujours du son brut 24 kHz mono 16 bits."""
+    if d[:4] != b"RIFF":
+        return d
+    import io
+    import wave
+    try:
+        with wave.open(io.BytesIO(d)) as w:
+            if (w.getframerate(), w.getnchannels(), w.getsampwidth()) == (SR, 1, 2):
+                return w.readframes(w.getnframes())
+    except (wave.Error, EOFError):                             # longueurs non renseignées (flux) : tout ce qui suit « data »
+        k = d.find(b"data")
+        return d[k + 8:] if k > 0 else d[44:]
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"], input=d, capture_output=True, timeout=60)
+    return r.stdout or d[44:]
+
+
+def _bavarde(pcm: bytes, texte: str, tgt: str) -> bool:
+    """La voix dure bien plus longtemps que le texte : elle a lu autre chose (consigne, commentaire)."""
+    return len(pcm) / 2 / SR > 3.0 + 1.9 * len(texte) / CPS.get(tgt, 12.0)
+
+
 def dire(texte, voix, tgt) -> bytes:
     """PCM 24 kHz mono 16 bits (API REST v1beta, format de la doc Gemini TTS ; coût compté par cout_ia).
     • modèle refusé (400/403/404) ou quota du JOUR atteint → écarté, modèle suivant tout de suite ;
@@ -271,27 +311,38 @@ def dire(texte, voix, tgt) -> bytes:
     • tout épuisé → arrêt clair (jamais de voix de secours)."""
     import base64
     import requests
-    consignes = [f"{_style(tgt, '')} {texte}", f"Read aloud exactly, word for word, without adding anything:\n{texte}", texte]
     dernier, attente, sans_audio = "", 0, {}
     for essai in range(16):
         vivants = [m for m in _modeles_tts() if m not in _MORTS and sans_audio.get(m, 0) < 3]
         if not vivants:
             break
         modele = vivants[0]
-        corps = {"contents": [{"parts": [{"text": consignes[min(sans_audio.get(modele, 0), 2)]}]}],
+        dem = _demandes(modele, texte, tgt)
+        rang = min(max(sans_audio.get(modele, 0), _FORMAT.get(modele, 0)), len(dem) - 1)
+        part, fmt = dem[rang]
+        corps = {"contents": [{"role": "user", "parts": [part]}],
                  "generationConfig": {"responseModalities": ["AUDIO"],
-                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
+                                      "speechConfig": {"voiceConfig": {"voice": voix} if fmt == "voice" else {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
         try:
             r = requests.post(f"{_API}/models/{modele}:generateContent", params={"key": llm.keys()[0]}, json=corps,
                               timeout=180)
             if r.status_code == 200:
-                j = r.json()
+                j, bavard = r.json(), False
                 for c in j.get("candidates") or []:
                     for p in (c.get("content") or {}).get("parts") or []:
                         d = (p.get("inlineData") or p.get("inline_data") or {}).get("data")
                         if d:
+                            son = _pcm(base64.b64decode(d))
+                            if _bavarde(son, texte, tgt):
+                                bavard = True
+                                continue
                             MODELE_DE[texte] = modele
-                            return base64.b64decode(d)
+                            return son
+                if bavard:
+                    dernier = "voix bien plus longue que le texte (elle a lu autre chose) : refusée, redemandée autrement"
+                    _note(modele, dernier)
+                    sans_audio[modele] = sans_audio.get(modele, 0) + 1
+                    continue
                 fin = ",".join(str(c.get("finishReason")) for c in j.get("candidates") or []) or str(j.get("promptFeedback"))[:80]
                 dernier = f"réponse sans audio ({fin})"
                 _note(modele, dernier)
@@ -301,6 +352,10 @@ def dire(texte, voix, tgt) -> bytes:
             if r.status_code == 402 or re.search(r"credits? (are )?depleted|prepayment|BILLING_DISABLED|billing (is |has been )?(not enabled|disabled)", r.text, re.I):
                 if llm.mode_payant():
                     llm._payante_refusee()
+            if r.status_code == 400 and rang + 1 < len(dem) and _verbatim(modele):       # format refusé : le suivant, pour tout le run
+                _note(modele, dernier)
+                _FORMAT[modele] = max(_FORMAT.get(modele, 0), rang + 1)
+                continue
             if r.status_code in (400, 403, 404) or (r.status_code == 429 and re.search(r"PerDay|per day", r.text, re.I)):
                 _note(modele, dernier)
                 with _VERROU:
@@ -591,6 +646,10 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
     if mots_t is None:
         # le script est écrit d'après ce qu'on ENTEND dans la version traduite (horodatage exact, mot à mot)
         mots_t, _ = transcrire_fn(voix_wav, tgt)
+    if not doublage:             # dernier garde-fou : ce qu'on entend doit être ce qui a été écrit, rien de plus
+        ecrit = sum(len(p[2].split()) for p in phr)
+        if tgt != "ar" and len(mots_t) > 1.6 * ecrit + 15:
+            raise SystemExit(f"Voix off non conforme ({len(mots_t)} mots entendus pour {ecrit} écrits) : rien n'est envoyé au Montage. Relance le prompteur.")
     if extraits is not None:
         extraits += phr
     shutil.rmtree(tmp, ignore_errors=True)
