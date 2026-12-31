@@ -146,7 +146,8 @@ def _repli(ctx):
     """Citation sûre la plus proche du sujet (mots-clés), traduite si le live n'est pas en français."""
     words = set(_norm(ctx["sujet"] + " " + (ctx.get("these") or "") + " "
                       + " ".join(x["intitule"] for x in ctx.get("points") or [])).split())
-    best = max(CITATIONS, key=lambda c: len(words & set(c["themes"].split())))
+    courtes = [c for c in CITATIONS if len(c["citation"].split()) <= (ctx.get("citation_mots_max") or 99) + 2]
+    best = max(courtes, key=lambda c: len(words & set(c["themes"].split())))
     if not words & set(best["themes"].split()):      # aucune citation sûre ne parle de CE sujet : on ouvre directement sur le choc
         print("   aucune citation sûre en rapport avec le sujet : ouverture directe sur le choc")
         return None
@@ -204,7 +205,7 @@ Propose 3 citations célèbres pour OUVRIR la vidéo, du plus fort au moins fort
 frappe en une seconde et colle DIRECTEMENT au fond de CE sujet (son mécanisme : pouvoir, mensonge, argent, guerre, trahison,
 misère, injustice…), jamais une maxime décorative ou consensuelle qui irait avec n'importe quel sujet. Règles STRICTES :
 - citations RÉELLES, mot pour mot, d'auteurs réels, attribution certaine et vérifiable (classiques, philosophes, stratèges, écrivains,
-  hommes d'État). Aucune citation apocryphe, « attribuée à », ni inventée. Moins de 30 mots chacune.
+  hommes d'État). Aucune citation apocryphe, « attribuée à », ni inventée. {f"Moins de {ctx['citation_mots_max'] + 1} mots chacune (les plus courtes frappent le plus fort) ; œuvre en 5 mots au plus" if ctx.get("citation_mots_max") else "Moins de 30 mots chacune"}.
 - pas d'auteur vivant cité sur sa propre affaire ; pas de paroles de chanson ni de poème entier.
 - "citation", "auteur" et "source" écrits en {ctx['lang']['nom']} (traduction usuelle, graphie usuelle du nom de l'auteur).
 Réponds en JSON : [{{"citation": str, "auteur": str, "source": "œuvre ou circonstance (+ année si connue)", "pourquoi": str}}]"""
@@ -219,7 +220,7 @@ Réponds en JSON : [{{"citation": str, "auteur": str, "source": "œuvre ou circo
                                                                    for k in ("citation", "auteur", "source"))]
     for c in cands[:3]:
         c = {k: " ".join(c[k].split()).strip(" «»\"“”") for k in ("citation", "auteur", "source")}
-        if len(c["citation"].split()) > 40:
+        if len(c["citation"].split()) > (ctx.get("citation_mots_max") or 38) + 2:
             continue
         ok = _verifier(c)
         if ok:

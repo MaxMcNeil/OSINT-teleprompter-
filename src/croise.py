@@ -471,12 +471,12 @@ La vidéo 1 est le fil conducteur ; la vidéo 2 lui répond, point par point.
 Vidéo 1 ({src1}{_date(info1)}) : {c.get('v1')}
 Vidéo 2 ({src2}{_date(info2)}) : {c.get('v2')}
 Ce qui les relie : {c.get('rapport')}
-Question que le public veut voir tranchée, posée dans l'intro et tranchée (ou laissée ouverte honnêtement) à la fin : {c.get('fil')}
+Question que le public veut voir tranchée, posée dans l'une des deux premières réactions et tranchée (ou laissée ouverte honnêtement) à la fin : {c.get('fil')}
 Rôle de chaque passage :
 {chr(10).join(L)}
-- L'intro, APRÈS sa 1re phrase choc, présente les DEUX vidéos en deux phrases simples : qui parle dans chacune, et pourquoi les mettre face à face.
+- L'intro ne présente PAS les vidéos (trop courte). C'est l'annonce ou la réaction du passage concerné qui le fait, en une phrase simple : qui parle dans chacune, et pourquoi les mettre face à face.
 - À l'oral, jamais « vidéo 1 / vidéo 2 » : dis QUI parle (« l'avocat, sous serment », « l'homme qu'il accuse »). Un nom seulement s'il est dit ou dans un titre.
-  Si une personne connue est nommée dans un titre ou dans une vidéo, dis son NOM et sa vraie fonction dès l'intro, puis à sa première apparition (le
+  Si une personne connue est nommée dans un titre ou dans une vidéo, dis son NOM et sa vraie fonction dès le hook ou l'annonce du passage 1, et à sa première apparition (le
   public doit savoir tout de suite qui c'est) ; jamais un titre gonflé (« patron de la santé ») ni une décision qu'il n'a pas prise.
 - Ce qu'un élu ou un avocat lui reproche dans une question reste une ACCUSATION (« on l'accuse de… »), jamais un fait. Vouvoie toujours le public.
 - Réaction APRÈS un passage de la vidéo 1 suivi d'une réponse : courte ; elle retient LE point précis et lance la question. L'annonce suivante enchaîne
