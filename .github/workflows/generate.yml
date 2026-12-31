@@ -666,6 +666,10 @@ jobs:
             echo "### ⚔ Deux vidéos croisées : extraits réunis dans « $N » (Drive montage-joints), dans l'ordre de ton script. Le Montage la lit tout seul." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          if [ "$(jq -r '.extraits // 0' "$J")" != 0 ]; then
+            echo "### 📏 Vidéo longue : les $(jq -r .extraits "$J") extraits choisis sont réunis dans « $N » (Drive montage-joints). L'originale est rangée dans montage-joints-utilises/vo-…" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           { echo "### 🌍 Vidéo traduite déposée dans Drive montage-joints : $N"; echo
             echo "Langue d'origine : $(jq -r .langue_origine "$J") · $(jq -r 'if .doublage_youtube then "doublage YouTube" else "voix off Gemini" end' "$J") · l'originale est rangée dans montage-joints-utilises/vo-…"; } >> "$GITHUB_STEP_SUMMARY"
 

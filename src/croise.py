@@ -22,6 +22,7 @@ from . import llm
 LIENS = {"se_contredit": "c'est LA MÊME PERSONNE, et elle se contredit", "contredit": "dit le contraire", "confirme": "confirme", "mis_en_cause": "est la personne mise en cause", "victime": "en est la victime",
          "preuve": "en montre la preuve", "consequence": "en montre la conséquence", "explique": "explique pourquoi", "autre": "éclaire ce point"}
 CERTITUDE = 70
+LONGUE, LONGUE_VO = 1200.0, 300.0       # au-delà (s) : seuls les extraits choisis partent au Montage (même langue / langue étrangère)
 MARGE_AV, MARGE_AP = 2.0, 9.0          # secondes gardées autour de chaque extrait (la vidéo continue sous ta voix)
 
 
@@ -59,7 +60,8 @@ def _verifier(paires: list, S1, S2, comp: dict) -> list:
         bl.append(f"PAIRE {k}\n VIDÉO 1 — juste avant : « {a1} »\n  EXTRAIT 1 : « {p1['citation']} »\n  juste après : « {z1} »\n"
                   f" VIDÉO 2 — juste avant : « {a2} »\n  EXTRAIT 2 : « {p2['citation']} »\n  juste après : « {z2} »\n lien proposé : {lien} — {pq}")
     q = f"""Tu es vérificateur dans une rédaction. Des extraits de deux vidéos vont être montés l'un après l'autre : le public croira
-qu'ils se répondent. Une paire fausse ou hors contexte est une FAUTE GRAVE (diffamation). Sois sévère : au moindre doute, refuse.
+qu'ils se répondent. Une paire fausse ou hors contexte est une FAUTE GRAVE (diffamation). Sois sévère sur LE LIEN entre les deux extraits, et sur lui seul :
+que leur contenu soit vrai, faux, douteux ou complotiste ne compte PAS et ne baisse pas "certitude" (le commentateur s'en charge en vidéo).
 Vidéo 1 : {comp.get('v1')}
 Vidéo 2 : {comp.get('v2')}
 Pour chaque paire :
@@ -115,7 +117,8 @@ def choisir(S1, S2, info1, info2, lang, duree_min: float, these: str = "", court
     ok1, ok2 = C.borneur(S1, r1), C.borneur(S2, r2)
     regles = f"""Un extrait = des phrases CONSÉCUTIVES d'UNE vidéo, de {C.P_MIN:.0f} à {C.P_MAX:.0f} secondes au total, compréhensible seul, qui commence au
 début d'une phrase et finit à la fin d'une phrase. start / end = NUMÉROS des phrases entre crochets, dans SA vidéo. Jamais une blague, une
-transition, une salutation. Aucun extrait ne reprend les phrases d'un autre."""
+transition, une salutation. Aucun extrait ne reprend les phrases d'un autre.
+{C.VRAI_FAUX}"""
     corps = f"""
 ═══ VIDÉO 1 (LE RÉFÉRENTIEL) — titre « {info1.get('titre') or '?'} », {_nom(info1, 'chaîne inconnue')}{_date(info1)}
 {_lignes(S1)}
@@ -308,15 +311,65 @@ def _dims(v):
     return {"w": w, "h": h, "dur": float(f.get("duration") or 0), "son": bool(son), "incruste": "sous-titres incrustés" in str((f.get("tags") or {}).get("comment") or "")}
 
 
-def assembler(plan: dict, videos: dict, mots: dict, sortie: str) -> list:
+def traduire_extraits(clips: list, v: int, video: str, mots: list, src: str, tgt: str, dossier: str) -> tuple:
+    """Vidéo étrangère : SEULS ses extraits sont doublés et sous-titrés (une vidéo d'une heure coûte autant qu'une courte).
+    Rend (vidéo des extraits traduits, mots horodatés) ; les extraits sont recalés dessus et « citation » = ce qu'on entend vraiment."""
+    from . import commentaire as C, traduction_video
+    qs = sorted((q for x, q in clips if x == v), key=lambda q: q["start"])
+    brut = os.path.join(dossier, f"extraits{v}.mp4")
+    w = monter([(v, q) for q in qs], {v: video}, {v: mots}, brut)
+    w = [x for x in w if any(q["start"] - 0.02 <= (x["t0"] + x["t1"]) / 2 <= q["end"] + 0.02 for q in qs)]
+    print(f"   🌍 {len(qs)} extrait(s) en « {src} » : traduits (le reste de la vidéo ne sert qu'à choisir)")
+    dits: list = []
+    video_t, mots_t, _ = traduction_video.traduire(brut, w, src, tgt, C.phrases, C.transcrire, None, dits)
+    garde = []
+    for k, q in enumerate(qs):
+        a, z = q["start"] - 0.6, (qs[k + 1]["start"] if k + 1 < len(qs) else 1e9) - 0.6
+        blocs = [d for d in dits if a <= d[0] < z]
+        if not blocs:
+            raise SystemExit("Traduction incomplète d'un extrait : relance le prompteur (rien n'est perdu).")
+        fin = max(d[1] for d in blocs) + 0.4
+        m = [x for x in mots_t if a <= (x["t0"] + x["t1"]) / 2 < min(z, fin)]       # Whisper invente parfois des mots dans un silence
+        attendus = sum(len(d[2].split()) for d in blocs)
+        if len(m) < 0.6 * attendus:                                             # réécoute ratée : le texte dit, réparti sur chaque bloc
+            m = []
+            for d0, d1, txt in blocs:
+                ws = txt.split()
+                pas = (d1 - d0) / max(1, len(ws))
+                m += [{"w": x, "t0": round(d0 + i * pas, 3), "t1": round(d0 + (i + 1) * pas, 3)} for i, x in enumerate(ws)]
+        q.update(start=round(max(0.0, min(m[0]["t0"], blocs[0][0]) - 0.05), 3), end=round(max(m[-1]["t1"], fin - 0.4) + 0.1, 3),
+                 citation=" ".join(x["w"] for x in m))
+        garde += m
+    return video_t, garde
+
+
+def reunir(video: str, nom: str, mots: list, S: list, ouv: dict, ps: list, lang: dict, etrangere: bool, traduction: dict) -> tuple:
+    """UNE vidéo longue : extraits choisis réunis dans un petit fichier (traduits si besoin). Rend (vidéo, nom, mots, phrases)."""
+    clips = [(1, q) for q in [ouv, *(ouv.get("suite") or []), *ps]]
+    dossier = os.path.dirname(video) or "."
+    base = os.path.splitext(os.path.basename(nom))[0]
+    src = lang["video"]
+    if etrangere:
+        video, mots = traduire_extraits(clips, 1, video, mots, src, lang["code"], dossier)
+    sortie = os.path.join(dossier, f"{base}__{lang['code'].upper() if etrangere else 'EXTRAITS'}.mp4")
+    w = monter(clips, {1: video}, {1: mots}, sortie, "sous-titres incrustés" if etrangere else "")
+    traduction.update({"origine": nom, "langue_origine": src, "fichier": sortie, "phrases": 0, "doublage_youtube": False, "extraits": len(clips)})
+    if etrangere:
+        from . import commentaire as C
+        S = C.phrases(w) + S
+        lang["video_origine"], lang["video"] = src, lang["code"]
+    return sortie, os.path.basename(sortie), w, S
+
+
+def monter(clips: list, videos: dict, mots: dict, sortie: str, note: str = "") -> list:
     """Écrit `sortie` : ouvertures, puis extraits dans l'ordre du script (avec une marge autour). Recale start / end de chaque extrait sur ce
     fichier et renvoie les mots horodatés du fichier. Même taille, même cadence, même volume pour les deux vidéos."""
     D = {v: _dims(f) for v, f in videos.items()}
     for v, d in D.items():
         if not d["w"] or not d["dur"]:
             raise SystemExit(f"Vidéo {v} illisible : {os.path.basename(videos[v])}")
-    W, H = (720, 1280) if D[1]["h"] > D[1]["w"] else (1280, 720)            # la vidéo 1 décide : horizontal ou vertical
-    clips = list(plan["ouvertures"]) + [(v, q) for p in plan["points"] for v, q in ((1, p["p1"]), (2, p["p2"])) if q]
+    d1 = D[min(D)]
+    W, H = (720, 1280) if d1["h"] > d1["w"] else (1280, 720)                # la vidéo 1 décide : horizontal ou vertical
     entrees, F, t, nouveaux = [], [], 0.0, []
     for k, (v, q) in enumerate(clips):
         a = max(0.0, q["start"] - MARGE_AV)
@@ -337,10 +390,12 @@ def assembler(plan: dict, videos: dict, mots: dict, sortie: str) -> list:
         for w in mots[v]:
             if a <= (w["t0"] + w["t1"]) / 2 < min(b, a + d):
                 nouveaux.append(dict(w, t0=round(max(0.0, w["t0"] - a) + t, 3), t1=round(w["t1"] - a + t, 3)))
-        q.update(source_start=round(q["start"], 3), source_end=round(q["end"], 3), video=v, start=round(q["start"] - a + t, 3), end=round(q["end"] - a + t, 3))
+        q.setdefault("source_start", round(q["start"], 3))
+        q.setdefault("source_end", round(q["end"], 3))
+        q.update(video=v, start=round(q["start"] - a + t, 3), end=round(q["end"] - a + t, 3))
         t += d
     F.append("".join(f"[v{k}][s{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=1[v][a]")
-    meta = "Croisement de deux vidéos" + (" — sous-titres incrustés" if any(d["incruste"] for d in D.values()) else "")
+    meta = "Extraits réunis" + (" — sous-titres incrustés" if note or any(d["incruste"] for d in D.values()) else "")
     r = subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(F), "-map", "[v]", "-map", "[a]",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-g", "60", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
                         "-movflags", "+faststart", "-metadata", f"comment={meta}", sortie], capture_output=True, text=True, timeout=7200)
@@ -384,12 +439,12 @@ Rôle de chaque passage :
 """
 
 
-def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, video2: str, nom2: str) -> dict | None:
+def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, video2: str, nom2: str, langue1: str = "") -> dict | None:
     """Tout le croisement. None = aucun lien solide (le commentaire se fait alors sur la vidéo 1 seule, et c'est dit)."""
     from . import commentaire as C, commentaire_short
     court = commentaire_short.actif()
     print(f"[croisé] 2e vidéo : {nom2}")
-    info1 = C.infos_video(C.TRADUCTION.get("origine") or nom1)
+    info1 = C.infos_video(nom1)
     so = os.environ.pop("SOURCE_ORIGINE", None)            # la source d'origine donnée ne concerne que la vidéo 1
     info2 = C.infos_video(nom2)
     if so:
@@ -400,13 +455,7 @@ def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, vide
     C.LANGUE_BRUTE[:] = v1_langue
     if len(w2) < 20:
         raise SystemExit(f"2e vidéo « {nom2} » : transcription vide ou presque (vidéo sans parole ?). Donne une autre vidéo, ou relance sans 2e vidéo.")
-    origines = [C.TRADUCTION.get("origine") or nom1]
-    if l2 not in ("?", "") and l2 != lang["code"] and os.getenv("TRADUCTION_AUTO", "oui") != "non":
-        from . import traduction_video
-        print(f"   🌍 2e vidéo en « {l2} » : traduite aussi")
-        video2, w2, _ = traduction_video.traduire(video2, w2, l2, lang["code"], C.phrases, C.transcrire, None)
-        if len(w2) < 20:
-            raise SystemExit("2e vidéo traduite : transcription vide ou presque — relance le prompteur.")
+    langue2 = l2 if l2 not in ("?", "") and l2 != lang["code"] and os.getenv("TRADUCTION_AUTO", "oui") != "non" else ""
     S2 = C.phrases(w2)
     print(f"   2e vidéo : {len(S2)} phrases, {_fmt(w2[-1]['t1'])}, « {l2} » — l'IA cherche ce qui relie les deux…")
     plan = choisir(S1, S2, info1, info2, lang, a.duree, a.these, court)
@@ -423,7 +472,12 @@ def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, vide
     propre = lambda t, n: re.sub(r"[^A-Za-z0-9]+", "-", __import__("unicodedata").normalize("NFKD", t).encode("ascii", "ignore").decode()).strip("-")[:n].strip("-")   # noqa: E731
     base = f"croise_{propre(info1.get('titre') or nom1, 26) or 'video'}_face_{propre(info2.get('titre') or nom2, 26) or 'video'}-confrontation"
     sortie = os.path.join(os.path.dirname(video1) or ".", base + ".mp4")
-    words = assembler(plan, {1: video1, 2: video2}, {1: words1, 2: w2}, sortie)
+    vids, mots = {1: video1, 2: video2}, {1: words1, 2: w2}
+    clips = list(plan["ouvertures"]) + [(v, q) for p in plan["points"] for v, q in ((1, p["p1"]), (2, p["p2"])) if q]
+    for v, l in ((1, langue1), (2, langue2)):              # chaque vidéo étrangère : ses extraits (et eux seuls) sont traduits
+        if l and any(x == v for x, _ in clips):
+            vids[v], mots[v] = traduire_extraits(clips, v, vids[v], mots[v], l, lang["code"], os.path.dirname(video1) or ".")
+    words = monter(clips, vids, mots, sortie)
     src1, src2 = _nom(info1, "la première vidéo"), _nom(info2, "la seconde vidéo")
     lab = {1: info1.get("chaine") or info1.get("titre") or "", 2: info2.get("chaine") or info2.get("titre") or ""}
     ps = []
@@ -437,6 +491,6 @@ def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, vide
     for p in plan["points"]:
         print(f"   • {_fmt(p['p1']['source_start'])} (vidéo 1)" + (f" ↔ {_fmt(p['p2']['source_start'])} (vidéo 2) : {p['lien']} — {p['pourquoi']}" if p["p2"] else " : sans réponse solide dans la vidéo 2"))
     return {"plan": plan, "ps": ps, "ouv": dict(ouvs[0], suite=ouvs[1:]), "words": words, "video": sortie, "nom": os.path.basename(sortie), "paires": n,
-            "S": S1 + S2, "info": info1, "info2": info2, "origines": origines, "langues": f"{l2}",
+            "S": (C.phrases(words) if langue1 or langue2 else []) + S1 + S2, "info": info1, "info2": info2,
             "consigne": consigne(plan, ps, src1, src2, info1, info2),
-            "contexte": f"VIDÉO 1 : {' '.join(s['text'] for s in S1)[:3500]}\n\nVIDÉO 2 : {' '.join(s['text'] for s in S2)[:3500]}"}
+            "contexte": f"VIDÉO 1 : {' '.join(s['text'] for s in S1)[:110000]}\n\nVIDÉO 2 : {' '.join(s['text'] for s in S2)[:110000]}"}

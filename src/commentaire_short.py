@@ -57,7 +57,7 @@ Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation cél�
 - "sujet" : une phrase.
 {chr(10).join(f'EXTRAIT {k} : « {x[:300]} »' for k, x in enumerate(extraits, 1))}
 SOURCE (pour comprendre ; n'en cite rien d'autre) :
-{contexte[:4000]}
+{contexte[:230000]}
 Réponds UNIQUEMENT en JSON : {{"sujet": "", "accroche": "", "titre": "", "description": "", "tags": [], "hook": "",
 "blocs": [{{"annonce": "", "reaction": ""}}], "conclusion": ""}}"""
     # RÉDACTION CONTRÔLÉE (cahier des charges Short) : chaque règle est vérifiée par le code ; l'IA réécrit ce qui manque
