@@ -6,6 +6,8 @@ from __future__ import annotations
 import os
 import re
 
+from . import ouverture
+
 _CIT = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"")
 ROUTE = re.compile(r"(voilà la route|feuille de route|au programme|voilà le programme|voilà ce qui vous attend)", re.I)
 JT = re.compile(r"\b(par ailleurs|en effet|toutefois|néanmoins|cependant|force est de constater|il convient de|tandis que|selon)\b", re.I)
@@ -30,7 +32,7 @@ def feuille_de_route(secs: list, langue: str) -> bool:
     return True
 
 
-def verifier(prompteur: str, langue: str, dossier: str = "", genre: str = "live") -> list:
+def verifier(prompteur: str, langue: str, dossier: str = "", genre: str = "live", court: bool = False) -> list:
     """Liste des manquements. genre : live (tout) ou commentaire (style seulement)."""
     corps = prompteur.split("————————————")[0]
     lu = "\n".join(l for l in corps.split("\n") if l.strip() and not l.lstrip().startswith(("▶", "#")))
@@ -49,13 +51,15 @@ def verifier(prompteur: str, langue: str, dossier: str = "", genre: str = "live"
         if not _CIT.search(lu[:600]):
             ko.append("pas de citation choc à l'ouverture")
         if langue == "fr":
-            if not ROUTE.search(lu[:4000]):
+            if not ROUTE.search(lu[:6000]):
                 ko.append("feuille de route pas annoncée")
             s = corps.count("▶ 📊")
             if s != 1:
                 ko.append(f"{s} sondage(s) au lieu d'un seul")
         if "▶ 🎬" not in corps:
             ko.append("aucun passage 🎬 Short marqué")
+    if not court:
+        ko += [f"90 premières secondes : {x}" for x in ouverture.rapport(prompteur, langue)]
     titre = "CONTRÔLE CHARTE : " + ("tout est conforme ✅" if not ko else f"{len(ko)} point(s) à corriger ❌")
     print(f"   {titre}")
     for k in ko:

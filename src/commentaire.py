@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 import time
 
-from . import config, hors_contexte, llm, oral, structure
+from . import config, hors_contexte, llm, oral, ouverture, structure
 
 # mot déclencheur à dire (et que le Montage écoute), par langue
 # ⚠ EXACTEMENT les annonces que le Montage reconnaît (Montage-LV-final, montage/keywords.py, testé là-bas) :
@@ -727,12 +727,13 @@ dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SA
 s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(PRECEDENTS_SURS)}. N'invente JAMAIS une
 affaire, un « club », un « plan » ou un scandale (toute autre référence est retirée du script) ; dans le doute, une question à la
 place. Zéro phrase neutre.
-{croise["consigne"] if croise else ""}Écris :
+{croise["consigne"] if croise else ""}{ouverture.REGLE}
+Écris :
 - "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
-  inquiétant, et une boucle ouverte (« et ce n'est pas le pire… », « gardez ça en tête, ça revient à la fin ») ; aucune salutation ;
+  inquiétant, et la promesse PRÉCISE de ce qui vient plus tard (tirée d'un passage ci-dessous, sans le dévoiler) ; aucune salutation ;
 - "intro" : 80 à 150 mots ; sa PREMIÈRE phrase est le fait le plus choquant que la vidéo affirme (attribué), jamais une explication ;
-  ENSUITE le DÉCOR raconté comme une enquête (chaque phrase apporte un fait : qui parle, dans quel contexte, l'histoire datée qui mène à ce moment, ce que le spectateur ignorait), et
+  ENSUITE un fait nouveau par phrase, comme une enquête, le décor glissé dedans (jamais un exposé : qui parle, dans quel contexte, l'histoire datée qui mène à ce moment, ce que le spectateur ignorait), et
   pourquoi le spectateur doit s'en soucier ; termine par une question ouverte au public ;
 - pour CHAQUE passage numéroté ci-dessous, dans l'ordre :
   - "annonce" : 20 à 50 mots, à l'oral, naturels, qui préparent le passage (qui parle, de quoi, ce qu'il faut guetter) et
@@ -838,8 +839,9 @@ Réponds UNIQUEMENT en JSON avec les mêmes clés.""", temperature=0.3)
             b["annonce"] = ""
     intro = sansQuemande(clean(j.get("intro")))
     if not re.search(r"(?i)v[ée]rifi", intro):      # filet : la mise à distance est TOUJOURS dite une fois
-        intro = (f"Tout ce que vous allez entendre vient de {src} : des affirmations que je n'ai aucun moyen de vérifier. "
-                 + intro).strip() if lang["code"] == "fr" else intro
+        if lang["code"] == "fr":        # après la 1re phrase (le fait choc), jamais avant
+            ph_ = re.split(r"(?<=[.!?…])\s+", intro, maxsplit=1)
+            intro = " ".join([ph_[0], f"Ça vient de {src}, et j'ai aucun moyen de le vérifier."] + ph_[1:]).strip()
     print(f"   sujet retenu : {str(j.get('sujet') or '?')[:150]}")
     ote = [0]
 
@@ -1017,7 +1019,9 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     info = cr["info"] if cr else infos_video(TRADUCTION.get("origine") or video_nom)   # titre / chaîne : d'après le nom d'ORIGINE (id YouTube)
     print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
     tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
-                len(str(structure.chaine(lang["code"]).get("accueil") or "").split()), cr)
+                0, cr)       # accueil de la chaîne : dit après le 1er extrait commenté, plus dans les 90 premières secondes
+    tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
+                                 " / ".join(f"{b.get('titre') or ''} : {b.get('annonce') or ''}" for b in tx["blocs"]))[0])
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
@@ -1044,22 +1048,28 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
         print(f"   ! citation d'ouverture impossible ({str(e)[:60]})")
         cit = None
     ch = structure.chaine(lang["code"])
-    tete = [structure.citation_text(cit, lang["code"]) if cit else "", tx.get("hook") or "", ch.get("accueil", "")]
+    tete = [structure.citation_text(cit, lang["code"]) if cit else "", tx.get("hook") or ""]
     # --- texte du prompteur
     L = [x for t in tete if t for x in (t, "")] + [tx["intro"] or "", ""]
     ann = [f"# Commentaire : {video_nom}", ""] + [f"**OUVERTURE CHOC {k + 1}** ({_fmt(o['start'])}) : « {o['citation']} »"
                                                for k, o in enumerate([ouv] + list(ouv.get("suite") or []))] + ["",
-           "## Citation, hook, accueil", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
+           "## Citation, hook", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(ps, tx["blocs"])):
         L += [b["annonce"] or f"{p['titre']}.", "", f"🎬 {DEC} !", "", (f"[ ne pas lire — on entend (VO) : « {_court(p['citation'], 320)} » — en clair : « {_court(b['traduction'], 360)} » ]"
                  if b.get("traduction") else f"[ ne pas lire — on entend{' (' + p['source'] + ')' if p.get('source') else ''} : « {_court(p['citation'], 320)} » ]"), "",
               b["reaction"] or "[ ta réaction, librement ]", ""]
+        # accueil APRÈS le 1er extrait commenté (~1 min 45), jamais dans les 90 premières secondes ; deux vidéos : après la 1re réponse
+        if k == (1 if cr and len(ps) > 2 else 0) and ch.get("accueil"):
+            L += [ch["accueil"], ""]
+            ann_accueil = ch["accueil"]
+        else:
+            ann_accueil = ""
         ann += [f"## {k + 1}. {p['titre']}  ({_fmt(p['start'])} → {_fmt(p['end'])}, {p['end'] - p['start']:.0f} s)", "",
-                b["annonce"], "", f"> 🎬 **{DEC} !** — « {p['citation']} »" + (f"\n>\n> *{b['traduction']}*" if b.get("traduction") else ""), "", b["reaction"], ""]
+                b["annonce"], "", f"> 🎬 **{DEC} !** — « {p['citation']} »" + (f"\n>\n> *{b['traduction']}*" if b.get("traduction") else ""), "", b["reaction"], ""] + ([ann_accueil, ""] if ann_accueil else [])
     L += [tx["conclusion"] or ""] + (["", ch["signature"]] if ch.get("signature") else [])
     ann += ["## Conclusion", "", tx["conclusion"]] + ([ "", ch["signature"]] if ch.get("signature") else [])
     txt = "\n".join(L).strip() + "\n"
-    cib = _rythme_cibles(ps, a.wpm, len(str(ch.get("accueil") or "").split()), lang["code"] == "fr")
+    cib = _rythme_cibles(ps, a.wpm, 0, lang["code"] == "fr")
     if cib:     # position réelle des 3 premiers extraits (citation réelle comptée) : visible dans le run et l'annoté
         ts = _rythme_temps(cib, ps, tx.get("hook"), tx.get("intro"), {k + 1: b for k, b in enumerate(tx["blocs"])},
                            len(structure.citation_text(cit, lang["code"]).split()) if cit else 0)

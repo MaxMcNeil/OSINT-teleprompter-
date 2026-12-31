@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from . import llm
+from . import llm, ouverture
 
 # ------------------------------------------------------------------ chaînes (accueil + signature, par langue)
 # Le logo/nom d'une chaîne ne sert que pour les vidéos dans SA langue. Langue sans chaîne : accueil sans nom.
@@ -247,6 +247,8 @@ def role(kind, sec, ctx, device=""):
              "l'affaire (date, lieu, personne — seulement s'ils sont dans les faits), raconté au présent comme une scène, ce que la personne "
              "ignore encore, puis LA question qui va hanter tout l'épisode. AUCUNE source citée, aucune salutation, aucun « aujourd'hui "
              "nous allons parler de ». Dernière phrase : une promesse de révélation (« et ce qu'on va découvrir est bien pire »).")
+    if kind == "hook":
+        r += "\n" + ouverture.REGLE
     if ctx.get("podcast") and r:          # un épisode de podcast n'est pas un live
         r = re.sub(r"\bdu live\b", "de l'épisode", r)
         r = re.sub(r"\ble live\b", "l'épisode", r)
@@ -259,12 +261,12 @@ def _role(kind, sec, ctx, device=""):
     cit = ctx.get("citation")
     ch = chaine(ctx["lang"]["code"])
     if kind == "hook":
-        return ("HOOK ULTRA-CHOC (juste après la citation d'ouverture et son pont, qui viennent d'être lus) : 3 à 6 phrases courtes, AUCUNE source citée, aucune salutation, sans répéter la citation. "
+        return ("HOOK ULTRA-CHOC (juste après la citation d'ouverture et son pont, qui viennent d'être lus) : phrases courtes, AUCUNE source citée, aucune salutation, sans répéter la citation. "
                 "Le fait le plus explosif d'abord, puis un deuxième qui aggrave, puis une phrase qui promet la révélation la plus forte "
                 "« à la fin » (boucle ouverte). Pas de titre, pas de « bonjour ». Le spectateur doit ne plus pouvoir partir.")
     if kind == "citation":
-        return (f"PONT APRÈS LA CITATION (tout début du live, rien n'a été dit avant) : la citation « {cit['citation']} » ({cit['auteur']}) vient d'être lue. Écris SEULEMENT 2 à 3 phrases "
-                "qui la relient au sujet du live (contexte de l'auteur, puis « X siècles plus tard… »), sans répéter la citation, "
+        return (f"PONT APRÈS LA CITATION (tout début du live, rien n'a été dit avant) : la citation « {cit['citation']} » ({cit['auteur']}) vient d'être lue. Écris SEULEMENT 1 phrase (20 mots au plus) "
+                "qui la jette sur le scandale de ce live, sans raconter qui était l'auteur, sans répéter la citation, "
                 "sans fait chiffré, sans saluer le public.")
     if kind == "programme":
         acts = "\n".join(f"- {t}" for t in sec.get("actes") or [])

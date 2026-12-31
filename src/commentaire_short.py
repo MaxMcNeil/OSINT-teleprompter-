@@ -116,7 +116,7 @@ def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, no
     txt, n = conformite.nettoyer("\n".join(lignes).strip() + "\n")
     try:
         from . import charte
-        charte.verifier(txt, code, d, genre="commentaire")
+        charte.verifier(txt, code, d, genre="commentaire", court=True)   # Short : son propre cahier des charges
     except Exception as e:  # noqa: BLE001 - jamais bloquant
         print(f"   ! contrôle charte ignoré ({str(e)[:80]})")
     if n:
