@@ -1,0 +1,1199 @@
+{
+ "version": 1,
+ "video": "croise_tiktok-174515_face_Alex-Jones-DEATH-CULT-LEAD-confrontation.mp4",
+ "langue": "fr",
+ "declencheur": "écoutez ça",
+ "ouverture": {
+  "start": 1.83,
+  "end": 13.16,
+  "titre": "Elle sauve son mari en cachette",
+  "citation": "Elle l'a pilée elle-même, elle l'a portée à l'hôpital. Dans la sonde elle-même. Elle a fait ça pendant deux semaines, ils ignoraient tout. Son mari a survécu."
+ },
+ "ouvertures": [
+  {
+   "start": 1.83,
+   "end": 13.16,
+   "titre": "Elle sauve son mari en cachette",
+   "citation": "Elle l'a pilée elle-même, elle l'a portée à l'hôpital. Dans la sonde elle-même. Elle a fait ça pendant deux semaines, ils ignoraient tout. Son mari a survécu.",
+   "source": "tiktok-174515"
+  }
+ ],
+ "passages": [
+  {
+   "n": 1,
+   "start": 24.167,
+   "end": 45.88,
+   "titre": "Les hôpitaux refusent d'obéir aux juges",
+   "citation": "La quatrième fois, l'hôpital a fait appel. Et il meurt. Idem la cinquième fois, il meurt. La sixième fois, en appel, le juge refuse de suspendre. Pourtant ils ont refusé car le gouverneur Cuomo Or les a immunisés. Refusé jusqu'au décès.",
+   "source": "tiktok-174515",
+   "annonce": "Regardez bien cet avocat qui témoigne sous serment devant les sénateurs. Il raconte comment des hôpitaux ont attendu la mort de ses clients pour ne rien donner."
+  },
+  {
+   "n": 2,
+   "start": 56.818,
+   "end": 78.227,
+   "titre": "Le chef sanitaire garde le silence",
+   "citation": "Bien que cela me peine vu le respect que j'ai pour le pouvoir législatif et mes décennies passées à coopérer avec le Congrès. Sur avis de mes avocats, j'invoque mon droit. Sous le cinquième amendement de garder le silence.",
+   "source": "Alex Jones - DEATH CULT LEADER DR. ANTHONY FAUCI HAS BEEN FO",
+   "annonce": "Regarde maintenant le grand patron fédéral de la santé. Les sénateurs lui demandent des comptes sur sa gestion, et là, tenez-vous bien, réaction complètement lunaire !"
+  },
+  {
+   "n": 3,
+   "start": 89.233,
+   "end": 102.888,
+   "titre": "95% de survie contre l'hécatombe",
+   "citation": "C'est 95,8% de taux de survie. Hélas, sur les 140 cas où je n'ai plus allé au tribunal à temps, ont perdu. Tous sont morts.",
+   "source": "tiktok-174515",
+   "annonce": "L'avocat revient à la charge direct avec des chiffres bien terrifiants sur tous les dossiers traités devant les tribunaux d'urgence. Franchement, écoutez bien ce carnage !"
+  },
+  {
+   "n": 4,
+   "start": 113.9,
+   "end": 128.53,
+   "titre": "La colère face aux bilans officiels",
+   "citation": "Il faut dénoncer leurs mensonges. Ils espèrent l'oubli ? Pas question. 30 millions de morts. Rien de ça. La vérité sort. On n'arrêtera pas. Tyrannie médicale et poison.",
+   "source": "Alex Jones - DEATH CULT LEADER DR. ANTHONY FAUCI HAS BEEN FO",
+   "annonce": "L'animateur Alex Jones réagit aux images du Sénat en accusant directement les élites médicales de mensonges généralisés sur la crise."
+  },
+  {
+   "n": 5,
+   "start": 139.533,
+   "end": 158.956,
+   "titre": "Une loi pour traiter librement",
+   "citation": "Merci. Au passage, on prépare le Right to Try 2.0. Et une loi Right to Treat pour pouvoir utiliser des génériques surapprouvés FDA, selon ce que Cori déciderait de faire. Ils l'ont bloqué sous le Covid. Merci.",
+   "source": "tiktok-174515",
+   "annonce": "L'avocat explique devant le Sénat son projet de loi pour redonner aux médecins la liberté d'utiliser des molécules génériques."
+  },
+  {
+   "n": 6,
+   "start": 169.967,
+   "end": 184.597,
+   "titre": "Un million de dollars de prix",
+   "citation": "Plus d'un million de dollars de prix ? Vous avez fait ça pendant la crise ? Répondez. Sur avis de mon avocat, je refuse de répondre selon le cinquième amendement.",
+   "source": "Alex Jones - DEATH CULT LEADER DR. ANTHONY FAUCI HAS BEEN FO",
+   "annonce": "Le sénateur revient à la charge avec une question ultra-précise sur des sommes d'argent touchées pendant la crise."
+  }
+ ],
+ "transcription": [
+  {
+   "w": "Elle",
+   "t0": 1.88,
+   "t1": 2.0
+  },
+  {
+   "w": "l'a",
+   "t0": 2.0,
+   "t1": 2.16
+  },
+  {
+   "w": "pilée",
+   "t0": 2.16,
+   "t1": 2.56
+  },
+  {
+   "w": "elle-même,",
+   "t0": 2.56,
+   "t1": 3.32
+  },
+  {
+   "w": "elle",
+   "t0": 3.32,
+   "t1": 3.44
+  },
+  {
+   "w": "l'a",
+   "t0": 3.44,
+   "t1": 3.6
+  },
+  {
+   "w": "portée",
+   "t0": 3.6,
+   "t1": 3.9
+  },
+  {
+   "w": "à",
+   "t0": 3.9,
+   "t1": 4.0
+  },
+  {
+   "w": "l'hôpital.",
+   "t0": 4.0,
+   "t1": 4.84
+  },
+  {
+   "w": "Dans",
+   "t0": 6.64,
+   "t1": 6.8
+  },
+  {
+   "w": "la",
+   "t0": 6.8,
+   "t1": 6.94
+  },
+  {
+   "w": "sonde",
+   "t0": 6.94,
+   "t1": 7.22
+  },
+  {
+   "w": "elle-même.",
+   "t0": 7.22,
+   "t1": 8.06
+  },
+  {
+   "w": "Elle",
+   "t0": 9.14,
+   "t1": 9.22
+  },
+  {
+   "w": "a",
+   "t0": 9.22,
+   "t1": 9.34
+  },
+  {
+   "w": "fait",
+   "t0": 9.34,
+   "t1": 9.46
+  },
+  {
+   "w": "ça",
+   "t0": 9.46,
+   "t1": 9.54
+  },
+  {
+   "w": "pendant",
+   "t0": 9.54,
+   "t1": 9.84
+  },
+  {
+   "w": "deux",
+   "t0": 9.84,
+   "t1": 10.06
+  },
+  {
+   "w": "semaines,",
+   "t0": 10.06,
+   "t1": 10.76
+  },
+  {
+   "w": "ils",
+   "t0": 10.76,
+   "t1": 10.92
+  },
+  {
+   "w": "ignoraient",
+   "t0": 10.92,
+   "t1": 11.34
+  },
+  {
+   "w": "tout.",
+   "t0": 11.34,
+   "t1": 11.92
+  },
+  {
+   "w": "Son",
+   "t0": 11.92,
+   "t1": 12.08
+  },
+  {
+   "w": "mari",
+   "t0": 12.08,
+   "t1": 12.28
+  },
+  {
+   "w": "a",
+   "t0": 12.28,
+   "t1": 12.44
+  },
+  {
+   "w": "survécu.",
+   "t0": 12.44,
+   "t1": 13.06
+  },
+  {
+   "w": "La",
+   "t0": 24.24,
+   "t1": 24.4
+  },
+  {
+   "w": "quatrième",
+   "t0": 24.4,
+   "t1": 24.86
+  },
+  {
+   "w": "fois,",
+   "t0": 24.86,
+   "t1": 25.32
+  },
+  {
+   "w": "l'hôpital",
+   "t0": 25.32,
+   "t1": 25.76
+  },
+  {
+   "w": "a",
+   "t0": 25.76,
+   "t1": 25.9
+  },
+  {
+   "w": "fait",
+   "t0": 25.9,
+   "t1": 26.02
+  },
+  {
+   "w": "appel.",
+   "t0": 26.02,
+   "t1": 26.78
+  },
+  {
+   "w": "Et",
+   "t0": 27.96,
+   "t1": 28.08
+  },
+  {
+   "w": "il",
+   "t0": 28.08,
+   "t1": 28.22
+  },
+  {
+   "w": "meurt.",
+   "t0": 28.22,
+   "t1": 28.92
+  },
+  {
+   "w": "Idem",
+   "t0": 30.08,
+   "t1": 30.44
+  },
+  {
+   "w": "la",
+   "t0": 30.44,
+   "t1": 30.68
+  },
+  {
+   "w": "cinquième",
+   "t0": 30.68,
+   "t1": 31.08
+  },
+  {
+   "w": "fois,",
+   "t0": 31.08,
+   "t1": 31.72
+  },
+  {
+   "w": "il",
+   "t0": 31.72,
+   "t1": 31.88
+  },
+  {
+   "w": "meurt.",
+   "t0": 31.88,
+   "t1": 32.48
+  },
+  {
+   "w": "La",
+   "t0": 32.78,
+   "t1": 32.94
+  },
+  {
+   "w": "sixième",
+   "t0": 32.94,
+   "t1": 33.4
+  },
+  {
+   "w": "fois,",
+   "t0": 33.4,
+   "t1": 33.96
+  },
+  {
+   "w": "en",
+   "t0": 33.96,
+   "t1": 34.12
+  },
+  {
+   "w": "appel,",
+   "t0": 34.12,
+   "t1": 34.78
+  },
+  {
+   "w": "le",
+   "t0": 34.78,
+   "t1": 34.92
+  },
+  {
+   "w": "juge",
+   "t0": 34.92,
+   "t1": 35.26
+  },
+  {
+   "w": "refuse",
+   "t0": 35.26,
+   "t1": 35.64
+  },
+  {
+   "w": "de",
+   "t0": 35.64,
+   "t1": 35.86
+  },
+  {
+   "w": "suspendre.",
+   "t0": 35.86,
+   "t1": 36.44
+  },
+  {
+   "w": "Pourtant",
+   "t0": 36.7,
+   "t1": 37.08
+  },
+  {
+   "w": "ils",
+   "t0": 37.08,
+   "t1": 37.3
+  },
+  {
+   "w": "ont",
+   "t0": 37.3,
+   "t1": 37.46
+  },
+  {
+   "w": "refusé",
+   "t0": 37.46,
+   "t1": 38.02
+  },
+  {
+   "w": "car",
+   "t0": 38.02,
+   "t1": 38.26
+  },
+  {
+   "w": "le",
+   "t0": 38.26,
+   "t1": 38.42
+  },
+  {
+   "w": "gouverneur",
+   "t0": 38.42,
+   "t1": 38.84
+  },
+  {
+   "w": "Cuomo",
+   "t0": 38.84,
+   "t1": 39.2
+  },
+  {
+   "w": "Or",
+   "t0": 41.72,
+   "t1": 41.92
+  },
+  {
+   "w": "les",
+   "t0": 41.92,
+   "t1": 42.1
+  },
+  {
+   "w": "a",
+   "t0": 42.1,
+   "t1": 42.3
+  },
+  {
+   "w": "immunisés.",
+   "t0": 42.3,
+   "t1": 43.38
+  },
+  {
+   "w": "Refusé",
+   "t0": 43.84,
+   "t1": 44.46
+  },
+  {
+   "w": "jusqu'au",
+   "t0": 44.46,
+   "t1": 45.0
+  },
+  {
+   "w": "décès.",
+   "t0": 45.0,
+   "t1": 45.78
+  },
+  {
+   "w": "Bien",
+   "t0": 56.927,
+   "t1": 57.107
+  },
+  {
+   "w": "que",
+   "t0": 57.107,
+   "t1": 57.307
+  },
+  {
+   "w": "cela",
+   "t0": 57.307,
+   "t1": 57.527
+  },
+  {
+   "w": "me",
+   "t0": 57.527,
+   "t1": 57.767
+  },
+  {
+   "w": "peine",
+   "t0": 57.767,
+   "t1": 57.987
+  },
+  {
+   "w": "vu",
+   "t0": 57.987,
+   "t1": 58.367
+  },
+  {
+   "w": "le",
+   "t0": 58.367,
+   "t1": 58.507
+  },
+  {
+   "w": "respect",
+   "t0": 58.507,
+   "t1": 58.887
+  },
+  {
+   "w": "que",
+   "t0": 58.887,
+   "t1": 59.087
+  },
+  {
+   "w": "j'ai",
+   "t0": 59.087,
+   "t1": 59.327
+  },
+  {
+   "w": "pour",
+   "t0": 59.327,
+   "t1": 59.607
+  },
+  {
+   "w": "le",
+   "t0": 59.607,
+   "t1": 59.727
+  },
+  {
+   "w": "pouvoir",
+   "t0": 59.727,
+   "t1": 59.927
+  },
+  {
+   "w": "législatif",
+   "t0": 59.927,
+   "t1": 60.647
+  },
+  {
+   "w": "et",
+   "t0": 64.607,
+   "t1": 64.767
+  },
+  {
+   "w": "mes",
+   "t0": 64.767,
+   "t1": 64.887
+  },
+  {
+   "w": "décennies",
+   "t0": 64.887,
+   "t1": 65.287
+  },
+  {
+   "w": "passées",
+   "t0": 65.287,
+   "t1": 65.567
+  },
+  {
+   "w": "à",
+   "t0": 65.567,
+   "t1": 65.747
+  },
+  {
+   "w": "coopérer",
+   "t0": 65.747,
+   "t1": 66.187
+  },
+  {
+   "w": "avec",
+   "t0": 66.187,
+   "t1": 66.427
+  },
+  {
+   "w": "le",
+   "t0": 66.427,
+   "t1": 66.547
+  },
+  {
+   "w": "Congrès.",
+   "t0": 66.547,
+   "t1": 67.407
+  },
+  {
+   "w": "Sur",
+   "t0": 69.787,
+   "t1": 70.027
+  },
+  {
+   "w": "avis",
+   "t0": 70.027,
+   "t1": 70.207
+  },
+  {
+   "w": "de",
+   "t0": 70.207,
+   "t1": 70.347
+  },
+  {
+   "w": "mes",
+   "t0": 70.347,
+   "t1": 70.467
+  },
+  {
+   "w": "avocats,",
+   "t0": 70.467,
+   "t1": 71.147
+  },
+  {
+   "w": "j'invoque",
+   "t0": 71.147,
+   "t1": 71.487
+  },
+  {
+   "w": "mon",
+   "t0": 71.487,
+   "t1": 71.647
+  },
+  {
+   "w": "droit.",
+   "t0": 71.647,
+   "t1": 71.887
+  },
+  {
+   "w": "Sous",
+   "t0": 75.387,
+   "t1": 75.527
+  },
+  {
+   "w": "le",
+   "t0": 75.527,
+   "t1": 75.707
+  },
+  {
+   "w": "cinquième",
+   "t0": 75.707,
+   "t1": 76.027
+  },
+  {
+   "w": "amendement",
+   "t0": 76.027,
+   "t1": 76.487
+  },
+  {
+   "w": "de",
+   "t0": 76.487,
+   "t1": 76.787
+  },
+  {
+   "w": "garder",
+   "t0": 76.787,
+   "t1": 77.027
+  },
+  {
+   "w": "le",
+   "t0": 77.027,
+   "t1": 77.207
+  },
+  {
+   "w": "silence.",
+   "t0": 77.207,
+   "t1": 78.127
+  },
+  {
+   "w": "C'est",
+   "t0": 89.308,
+   "t1": 89.448
+  },
+  {
+   "w": "95,8%",
+   "t0": 89.448,
+   "t1": 91.068
+  },
+  {
+   "w": "de",
+   "t0": 91.068,
+   "t1": 91.388
+  },
+  {
+   "w": "taux",
+   "t0": 91.388,
+   "t1": 91.508
+  },
+  {
+   "w": "de",
+   "t0": 91.508,
+   "t1": 91.588
+  },
+  {
+   "w": "survie.",
+   "t0": 91.588,
+   "t1": 92.108
+  },
+  {
+   "w": "Hélas,",
+   "t0": 94.388,
+   "t1": 95.028
+  },
+  {
+   "w": "sur",
+   "t0": 95.028,
+   "t1": 95.188
+  },
+  {
+   "w": "les",
+   "t0": 95.188,
+   "t1": 95.328
+  },
+  {
+   "w": "140",
+   "t0": 95.328,
+   "t1": 95.788
+  },
+  {
+   "w": "cas",
+   "t0": 95.788,
+   "t1": 96.068
+  },
+  {
+   "w": "où",
+   "t0": 96.068,
+   "t1": 96.308
+  },
+  {
+   "w": "je",
+   "t0": 96.308,
+   "t1": 96.448
+  },
+  {
+   "w": "n'ai",
+   "t0": 96.448,
+   "t1": 96.568
+  },
+  {
+   "w": "plus",
+   "t0": 96.568,
+   "t1": 96.728
+  },
+  {
+   "w": "allé",
+   "t0": 96.728,
+   "t1": 96.928
+  },
+  {
+   "w": "au",
+   "t0": 96.928,
+   "t1": 97.028
+  },
+  {
+   "w": "tribunal",
+   "t0": 97.028,
+   "t1": 97.388
+  },
+  {
+   "w": "à",
+   "t0": 97.388,
+   "t1": 97.608
+  },
+  {
+   "w": "temps,",
+   "t0": 97.608,
+   "t1": 97.928
+  },
+  {
+   "w": "ont",
+   "t0": 97.928,
+   "t1": 98.188
+  },
+  {
+   "w": "perdu.",
+   "t0": 98.188,
+   "t1": 98.628
+  },
+  {
+   "w": "Tous",
+   "t0": 101.408,
+   "t1": 101.608
+  },
+  {
+   "w": "sont",
+   "t0": 101.608,
+   "t1": 101.948
+  },
+  {
+   "w": "morts.",
+   "t0": 101.948,
+   "t1": 102.788
+  },
+  {
+   "w": "Il",
+   "t0": 113.95,
+   "t1": 114.07
+  },
+  {
+   "w": "faut",
+   "t0": 114.07,
+   "t1": 114.33
+  },
+  {
+   "w": "dénoncer",
+   "t0": 114.33,
+   "t1": 115.15
+  },
+  {
+   "w": "leurs",
+   "t0": 115.15,
+   "t1": 115.37
+  },
+  {
+   "w": "mensonges.",
+   "t0": 115.37,
+   "t1": 116.35
+  },
+  {
+   "w": "Ils",
+   "t0": 117.59,
+   "t1": 117.81
+  },
+  {
+   "w": "espèrent",
+   "t0": 117.81,
+   "t1": 118.21
+  },
+  {
+   "w": "l'oubli ?",
+   "t0": 118.21,
+   "t1": 118.83
+  },
+  {
+   "w": "Pas",
+   "t0": 118.83,
+   "t1": 119.19
+  },
+  {
+   "w": "question.",
+   "t0": 119.19,
+   "t1": 119.91
+  },
+  {
+   "w": "30",
+   "t0": 119.91,
+   "t1": 120.39
+  },
+  {
+   "w": "millions",
+   "t0": 120.39,
+   "t1": 120.75
+  },
+  {
+   "w": "de",
+   "t0": 120.75,
+   "t1": 120.99
+  },
+  {
+   "w": "morts.",
+   "t0": 120.99,
+   "t1": 121.47
+  },
+  {
+   "w": "Rien",
+   "t0": 122.63,
+   "t1": 122.93
+  },
+  {
+   "w": "de",
+   "t0": 122.93,
+   "t1": 123.13
+  },
+  {
+   "w": "ça.",
+   "t0": 123.13,
+   "t1": 123.53
+  },
+  {
+   "w": "La",
+   "t0": 123.53,
+   "t1": 123.91
+  },
+  {
+   "w": "vérité",
+   "t0": 123.91,
+   "t1": 124.45
+  },
+  {
+   "w": "sort.",
+   "t0": 124.45,
+   "t1": 125.01
+  },
+  {
+   "w": "On",
+   "t0": 125.01,
+   "t1": 125.31
+  },
+  {
+   "w": "n'arrêtera",
+   "t0": 125.31,
+   "t1": 125.79
+  },
+  {
+   "w": "pas.",
+   "t0": 125.79,
+   "t1": 126.25
+  },
+  {
+   "w": "Tyrannie",
+   "t0": 126.39,
+   "t1": 126.83
+  },
+  {
+   "w": "médicale",
+   "t0": 126.83,
+   "t1": 127.49
+  },
+  {
+   "w": "et",
+   "t0": 127.49,
+   "t1": 127.67
+  },
+  {
+   "w": "poison.",
+   "t0": 127.67,
+   "t1": 128.43
+  },
+  {
+   "w": "Merci.",
+   "t0": 139.636,
+   "t1": 140.116
+  },
+  {
+   "w": "Au",
+   "t0": 140.116,
+   "t1": 140.456
+  },
+  {
+   "w": "passage,",
+   "t0": 140.456,
+   "t1": 141.096
+  },
+  {
+   "w": "on",
+   "t0": 141.096,
+   "t1": 141.176
+  },
+  {
+   "w": "prépare",
+   "t0": 141.176,
+   "t1": 141.516
+  },
+  {
+   "w": "le",
+   "t0": 141.516,
+   "t1": 141.656
+  },
+  {
+   "w": "Right",
+   "t0": 141.656,
+   "t1": 141.896
+  },
+  {
+   "w": "to",
+   "t0": 141.896,
+   "t1": 142.096
+  },
+  {
+   "w": "Try",
+   "t0": 142.096,
+   "t1": 142.296
+  },
+  {
+   "w": "2.0.",
+   "t0": 142.296,
+   "t1": 143.096
+  },
+  {
+   "w": "Et",
+   "t0": 144.256,
+   "t1": 144.396
+  },
+  {
+   "w": "une",
+   "t0": 144.396,
+   "t1": 144.576
+  },
+  {
+   "w": "loi",
+   "t0": 144.576,
+   "t1": 144.816
+  },
+  {
+   "w": "Right",
+   "t0": 144.816,
+   "t1": 145.156
+  },
+  {
+   "w": "to",
+   "t0": 145.156,
+   "t1": 145.356
+  },
+  {
+   "w": "Treat",
+   "t0": 145.356,
+   "t1": 145.576
+  },
+  {
+   "w": "pour",
+   "t0": 145.576,
+   "t1": 145.956
+  },
+  {
+   "w": "pouvoir",
+   "t0": 145.956,
+   "t1": 146.256
+  },
+  {
+   "w": "utiliser",
+   "t0": 146.256,
+   "t1": 146.956
+  },
+  {
+   "w": "des",
+   "t0": 146.956,
+   "t1": 147.176
+  },
+  {
+   "w": "génériques",
+   "t0": 148.896,
+   "t1": 149.456
+  },
+  {
+   "w": "surapprouvés",
+   "t0": 149.456,
+   "t1": 150.336
+  },
+  {
+   "w": "FDA,",
+   "t0": 150.336,
+   "t1": 151.156
+  },
+  {
+   "w": "selon",
+   "t0": 151.156,
+   "t1": 151.396
+  },
+  {
+   "w": "ce",
+   "t0": 151.396,
+   "t1": 151.576
+  },
+  {
+   "w": "que",
+   "t0": 151.576,
+   "t1": 151.676
+  },
+  {
+   "w": "Cori",
+   "t0": 151.676,
+   "t1": 151.976
+  },
+  {
+   "w": "déciderait",
+   "t0": 151.976,
+   "t1": 152.476
+  },
+  {
+   "w": "de",
+   "t0": 152.476,
+   "t1": 152.636
+  },
+  {
+   "w": "faire.",
+   "t0": 152.636,
+   "t1": 153.056
+  },
+  {
+   "w": "Ils",
+   "t0": 153.376,
+   "t1": 153.616
+  },
+  {
+   "w": "l'ont",
+   "t0": 153.616,
+   "t1": 153.836
+  },
+  {
+   "w": "bloqué",
+   "t0": 156.536,
+   "t1": 156.916
+  },
+  {
+   "w": "sous",
+   "t0": 156.916,
+   "t1": 157.136
+  },
+  {
+   "w": "le",
+   "t0": 157.136,
+   "t1": 157.296
+  },
+  {
+   "w": "Covid.",
+   "t0": 157.296,
+   "t1": 157.916
+  },
+  {
+   "w": "Merci.",
+   "t0": 157.916,
+   "t1": 158.856
+  },
+  {
+   "w": "Plus",
+   "t0": 170.017,
+   "t1": 170.137
+  },
+  {
+   "w": "d'un",
+   "t0": 170.137,
+   "t1": 170.537
+  },
+  {
+   "w": "million",
+   "t0": 170.537,
+   "t1": 170.857
+  },
+  {
+   "w": "de",
+   "t0": 170.857,
+   "t1": 171.097
+  },
+  {
+   "w": "dollars",
+   "t0": 171.097,
+   "t1": 171.317
+  },
+  {
+   "w": "de",
+   "t0": 171.317,
+   "t1": 171.537
+  },
+  {
+   "w": "prix ?",
+   "t0": 171.537,
+   "t1": 171.857
+  },
+  {
+   "w": "Vous",
+   "t0": 171.857,
+   "t1": 172.297
+  },
+  {
+   "w": "avez",
+   "t0": 172.297,
+   "t1": 172.497
+  },
+  {
+   "w": "fait",
+   "t0": 172.497,
+   "t1": 172.657
+  },
+  {
+   "w": "ça",
+   "t0": 172.657,
+   "t1": 172.777
+  },
+  {
+   "w": "pendant",
+   "t0": 172.777,
+   "t1": 173.117
+  },
+  {
+   "w": "la",
+   "t0": 173.117,
+   "t1": 173.317
+  },
+  {
+   "w": "crise ?",
+   "t0": 173.317,
+   "t1": 173.877
+  },
+  {
+   "w": "Répondez.",
+   "t0": 178.297,
+   "t1": 178.677
+  },
+  {
+   "w": "Sur",
+   "t0": 180.457,
+   "t1": 180.637
+  },
+  {
+   "w": "avis",
+   "t0": 180.637,
+   "t1": 180.837
+  },
+  {
+   "w": "de",
+   "t0": 180.837,
+   "t1": 180.957
+  },
+  {
+   "w": "mon",
+   "t0": 180.957,
+   "t1": 181.077
+  },
+  {
+   "w": "avocat,",
+   "t0": 181.077,
+   "t1": 181.677
+  },
+  {
+   "w": "je",
+   "t0": 181.677,
+   "t1": 181.957
+  },
+  {
+   "w": "refuse",
+   "t0": 181.957,
+   "t1": 182.357
+  },
+  {
+   "w": "de",
+   "t0": 182.357,
+   "t1": 182.577
+  },
+  {
+   "w": "répondre",
+   "t0": 182.577,
+   "t1": 182.877
+  },
+  {
+   "w": "selon",
+   "t0": 182.877,
+   "t1": 183.337
+  },
+  {
+   "w": "le",
+   "t0": 183.337,
+   "t1": 183.517
+  },
+  {
+   "w": "cinquième",
+   "t0": 183.517,
+   "t1": 183.857
+  },
+  {
+   "w": "amendement.",
+   "t0": 183.857,
+   "t1": 184.497
+  }
+ ]
+}

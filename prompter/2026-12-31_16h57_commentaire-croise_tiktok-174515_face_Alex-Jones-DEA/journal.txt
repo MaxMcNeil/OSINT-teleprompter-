@@ -1,0 +1,74 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-174515.mp4
+[  0.0 min]    transcription Groq : 957 mots
+[  0.1 min]    ⚠ son sans paroles reconnues (musique ?) : 5:19–5:28
+[  0.1 min]    transcription : 957 mots, parole jusqu'à 6:57
+[  0.1 min] [croisé] 2e vidéo : Alex_Jones_-_DEATH_CULT_LEADER_DR._ANTHONY_FAUCI_HAS_BEEN_FO-2082531429217386496.mp4
+[  0.1 min]    transcription Groq : 1841 mots
+[  0.1 min]    réécoute des passages manquants : +1 mots (total 1842)
+[  0.1 min]    2e vidéo : 148 phrases, 10:59, « en » — l'IA cherche ce qui relie les deux…
+[  0.1 min]   1 clé Gemini PAYANTE chargée
+[  0.1 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.1 min]   > clé n°1 / gemini-3.8-flash
+[  1.6 min]    point 0:37 écarté : trop d'extraits pour la durée de ton commentaire (règles YouTube)
+[  1.6 min]    point 3:12 écarté : trop d'extraits pour la durée de ton commentaire (règles YouTube)
+[  1.9 min]    🌍 4 extrait(s) en « en » : traduits (le reste de la vidéo ne sert qu'à choisir)
+[  1.9 min]    rythme : 18 phrases recoupées en 25 morceaux aux pauses de la personne
+[  2.0 min]    traduction de 25 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  2.4 min]    voix : personne 0 (homme) → Charon, personne 1 (homme) → Orus
+[  2.4 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  2.5 min]    ! voix gemini-3.8-flash-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  3.0 min]    16 blocs de voix doublés (25 phrases)
+[  3.0 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  3.5 min]    Sous-titres d'origine repérés à 58–83 % de la hauteur, à l'écran 94 s sur 113 s → floutés
+[  4.0 min]    transcription Groq : 133 mots
+[  4.0 min]    ⚠ son sans paroles reconnues (musique ?) : 1:15–1:25
+[  4.0 min]    réécoute des passages manquants : +1 mots (total 134)
+[  4.0 min]    vidéo traduite : extraits1__FR.mp4 (127 s)
+[  4.3 min]    🌍 3 extrait(s) en « en » : traduits (le reste de la vidéo ne sert qu'à choisir)
+[  4.3 min]    rythme : 13 phrases recoupées en 20 morceaux aux pauses de la personne
+[  4.3 min]    traduction de 20 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  4.6 min]    voix : personne 0 (homme) → Charon, personne 1 (homme) → Orus, personne 2 (homme) → Fenrir
+[  4.8 min]    11 blocs de voix doublés (20 phrases)
+[  4.8 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  5.1 min]    Sous-titres d'origine : aucun (titres fixes et logos laissés intacts)
+[  5.5 min]    transcription Groq : 94 mots
+[  5.5 min]    vidéo traduite : extraits2__FR.mp4 (73 s)
+[  5.9 min]    rapport trouvé : D'un côté, un praticien du droit démontre comment l'appareil hospitalier et les agences fédérales ont bloqué des médicaments génériques peu coûteux au détriment des patients. De l'autre, le principal artisan de la stratégie sanitaire américaine esquive sous serment toute responsabilité et refuse de s'expliquer sur ses gains.
+[  5.9 min]    • 2:40 (vidéo 1) ↔ 1:42 (vidéo 2) : refuse repondre — D'un côté t'as des gens qui meurent parce que les hostos traînent des pieds, et de l'autre, quand on demande des comptes au grand chef de la santé, il sort direct son droit de fermer sa gueule.
+[  5.9 min]    • 3:57 (vidéo 1) ↔ 7:28 (vidéo 2) : à vous de juger — L'avocat sort ses chiffres sur les patients morts sans traitement, et en face t'as Alex Jones qui part en vrille en accusant le pouvoir d'avoir empoisonné les gens avec les vaccins.
+[  5.9 min]    • 5:28 (vidéo 1) ↔ 3:04 (vidéo 2) : refuse repondre — Pendant que les élus parlent de voter des lois pour autoriser les vieux médocs pas chers, Fauci refuse d'ouvrir la bouche quand on lui demande s'il a touché le pactole en douce.
+[  5.9 min]    99 phrases, 6:57, vidéo en « en » → ton script en français
+[  5.9 min]    1 ouverture(s) choc : 0:01 (11 s) — 6 passage(s) vérifié(s)
+[  5.9 min] [3/4] Écriture de tes annonces et réactions…
+[  5.9 min]    vidéo : « tiktok-174515 » — chaîne inconnue
+[  6.4 min]    ⏱ rythme prévu : extrait 1 à 1:35, extrait 2 à 2:33, extrait 3 à 3:29
+[  6.8 min]    ⏱ rythme corrigé : extrait 1 à 1:16, extrait 2 à 2:19, extrait 3 à 3:21
+[  6.8 min]    sujet retenu : La confrontation explosive entre les accusations d'un avocat sur le blocage de traitements génériques et le refus de témoigner du principal conseiller
+[  6.9 min]    2 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[  9.2 min]    ✅ faits : 4 affirmation(s) vérifiée(s) sur le web, 3 corrigée(s) ou retirée(s)
+[  9.6 min]    citation : « Il n'y a point de plus cruelle tyrannie que celle que l'on exerce à l'ombre des lois et avec les couleurs de la justice. » — Montesquieu (vérifiée)
+[  9.6 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:31, extrait 2 à 2:33, extrait 3 à 3:35
+[  9.6 min]    CONTRÔLE CHARTE : 1 point(s) à corriger ❌
+[  9.6 min] ::warning title=CHARTE::négation avec « ne » : 6 fois
+[  9.6 min] [4/4] Commentaire de « croise_tiktok-174515_face_Alex-Jones-DEATH-CULT-LEAD-confrontation.mp4 »
+[  9.6 min] 
+[  9.6 min] Script : 1587 mots ≈ 10.9 min de parole + 1.8 min de passages · 6 « écoutez ça » · ouverture choc à 0:01 · 579 s
+[  9.6 min] 
+[  9.6 min] ⚔ DEUX VIDÉOS CROISÉES — D'un côté, un praticien du droit démontre comment l'appareil hospitalier et les agences fédérales ont bloqué des médicaments génériques peu coûteux au détriment des patients. De l'autre, le principal artisan de la stratégie sanitaire américaine esquive sous serment toute responsabilité et refuse de s'expliquer sur ses gains.
+[  9.6 min] - 2:40 (1re vidéo) ↔ 1:42 (2e vidéo) : refuse repondre — D'un côté t'as des gens qui meurent parce que les hostos traînent des pieds, et de l'autre, quand on demande des comptes au grand chef de la santé, il sort direct son droit de fermer sa gueule.
+[  9.6 min] - 3:57 (1re vidéo) ↔ 7:28 (2e vidéo) : à vous de juger — L'avocat sort ses chiffres sur les patients morts sans traitement, et en face t'as Alex Jones qui part en vrille en accusant le pouvoir d'avoir empoisonné les gens avec les vaccins.
+[  9.6 min] - 5:28 (1re vidéo) ↔ 3:04 (2e vidéo) : refuse repondre — Pendant que les élus parlent de voter des lois pour autoriser les vieux médocs pas chers, Fauci refuse d'ouvrir la bouche quand on lui demande s'il a touché le pactole en douce.
+[  9.6 min] 
+[  9.6 min] IA utilisées : Gemini ×13
+[  9.6 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[  9.6 min] 
+[  9.6 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[  9.6 min] |---|---|---:|---:|---:|---:|
+[  9.6 min] | Gemini | gemini-3.8-flash | 13 | 43 778 | 49 097 | 39 213 |
+[  9.6 min] | Gemini | gemini-3.8-flash-tts | 27 | 398 | 1 730 | 0 |
+[  9.6 min] | Total | | 40 | 44 176 | 50 827 | 39 213 |
+[  9.6 min] 
+[  9.6 min] - Coût réel de ce run : 0.23 $ (Gemini au tarif payant)
+[  9.6 min] - Si tout passait par Gemini payant : 0.25 $ en 2.5 Flash, 0.64 $ en 3.5 Flash (dont 8 recherche(s) Google)
+[  9.6 min] 
