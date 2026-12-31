@@ -23,7 +23,7 @@ import shutil
 import time
 
 from . import commentaire as C
-from . import config, document, hors_contexte, llm, oral, ouverture, structure, verif_commentaire
+from . import config, document, hors_contexte, llm, oral, ouverture, rythme, structure, verif_commentaire
 
 MOTS_MIN, MOTS_MAX = 10, 75          # une citation : assez longue pour avoir du sens, assez courte pour rester percutante
 TETE_CITATION = {"fr": "▶ 📄 À LIRE MOT POUR MOT ⬇ (le document s'affiche en grand, surligné au fil de ta voix)",
@@ -152,7 +152,7 @@ Réponds en JSON : {{"traductions": [{{"k": 0, "t": "..."}}]}}""", temperature=0
 
 
 # ------------------------------------------------------------------ écriture
-def ecrire(lang: dict, style: str, these: str, R: dict, mots_cible: int, wpm: float, accueil_mots: int, texte_doc: str) -> dict:
+def ecrire(lang: dict, style: str, these: str, R: dict, mots_cible: int, wpm: float, citation_mots: int, texte_doc: str) -> dict:
     meta, ouv, ps = R["meta"], R["ouvertures"], R["passages"]
     nature = meta.get("type") or "ce document"
     src = (f"{nature} ({meta['source']})" if meta.get("source") else nature)
@@ -164,7 +164,7 @@ def ecrire(lang: dict, style: str, these: str, R: dict, mots_cible: int, wpm: fl
 les siens, pas comme les tiens. Ton analyse, tes hypothèses et le pire scénario sont présentés comme TON analyse (« mon analyse,
 et c'est une analyse… »), jamais comme un fait du document."""
             if officiel else
-            """PROTECTION (obligatoire, sans tiédir le ton) : l'origine de ce document n'est pas certaine : l'intro le dit UNE fois
+            """PROTECTION (obligatoire, sans tiédir le ton) : l'origine de ce document n'est pas certaine : la réaction du passage 1 le dit UNE fois
 clairement (« un document dont je ne peux pas garantir l'authenticité », formulé à ta façon) ; ensuite tout est ATTRIBUÉ (« selon
 ce document », « si ce papier dit vrai… ») ; chaque accusation grave contre une personne nommée reste une affirmation du document,
 au conditionnel ou en question. Ta colère vise le SYSTÈME décrit, jamais une affirmation non vérifiée présentée comme un fait.""")
@@ -218,15 +218,8 @@ PASSAGES (tels que tu les liras) :
 
 DOCUMENT (extrait, pour comprendre le sujet ; ne le cite pas au-delà des passages) :
 {texte_doc[:6000]}"""
-    # 📏 un passage commenté CHAQUE minute pendant les 3 premières minutes (règle des commentaires, toutes langues)
-    pseudo = [{"start": 0.0, "end": _mots(p["lu"]) / max(1.0, wpm) * 60} for p in ps]
-    cib = C._rythme_cibles(pseudo, wpm, accueil_mots, lang["code"] == "fr")
-    if cib:
-        prompt = prompt.replace('- "intro" : 60 à 140 mots ;', f'- "intro" : environ {cib["intro"]} mots (PAS PLUS : la 1re citation doit tomber vers 1 minute) ;')
-        prompt = prompt.replace("Réponds UNIQUEMENT en JSON", f"""RYTHME DES 3 PREMIÈRES MINUTES (règle de la chaîne) : UNE CITATION COMMENTÉE CHAQUE MINUTE.
-  Passages 1, 2 et 3 : "annonce" de {cib['annonce']} mots au plus ; "reaction" du passage 1 ≈ {cib['r1']} mots, du passage 2 ≈ {cib['r2']} mots ;
-  le contexte qui ne tient pas dans l'intro est distillé dans ces réactions. Les passages suivants gardent leur longueur normale.
-Réponds UNIQUEMENT en JSON""", 1)
+    cib = rythme.cibles(len(ps), wpm, citation_mots)      # ⏱ citations du document à 30 s, 1 min, 1 min 30 de ta parole
+    prompt = rythme.adapter_consigne(prompt, cib)
     j = {}
 
     def normal(r):
@@ -276,7 +269,10 @@ Réponds UNIQUEMENT en JSON""", 1)
         out["blocs"].append({"annonce": ann or (ps[k].get("titre") or "") + ".",
                              "reaction": oral.finition_orale(oral.phrases_courtes(sur(clean(b.get("reaction"))))) or "[ ta réaction, librement ]"})
     if not officiel and not re.search(r"(?i)(authenticit|v[ée]rifi|garantir)", out["intro"]) and lang["code"] == "fr":
-        out["intro"] = ("Un document dont je ne peux pas garantir l'authenticité — mais regardez ce qu'il dit. " + out["intro"]).strip()
+        r1 = out["blocs"][0]["reaction"]
+        if not r1.startswith("[") and not re.search(r"(?i)(authenticit|v[ée]rifi|garantir)", r1):     # dite dans la réaction 1 : l'intro est trop courte
+            ph_ = re.split(r"(?<=[.!?…])\s+", r1, maxsplit=1)
+            out["blocs"][0]["reaction"] = " ".join([ph_[0], "Ce document, je peux pas garantir son authenticité."] + ph_[1:]).strip()
     # précédents de la liste sûre mal employés : vérifiés en un appel (comme le commentaire de vidéo)
     textes = {"hook": out["hook"], "intro": out["intro"], "conclusion": out["conclusion"],
               **{f"r{k}": b["reaction"] for k, b in enumerate(out["blocs"])}}
@@ -408,7 +404,15 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
         return court.doc(a, out_root, lang, D, R, src, nom, travail, TETE_CITATION, FIN_CITATION, t0)
     print("[3/5] Écriture de ton hook, de tes annonces et réactions…")
     ch = structure.chaine(lang["code"])
-    tx = ecrire(lang, a.style, a.these, R, round(a.duree * a.wpm), a.wpm, 0,
+    ctx = {"sujet": R.get("sujet") or R["meta"].get("titre") or nom, "these": a.these or "", "lang": lang,
+           "points": [{"intitule": p.get("titre") or ""} for p in R["passages"]], "citation_mots_max": 14}
+    try:
+        cit = structure.citation(ctx)
+    except Exception as e:  # noqa: BLE001
+        print(f"   ! citation d'ouverture impossible ({str(e)[:60]})")
+        cit = None
+    cit_txt = structure.citation_text(cit, lang["code"]) if cit else ""
+    tx = ecrire(lang, a.style, a.these, R, round(a.duree * a.wpm), a.wpm, len(cit_txt.split()),
                 document.texte_pages(D, 20000))
     reste = 0
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(b, x) for b in tx["blocs"] for x in ("annonce", "reaction")]:
@@ -420,22 +424,18 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     faits = verif_commentaire.relire_tx(tx, document.texte_pages(D, 20000), lang, llm)
     tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
                                  " / ".join(str(b.get("annonce") or "") for b in tx["blocs"]))[0])
+    ts = rythme.caler(rythme.cibles(len(R["passages"]), a.wpm, len(cit_txt.split())), tx, lang["nom"], llm.ask_json,      # texte FINAL
+                      document.texte_pages(D, 20000), tours=1, couper=True)
+    print("   " + rythme.ligne(ts))
     print("[4/5] Renvois au document (ce que tu cites s'affiche)…")
     RV = renvois(D, tx, R, lang)
-    ctx = {"sujet": tx.get("sujet") or R["meta"].get("titre") or nom, "these": a.these or "", "lang": lang,
-           "points": [{"intitule": p.get("titre") or ""} for p in R["passages"]]}
-    try:
-        cit = structure.citation(ctx)
-    except Exception as e:  # noqa: BLE001
-        print(f"   ! citation d'ouverture impossible ({str(e)[:60]})")
-        cit = None
     code = lang["code"]
     T, F = TETE_CITATION.get(code, TETE_CITATION["fr"]), FIN_CITATION.get(code, FIN_CITATION["fr"])
     q = lambda t: f"« {t} »" if code != "ar" else f"« {t} »"     # noqa: E731
     L = []
     for o in R["ouvertures"]:
         L += [T, "", q(o["lu"]), "", F, ""]
-    tete = [structure.citation_text(cit, code) if cit else "", tx["hook"]]
+    tete = [cit_txt, tx["hook"]]
     L += [x for t in tete if t for x in (t, "")] + [tx["intro"], ""]
     meta = R["meta"]
     ann = [f"# Commentaire du document : {meta.get('titre') or nom}", "",
@@ -444,7 +444,7 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
         ann += [f"**OUVERTURE CHOC {k + 1}** (p. {o['page']}) : « {o['citation']} »" + (f"\n> *{o['lu']}*" if o["lu"] != o["citation"] else ""), ""]
     ann += ["## Citation, hook", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(R["passages"], tx["blocs"])):
-        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""] + ([ch["accueil"], ""] if k == 0 and ch.get("accueil") else [])   # accueil après 1 min 30
+        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""] + ([ch["accueil"], ""] if k == rythme.rang_accueil(R["passages"]) and ch.get("accueil") else [])   # accueil après la 3e réaction
         ann += [f"## {k + 1}. {p.get('titre') or 'Passage'} (p. {p['page']})", "", b["annonce"], "",
                 f"> 📄 « {p['citation']} »" + (f"\n>\n> *{p['lu']}*" if p["lu"] != p["citation"] else ""), "", b["reaction"], ""]
     L += [tx["conclusion"]] + (["", ch["signature"]] if ch.get("signature") else [])
