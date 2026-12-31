@@ -25,11 +25,13 @@ def _extraire(textes: dict, source: str, lang_nom: str) -> str:
 Liste CHAQUE affirmation factuelle du texte qui n'est PAS écrite dans la SOURCE : noms, dates, chiffres, lieux, achats,
 événements, « qui a dit / fait quoi », termes techniques, et aussi « personne n'en parle », « passé inaperçu », « les médias
 se taisent ». Pas les opinions, questions, images, ni les hypothèses annoncées comme telles (« mon analyse », « soit… soit… »).
+Ce que la SOURCE affirme n'est JAMAIS à lister, même si c'est faux, douteux ou contesté, même reformulé (« selon cette vidéo… ») : le
+commentateur le dira lui-même. Tu ne cherches que ce qui a été AJOUTÉ autour.
 "cle" = nom du bloc après ===, "avant" = la phrase ENTIÈRE copiée EXACTEMENT, "quoi" = le ou les faits à vérifier.
 Réponds en JSON : {{"affirmations": [{{"cle": "...", "avant": "...", "quoi": "..."}}]}}
 
 SOURCE :
-{source[:12000]}
+{source[:300000]}
 
 TEXTE :
 {bloc}"""

@@ -476,8 +476,10 @@ def assembler(video, voix_wav, evts_phr, tgt, sortie, tmp, info):
 
 
 # ------------------------------------------------------------------ point d'entrée
-def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire_fn, doublage: str | None = None):
-    """→ (chemin de la vidéo traduite, mots horodatés de la VERSION TRADUITE, nombre de phrases doublées)."""
+def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire_fn, doublage: str | None = None, extraits: list | None = None):
+    """→ (chemin de la vidéo traduite, mots horodatés de la VERSION TRADUITE, nombre de phrases doublées).
+    extraits (liste vide fournie par croise.py) : la vidéo est une suite d'extraits séparés ; la voix ne déborde pas dans l'intervalle, et la
+    liste reçoit [(début, fin, texte)] de chaque bloc dit."""
     t_debut = time.time()
     tmp = tempfile.mkdtemp(prefix="trad-")
     info = _probe(video)
@@ -529,6 +531,8 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
         for k, x in enumerate(items):
             fin = items[k + 1]["t0"] if k + 1 < len(items) else info["dur"]
             x["creneau"] = max(0.6, fin - x["t0"] - 0.08)
+            if extraits is not None:
+                x["creneau"] = min(x["creneau"], (x["t1"] - x["t0"]) * 1.25 + 0.8)
             x["max"] = max(12, int(x["creneau"] * CPS.get(tgt, 14)))
 
         def synth(x):
@@ -587,6 +591,8 @@ def traduire(video: str, words: list, src: str, tgt: str, phrases_fn, transcrire
     if mots_t is None:
         # le script est écrit d'après ce qu'on ENTEND dans la version traduite (horodatage exact, mot à mot)
         mots_t, _ = transcrire_fn(voix_wav, tgt)
+    if extraits is not None:
+        extraits += phr
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"   vidéo traduite : {os.path.basename(sortie)} ({time.time() - t_debut:.0f} s)")
     return sortie, mots_t, n

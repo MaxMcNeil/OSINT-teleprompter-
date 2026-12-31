@@ -44,15 +44,22 @@ def _keys(*names):
     return out
 
 
+GROQ_MODELES = ("whisper-large-v3-turbo", "whisper-large-v3")
+GROQ_ATTENTE = 900.0          # attente totale acceptée pour le quota horaire (vidéos d'une heure et plus)
+
+
 def _groq(audio_dir, parts, lang_hint, modele="whisper-large-v3-turbo"):
     import requests
     keys = _keys("GROQ_API_KEYS", "GROQ_API_KEY", "GROQ_API_KEYS_PLUS")
     if not keys:
         raise RuntimeError("aucune clé Groq")
-    words, lang = [], None
+    words, lang, attendu = [], None, 0.0
     for k, (path, off) in enumerate(parts):
-        for attempt in range(6):
+        for attempt in range(max(8, 2 * len(keys) + 4)):
             key = keys[(k + attempt) % len(keys)]
+            # quota (secondes d'audio par heure) atteint sur toutes les clés : l'autre grand modèle a son propre quota
+            if attempt and attempt % len(keys) == 0:
+                modele = next(m for m in GROQ_MODELES if m != modele)
             with open(path, "rb") as fh:
                 data = {"model": modele, "response_format": "verbose_json",
                         "timestamp_granularities[]": ["word", "segment"]}
@@ -66,8 +73,17 @@ def _groq(audio_dir, parts, lang_hint, modele="whisper-large-v3-turbo"):
                 for w in j.get("words") or []:
                     words.append({"w": str(w["word"]).strip(), "t0": round(w["start"] + off, 3), "t1": round(w["end"] + off, 3)})
                 break
+            if r.status_code == 429 and attempt + 1 < 2 * len(keys):
+                continue                                  # autre clé / autre modèle tout de suite
             if r.status_code in (429, 500, 502, 503):
-                time.sleep(min(60, 8 * (attempt + 1)))
+                m = re.search(r"try again in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)s", r.text) if r.status_code == 429 else None
+                p = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + float(m.group(3)) + 2 if m else min(60, 8 * (attempt + 1))
+                if attendu + p > GROQ_ATTENTE:
+                    raise RuntimeError(f"Groq : quota épuisé ({r.text[:120]})")
+                if p > 60:
+                    print(f"   transcription en pause {p / 60:.0f} min (quota horaire Groq), elle reprend toute seule")
+                time.sleep(p)
+                attendu += p
                 continue
             raise RuntimeError(f"Groq {r.status_code} : {r.text[:160]}")
         else:
@@ -213,6 +229,12 @@ def phrases(words: list) -> list:
 
 
 # ------------------------------------------------------------------ choix des passages (IA proposée, code qui vérifie)
+# (31/12/2026) Le vrai / le faux n'est PAS un critère de choix : c'est le commentateur qui le dit en vidéo
+VRAI_FAUX = """VRAI OU FAUX : ce n'est PAS ton affaire ici. Un propos faux, douteux, exagéré, contesté, complotiste ou non prouvé se choisit comme
+n'importe quel autre s'il est fort et sur le sujet : JAMAIS écarté, ni remplacé par un passage plus sage, ni moins bien noté pour cette raison.
+Le commentateur dira lui-même en vidéo ce qui est faux. Ne signale rien, choisis."""
+
+
 def _fmt(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
@@ -297,6 +319,7 @@ Voici la transcription de la vidéo commentée, en phrases numérotées : [numé
    {P_MAX:.0f} secondes au total (additionne les durées), compréhensible seul, qui commence au début d'une phrase et finit à
    la fin d'une phrase. Les passages ne se chevauchent pas. Aucun passage ne reprend une ouverture (déjà entendue).
 3. Pour chaque passage : un titre court (3 à 7 mots) qui annonce ce qui va suivre, fidèle à ce qui est dit.
+{VRAI_FAUX}
 {('Angle du commentateur : ' + these) if these else ''}
 start / end = NUMÉROS des phrases entre crochets (pas des horaires).
 Réponds UNIQUEMENT en JSON : {{"ouvertures": [{{"start": n, "end": n, "titre": "..."}}],
@@ -324,6 +347,7 @@ de TOUTE la vidéo (du début à la fin) : ceux qui font s'arrêter net quelqu'u
 terrible, aveu, accusation grave, détresse). Une mise en place (« je n'aurais jamais cru faire cette vidéo ») n'est PAS
 un choc. Chaque moment : phrases consécutives, {P_MIN:.0f} à 15 secondes, compréhensible seul, idées différentes.
 Note chacun de 0 à 10. Titres en {lang['nom']}. start / end = NUMÉROS des phrases.
+{VRAI_FAUX}
 JSON : {{"moments": [{{"start": n, "end": n, "titre": "...", "note": n}}]}} (6 au plus, le plus fort d'abord)
 
 TRANSCRIPTION :
@@ -736,7 +760,7 @@ PASSAGES :
 {liste}
 
 TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas au-delà des passages) :
-{croise["contexte"] if croise else transcription[:3000]}"""
+{croise["contexte"] if croise else transcription[:200000]}"""
     cib = _rythme_cibles(ps, wpm or config.WPM, accueil_mots, lang["code"] == "fr")
     if cib:     # 📏 un extrait commenté CHAQUE minute pendant les 3 premières minutes (hors ouverture choc)
         prompt = prompt.replace('- "hook" : 3 à 6 phrases COURTES', '- "hook" : 3 à 4 phrases COURTES')
@@ -905,7 +929,27 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     # d'origine à peine audible, gros sous-titres en haut) ; le script est écrit d'après CE QU'ON ENTEND dans la version
     # traduite, et le Montage coupe ses extraits dans la version traduite. Même langue : rien ne change.
     TRADUCTION.clear()
-    if lang["video"] not in ("?", "") and lang["video"] != lang["code"] and os.getenv("TRADUCTION_AUTO", "oui") != "non":
+    from . import commentaire_short as court
+    from . import croise
+    etrangere = lang["video"] not in ("?", "") and lang["video"] != lang["code"] and os.getenv("TRADUCTION_AUTO", "oui") != "non"
+    # ⚔ (31/12/2026) DEUX VIDÉOS : la 1re est le référentiel, la 2e lui répond point par point. Les extraits choisis sont réunis dans
+    # UN fichier, dans l'ordre du script : la suite de la chaîne le traite comme une vidéo commentée ordinaire
+    cr, v2 = None, os.getenv("VIDEO_2", "")
+    if v2:
+        if not os.path.exists(v2):
+            raise SystemExit(f"2e vidéo introuvable : {v2}")
+        cr = croise.preparer(a, video, video_nom, words, phrases(words), lang, v2, os.getenv("VIDEO_2_NOM") or os.path.basename(v2),
+                             lang["video"] if etrangere else "")
+        if not cr:
+            avis = ("⚠ DEUXIÈME VIDÉO NON UTILISÉE : l'IA n'a trouvé aucun passage qui réponde vraiment à la première (rien n'est inventé). "
+                    "Le script commente la première vidéo seule.")
+            print("   " + avis)
+            if os.getenv("GITHUB_STEP_SUMMARY"):
+                open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(f"### {avis}\n\n")
+    # 📏 (31/12/2026) VIDÉO LONGUE (jusqu'à plusieurs heures) : l'IA lit TOUTE la transcription et choisit ; seuls les extraits choisis sont
+    # traduits et envoyés au Montage (une heure entière à doubler dépasserait les quotas de voix et l'heure de travail du prompteur)
+    longue = not cr and words[-1]["t1"] > (croise.LONGUE_VO if etrangere else croise.LONGUE)
+    if etrangere and not cr and not longue:
         from . import traduction_video
         src = lang["video"]
         print(f"   🌍 vidéo en « {src} », ton script en « {lang['code']} » : traduction de la vidéo d'abord")
@@ -923,32 +967,21 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     dur_v = words[-1]["t1"]
     print(f"   {len(S)} phrases, {_fmt(dur_v)}, vidéo en « {lang['video']} » → ton script en {lang['nom']}")
     mots = round(a.duree * a.wpm)
-    from . import commentaire_short as court
-    # ⚔ (31/12/2026) DEUX VIDÉOS : la 1re est le référentiel, la 2e lui répond point par point. Les extraits choisis sont réunis dans
-    # UN fichier, dans l'ordre du script : la suite de la chaîne le traite comme une vidéo commentée ordinaire
-    cr, v2 = None, os.getenv("VIDEO_2", "")
-    if v2:
-        if not os.path.exists(v2):
-            raise SystemExit(f"2e vidéo introuvable : {v2}")
-        from . import croise
-        cr = croise.preparer(a, video, video_nom, words, S, lang, v2, os.getenv("VIDEO_2_NOM") or os.path.basename(v2))
-        if cr:
-            TRADUCTION.clear()
-            TRADUCTION.update({"origine": cr["origines"][0], "langue_origine": "deux vidéos", "fichier": cr["video"], "phrases": 0,
-                               "doublage_youtube": False, "croise": cr["paires"]})
-            video, video_nom, words, S = cr["video"], cr["nom"], cr["words"], cr["S"]
-        else:
-            avis = ("⚠ DEUXIÈME VIDÉO NON UTILISÉE : l'IA n'a trouvé aucun passage qui réponde vraiment à la première (rien n'est inventé). "
-                    "Le script commente la première vidéo seule.")
-            print("   " + avis)
-            if os.getenv("GITHUB_STEP_SUMMARY"):
-                open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(f"### {avis}\n\n")
+    if cr:
+        TRADUCTION.update({"origine": video_nom, "langue_origine": "deux vidéos", "fichier": cr["video"], "phrases": 0,
+                           "doublage_youtube": False, "croise": cr["paires"]})
+        video, video_nom, words, S = cr["video"], cr["nom"], cr["words"], cr["S"]
+        lang["video"] = lang["code"]
     if court.actif() and cr:
         return court.video(a, out_root, lang, S, words, cr["ouv"], cr["ps"], cr["info"], video_nom, DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"]),
                            TRADUCTION, t0, cr)
     if court.actif():       # ⚡ SHORT : ouverture choc + un passage, script d'une minute, montage 9:16
         print("[2/4] Short : choix de l'ouverture choc et du passage le plus fort…")
         ouv, ps = choisir(S, lang, court.PASSAGES_MAX, a.these, une_ouverture=True)
+        if longue:
+            ouv = dict(court.raccourcir(ouv, words, court.OUV_MAX), suite=[])
+            ps = [court.raccourcir(p, words, court.PASSAGE_MAX) for p in ps[:court.PASSAGES_MAX]]
+            video, video_nom, words, S = croise.reunir(video, video_nom, words, S, ouv, ps, lang, etrangere, TRADUCTION)
         return court.video(a, out_root, lang, S, words, ouv, ps, infos_video(TRADUCTION.get("origine") or video_nom),
                            video_nom, DECLENCHEUR.get(lang["code"], DECLENCHEUR["fr"]), TRADUCTION, t0)
     n = max(4, min(14, round(a.duree / 2)))           # ≈ un passage toutes les 2 min de ton commentaire
@@ -978,6 +1011,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
         print(f"   passage {_fmt(x['start'])} écarté : extraits > {EXTRAITS_MAX_PART:.0%} de ton commentaire (règles YouTube)")
     print(f"   {1 + len(ouv.get('suite') or [])} ouverture(s) choc : " + ", ".join(f"{_fmt(o['start'])} ({o['end'] - o['start']:.0f} s)" for o in [ouv] + list(ouv.get("suite") or []))
           + f" — {len(ps)} passage(s) vérifié(s)")
+    if longue:
+        video, video_nom, words, S = croise.reunir(video, video_nom, words, S, ouv, ps, lang, etrangere, TRADUCTION)
     print("[3/4] Écriture de tes annonces et réactions…")
     info = cr["info"] if cr else infos_video(TRADUCTION.get("origine") or video_nom)   # titre / chaîne : d'après le nom d'ORIGINE (id YouTube)
     print(f"   vidéo : « {info['titre'][:100]} »" + (f" — chaîne « {info['chaine']} »" if info.get("chaine") else " — chaîne inconnue"))
@@ -991,7 +1026,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases (réécriture IA refusée) — relis-les")
     from . import verif_commentaire      # ✅ faits ajoutés vérifiés sur le web avant le prompteur (28/12/2026)
-    faits = verif_commentaire.relire_tx(tx, " ".join(x["text"] for x in S), lang, llm)
+    faits = verif_commentaire.relire_tx(tx, " ".join(p["citation"] for p in [ouv, *(ouv.get("suite") or []), *ps]) + "\n" + " ".join(x["text"] for x in S), lang, llm)
     for p, b in zip(ps, tx["blocs"]):   # titre réécrit d'après le passage FINAL (bornes vérifiées) : toujours fidèle
         if b.get("titre"):
             p["titre"] = b["titre"]
@@ -1074,7 +1109,10 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
            + (f"\n\n🌍 Vidéo d'origine en « {TRADUCTION['langue_origine']} » (« {TRADUCTION['origine']} ») : TRADUITE avant le script "
               f"({'doublage YouTube' if TRADUCTION.get('doublage_youtube') else 'voix off Gemini'}, voix d'origine à peine audible, "
               f"gros sous-titres en haut) → script écrit d'après la version traduite, extraits coupés dedans."
-              if TRADUCTION and not cr else "")
+              if TRADUCTION and not cr and not longue else "")
+           + (f"\n\n📏 Vidéo longue ({_fmt(dur_v)}) : lue en entier, seuls les {TRADUCTION['extraits']} extraits choisis sont "
+              + ("traduits (voix off + sous-titres) et " if etrangere else "") + "envoyés au Montage. Moments dans la vidéo d'origine : "
+              + ", ".join(_fmt(p["source_start"]) for p in ps) if longue else "")
            + ("\n\n⚔ DEUX VIDÉOS CROISÉES — " + cr["plan"]["comp"].get("rapport", "") + "".join(
                f"\n- {_fmt(p['p1']['source_start'])} (1re vidéo)" + (f" ↔ {_fmt(p['p2']['source_start'])} (2e vidéo) : **{p['lien'].replace('_', ' ')}** — {p['pourquoi']}"
                                                                    if p["p2"] else " : pas de réponse solide dans la 2e vidéo, commenté seul")
