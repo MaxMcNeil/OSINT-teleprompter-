@@ -1,0 +1,61 @@
+[  0.0 min]    délai du run : 55 min (arrêt de sécurité à 60 min)
+[  0.0 min] [1/4] Vidéo commentée : tiktok-162009.mp4
+[  0.1 min]    transcription Groq : 957 mots
+[  0.1 min]    ⚠ son sans paroles reconnues (musique ?) : 5:19–5:28
+[  0.1 min]    transcription : 957 mots, parole jusqu'à 6:57
+[  0.1 min] [croisé] 2e vidéo : Alex_Jones_-_DEATH_CULT_LEADER_DR._ANTHONY_FAUCI_HAS_BEEN_FO-2082531429217386496.mp4
+[  0.3 min]    transcription Groq : 1841 mots
+[  0.3 min]    réécoute des passages manquants : +1 mots (total 1842)
+[  0.3 min]    2e vidéo : 148 phrases, 10:59, « en » — l'IA cherche ce qui relie les deux…
+[  0.3 min]   1 clé Gemini PAYANTE chargée
+[  0.3 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.3 min]   > clé n°1 / gemini-3.8-flash
+[  2.2 min]    ✗ rapprochement refusé (5:03 ↔ 1:42) : L'avocat pousse une gueulante générale sur Big Pharma et le droit de tester des médocs, alors que Fauci sort son cinquième amendement sur une question qu'on entend même pas : du coup y a aucun rapport direct.
+[  2.4 min]    ⚠ DEUXIÈME VIDÉO NON UTILISÉE : l'IA n'a trouvé aucun passage qui réponde vraiment à la première (rien n'est inventé). Le script commente la première vidéo seule.
+[  2.4 min]    99 phrases, 6:57, vidéo en « en » → ton script en français
+[  2.4 min] [2/4] Choix de l'ouverture et de 5 passages…
+[  3.5 min]    2 ouverture(s) choc : 3:57 (14 s), 2:48 (13 s) — 4 passage(s) vérifié(s)
+[  4.1 min]    🌍 6 extrait(s) en « en » : traduits (le reste de la vidéo ne sert qu'à choisir)
+[  4.1 min]    rythme : 21 phrases recoupées en 28 morceaux aux pauses de la personne
+[  4.1 min]    traduction de 28 phrases (en → fr) — Gemini écoute la vidéo (voix homme/femme)
+[  4.5 min]    voix : personne 0 (homme) → Charon
+[  4.5 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  4.7 min]    ! voix gemini-3.8-flash-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  5.9 min]    17 phrase(s) trop longue(s) pour leur créneau : raccourcies (tour 1)
+[  7.9 min]    14 phrase(s) trop longue(s) pour leur créneau : raccourcies (tour 2)
+[ 10.4 min]    20 blocs de voix doublés (28 phrases), 19 légèrement accélérée(s) (max ×1.30)
+[ 10.4 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[ 11.1 min]    Sous-titres d'origine repérés à 68–78 % de la hauteur, à l'écran 122 s sur 159 s → floutés
+[ 11.8 min]    transcription Groq : 129 mots
+[ 11.9 min]    ⚠ son sans paroles reconnues (musique ?) : 0:22–0:28, 1:09–1:18, 1:33–1:52, 2:31–2:38
+[ 11.9 min]    réécoute des passages manquants : +31 mots (total 160)
+[ 11.9 min]    vidéo traduite : extraits1__FR.mp4 (468 s)
+[ 12.3 min] [3/4] Écriture de tes annonces et réactions…
+[ 12.3 min]    vidéo : « tiktok-162009 » — chaîne inconnue
+[ 12.9 min]    ⏱ rythme prévu : extrait 1 à 1:13, extrait 2 à 2:09, extrait 3 à 3:08
+[ 12.9 min]    sujet retenu : Un avocat américain témoigne au Sénat sur les batailles judiciaires contre des hôpitaux refusant d'administrer de l'ivermectine à des patients Covid.
+[ 13.0 min]    2 rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet
+[ 14.5 min]    ✅ faits : 5 affirmation(s) vérifiée(s) sur le web, 0 corrigée(s) ou retirée(s)
+[ 16.8 min]    citation écartée (attribution non confirmée) : Bertolt Brecht
+[ 17.0 min]    citation : « On croit mourir pour la patrie ; on meurt pour des industriels. » — Anatole France (vérifiée)
+[ 17.0 min]    ⏱ Rythme (après l'ouverture choc) : extrait 1 à 1:18, extrait 2 à 2:07, extrait 3 à 3:05
+[ 17.0 min]    CONTRÔLE CHARTE : 1 point(s) à corriger ❌
+[ 17.0 min] ::warning title=CHARTE::négation avec « ne » : 4 fois
+[ 17.0 min] [4/4] Commentaire de « tiktok-162009__FR.mp4 »
+[ 17.0 min] 
+[ 17.0 min] Script : 1033 mots ≈ 7.1 min de parole + 1.3 min de passages · 4 « écoutez ça » · ouverture choc à 0:02 · 1021 s
+[ 17.0 min] 
+[ 17.0 min] 📏 Vidéo longue (6:57) : lue en entier, seuls les 6 extraits choisis sont traduits (voix off + sous-titres) et envoyés au Montage. Moments dans la vidéo d'origine : 0:44, 2:04, 3:12, 5:03
+[ 17.0 min] 
+[ 17.0 min] IA utilisées : Gemini ×16
+[ 17.0 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 17.0 min] 
+[ 17.0 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[ 17.0 min] |---|---|---:|---:|---:|---:|
+[ 17.0 min] | Gemini | gemini-3.8-flash | 16 | 52 898 | 97 154 | 89 082 |
+[ 17.0 min] | Gemini | gemini-3.8-flash-tts | 51 | 1 678 | 9 394 | 0 |
+[ 17.0 min] | Total | | 67 | 54 576 | 106 548 | 89 082 |
+[ 17.0 min] 
+[ 17.0 min] - Coût réel de ce run : 0.50 $ (Gemini au tarif payant)
+[ 17.0 min] - Si tout passait par Gemini payant : 0.42 $ en 2.5 Flash, 1.18 $ en 3.5 Flash (dont 10 recherche(s) Google)
+[ 17.0 min] 
