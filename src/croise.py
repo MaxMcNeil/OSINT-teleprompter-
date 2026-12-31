@@ -5,9 +5,9 @@ contradiction (y compris LA MÊME PERSONNE qui se contredit), confirmation, pers
 
   1. COMPRENDRE : l'IA lit les deux transcriptions en entier, dit qui parle, de quoi, et quel est le vrai rapport ;
   2. APPARIER   : pour chaque point fort de la vidéo 1, le passage de la vidéo 2 qui lui répond (ou aucun) ;
-  3. VÉRIFIER   : chaque paire est rejugée À PART, avec ce qui se dit juste avant et juste après. Lien faible, autre sujet, propos sorti
-     de son contexte → la paire est refusée, un autre passage est cherché une fois, sinon le point reste avec la vidéo 1 seule.
-     Aucune contradiction n'est jamais fabriquée ;
+  3. VÉRIFIER   : chaque paire est rejugée À PART, avec ce qui se dit juste avant et juste après. Le commentateur a choisi les deux
+     vidéos EXPRÈS : la 2e n'est JAMAIS laissée de côté (31/12, Fauci). Une « réponse directe » non prouvée devient « même affaire » et le
+     script le dit honnêtement ; seul un propos sorti de son contexte est remplacé. Aucune contradiction n'est jamais fabriquée ;
   4. ASSEMBLER  : les extraits choisis (et eux seuls) sont réunis, dans l'ordre du script, dans UN fichier. Pour la suite de la chaîne
      (Montage, sans visage, Short) c'est une vidéo commentée comme une autre : rien à changer, rien qui saute."""
 from __future__ import annotations
@@ -20,7 +20,11 @@ import subprocess
 from . import llm
 
 LIENS = {"se_contredit": "c'est LA MÊME PERSONNE, et elle se contredit", "contredit": "dit le contraire", "confirme": "confirme", "mis_en_cause": "est la personne mise en cause", "victime": "en est la victime",
-         "preuve": "en montre la preuve", "consequence": "en montre la conséquence", "explique": "explique pourquoi", "autre": "éclaire ce point"}
+         "preuve": "en montre la preuve", "consequence": "en montre la conséquence", "explique": "explique pourquoi",
+         "responsable": "est le responsable public (ou l'institution) de ce que raconte l'extrait précédent, qui ne le nomme pas forcément",
+         "refuse_repondre": "est interrogé sur la même affaire et REFUSE de répondre",
+         "meme_affaire": "parle de la même affaire, sans être une réponse directe", "autre": "éclaire ce point"}
+DIRECTS = ("se_contredit", "contredit", "confirme", "preuve", "mis_en_cause", "victime")      # affirmés seulement s'ils sont prouvés
 CERTITUDE = 70
 LONGUE, LONGUE_VO = 1200.0, 300.0       # au-delà (s) : seuls les extraits choisis partent au Montage (même langue / langue étrangère)
 MARGE_AV, MARGE_AP = 2.0, 9.0          # secondes gardées autour de chaque extrait (la vidéo continue sous ta voix)
@@ -59,22 +63,28 @@ def _verifier(paires: list, S1, S2, comp: dict) -> list:
         a2, z2 = autour(S2, p2)
         bl.append(f"PAIRE {k}\n VIDÉO 1 — juste avant : « {a1} »\n  EXTRAIT 1 : « {p1['citation']} »\n  juste après : « {z1} »\n"
                   f" VIDÉO 2 — juste avant : « {a2} »\n  EXTRAIT 2 : « {p2['citation']} »\n  juste après : « {z2} »\n lien proposé : {lien} — {pq}")
-    q = f"""Tu es vérificateur dans une rédaction. Des extraits de deux vidéos vont être montés l'un après l'autre : le public croira
-qu'ils se répondent. Une paire fausse ou hors contexte est une FAUTE GRAVE (diffamation). Sois sévère sur LE LIEN entre les deux extraits, et sur lui seul :
+    q = f"""Tu es vérificateur dans une rédaction. Des extraits de deux vidéos vont être montés l'un après l'autre : le public verra
+les deux face à face. Le commentateur a choisi ces deux vidéos EXPRÈS et expliquera lui-même le rapport : une réponse directe n'est PAS exigée. Le même
+dossier, le responsable de la politique dénoncée, une personne interrogée là-dessus qui refuse de répondre : ce sont de VRAIS rapports. Ton travail :
+NOMMER le rapport exact, sans l'exagérer. Sers-toi aussi de ce que tout le monde sait (qui dirigeait quelle institution à l'époque).
 que leur contenu soit vrai, faux, douteux ou complotiste ne compte PAS et ne baisse pas "certitude" (le commentateur s'en charge en vidéo).
 Vidéo 1 : {comp.get('v1')}
 Vidéo 2 : {comp.get('v2')}
 Pour chaque paire :
-- "meme_fait" : parlent-ils vraiment du même fait, de la même personne, ou du même mécanisme précis (pas seulement du même grand thème) ?
-- "hors_contexte" : ce qui est dit juste avant ou juste après change-t-il le sens d'un des extraits ?
-- "clair" : quelqu'un qui n'a vu aucune des deux vidéos comprend-il le rapport en entendant 1 puis 2 ?
+- "meme_affaire" : les deux extraits touchent-ils à la même affaire, au même dossier, à la même politique ou aux mêmes responsables ? (false seulement
+  si l'un des deux est une digression sans aucun rapport avec le sujet)
+- "meme_fait" : parlent-ils en plus du même fait précis, de la même personne ou du même chiffre ?
+- "hors_contexte" : true SEULEMENT si ce qui est dit juste avant ou juste après INVERSE le sens d'un des extraits (ironie, citation d'un autre) ;
 - "lien" : le VRAI rapport de l'extrait 2 avec l'extrait 1, parmi {list(LIENS)} (corrige celui proposé s'il est faux ; « contredit »
-  seulement si les deux affirmations ne peuvent pas être vraies en même temps ; « se_contredit » seulement si, EN PLUS, c'est la même personne) ;
+  seulement si les deux affirmations ne peuvent pas être vraies en même temps ; « se_contredit »
+  seulement si, EN PLUS, c'est la même personne ; « mis_en_cause » seulement si l'extrait 1 ou la vidéo 1 l'accuse, sinon
+  « responsable » ; « refuse_repondre » s'il se tait ou invoque son droit au silence ; à défaut « meme_affaire ») ;
 - "meme_personne" : true seulement si le nom ou la fonction dits dans les extraits, les titres ou les présentations PROUVENT que c'est la même
   personne qui parle dans les deux ; une ressemblance ou une supposition = false ;
-- "certitude" : 0 à 100 que ce rapprochement est juste et honnête ; "pourquoi" : une phrase factuelle.
+- "certitude" : 0 à 100 que le "lien" que tu écris est exact ; "pourquoi" : une phrase factuelle qui dit ce qui relie les deux extraits, comme on
+  l'expliquerait à quelqu'un (jamais ce qui manque).
 {chr(10).join(bl)}
-Réponds UNIQUEMENT en JSON : {{"paires": [{{"n": 0, "meme_fait": true, "meme_personne": false, "hors_contexte": false, "clair": true, "lien": "", "certitude": 0, "pourquoi": ""}}]}}"""
+Réponds UNIQUEMENT en JSON : {{"paires": [{{"n": 0, "meme_affaire": true, "meme_fait": true, "meme_personne": false, "hors_contexte": false, "lien": "", "certitude": 0, "pourquoi": ""}}]}}"""
     rep = {}
     for _ in range(2):
         try:
@@ -100,16 +110,18 @@ Réponds UNIQUEMENT en JSON : {{"paires": [{{"n": 0, "meme_fait": true, "meme_pe
             c = float(x.get("certitude") or 0)
         except (TypeError, ValueError):
             c = 0
-        garde = x.get("meme_fait") is True and x.get("hors_contexte") is False and x.get("clair") is not False and c >= CERTITUDE
-        lien = x.get("lien") if x.get("lien") in LIENS else lien
+        garde = bool(x) and x.get("hors_contexte") is not True and x.get("meme_affaire") is not False
+        lien = x.get("lien") if x.get("lien") in LIENS else "meme_affaire"
         if lien == "se_contredit" and x.get("meme_personne") is not True:      # identité non prouvée : jamais « il se contredit »
             lien = "contredit"
+        if (lien in DIRECTS and x.get("meme_fait") is not True) or (lien != "autre" and c < CERTITUDE):       # pas prouvé : on ne l'affirme pas, mais on garde l'extrait
+            lien = "meme_affaire"
         out.append((garde, lien, str(x.get("pourquoi") or pq)[:240]))
     return out
 
 
 def choisir(S1, S2, info1, info2, lang, duree_min: float, these: str = "", court: bool = False) -> dict | None:
-    """{"comp", "ouvertures": [(vidéo, passage)], "points": [{"p1", "p2"|None, "lien", "pourquoi", "force"}]} ou None (aucun lien solide)."""
+    """{"comp", "ouvertures": [(vidéo, passage)], "points": [{"p1", "p2"|None, "lien", "pourquoi", "force"}]} ou None."""
     from . import commentaire as C
     n = 1 if court else max(3, min(8, round(duree_min / 2.2)))
     r1: list = []
@@ -128,6 +140,9 @@ transition, une salutation. Aucun extrait ne reprend les phrases d'un autre.
     prompt = f"""Un commentateur YouTube veut CROISER deux vidéos. La vidéo 1 est le référentiel : il la suit point par point, et montre à chaque fois
 ce que la vidéo 2 lui répond. Exemples de rapports possibles : un avocat accuse sous serment, puis la personne qu'il met en cause parle ; un
 ministre promet, puis on voit l'inverse ; un témoin raconte, puis un document ou un autre témoin le confirme ; LA MÊME PERSONNE dit une chose dans la vidéo 1 et le contraire dans la vidéo 2. À TOI de comprendre lequel.
+IL A CHOISI CES DEUX VIDÉOS EXPRÈS : le rapport EXISTE, même si personne ne cite l'autre. Cherche plus loin que la réponse mot à mot : la vidéo 2 montre
+peut-être LE RESPONSABLE de ce que dénonce la vidéo 1 (sers-toi de ce que tout le monde sait : qui dirigeait quoi, à quelle époque), son silence quand on
+l'interroge, l'autre versant de la même affaire. Quelqu'un qui refuse de répondre est une réponse très forte.
 Lis les DEUX transcriptions en entier avant de répondre. Tout ce que tu écris est en {lang['nom']}.
 
 1. "v1" et "v2" : pour chaque vidéo, 2 phrases : qui parle (nom et fonction SEULEMENT s'ils sont dits ou dans le titre), où, et ce qui est affirmé.
@@ -135,9 +150,11 @@ Lis les DEUX transcriptions en entier avant de répondre. Tout ce que tu écris 
 2. "rapport" : 2 phrases : ce qui relie vraiment les deux vidéos. "fil" : la question que le public veut voir tranchée du début à la fin.
 3. "points" : les {n + 2 if not court else 3} points les plus forts de la vidéo 1, DANS L'ORDRE DE LA VIDÉO 1. Pour chacun :
    "v1" : l'extrait de la vidéo 1 qui le dit ; "v2" : l'extrait de la vidéo 2 qui lui répond LE PLUS DIRECTEMENT (même fait, même personne, même
-   chiffre, même mécanisme), ou null s'il n'y en a pas ; "lien" : un mot parmi {list(LIENS)} ; "pourquoi" : en une phrase, ce que l'extrait 2 fait
+   chiffre, même mécanisme) ; à défaut, l'extrait le plus fort de la vidéo 2 sur la même affaire (responsable, silence, autre versant). null est
+   l'exception : AU MOINS DEUX POINTS SUR TROIS ont leur extrait de la vidéo 2 ; "lien" : un mot parmi {list(LIENS)} ; "pourquoi" : en une phrase, ce que l'extrait 2 fait
    à l'extrait 1 ; "force" : 0 à 10, l'effet sur le public quand il entend 1 puis 2.
-   N'INVENTE JAMAIS un rapport : parler du même grand thème ne suffit pas. Mieux vaut null qu'un rapprochement forcé.
+   N'exagère jamais le rapport : s'il n'est pas direct, écris « responsable », « refuse_repondre » ou « meme_affaire », pas « contredit ». Choisis des
+   extraits de la vidéo 2 DIFFÉRENTS et variés.
 4. "ouvertures" : 1 à 3 moments les PLUS CHOQUANTS (toutes vidéos confondues), pour ouvrir ; 8 à 14 secondes ; {{"video": 1 ou 2}} ; PAS une phrase déjà prise
    dans "points" ; si les deux vidéos en ont un très fort qui s'entrechoquent, mets celui de la vidéo 1 puis celui de la vidéo 2. "note" : 0 à 10.
 {regles}
@@ -196,8 +213,8 @@ Réponds UNIQUEMENT en JSON :
                         for k, p in enumerate(seuls))
         try:
             j = llm.ask_json(f"""Rapport entre deux vidéos : {comp.get('rapport')}
-Pour chaque POINT (entendu dans la vidéo 1), cherche dans la transcription de la VIDÉO 2 l'extrait qui lui répond DIRECTEMENT : même fait, même
-personne, même chiffre ou même mécanisme précis. S'il n'y en a pas, ne le mets pas dans la liste : c'est une réponse normale.
+Pour chaque POINT (entendu dans la vidéo 1), cherche dans la transcription de la VIDÉO 2 le meilleur extrait à mettre en face : réponse directe si elle
+existe, sinon le responsable, son refus de répondre, ou le moment le plus fort sur la même affaire. Donne UNE réponse par point, toutes différentes.
 {regles}
 Extraits de la vidéo 2 déjà pris : {', '.join('[%d-%d]' % (q['a'], q['b']) for q in pris2) or 'aucun'}.
 {dem}
@@ -223,10 +240,26 @@ VIDÉO 2 :
             for p in seuls:
                 if not p.get("sur"):
                     p["p2"] = None
+    if not points:                     # réponse vide ou illisible : une panne
+        raise SystemExit("IA indisponible : les deux vidéos n'ont pas pu être comparées. Rien n'est perdu, relance le prompteur.")
+    # GARANTIE (31/12) : la 2e vidéo est toujours là, sur la moitié des points au moins. S'il en manque : ses moments les plus forts,
+    # présentés pour ce qu'ils sont (« même affaire »), jamais comme une réponse directe
+    mini = 1 if court else (min(n, len(points)) + 1) // 2
+    manque = mini - sum(1 for p in points if p["p2"])
+    if manque > 0:
+        deja = [q for p in points for q in [p["p2"], *(p.get("refus") or [])] if q]
+        forts = []
+        try:
+            _, forts = C.choisir(S2, lang, manque + 2, (these + " — " if these else "") + "sujet : " + (comp.get("rapport") or comp.get("v1") or ""), une_ouverture=True)
+        except SystemExit:
+            pass
+        forts = [q for q in forts if _libre(q, deja)][:manque]
+        vides = sorted((p for p in points if not p["p2"]), key=lambda p: -p["force"])[:len(forts)]
+        for p, q in zip(sorted(vides, key=lambda p: p["p1"]["start"]), sorted(forts, key=lambda q: q["start"])):
+            p.update(p2=q, lien="meme_affaire", pourquoi="les deux vidéos se complètent : " + (comp.get("rapport") or "même affaire"))
+            print(f"   + {_fmt(p['p1']['start'])} : moment fort de la 2e vidéo ({_fmt(q['start'])}) mis en face, présenté comme « même affaire »")
     if not any(p["p2"] for p in points):
-        if not points:                 # réponse vide ou illisible : ce n'est pas « aucun lien », c'est une panne
-            raise SystemExit("IA indisponible : les deux vidéos n'ont pas pu être comparées. Rien n'est perdu, relance le prompteur.")
-        return None
+        raise SystemExit("2e vidéo : aucun passage utilisable (phrases trop courtes ou inaudibles ?). Relance, ou choisis une autre 2e vidéo.")
     # n points au plus : les paires d'abord (les plus fortes), puis les points seuls les plus forts ; remis dans l'ordre de la vidéo 1
     garde = sorted(points, key=lambda p: (not p["p2"], -p["force"]))[:n]
     if not court:                                          # points seuls : un tiers au plus (le croisement domine)
@@ -411,7 +444,7 @@ def consigne(plan: dict, ps: list, src1: str, src2: str, info1: dict, info2: dic
     L = []
     for k, p in enumerate(ps, 1):
         if p["video"] == 1:
-            L.append(f"  passage {k} = VIDÉO 1 ({src1})" + (f" ; le passage {k + 1} lui répond : l'annonce et la réaction préparent ce choc, sans le révéler" if k < len(ps) and ps[k]["video"] == 2 else " ; seul"))
+            L.append(f"  passage {k} = VIDÉO 1 ({src1})" + (f" ; le passage {k + 1} est mis en face : l'annonce et la réaction préparent ce choc, sans le révéler" if k < len(ps) and ps[k]["video"] == 2 else " ; seul"))
         else:
             q = p["paire"]
             L.append(f"  passage {k} = VIDÉO 2 ({src2}) : par rapport au passage {k - 1}, {LIENS[q['lien']]} — {q['pourquoi']}")
@@ -435,7 +468,10 @@ Rôle de chaque passage :
 - Chaque affirmation est attribuée à la BONNE vidéo : jamais les paroles de l'un dans la bouche de l'autre.
 - Une personne mise en cause n'est JAMAIS présentée comme coupable : « celui que l'avocat met en cause », « selon lui… ». Deux versions qui s'opposent :
   « l'un des deux ne dit pas la vérité » ou « ces deux phrases ne vont pas ensemble », jamais « il ment » comme un fait.{chr(10) + "- C'est la MÊME personne dans les deux vidéos : le choc, c'est elle contre elle-même (« ça, c'est lui. Et ça, c'est encore lui. »). Dis laquelle est la plus ancienne SEULEMENT si les dates ci-dessus ou les vidéos le disent." if meme else ""}
-- Si le lien n'est qu'une confirmation ou un éclairage, dis-le : pas de fausse contradiction.
+- Dis le VRAI rapport, tel qu'il est écrit dans les rôles ci-dessus : pas de fausse contradiction. « Même affaire » ou « responsable » : explique en une phrase
+  simple qui est cette personne et pourquoi elle est concernée (« lui, à l'époque, c'est lui qui… »), sans faire croire qu'elle répond à l'autre.
+- « Refuse de répondre » : dis à quelle question, et laisse le silence peser (« il avait une question simple, et il se tait »). Se taire est un droit : c'est
+  une question posée au public, jamais un aveu.
 """
 
 
