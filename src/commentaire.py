@@ -1027,6 +1027,8 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases (réécriture IA refusée) — relis-les")
     from . import verif_commentaire      # ✅ faits ajoutés vérifiés sur le web avant le prompteur (28/12/2026)
     faits = verif_commentaire.relire_tx(tx, " ".join(p["citation"] for p in [ouv, *(ouv.get("suite") or []), *ps]) + "\n" + " ".join(x["text"] for x in S), lang, llm)
+    if cr:
+        croise.a_vous_de_juger(ps, tx["blocs"], lang["code"])
     for p, b in zip(ps, tx["blocs"]):   # titre réécrit d'après le passage FINAL (bornes vérifiées) : toujours fidèle
         if b.get("titre"):
             p["titre"] = b["titre"]
@@ -1114,7 +1116,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
               + ("traduits (voix off + sous-titres) et " if etrangere else "") + "envoyés au Montage. Moments dans la vidéo d'origine : "
               + ", ".join(_fmt(p["source_start"]) for p in ps) if longue else "")
            + ("\n\n⚔ DEUX VIDÉOS CROISÉES — " + cr["plan"]["comp"].get("rapport", "") + "".join(
-               f"\n- {_fmt(p['p1']['source_start'])} (1re vidéo)" + (f" ↔ {_fmt(p['p2']['source_start'])} (2e vidéo) : **{p['lien'].replace('_', ' ')}** — {p['pourquoi']}"
+               f"\n- {_fmt(p['p1']['source_start'])} (1re vidéo)" + (f" ↔ {_fmt(p['p2']['source_start'])} (2e vidéo) : **{'à vous de juger' if p['lien'] == 'meme_affaire' else p['lien'].replace('_', ' ')}** — {p['pourquoi']}"
                                                                    if p["p2"] else " : pas de réponse solide dans la 2e vidéo, commenté seul")
                for p in cr["plan"]["points"]) if cr else "")
            + (f"\n\nIA utilisées : {llm.usage()}" if llm.usage() else ""))

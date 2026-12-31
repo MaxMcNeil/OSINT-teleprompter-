@@ -148,6 +148,9 @@ def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, tr
     print(f"[3/4] Short : écriture du script ({len(ps)} extrait(s) après l'ouverture)…")
     j = ecrire(lang, a.style, a.these, source, [ouv["citation"]] + [p["citation"] for p in ps], croise["contexte"] if croise else f"Titre : {info.get('titre')}\n{tout}", croise["consigne"] if croise else "")
     cit, faits = finir(j, lang, tout, video_nom, a.these)
+    if croise:
+        from .croise import a_vous_de_juger
+        a_vous_de_juger(ps, j["blocs"], lang["code"])
     dec = declencheur.upper()
     lignes = [x for t in (cit, j["hook"]) if t for x in (t, "")]
     for p, bl in zip(ps, j["blocs"]):
