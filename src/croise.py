@@ -474,7 +474,7 @@ Ce qui les relie : {c.get('rapport')}
 Question que le public veut voir tranchée, posée dans l'intro et tranchée (ou laissée ouverte honnêtement) à la fin : {c.get('fil')}
 Rôle de chaque passage :
 {chr(10).join(L)}
-- L'intro présente les DEUX vidéos en deux phrases simples : qui parle dans chacune, et pourquoi les mettre face à face.
+- L'intro, APRÈS sa 1re phrase choc, présente les DEUX vidéos en deux phrases simples : qui parle dans chacune, et pourquoi les mettre face à face.
 - À l'oral, jamais « vidéo 1 / vidéo 2 » : dis QUI parle (« l'avocat, sous serment », « l'homme qu'il accuse »). Un nom seulement s'il est dit ou dans un titre.
   Si une personne connue est nommée dans un titre ou dans une vidéo, dis son NOM et sa vraie fonction dès l'intro, puis à sa première apparition (le
   public doit savoir tout de suite qui c'est) ; jamais un titre gonflé (« patron de la santé ») ni une décision qu'il n'a pas prise.

@@ -23,7 +23,7 @@ import shutil
 import time
 
 from . import commentaire as C
-from . import config, document, hors_contexte, llm, oral, structure, verif_commentaire
+from . import config, document, hors_contexte, llm, oral, ouverture, structure, verif_commentaire
 
 MOTS_MIN, MOTS_MAX = 10, 75          # une citation : assez longue pour avoir du sens, assez courte pour rester percutante
 TETE_CITATION = {"fr": "▶ 📄 À LIRE MOT POUR MOT ⬇ (le document s'affiche en grand, surligné au fil de ta voix)",
@@ -194,11 +194,12 @@ REGISTRE : chaque réaction enchaîne ce qu'on vient de lire -> pourquoi c'est g
 précédent, question qui dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS étiquette. Un précédent
 historique seulement s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(C.PRECEDENTS_SURS)}.
 N'invente JAMAIS une affaire ; dans le doute, une question à la place. Zéro phrase neutre.
+{ouverture.REGLE}
 Écris :
 - "hook" : 3 à 5 phrases COURTES, ultra-choc : ta réaction à chaud à l'ouverture, sur le SUJET, attribuée au document, et une
-  boucle ouverte (« et ce n'est pas le pire… ») ; aucune salutation ;
-- "intro" : 60 à 140 mots ; sa PREMIÈRE phrase est le fait le plus choquant du document (attribué) ; ENSUITE ce qu'est ce
-  document (qui, quand, pourquoi il existe), raconté comme une enquête, et pourquoi le spectateur doit s'en soucier ; termine
+  promesse PRÉCISE de ce qui vient plus loin dans le document (sans le dévoiler) ; aucune salutation ;
+- "intro" : 60 à 140 mots ; sa PREMIÈRE phrase est le fait le plus choquant du document (attribué) ; ENSUITE un fait nouveau par phrase,
+  avec ce qu'est ce document (qui, quand) glissé dedans en quelques mots, et pourquoi le spectateur doit s'en soucier ; termine
   par une question ouverte au public ;
 - pour CHAQUE passage numéroté ci-dessous, dans l'ordre :
   - "annonce" : 15 à 45 mots, à l'oral, qui préparent la citation (où c'est dans le document, ce qu'il faut guetter) et donnent
@@ -407,7 +408,7 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
         return court.doc(a, out_root, lang, D, R, src, nom, travail, TETE_CITATION, FIN_CITATION, t0)
     print("[3/5] Écriture de ton hook, de tes annonces et réactions…")
     ch = structure.chaine(lang["code"])
-    tx = ecrire(lang, a.style, a.these, R, round(a.duree * a.wpm), a.wpm, len(str(ch.get("accueil") or "").split()),
+    tx = ecrire(lang, a.style, a.these, R, round(a.duree * a.wpm), a.wpm, 0,
                 document.texte_pages(D, 20000))
     reste = 0
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(b, x) for b in tx["blocs"] for x in ("annonce", "reaction")]:
@@ -417,6 +418,8 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases — relis-les")
     faits = verif_commentaire.relire_tx(tx, document.texte_pages(D, 20000), lang, llm)
+    tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
+                                 " / ".join(str(b.get("annonce") or "") for b in tx["blocs"]))[0])
     print("[4/5] Renvois au document (ce que tu cites s'affiche)…")
     RV = renvois(D, tx, R, lang)
     ctx = {"sujet": tx.get("sujet") or R["meta"].get("titre") or nom, "these": a.these or "", "lang": lang,
@@ -432,16 +435,16 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     L = []
     for o in R["ouvertures"]:
         L += [T, "", q(o["lu"]), "", F, ""]
-    tete = [structure.citation_text(cit, code) if cit else "", tx["hook"], ch.get("accueil", "")]
+    tete = [structure.citation_text(cit, code) if cit else "", tx["hook"]]
     L += [x for t in tete if t for x in (t, "")] + [tx["intro"], ""]
     meta = R["meta"]
     ann = [f"# Commentaire du document : {meta.get('titre') or nom}", "",
            f"*{meta.get('type') or 'document'}{(' — ' + meta['source']) if meta.get('source') else ''}{(' — ' + meta['date']) if meta.get('date') else ''} · langue {src}*", ""]
     for k, o in enumerate(R["ouvertures"]):
         ann += [f"**OUVERTURE CHOC {k + 1}** (p. {o['page']}) : « {o['citation']} »" + (f"\n> *{o['lu']}*" if o["lu"] != o["citation"] else ""), ""]
-    ann += ["## Citation, hook, accueil", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
+    ann += ["## Citation, hook", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(R["passages"], tx["blocs"])):
-        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""]
+        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""] + ([ch["accueil"], ""] if k == 0 and ch.get("accueil") else [])   # accueil après 1 min 30
         ann += [f"## {k + 1}. {p.get('titre') or 'Passage'} (p. {p['page']})", "", b["annonce"], "",
                 f"> 📄 « {p['citation']} »" + (f"\n>\n> *{p['lu']}*" if p["lu"] != p["citation"] else ""), "", b["reaction"], ""]
     L += [tx["conclusion"]] + (["", ch["signature"]] if ch.get("signature") else [])

@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import re
 
-from . import config, histoire, langue, llm, oral, structure
+from . import config, histoire, langue, llm, oral, ouverture, structure
 
 MARK = re.compile(r"\[F\d+\]")
 
@@ -353,7 +353,7 @@ RAPPEL FINAL — LANGUE : écris TOUT le texte en {ctx['lang']['nom']} et UNIQUE
         p2 = p + ("\n\nTA VERSION PRÉCÉDENTE ÉTAIT UN EXPOSÉ NEUTRE ET ÉQUILIBRÉ (« d'un côté… de l'autre », « des analystes estiment… »,"
                   " « en revanche, les autorités affirment… ») ET TROP LONGUE : c'est INTERDIT ici. La chaîne PREND POSITION : "
                   "les faits les plus durs, dits sans détour, en phrases courtes et parlées, sans aucune source citée, sans contrepartie. "
-                  f"{'3 à 6 phrases' if kind == 'hook' else 'UNE phrase'} et rien d'autre.")
+                  f"{'Des phrases courtes, un fait dur dans chacune,' if kind == 'hook' else 'UNE phrase'} et rien d'autre.")
         out2 = garde_fou(_tidy(llm.text(llm.ask(p2, temperature=0.9)), set(ids)), budget, sec.get("titre", ""), kind == "programme")
         if out2.strip() and (_neutre(out2) <= _neutre(out)):
             out = out2
@@ -540,8 +540,10 @@ def generate(ctx, facts, words):
         # sections fixes plafonnées en mots : sur un long format (podcast 1 h 30), 6 % de conclusion = 800 mots → l'IA
         # remplissait en résumant tous les chapitres ; les mots libérés vont aux chapitres (le fond)
         # (27/12/2026) ORDRE DES LIVES ÉCRITS EN CHAT, partout : la CITATION d'abord (+ son pont), puis le hook choc, puis l'accueil
-        pre = [{"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 45}] if cit else []
-        pre.append({"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:3], "budget": min(350, max(35, round(words * 0.035)))})
+        pre = [{"kind": "citation", "titre": "Citation", "fact_ids": [], "budget": 20}] if cit else []
+        pre.append({"kind": "hook", "titre": "Hook", "fact_ids": hook_ids[:5 if words >= 1500 else 3],
+                    # assez long pour tenir jusqu'à 1 min 30 avec des FAITS : l'accueil et le programme ne tombent plus avant
+                    "budget": min(350, max(35, round(words * 0.035), min(180, round(words * 0.1))))})
         pre.append({"kind": "programme", "titre": "Accueil et programme", "fact_ids": [], "budget": 30,   # 1 phrase (mesuré : le public swipe)
                     "actes": actes, "teaser": ctx.get("teaser", ""), "accueil": accueil})
         if len(chapters) > 1 or ctx.get("titres"):
@@ -585,6 +587,9 @@ def generate(ctx, facts, words):
                                       device=devices[k % len(devices)], said=structure.deja_dit(secs[:k]), prio_gemini=True)
             if s.get("kind") in ("chapter", "hook", "liens"):
                 s["text"] = oral.finition_orale(oral.phrases_courtes(s["text"]), max_tics=2)
+            if s.get("kind") == "hook" and wc(s["text"]) >= 20:      # ⏱ règle des 90 premières secondes, vérifiée
+                s["text"] = ouverture.corriger({"hook": s["text"]}, ctx["lang"]["code"], ctx["lang"]["nom"], llm.ask_json,
+                                               suite=" / ".join([str(ctx.get("teaser") or "")] + [c["titre"] for c in chapters]))[0]["hook"]
         except (SystemExit, RuntimeError) as e:     # quota/délai : on garde ce qui est déjà écrit
             print(f"   ! écriture interrompue ({str(e)[:110]}) : {len(secs) - k} section(s) non écrite(s)")
             for rest in secs[k:]:
