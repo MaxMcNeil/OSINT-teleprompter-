@@ -476,6 +476,9 @@ Rôle de chaque passage :
 {chr(10).join(L)}
 - L'intro présente les DEUX vidéos en deux phrases simples : qui parle dans chacune, et pourquoi les mettre face à face.
 - À l'oral, jamais « vidéo 1 / vidéo 2 » : dis QUI parle (« l'avocat, sous serment », « l'homme qu'il accuse »). Un nom seulement s'il est dit ou dans un titre.
+  Si une personne connue est nommée dans un titre ou dans une vidéo, dis son NOM et sa vraie fonction dès l'intro, puis à sa première apparition (le
+  public doit savoir tout de suite qui c'est) ; jamais un titre gonflé (« patron de la santé ») ni une décision qu'il n'a pas prise.
+- Ce qu'un élu ou un avocat lui reproche dans une question reste une ACCUSATION (« on l'accuse de… »), jamais un fait. Vouvoie toujours le public.
 - Réaction APRÈS un passage de la vidéo 1 suivi d'une réponse : courte ; elle retient LE point précis et lance la question. L'annonce suivante enchaîne
   (« et maintenant, écoutez ce qu'en dit… ») sans dire ce qu'on va entendre.
 - Réaction APRÈS le passage de la vidéo 2 : la plus longue ; elle met les deux phrases face à face, mot contre mot, dit ce que ça change, puis ce qui
