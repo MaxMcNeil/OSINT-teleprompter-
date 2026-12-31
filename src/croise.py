@@ -24,6 +24,8 @@ LIENS = {"se_contredit": "c'est LA MÊME PERSONNE, et elle se contredit", "contr
          "responsable": "est le responsable public (ou l'institution) de ce que raconte l'extrait précédent, qui ne le nomme pas forcément",
          "refuse_repondre": "est interrogé sur la même affaire et REFUSE de répondre",
          "meme_affaire": "parle de la même affaire, sans être une réponse directe", "autre": "éclaire ce point"}
+JUGER = {"fr": "À vous de juger.", "ar": "والحكم لكم.", "it": "A voi giudicare.", "en": "You be the judge.", "es": "Juzguen ustedes.",
+         "de": "Urteilen Sie selbst.", "pt": "Julguem vocês."}
 DIRECTS = ("se_contredit", "contredit", "confirme", "preuve", "mis_en_cause", "victime")      # affirmés seulement s'ils sont prouvés
 CERTITUDE = 70
 LONGUE, LONGUE_VO = 1200.0, 300.0       # au-delà (s) : seuls les extraits choisis partent au Montage (même langue / langue étrangère)
@@ -257,7 +259,7 @@ VIDÉO 2 :
         vides = sorted((p for p in points if not p["p2"]), key=lambda p: -p["force"])[:len(forts)]
         for p, q in zip(sorted(vides, key=lambda p: p["p1"]["start"]), sorted(forts, key=lambda q: q["start"])):
             p.update(p2=q, lien="meme_affaire", pourquoi="les deux vidéos se complètent : " + (comp.get("rapport") or "même affaire"))
-            print(f"   + {_fmt(p['p1']['start'])} : moment fort de la 2e vidéo ({_fmt(q['start'])}) mis en face, présenté comme « même affaire »")
+            print(f"   + {_fmt(p['p1']['start'])} : moment fort de la 2e vidéo ({_fmt(q['start'])}) mis en face : au public de juger")
     if not any(p["p2"] for p in points):
         raise SystemExit("2e vidéo : aucun passage utilisable (phrases trop courtes ou inaudibles ?). Relance, ou choisis une autre 2e vidéo.")
     # n points au plus : les paires d'abord (les plus fortes), puis les points seuls les plus forts ; remis dans l'ordre de la vidéo 1
@@ -440,7 +442,20 @@ def monter(clips: list, videos: dict, mots: dict, sortie: str, note: str = "") -
 
 
 # ------------------------------------------------------------------ ce que l'écriture du script doit savoir
-def consigne(plan: dict, ps: list, src1: str, src2: str, info1: dict, info2: dict) -> str:
+def _a_juger(p) -> bool:
+    return p.get("video") == 2 and (p.get("paire") or {}).get("lien") in ("meme_affaire", "autre")
+
+
+def a_vous_de_juger(ps: list, blocs: list, code: str) -> None:
+    """Rapport non prouvé direct : la réaction laisse le public trancher, dans la langue du script (« À vous de juger. »), jamais « même affaire »."""
+    f = JUGER.get(code)
+    vus = [b for p, b in zip(ps, blocs) if _a_juger(p) and str(b.get("reaction") or "").strip()]
+    if not f or not vus or any(f.rstrip(".").lower() in str(b.get("reaction")).lower() for b in blocs):
+        return
+    vus[-1]["reaction"] = vus[-1]["reaction"].rstrip() + " " + f
+
+
+def consigne(plan: dict, ps: list, src1: str, src2: str, info1: dict, info2: dict, code: str = "fr") -> str:
     L = []
     for k, p in enumerate(ps, 1):
         if p["video"] == 1:
@@ -468,8 +483,8 @@ Rôle de chaque passage :
 - Chaque affirmation est attribuée à la BONNE vidéo : jamais les paroles de l'un dans la bouche de l'autre.
 - Une personne mise en cause n'est JAMAIS présentée comme coupable : « celui que l'avocat met en cause », « selon lui… ». Deux versions qui s'opposent :
   « l'un des deux ne dit pas la vérité » ou « ces deux phrases ne vont pas ensemble », jamais « il ment » comme un fait.{chr(10) + "- C'est la MÊME personne dans les deux vidéos : le choc, c'est elle contre elle-même (« ça, c'est lui. Et ça, c'est encore lui. »). Dis laquelle est la plus ancienne SEULEMENT si les dates ci-dessus ou les vidéos le disent." if meme else ""}
-- Dis le VRAI rapport, tel qu'il est écrit dans les rôles ci-dessus : pas de fausse contradiction. « Même affaire » ou « responsable » : explique en une phrase
-  simple qui est cette personne et pourquoi elle est concernée (« lui, à l'époque, c'est lui qui… »), sans faire croire qu'elle répond à l'autre.
+- Dis le VRAI rapport, tel qu'il est écrit dans les rôles ci-dessus : pas de fausse contradiction. Rapport indirect ou « responsable » : explique en une phrase
+  simple qui est cette personne et pourquoi elle est concernée (« lui, à l'époque, c'est lui qui… »), sans faire croire qu'elle répond à l'autre.{chr(10) + "- Rapport indirect : ne dis JAMAIS « c'est la même affaire » ni « ça n'a pas de lien direct ». Mets les deux phrases face à face et laisse le public trancher : « " + JUGER.get(code, JUGER["fr"]) + " » (cette formule, une ou deux fois au plus dans tout le script ; ailleurs, une question ouverte)." if any(_a_juger(p) for p in ps) else ""}
 - « Refuse de répondre » : dis à quelle question, et laisse le silence peser (« il avait une question simple, et il se tait »). Se taire est un droit : c'est
   une question posée au public, jamais un aveu.
 """
@@ -525,8 +540,8 @@ def preparer(a, video1: str, nom1: str, words1: list, S1: list, lang: dict, vide
     n = sum(1 for p in plan["points"] if p["p2"])
     print(f"   rapport trouvé : {plan['comp'].get('rapport')}")
     for p in plan["points"]:
-        print(f"   • {_fmt(p['p1']['source_start'])} (vidéo 1)" + (f" ↔ {_fmt(p['p2']['source_start'])} (vidéo 2) : {p['lien']} — {p['pourquoi']}" if p["p2"] else " : sans réponse solide dans la vidéo 2"))
+        print(f"   • {_fmt(p['p1']['source_start'])} (vidéo 1)" + (f" ↔ {_fmt(p['p2']['source_start'])} (vidéo 2) : {'à vous de juger' if p['lien'] == 'meme_affaire' else p['lien'].replace('_', ' ')} — {p['pourquoi']}" if p["p2"] else " : sans réponse solide dans la vidéo 2"))
     return {"plan": plan, "ps": ps, "ouv": dict(ouvs[0], suite=ouvs[1:]), "words": words, "video": sortie, "nom": os.path.basename(sortie), "paires": n,
             "S": (C.phrases(words) if langue1 or langue2 else []) + S1 + S2, "info": info1, "info2": info2,
-            "consigne": consigne(plan, ps, src1, src2, info1, info2),
+            "consigne": consigne(plan, ps, src1, src2, info1, info2, lang["code"]),
             "contexte": f"VIDÉO 1 : {' '.join(s['text'] for s in S1)[:110000]}\n\nVIDÉO 2 : {' '.join(s['text'] for s in S2)[:110000]}"}
