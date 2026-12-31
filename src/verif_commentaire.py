@@ -50,7 +50,9 @@ def _juger(affirmations: list, recherche: str, lang_nom: str) -> str:
 Verdict : "confirme" (les sources la disent telle quelle, détails compris) ; "contredit" (elles disent autrement, ou un détail
 est déformé : mauvais terme, mauvaise date, exagération) ; "introuvable" (rien dans le compte rendu).
 Pour "contredit" et "introuvable" : "apres" = la même phrase en {lang_nom}, même ton indigné et parlé, rendue exacte (détail
-faux corrigé, détail introuvable retiré — TOUS les détails faux de la phrase à la fois) ; "" s'il ne reste rien à dire. N'ajoute aucun
+faux corrigé, détail introuvable retiré — TOUS les détails faux de la phrase à la fois ;
+elle se lit À VOIX HAUTE, seule, par quelqu'un qui n'a jamais vu l'ancienne version : jamais « pas quarante », « contrairement à… », ni la phrase
+d'origine simplement mise à la négative ; si le raisonnement entier repose sur l'erreur, rends "") ; "" s'il ne reste rien à dire. N'ajoute aucun
 fait nouveau.
 Réponds en JSON : {{"verdicts": [{{"n": 0, "verdict": "...", "apres": "...", "raison": "courte", "source": "média ou site"}}]}}
 
