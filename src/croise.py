@@ -157,8 +157,9 @@ Lis les DEUX transcriptions en entier avant de répondre. Tout ce que tu écris 
    à l'extrait 1 ; "force" : 0 à 10, l'effet sur le public quand il entend 1 puis 2.
    N'exagère jamais le rapport : s'il n'est pas direct, écris « responsable », « refuse_repondre » ou « meme_affaire », pas « contredit ». Choisis des
    extraits de la vidéo 2 DIFFÉRENTS et variés.
-4. "ouvertures" : 1 à 3 moments les PLUS CHOQUANTS (toutes vidéos confondues), pour ouvrir ; 8 à 14 secondes ; {{"video": 1 ou 2}} ; PAS une phrase déjà prise
-   dans "points" ; si les deux vidéos en ont un très fort qui s'entrechoquent, mets celui de la vidéo 1 puis celui de la vidéo 2. "note" : 0 à 10.
+4. "ouvertures" : pour ouvrir, les moments les PLUS CHOQUANTS de CHAQUE vidéo : 2 de la vidéo 1 ET 2 de la vidéo 2 (les DEUX vidéos obligatoirement), 6 à 12 secondes ;
+   {{"video": 1 ou 2}} ; PAS une phrase déjà prise dans "points" ; du plus fort au moins fort dans chaque vidéo ; le premier de chacune doit
+   s'entrechoquer avec l'autre. "note" : 0 à 10.
 {regles}
 {('Angle du commentateur : ' + these) if these else ''}
 Réponds UNIQUEMENT en JSON :
@@ -273,7 +274,30 @@ VIDÉO 2 :
     # ouvertures : jamais un extrait rejoué ensuite ; 30 s au plus ; la 2e / 3e seulement si elle est vraiment forte
     pris = {1: [p["p1"] for p in garde], 2: [p["p2"] for p in garde if p["p2"]]}
     ouv, tot = [], 0.0
-    for x in (plan.get("ouvertures") or [])[:4]:
+    # DEUX VIDÉOS → LE HOOK FAIT ENTENDRE LES DEUX (01/01/2027) : le plus fort de la 1re, puis le plus fort de la 2e ; un 3e s'il est vraiment fort
+    def note_(x):
+        try:
+            return float(x.get("note") or 0)
+        except (TypeError, ValueError):
+            return 0.0
+    cand = sorted([x for x in (plan.get("ouvertures") or [])[:8] if isinstance(x, dict)], key=lambda x: -note_(x))
+    if not court:
+        for v in (1, 2):
+            S_, ok_ = (S1, ok1) if v == 1 else (S2, ok2)
+            choix = [o for o in (ok_(x) for x in cand if (2 if str(x.get("video")) == "2" else 1) == v) if o and _libre(o, pris[v])]
+            o = next((o for o in choix if o["end"] - o["start"] <= 15), None)
+            if not o:                                      # l'IA l'a oubliée (ou déjà prise) : on va chercher le meilleur moment libre de CETTE vidéo
+                try:
+                    o, reste = C.choisir(S_, lang, 3, these, une_ouverture=True)
+                    o = next((y for y in [o] + reste if y and _libre(y, pris[v]) and y["end"] - y["start"] <= 15), None)
+                except SystemExit:
+                    o = None
+            o = o or _libre_dense(S_, pris[v])
+            if o:
+                ouv.append((v, o))
+                pris[v].append(o)
+                tot += o["end"] - o["start"]
+    for x in cand[:4] if not court or not ouv else []:
         if not isinstance(x, dict):
             continue
         v = 2 if str(x.get("video")) == "2" else 1
@@ -318,12 +342,27 @@ VIDÉO 2 :
     return {"comp": comp, "points": garde, "ouvertures": ouv}
 
 
+def _libre_dense(S: list, pris: list, maxi: float = 12.0) -> dict | None:
+    """Sans IA : la suite de phrases libres (4 à 12 s) la plus dense en paroles."""
+    best = None
+    for a in range(len(S)):
+        for b in range(a, len(S)):
+            d = S[b]["t1"] - S[a]["t0"]
+            if d > maxi:
+                break
+            c = {"a": a, "b": b, "start": S[a]["t0"], "end": S[b]["t1"], "titre": "", "citation": " ".join(x["text"] for x in S[a:b + 1])}
+            if d >= 4 and _libre(c, pris) and (best is None or len(c["citation"]) > len(best["citation"])):
+                best = c
+    return best
+
+
 def limiter(plan: dict, cap: float) -> None:
     """Extraits > cap secondes (25 % de ton commentaire, règles YouTube) : le point le plus faible saute EN ENTIER, jamais une moitié de paire."""
     def total():
         return sum(o["end"] - o["start"] for _, o in plan["ouvertures"]) + sum(q["end"] - q["start"] for p in plan["points"] for q in (p["p1"], p["p2"]) if q)
-    while total() > cap and len(plan["ouvertures"]) > 1:
-        plan["ouvertures"].pop()
+    while total() > cap and len(plan["ouvertures"]) > len({v for v, _ in plan["ouvertures"]}):    # une par vidéo toujours gardée
+        k = max(i for i, (v, _) in enumerate(plan["ouvertures"]) if sum(x == v for x, _ in plan["ouvertures"]) > 1)
+        plan["ouvertures"].pop(k)
     while total() > cap and len(plan["points"]) > 2:
         f = min(plan["points"], key=lambda p: (bool(p["p2"]), p["force"]))
         plan["points"].remove(f)
