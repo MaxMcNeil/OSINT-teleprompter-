@@ -1,0 +1,55 @@
+[  0.0 min]    délai du run : 65 min (arrêt de sécurité à 70 min)
+[  0.0 min] [1/4] Vidéo commentée : Pepe_Escobar_-_Why_Saudi_Arabia_Might_Face_Regime_Change_in_2-cWnNgrGhAeI.mp4
+[  0.2 min]    transcription Groq : 2442 mots
+[  0.2 min]    réécoute des passages manquants : +48 mots (total 2490)
+[  0.2 min]    transcription : 2490 mots, parole jusqu'à 19:27
+[  0.2 min]    197 phrases, 19:27, vidéo en « en » → ton script en العربية
+[  0.2 min] [2/4] Choix de l'ouverture et de 12 passages…
+[  0.2 min]   1 clé Gemini PAYANTE chargée
+[  0.2 min]   modèles, du plus performant au moins performant : gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash
+[  0.2 min]   > clé n°1 / gemini-3.8-flash
+[  1.0 min]    2 ouverture(s) choc : 14:30 (9 s), 16:08 (17 s) — 10 passage(s) vérifié(s)
+[  2.0 min]    🌍 12 extrait(s) en « en » : traduits (le reste de la vidéo ne sert qu'à choisir)
+[  2.0 min]    rythme : 30 phrases recoupées en 51 morceaux aux pauses de la personne
+[  2.1 min]    traduction de 51 phrases (en → ar) — Gemini écoute la vidéo (voix homme/femme)
+[  2.6 min]    voix : personne 0 (homme) → Charon, personne 1 (homme) → Orus
+[  2.6 min]    modèles de voix : gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.8-flash-lite-tts
+[  2.9 min]    ! voix gemini-3.8-flash-tts : 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai
+[  5.5 min]    39 blocs de voix doublés (51 phrases), 2 légèrement accélérée(s) (max ×1.11)
+[  5.5 min]    montage de la vidéo traduite (bandeau de sous-titres en haut, voix d'origine à peine audible)…
+[  6.6 min]    Sous-titres d'origine : aucun (titres fixes et logos laissés intacts)
+[  8.1 min]    transcription Groq : 250 mots
+[  8.2 min]    ⚠ son sans paroles reconnues (musique ?) : 1:34–1:46, 2:56–3:07
+[  8.2 min]    réécoute des passages manquants : +2 mots (total 252)
+[  8.2 min]    vidéo traduite : extraits1__AR.mp4 (370 s)
+[  9.6 min]    citation écartée (attribution non confirmée) : هنري كيسنجر
+[  9.9 min]    citation : « من يجعل غيره قوياً يتسبب في هلاك نفسه. » — نيكولو مكيافيلي (vérifiée)
+[  9.9 min] [3/4] Écriture de tes annonces et réactions…
+[  9.9 min]    vidéo : « Pepe Escobar: Why Saudi Arabia Might Face Regime Change in 2027 » — chaîne « Dialogue Works Highlights »
+[ 10.4 min]    prévu — ⏱ Rythme (ton temps de parole, extraits non comptés) : extrait 1 à 0:26, extrait 2 à 0:49, extrait 3 à 1:13
+[ 10.8 min]    sujet retenu : تحليلات بيبي إسكوبار حول تداعيات الصراع الإقليمي ومخاطر التصعيد البحري والسياسي على دول الخليج العربي.
+[ 13.8 min]    🔥 passages forts : 13 réécrit(s) sur 13 relu(s) — INTRO 4→8/10, REACTION-1 4→8/10, REACTION-2 4→8/10, REACTION-3 4→8/10, REACTION-4 4→8/10, REACTION-6 5→8/10, REACTION-7 4→8/10, REACTION-8 4→8/10, REACTION-9 4→8/10, REACTION-10 4→8/10, CONCLUSION 4→8/10, HOOK 5→9/10, REACTION-5 4→8/10
+[ 18.1 min]    ✅ faits : 12 affirmation(s) vérifiée(s) sur le web, 1 corrigée(s) ou retirée(s)
+[ 18.4 min]    ⏱ Rythme (ton temps de parole, extraits non comptés) : extrait 1 à 0:29, extrait 2 à 0:58, extrait 3 à 1:25
+[ 18.4 min]    ⏱ 90 PREMIÈRES SECONDES : conformes ✅
+[ 18.4 min]    CONTRÔLE CHARTE : tout est conforme ✅
+[ 18.4 min] [4/4] Commentaire de « Pepe_Escobar_-_Why_Saudi_Arabia_Might_Face_Regime_Change_in_2-cWnNgrGhAeI__AR.mp4 »
+[ 18.4 min] 
+[ 18.4 min] Script : 1316 mots ≈ 9.1 min de parole + 2.5 min de passages · 10 « اسمعوا هذا » · ouverture choc à 0:02 · 1105 s
+[ 18.4 min] 
+[ 18.4 min] ⏱ Rythme (ton temps de parole, extraits non comptés) : extrait 1 à 0:29, extrait 2 à 0:58, extrait 3 à 1:25
+[ 18.4 min] 
+[ 18.4 min] 📏 Vidéo longue (19:27) : lue en entier, seuls les 12 extraits choisis sont traduits (voix off + sous-titres) et envoyés au Montage. Moments dans la vidéo d'origine : 1:35, 2:36, 5:33, 7:28, 8:25, 9:30, 10:33, 11:55, 14:56, 18:31
+[ 18.4 min] 
+[ 18.4 min] IA utilisées : Gemini ×16
+[ 18.4 min] ### 💶 Coût IA — /OSINT-teleprompter-/OSINT-teleprompter-/src/main.py --sujet
+[ 18.4 min] 
+[ 18.4 min] | Fournisseur | Modèle | Appels | Jetons lus | Jetons écrits (facturés) | dont réflexion |
+[ 18.4 min] |---|---|---:|---:|---:|---:|
+[ 18.4 min] | Gemini | gemini-3.8-flash | 16 | 87 941 | 102 915 | 89 234 |
+[ 18.4 min] | Gemini | gemini-3.8-flash-tts | 39 | 563 | 3 074 | 0 |
+[ 18.4 min] | Total | | 55 | 88 504 | 105 989 | 89 234 |
+[ 18.4 min] 
+[ 18.4 min] - Coût réel de ce run : 0.96 $ (Gemini au tarif payant)
+[ 18.4 min] - Si tout passait par Gemini payant : 0.43 $ en 2.5 Flash, 1.23 $ en 3.5 Flash (dont 10 recherche(s) Google)
+[ 18.4 min] 
