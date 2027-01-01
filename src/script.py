@@ -53,7 +53,7 @@ TRUTH = """RÈGLES DE VÉRITÉ (non négociables) :
 4. Humour, indignation, transitions, analyse, métaphores : pas de marqueur, et c'est là que tu te lâches — mais aucun chiffre ni fait réel nouveau dedans (l'exagération manifestement comique reste permise).
 5. Tu peux relier les faits (comparaison, contradiction, conséquence logique) en marquant chaque fait mobilisé.
 6. Faits "contre" la thèse : mentionne-les honnêtement en une ou deux phrases, puis réponds avec les autres faits. C'est ce qui rend le live inattaquable.
-7. Présomption d'innocence dans les passages FACTUELS : enquête, perquisition, mise en examen, plainte ou soupçon ne sont PAS une condamnation. Écris « enquête », « soupçonné de », « visé par » et non « coupable » ou « condamné » comme un fait. Les images, métaphores et punchlines d'humour noir restent autorisées, même sur la justice, tant qu'elles sont manifestement figurées et jamais présentées comme un fait établi."""
+7. Présomption d'innocence dans les passages FACTUELS : enquête, perquisition, mise en examen, plainte ou soupçon ne sont PAS une condamnation. Écris « enquête », « soupçonné de », « visé par » et non « coupable » ou « condamné » comme un fait. Une personne réellement CONDAMNÉE est nommée pour ce qu'elle est (violeur, escroc, corrompu…), sans « présumé ». Les images, métaphores et punchlines d'humour noir restent autorisées, même sur la justice, tant qu'elles sont manifestement figurées et jamais présentées comme un fait établi."""
 
 
 # ------------------------------------------------------------------ utilitaires
