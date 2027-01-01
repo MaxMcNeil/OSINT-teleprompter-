@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import datetime
 import re
 import unicodedata
 import subprocess
@@ -563,18 +564,11 @@ def jeAuteur(t: str, lang_code: str) -> tuple[str, int]:
     return _JE_RE.sub(rep, t), n[0]
 
 
-def sansPrecedentInvente(t: str, transcription: str) -> tuple[str, int]:
-    low = transcription.lower()
-    garde, ote = [], 0
-    for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
-        m = _PREC.search(ph)
-        if m and not _SURS.search(ph) and (_RAPPEL.search(ph) or "«" in ph[m.start():m.end()]):
-            mots = [w for w in re.findall(r"[\w'’-]{4,}", m.group(2).lower())][:2]
-            if not mots or not all(w in low for w in mots):
-                ote += 1
-                continue
-        garde.append(ph)
-    return " ".join(x for x in garde if x).strip(), ote
+def _rappel(ph: str) -> bool:
+    """Phrase qui rappelle une affaire passée : affaire connue, « le scandale du… », ou date d'au moins 2 ans."""
+    an = datetime.date.today().year
+    return bool(_SURS.search(ph) or (_PREC.search(ph) and _RAPPEL.search(ph))
+                or any(int(a) <= an - 2 for a in re.findall(r"\b(1[0-9]\d\d|20\d\d)\b", ph)))
 
 
 # ORIGINE INVENTÉE (« l'extrait provient d'un reportage de Radio-Canada ») : un média, une émission ou un auteur nommé comme
@@ -607,13 +601,53 @@ _ATTRIB = re.compile(r"(?i)\b(selon|d['’]apr[èe]s|si c['’]est|si c['’][é
                      r"aurai(en)?t|pr[ée]sum|affirme|accuse|dit-il|montre|la vid[ée]o|cette cha[îi]ne|le reportage|l['’][ée]leveur)")
 
 
-def accusationsAttribuees(t: str) -> tuple[str, int]:
+_RESERVE = re.compile(r"(?i)(aucun moyen de (?:le|la|les|l['’])?\s*v[ée]rifi|(?:pas|rien|ni) (?:pu |peux |pouvoir )?(?:le |la |les |l['’])?v[ée]rifier|sans que je puisse (?:le |la |les |l['’])?v[ée]rifi|"
+                      r"si (?:c['’]est|ce que (?:dit|montre|affirme|raconte)[^,.!?]{0,40}(?:est|dit)) vrai|si cette (?:vid[ée]o|cha[îi]ne) dit vrai)")
+_INCISE = re.compile(r"(?i)\s*[—–(,]\s*(?:et |mais |ce que )?[^—–(),.!?]{0,30}?(?:aucun moyen de (?:le|la|les|l['’])?\s*v[ée]rifier|sans que je puisse (?:le |la |les |l['’])?v[ée]rifier|je (?:ne )?peux pas (?:le |la |les |l['’])?v[ée]rifier)\s*[—–),]?")
+_DEBUT = re.compile(r"(?i)^(?:et |alors |mais )?si (?:c['’]est vrai|ce que (?:dit|montre|affirme|raconte)[^,.!?]{0,40}(?:est vrai|dit vrai)|cette (?:vid[ée]o|cha[îi]ne) dit vrai),?\s*(?:alors\s+)?")
+
+
+def uneSeuleReserve(t: str, etat: list) -> tuple[str, int]:
+    """« Je peux pas vérifier » / « si c'est vrai » : gardé la PREMIÈRE fois dans la vidéo (etat[0]), retiré ensuite (demande du 01/01/2027)."""
     out, n = [], 0
     for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
-        if _ACCUSE.search(ph) and not _ATTRIB.search(ph) and not ph.lstrip().startswith(("«", '"', "[")):
+        if ph.lstrip().startswith(("«", "[", "▶")) or not _RESERVE.search(ph):
+            out.append(ph)
+            continue
+        if not etat[0]:
+            etat[0] = True
+            out.append(ph)
+            continue
+        p2 = _DEBUT.sub("", _INCISE.sub(" ", ph)).strip()
+        p2 = re.sub(r"\s+([,.!…])", r"\1", re.sub(r"\s{2,}", " ", p2))
+        n += 1
+        if _RESERVE.search(p2) or len(p2.split()) < 4:
+            if len(ph.split()) <= 16:
+                continue                    # la phrase n'était que la réserve
+            p2, n = ph, n - 1               # phrase longue qu'on ne sait pas alléger proprement : intacte
+        out.append(p2[:1].upper() + p2[1:])
+    return " ".join(x for x in out if x), n
+
+
+_NOMME = re.compile(r"\b(?!(?:Et|Mais|Ce|Cette|Le|La|Les|Un|Une|Il|Elle|Donc|Alors|Chez|Pour|Dans)\b)[A-ZÉÈÀÂÎÔÛ][a-zà-ÿ'’-]{2,}(?:\s+[A-ZÉÈÀÂÎÔÛ][\w'’-]+)+")       # « Prénom Nom » dans la phrase
+_CONDAMNE = re.compile(r"(?i)(?<!pas )(?<!jamais )\b(condamnée?s?\s+(?:à|pour|en|par|d[ée]finitivement)|reconnue?s?\s+coupables?|plaid[ée]\s+coupable)")
+
+
+def accusationsAttribuees(t: str, etat: list | None = None) -> tuple[str, int]:
+    """Une accusation forte : la réserve générale n'est posée qu'UNE fois par vidéo. Ensuite, seule une personne NOMMÉE (prénom + nom) et
+    pas condamnée garde « D'après cette vidéo, » — c'est la seule protection conservée. Le reste n'est plus adouci."""
+    etat = etat if etat is not None else [False]
+    out, n = [], 0
+    for ph in re.split(r"(?<=[.!?…])\s+", str(t or "")):
+        if (_ACCUSE.search(ph) and not _ATTRIB.search(ph) and not ph.rstrip().endswith("?") and not _CONDAMNE.search(ph)
+                and not ph.lstrip().startswith(("«", '"', "[")) and (not etat[0] or _NOMME.search(ph))):
             m = re.match(r"^([^:]{3,45}:\s*)(.+)$", ph)          # « Le verdict tombe : … » → après les deux-points
             tete, corps = (m.group(1), m.group(2)) if m else ("", ph)
-            ph, n = tete + ("S" if not tete else "s") + "i ce que montre cette vidéo est vrai, " + corps[:1].lower() + corps[1:], n + 1
+            if not _NOMME.match("x " + corps) and not re.match(r"[A-ZÉÈÀÂÎÔÛ][\w'’-]+\s+[A-ZÉÈÀÂÎÔÛ]", corps):
+                corps = corps[:1].lower() + corps[1:]
+            ajout = "après cette vidéo, " if etat[0] else "après ce que montre cette vidéo, "
+            ph, n = tete + ("D'" if not tete else "d'") + ajout + corps, n + 1
+            etat[0] = True
         out.append(ph)
     return " ".join(out), n
 
@@ -624,13 +658,15 @@ def _oral_fr(t: str) -> str:
     return re.sub(r"(?i)\bc['’]t(?:['’]|\s+|(?=[aeiouéèêh]))", "c'est ", str(t or "")).replace("c'est  ", "c'est ").replace("c'est est ", "c'est ")
 
 
-def precedentsJustes(textes: dict, sujet: str) -> int:
-    """Un précédent (même de la liste sûre) n'est gardé que s'il est EXACT et colle au sujet (même mécanisme) — une IA juge
+def precedentsJustes(textes: dict, sujet: str, entendu: str = "") -> int:
+    """(01/01/2027 : plus de liste fermée d'affaires.) Un rappel historique, quel qu'il soit, n'est gardé que s'il est EXACT et colle au sujet (même mécanisme) — une IA juge
     toutes les phrases concernées en UN appel ; en cas de doute ou d'IA indisponible, la phrase est retirée (prudence)."""
-    phr = []
+    phr, low = [], (entendu or "").lower()
     for k, t in textes.items():
         for i, ph in enumerate(re.split(r"(?<=[.!?…])\s+", str(t or ""))):
-            if _SURS.search(ph):
+            # une date déjà dite dans la source commentée n'est pas un rappel écrit de mémoire
+            ans = re.findall(r"\b(?:1[0-9]\d\d|20\d\d)\b", ph)
+            if _rappel(ph) and not (ans and all(a in low for a in ans) and not _RAPPEL.search(ph)):
                 phr.append((k, i, ph))
     if not phr:
         return 0
@@ -673,14 +709,12 @@ PROTECTION (obligatoire, sans tiédir le ton) : le commentateur (« je ») n'est
 l'auteur s'écrit TOUJOURS à la 3e personne (« l'auteur présente… », jamais « je présente… »). Tout ce qui vient de la vidéo
 est attribué : « selon {src} », « d'après cette vidéo », « l'auteur affirme »… Le hook reste une attaque à chaud, indignée, MAIS
 attribuée (« Selon {src}, … ») ; la réaction du passage 1 dit clairement, une fois, que ces affirmations viennent de {src} et que tu n'as « aucun
-moyen de les vérifier » ; chaque accusation grave contre une personne nommée est rappelée comme une affirmation de la vidéo
-(« si c'est vrai… », « ce que la vidéo affirme, sans que je puisse le vérifier… »). Ta colère vise le SYSTÈME décrit, jamais
-une affirmation non vérifiée présentée comme un fait. L'HUMOUR de l'auteur reste de l'humour : une blague, une image ou une
+moyen de les vérifier ». UNE SEULE FOIS dans tout le script : ensuite plus jamais « je peux pas vérifier », « si c'est vrai », « sous réserve ».
+Une accusation contre une personne nommée PAS condamnée dit qui l'accuse, en trois mots (« {src} l'accuse de… »), puis tu cognes. Une personne CONDAMNÉE
+est nommée pour ce qu'elle est. Ta colère vise le système ET les responsables, par leur nom. L'HUMOUR de l'auteur reste de l'humour : une blague, une image ou une
 exagération (« je vais faire un petit bracelet électronique ») n'est JAMAIS prise au premier degré ni transformée en thèse
 (surveillance, complot…) ; au mieux, tu en souris en une demi-phrase. La protection ne refroidit JAMAIS le ton : indignation, colère, ironie
-glaciale restent entières, portées par le conditionnel et la question (« Si ce que dit cette chaîne est vrai — et je n'ai aucun
-moyen de le vérifier — alors c'est un scandale d'État. »). La mise à distance tient en quelques mots, toujours formulée
-autrement (jamais deux fois la même formule, jamais « le narrateur ne fournit pas de preuve »). Pas de ton de professeur ni de
+glaciale restent entières, portées par les faits et les questions qui dérangent, pas par des précautions. Pas de ton de professeur ni de
 résumé neutre : chaque réaction mord.
 Le script commence déjà par une citation célèbre ultra choc (ajoutée automatiquement, juste après les ouvertures) : n'en écris
 pas d'autre ; ton hook rebondit sur elle.
@@ -696,8 +730,8 @@ sur qui, quelles alliances, quels intérêts, quelles dépendances), les CONNEXI
 REGISTRE : chaque réaction enchaîne ce qu'on vient d'entendre -> pourquoi c'est grave (contradiction, précédent, question qui
 dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS jamais écrire d'étiquette (« FAIT : »,
 « ANALYSE : », « PUNCHLINE : »). Contre-lectures : ce que la version officielle oublie ; un précédent historique seulement
-s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(PRECEDENTS_SURS)}. N'invente JAMAIS une
-affaire, un « club », un « plan » ou un scandale (toute autre référence est retirée du script) ; dans le doute, une question à la
+s'il éclaire VRAIMENT ce sujet : n'importe quelle affaire, scandale, procès, guerre ou décision RÉELS, de tout pays et de toute époque, dont tu es CERTAIN
+(nom, date, issue) ; les moins connus du public valent mieux que les mêmes toujours cités. Chaque rappel est vérifié ensuite, un rappel inventé est retiré ; dans le doute, une question à la
 place. Zéro phrase neutre.
 {croise["consigne"] if croise else ""}{ouverture.REGLE}
 Écris :
@@ -722,7 +756,7 @@ place. Zéro phrase neutre.
     flux Shorts en plein milieu et part en 30 s s'il ne comprend pas) ;
 - "conclusion" : 80 à 140 mots, le verdict qui découle de tout ce qui précède, une dernière punchline, puis une question OUVERTE au
   public (jamais « écrivez X si… », jamais « likez / partagez / abonnez-vous / dans les commentaires »).
-N'invente aucun fait ; une accusation est présentée comme une opinion ou une question.
+N'invente aucun fait.
 Un suicide que la vidéo rapporte se dit sobrement, attribué ; jamais le moyen ni le détail de l'acte, jamais d'humour ni de punchline
 dessus, jamais présenté comme une issue. N'écris JAMAIS les mots
 « {dec} » toi-même (ils sont ajoutés automatiquement).
@@ -788,15 +822,11 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
         ph_ = re.split(r"(?<=[.!?…])\s+", str(blocs[1]["reaction"]).strip(), maxsplit=1)
         blocs[1]["reaction"] = " ".join([ph_[0], f"Ça vient de {src}, et j'ai aucun moyen de le vérifier."] + ph_[1:]).strip()
     print(f"   sujet retenu : {str(j.get('sujet') or '?')[:150]}")
-    ote = [0]
-
     nori = [0]
     reference = " ".join([str(info.get("titre") or ""), str(info.get("chaine") or ""), transcription or ""])
 
     def sur(t):
-        r, n = sansPrecedentInvente(t, transcription)
-        ote[0] += n
-        r, n2 = sansOrigineInventee(r, reference)
+        r, n2 = sansOrigineInventee(t, reference)
         nori[0] += n2
         return _oral_fr(r) if lang["code"] == "fr" else r
     nje = [0]
@@ -816,24 +846,24 @@ TRANSCRIPTION COMPLÈTE DE LA VIDÉO (pour comprendre le sujet ; ne la cite pas 
     # précédents de la liste sûre mais mal employés (« le Mediator, c'est l'automédication ») : vérifiés en UN appel
     textes = {"hook": res["hook"], "intro": res["intro"], "conclusion": res["conclusion"],
               **{f"r{k}": b["reaction"] for k, b in blocs.items()}}
-    npj = precedentsJustes(textes, str(j.get("sujet") or info.get("titre") or ""))
+    npj = precedentsJustes(textes, str(j.get("sujet") or info.get("titre") or ""), reference)
     if npj:
         res.update({k: textes[k] for k in ("hook", "intro", "conclusion")})
         for k, b in blocs.items():
             b["reaction"] = textes[f"r{k}"]
         print(f"   {npj} rapprochement(s) avec une affaire passée retiré(s) : inexact ou hors sujet")
     if lang["code"] == "fr":
-        nacc = 0
-        for k in ("hook", "intro", "conclusion"):
-            res[k], n_ = accusationsAttribuees(res[k]); nacc += n_
-        for b in blocs.values():
-            b["reaction"], n_ = accusationsAttribuees(b["reaction"]); nacc += n_
+        nacc, nres, etat, dit = 0, 0, [False], [False]
+        ordre = [(res, "hook"), (res, "intro")] + [(blocs[k], "reaction") for k in sorted(blocs)] + [(res, "conclusion")]
+        for d_, k_ in ordre:                       # dans l'ordre où tu le lis : la réserve reste à sa première place
+            d_[k_], n_ = uneSeuleReserve(d_[k_], dit); nres += n_
+            d_[k_], n_ = accusationsAttribuees(d_[k_], etat); nacc += n_
+        if nres:
+            print(f"   {nres} réserve(s) répétée(s) retirée(s) (« je peux pas vérifier », « si c'est vrai » : une seule fois par vidéo)")
         if nacc:
-            print(f"   {nacc} accusation(s) forte(s) remise(s) au conditionnel (« si ce que montre cette vidéo est vrai »)")
+            print(f"   {nacc} accusation(s) rattachée(s) à la vidéo commentée (1re fois, ou personne nommée non condamnée)")
     if nori[0]:
         print(f"   {nori[0]} phrase(s) retirée(s) : origine de la vidéo (média, émission) citée sans apparaître dans le titre ni la vidéo")
-    if ote[0]:
-        print(f"   {ote[0]} phrase(s) retirée(s) : précédent « historique » inventé par l'IA (affaire, club ou procès inexistant)")
     if nje[0]:
         print(f"   {nje[0]} « je » de l'auteur de la vidéo remis à la 3e personne (« l'auteur de la vidéo … »)")
     return {"hook": res["hook"], "intro": res["intro"],

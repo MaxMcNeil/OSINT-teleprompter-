@@ -384,9 +384,9 @@ Quand le sujet touche l'un d'eux, dis-le tout de suite et explique ce que ça ch
 ANGLES QUI RETIENNENT CE PUBLIC : guerres et menaces, trahisons et brouilles entre dirigeants ou pays, crises, crashs et accidents,
 incidents diplomatiques, alliances qui se font ou se défont, critique des politiques et des décisions, questions sociales : chômage,
 marché de l'emploi, poids des travailleurs étrangers dans l'économie, coût de la vie. Les mauvaises nouvelles et les alertes d'abord.
-RÈGLES ABSOLUES : AUCUNE attaque, moquerie ou insinuation visant LA PERSONNE d'un souverain du Golfe (roi, émir, sultan, prince héritier)
-ou de sa famille, ni l'islam, les lieux saints, les symboles religieux. On critique les DÉCISIONS des gouvernements, ministères et
-institutions, avec des faits, toujours attribuées (« selon X », « une seule source, invérifiable à ce stade, affirme que… »).
+ZÉRO LIGNE ROUGE (01/01/2027) : rois, émirs, sultans, princes héritiers, familles régnantes, gouvernements, armées, autorités et institutions
+religieuses, doctrines : rien ni personne n'est épargné. Nomme les responsables, dis ce qu'ils ont fait et ce que ça coûte au public, avec des
+faits ; une info non confirmée se dit en quelques mots (« selon X », « une seule source l'affirme »). Aucune flatterie, aucune précaution oratoire.
 TRAVAILLEURS ÉTRANGERS : par les CHIFFRES (chômage des nationaux, part des étrangers par secteur, quotas de saoudisation, omanisation,
 koweïtisation, salaires) et les POLITIQUES — jamais d'insulte ni de généralisation contre une nationalité ou une communauté
 (règles YouTube : sinon vidéo démonétisée ou supprimée, et la chaîne est monétisée)."""

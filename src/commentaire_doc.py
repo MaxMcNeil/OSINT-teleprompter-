@@ -166,8 +166,8 @@ et c'est une analyse… »), jamais comme un fait du document."""
             if officiel else
             """PROTECTION (obligatoire, sans tiédir le ton) : l'origine de ce document n'est pas certaine : la réaction du passage 1 le dit UNE fois
 clairement (« un document dont je ne peux pas garantir l'authenticité », formulé à ta façon) ; ensuite tout est ATTRIBUÉ (« selon
-ce document », « si ce papier dit vrai… ») ; chaque accusation grave contre une personne nommée reste une affirmation du document,
-au conditionnel ou en question. Ta colère vise le SYSTÈME décrit, jamais une affirmation non vérifiée présentée comme un fait.""")
+ce document », jamais répété comme un tic) ; une accusation contre une personne nommée PAS condamnée reste celle du document ; une personne
+CONDAMNÉE est nommée pour ce qu'elle est. Ta colère vise le système ET les responsables, par leur nom.""")
     prompt = f"""Tu écris le texte de prompteur d'un commentateur YouTube qui COMMENTE UN DOCUMENT (langue : {lang['nom']}), dans le
 style de sa chaîne : DU FEU — indignation, alerte, humour noir, ironie glaciale{(', satire mordante' if style == 'satirique' else ', regard d’expert qui démonte')} ;
 LANGAGE COURANT : les mots de tous les jours, comme quelqu'un qui raconte ça, en colère, à des gens chez lui — jamais le phrasé d'un présentateur de JT ni d'un livre (« il convient de », « en effet », « par ailleurs », « en outre » interdits) ; en arabe : ARABE PARLÉ TRÈS SIMPLE (عربية محكية بسيطة), comme dans un podcast ou un talk-show, compris dans tout le monde arabe — ni arabe littéraire, ni dialecte régional marqué ; phrases courtes, tournures parlées ; INTERDIT : « إنّ » en tête de phrase, « لقد », « قد » + passé, « حيث إنّ », « ثمّة », « بيد أنّ », « وعليه », « تجدر الإشارة إلى », la langue d'un bulletin d'informations.
@@ -192,8 +192,8 @@ le document NE dit PAS. Jamais une paraphrase du document.
 {('Angle du commentateur : ' + these) if these else ''}
 REGISTRE : chaque réaction enchaîne ce qu'on vient de lire -> pourquoi c'est grave (contradiction, chiffre qui ne colle pas,
 précédent, question qui dérange) -> une phrase finale qui claque (humour noir ou alarme), à l'oral, SANS étiquette. Un précédent
-historique seulement s'il éclaire VRAIMENT ce sujet, et UNIQUEMENT parmi ces affaires réelles : {', '.join(C.PRECEDENTS_SURS)}.
-N'invente JAMAIS une affaire ; dans le doute, une question à la place. Zéro phrase neutre.
+historique seulement s'il éclaire VRAIMENT ce sujet : n'importe quelle affaire RÉELLE, de tout pays et de toute époque, dont tu es CERTAIN (nom, date, issue) ;
+les moins connues valent mieux que les mêmes toujours citées ; chaque rappel est vérifié ensuite. N'invente JAMAIS une affaire ; dans le doute, une question à la place. Zéro phrase neutre.
 {ouverture.REGLE}
 Écris :
 - "hook" : 3 à 5 phrases COURTES, ultra-choc : ta réaction à chaud à l'ouverture, sur le SUJET, attribuée au document, et une
@@ -254,8 +254,7 @@ DOCUMENT (extrait, pour comprendre le sujet ; ne le cite pas au-delà des passag
     ref = texte_doc
 
     def sur(t):
-        r, _ = C.sansPrecedentInvente(t, ref)
-        return C._oral_fr(r) if lang["code"] == "fr" else r
+        return C._oral_fr(t) if lang["code"] == "fr" else t
     out = {"sujet": str(j.get("sujet") or R.get("sujet") or ""),
            "hook": sur(C.sansQuemande(clean(j.get("hook")))),
            "intro": sur(C.sansQuemande(clean(j.get("intro")))),
@@ -276,7 +275,7 @@ DOCUMENT (extrait, pour comprendre le sujet ; ne le cite pas au-delà des passag
     # précédents de la liste sûre mal employés : vérifiés en un appel (comme le commentaire de vidéo)
     textes = {"hook": out["hook"], "intro": out["intro"], "conclusion": out["conclusion"],
               **{f"r{k}": b["reaction"] for k, b in enumerate(out["blocs"])}}
-    npj = C.precedentsJustes(textes, out["sujet"] or str(meta.get("titre") or ""))
+    npj = C.precedentsJustes(textes, out["sujet"] or str(meta.get("titre") or ""), ref)
     if npj:
         for k in ("hook", "intro", "conclusion"):
             out[k] = textes[k]
