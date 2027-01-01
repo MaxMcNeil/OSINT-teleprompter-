@@ -421,6 +421,11 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
             reste += r
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases — relis-les")
+    from . import passages               # 🔥 hook, réactions et conclusion notés, réécrits s'ils sont mous (01/01/2027)
+    try:
+        passages.commentaire(tx, document.texte_pages(D, 20000), lang["nom"], llm.ask_json)
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! passages forts ignorés ({str(e)[:80]})")
     faits = verif_commentaire.relire_tx(tx, document.texte_pages(D, 20000), lang, llm)
     tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
                                  " / ".join(str(b.get("annonce") or "") for b in tx["blocs"]))[0])

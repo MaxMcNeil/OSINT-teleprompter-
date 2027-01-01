@@ -983,6 +983,11 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             reste += r
     if reste:
         print(f"   ! {reste} « nous / notre / nos » restant(s) dans tes phrases (réécriture IA refusée) — relis-les")
+    from . import passages               # 🔥 hook, réactions et conclusion notés, réécrits s'ils sont mous (01/01/2027) — avant la vérification des faits
+    try:
+        passages.commentaire(tx, " ".join(x["text"] for x in S), lang["nom"], llm.ask_json)
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! passages forts ignorés ({str(e)[:80]})")
     from . import verif_commentaire      # ✅ faits ajoutés vérifiés sur le web avant le prompteur (28/12/2026)
     faits = verif_commentaire.relire_tx(tx, " ".join(p["citation"] for p in [ouv, *(ouv.get("suite") or []), *ps]) + "\n" + " ".join(x["text"] for x in S), lang, llm)
     if cr:

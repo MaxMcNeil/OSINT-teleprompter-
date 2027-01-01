@@ -10,7 +10,7 @@ import shutil
 import time
 
 from . import config, conformite, document, hors_contexte, llm, structure, verif_commentaire
-from . import regle_short
+from . import passages, regle_short
 
 OUV_MAX, PASSAGE_MAX = 6.0, 9.0   # Short de 20 à 55 s au total, ta voix comprise
 PASSAGES_MAX = 1                   # après l'ouverture : 1 à 3 extraits selon le contenu, TOI entre chacun
@@ -46,6 +46,7 @@ question ; tu n'inventes aucun fait, aucun chiffre, aucun lien. Jamais « nous /
 « écrivez X », « likez », « partagez », « abonnez-vous ».
 {('Angle : ' + these) if these else ''}{consigne}
 Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation célèbre (ajoutée automatiquement, n'en écris pas).
+{passages.REGLE}
 Écris :
 - "hook" : 2 phrases, 18 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
 {('- "blocs" : EXACTEMENT ' + str(n) + ' objets, un par extrait à venir, dans l’ordre. Le public alterne entre toi et la vidéo : tu dois parler PLUS que les extraits (contenu transformé, pas une rediffusion). Chaque objet : "annonce" (12 mots au plus, donne envie d’entendre CET extrait sans le citer) et "reaction" (18 à 25 mots, APRÈS cet extrait : pourquoi c’est grave, une chose que le spectateur ignorait seulement si elle est certaine, une phrase qui claque ; jamais deux fois la même idée) ;') if n else '- "blocs" : un seul objet, "annonce" vide, "reaction" de 40 à 55 mots : pourquoi c’est grave et une phrase finale qui claque ;'}
@@ -82,6 +83,10 @@ Réponds UNIQUEMENT en JSON : {{"sujet": "", "accroche": "", "titre": "", "descr
     corr = lambda t: hors_contexte.corriger(str(t or ""), lang["code"], llm.ask_json)[0] if t else ""   # noqa: E731
     j["blocs"] = [{"annonce": corr(x.get("annonce")), "reaction": corr(x["reaction"])} for x in bl]
     j.update(hook=corr(j["hook"]), conclusion=corr(j["conclusion"]))
+    try:        # 🔥 noté, réécrit s'il est mou, jugé fidèle ; jamais plus long qu'avant
+        passages.commentaire(j, " ".join(str(x) for x in entendu) + "\n" + str(contexte or "")[:60000], lang["nom"], llm.ask_json, court=True)
+    except Exception as e:  # noqa: BLE001 - jamais bloquant
+        print(f"   ! passages forts ignorés ({str(e)[:80]})")
     # filet final, sans IA : salutation d'ouverture et appels à s'abonner retirés
     j["hook"] = regle_short.nettoyer(j["hook"]) or j["hook"]
     j["conclusion"] = regle_short.nettoyer(j["conclusion"]) or j["conclusion"]

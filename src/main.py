@@ -640,6 +640,15 @@ def main():
             propres = [{"titre": s["titre"], "kind": s.get("kind"), "text": script.clean(s["text"])} for s in secs]
             nom_chaine = structure.chaine(lang["code"]).get("nom", "")
             choix = decoupe.choisir(propres, lang["code"], nom_chaine, llm.ask_json, podcast=bool(ctx.get("podcast")))
+            try:       # 🔥 Shorts, débuts de vidéos et ouvertures de chapitres : notés, réécrits s'ils sont mous, jugés fidèles (passages.py)
+                sauve = ([x["text"] for x in propres], json.loads(json.dumps(choix)))
+                if llm.elapsed() < llm.DEADLINE - 240:
+                    decoupe.renforcer(propres, choix, lang["nom"], llm.ask_json)
+            except Exception as e:  # noqa: BLE001 - jamais bloquant : textes d'avant remis
+                print(f"   ! passages forts ignorés ({str(e)[:80]})")
+                for x, t_ in zip(propres, sauve[0]):
+                    x["text"] = t_
+                choix = sauve[1]
             prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
             for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
                 secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]
