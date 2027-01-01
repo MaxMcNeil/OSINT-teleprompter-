@@ -15,7 +15,7 @@ import json
 import os
 import re
 
-from . import regle_short
+from . import passages, regle_short
 
 SEP = re.compile(r"(?<=[.!?…؟])(\s+)")
 LETTRES = "ABCD"
@@ -91,11 +91,12 @@ découpés dans l'enregistrement de ce {"podcast" if podcast else "live"}. Voici
 
 1) SHORTS : autant que le CONTENU le mérite, jamais un nombre fixe (24/12/2026) — seulement les passages VRAIMENT choc (au plus un par section) ;
    jamais un passage moyen pour faire du nombre, 0 si rien n'est assez fort ; chacun = phrases CONSÉCUTIVES d'une même section, 60 à 130 mots au
-   total (20 à 50 s). UNE seule idée, aucun bonjour ni introduction, jamais d'appel à s'abonner. Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
+   total (20 à 50 s). UNE seule idée, aucun bonjour ni introduction, jamais d'appel à s'abonner. Il sera ensuite renforcé selon la règle ci-dessous : choisis ce qui s'en approche le plus. Le passage doit se comprendre SEUL (sans le reste {"de l'épisode" if podcast else "du live"}), ouvrir sur le fait le plus choc et finir sur une
    chute forte (chiffre, question, accusation attribuée). Si sa 1re phrase dépend du contexte (« il », « ce pays », « cette
    affaire »), donne "debut_autonome" : la même phrase réécrite pour être comprise seule, SANS AUCUN fait nouveau.
 {VID}
-3) Pour chaque Short et chaque vidéo : "titre" (provocateur et original, 70 caractères max, {langue}), "description" (2 phrases,
+{passages.REGLE}
+3) Pour chaque Short et chaque vidéo : "titre" (strictement vrai d'après le script : « imposable en totalité » n'est pas « taxé à 100 % » ; provocateur et original, 70 caractères max, {langue}), "description" (2 phrases,
    {langue}), "hashtags" (4 à 6, et pour un Short le titre est une question ou une analyse : pays et sujet RÉELS DU PASSAGE seulement, jamais de tendance hors sujet{" ; un pays du Golfe UNIQUEMENT s'il est concerné par ce passage, et alors dans l'ordre Arabie saoudite, Oman, Koweït, Émirats" if golfe else ""}),
    "tags" (8 à 12 mots-clés de recherche, sans #).
 Réponds UNIQUEMENT en JSON : {{"shorts": [{{"section": n, "de": k, "a": k, "debut_autonome": "", "titre": "…", "description": "…",
@@ -176,6 +177,86 @@ def valider(j, sections, refus=None):
             fin = ""
         videos.append({"i": i, "fin": fin, "meta": _meta(v, sections[i].get("titre", "") + " " + sections[i]["text"])})
     return {"shorts": shorts, "videos": videos} if shorts or videos else None
+
+
+OUVERTURE_MOTS = 200        # ≈ 80 premières secondes d'une vidéo
+
+
+def _tete(ph, mots_min, phrases_min, stop):
+    """Nombre de phrases du début à retravailler (jamais au-delà de stop)."""
+    n = k = 0
+    while k < stop and (n < mots_min or k < phrases_min):
+        n += _mots(ph[k][0])
+        k += 1
+    return k
+
+
+def _poser(ph, de, a, texte):
+    """Remplace les phrases de..a par un nouveau texte (les paragraphes autour ne bougent pas). Renvoie (liste, nombre de phrases posées)."""
+    neuf = _phrases(texte)
+    for x in neuf[:-1]:
+        x[1] = x[1] or " "
+    neuf[-1][1] = ph[a][1]
+    return ph[:de] + neuf + ph[a + 1:], len(neuf)
+
+
+def renforcer(sections, choix, nom_langue, ask_json):
+    """PASSAGES FORTS : Shorts, débuts de vidéos et ouvertures de chapitres notés, réécrits s'ils sont mous, jugés (voir passages.py).
+    Modifie sections[i]["text"] et choix. Ne change rien si l'IA manque ou si la réécriture n'est pas fidèle ET meilleure."""
+    if not passages.actif():
+        return 0
+    source = "\n\n".join(f"« {s.get('titre', '')} »\n{s['text']}" for s in sections if str(s.get("text") or "").strip())
+    S = {x["i"]: x for x in (choix or {}).get("shorts") or []}
+    V = {x["i"]: x for x in (choix or {}).get("videos") or []}
+    P, items, plan = {}, [], {}
+    joint = lambda ph, a, b: "".join(p + q for p, q in ph[a:b]).strip()      # noqa: E731
+    for i, sec in enumerate(sections):
+        kind = sec.get("kind")
+        if kind not in ("hook", "chapter", "liens", "outro") or not str(sec.get("text") or "").strip():
+            continue
+        ph = P[i] = _phrases(sec["text"])
+        s, v = S.get(i), V.get(i)
+        stop = len(ph)
+        if s:
+            if s["debut"]:
+                ph[s["de"]][0], s["debut"] = s["debut"], ""
+            stop = s["de"]
+            items.append({"id": f"SHORT-{i + 1}", "type": "short", "texte": _plat(joint(ph, s["de"], s["a"] + 1)), "titre": s["meta"]["titre"],
+                          "avant": joint(ph, 0, s["de"]), "apres": joint(ph, s["a"] + 1, len(ph)), "lieu": sec.get("titre", "")})
+        if v:
+            k = _tete(ph, OUVERTURE_MOTS, 3, min(stop, len(ph) - 3))
+            if k >= 2:
+                hors = range(s["de"], s["a"] + 1) if s else ()
+                plan[i] = k
+                items.append({"id": f"VIDEO-{i + 1}", "type": "video", "texte": joint(ph, 0, k), "apres": joint(ph, k, len(ph)), "titre": v["meta"]["titre"],
+                              "fin": v["fin"], "phrases": [(q, ph[q][0]) for q in range(k, len(ph)) if q not in hors], "lieu": sec.get("titre", "")})
+        elif kind in ("chapter", "hook"):
+            k = _tete(ph, OUVERTURE_MOTS if kind == "hook" else 35, 2, min(stop, len(ph) if kind == "hook" else len(ph) - 2))
+            if k >= 1 and not (s and k < 2):
+                plan[i] = k
+                items.append({"id": f"DOSSIER-{i + 1}" if kind == "chapter" else f"OUVERTURE-{i + 1}", "type": "dossier" if kind == "chapter" else "ouverture",
+                              "texte": joint(ph, 0, k), "avant": str(sections[i - 1].get("text") or "") if i else "", "apres": joint(ph, k, len(ph)), "lieu": sec.get("titre", "")})
+    R = passages.ameliorer(items, nom_langue, source, ask_json)
+    for i, ph in P.items():
+        s, v = S.get(i), V.get(i)
+        xs, xo = R.get(f"SHORT-{i + 1}"), R.get(f"VIDEO-{i + 1}") or R.get(f"DOSSIER-{i + 1}") or R.get(f"OUVERTURE-{i + 1}")
+        if xo:
+            for k, t in (xo.get("retouches") or {}).items():
+                ph[k][0] = t
+        if s and xs and not regle_short.passage_ok(xs["texte"]):
+            ph, n = _poser(ph, s["de"], s["a"], _plat(xs["texte"]))
+            s["a"] = s["de"] + n - 1
+            s["meta"]["titre"] = (xs.get("titre") or s["meta"]["titre"])[:100]
+        if xo:
+            k = plan[i]
+            ph, n = _poser(ph, 0, k - 1, xo["texte"])
+            if s:
+                s["de"], s["a"] = s["de"] + n - k, s["a"] + n - k
+            if v:
+                v["fin"] = xo.get("fin") or v["fin"]
+                v["meta"]["titre"] = (xo.get("titre") or v["meta"]["titre"])[:100]
+        sections[i]["text"] = "".join(p + q for p, q in ph).rstrip()
+    return len(R)
 
 
 def _ligne(code, quoi, x=""):
