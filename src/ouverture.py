@@ -83,7 +83,7 @@ def tete(texte: str, wpm: float = 150, secondes: float = DUREE_S) -> str:
 
 
 def debut_vague(texte: str, langue: str) -> bool:
-    """Les ~45 premiers mots ne contiennent ni chiffre, ni nom, ni parole, ni personne : rien à quoi s'accrocher (langues latines ; en arabe, l'IA juge)."""
+    """Les ~18 premiers mots ne contiennent ni chiffre, ni nom, ni parole, ni personne : rien à quoi s'accrocher (langues latines ; en arabe, l'IA juge)."""
     c, out, n = _code(langue), [], 0
     if c in ("ar", "de"):
         return False
@@ -92,7 +92,7 @@ def debut_vague(texte: str, langue: str) -> bool:
             continue                                       # citation célèbre et son auteur : ils ne comptent pas comme un fait du sujet
         out.append(ph)
         n += len(ph.split())
-        if n >= 45:
+        if n >= 18:
             break
     t = " ".join(out)
     return len(t.split()) >= 12 and not (_NOMBRE.search(t) or _PROPRE.search(t) or _HUMAIN.search(t))
@@ -109,7 +109,7 @@ def defauts(texte: str, langue: str, wpm: float = 150, promesse: bool = True) ->
         if m:
             ko.append(f"phrase d'installation avant 1 min 30 (« {' '.join(ph.split()[:9])}… »)")
     if debut_vague(t, c):
-        ko.append("aucun fait concret dans les 20 premières secondes (ni chiffre, ni nom, ni personne)")
+        ko.append("aucun fait concret dans les 10 premières secondes (ni chiffre, ni nom, ni personne)")
     if _AVEU.search(" ".join(t.split()[:_TOT])):
         ko.append("l'aveu « aucun moyen de vérifier » tombe dans les 20 premières secondes")
     if promesse and not re.search(_PROMESSE[c], t, re.I):
