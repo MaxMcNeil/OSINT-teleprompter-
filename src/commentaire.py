@@ -1088,6 +1088,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
             "ouvertures": [{k: o[k] for k in ("start", "end", "titre", "citation", "source") if k in o} for o in [ouv] + list(ouv.get("suite") or [])],
             "passages": [{"n": k + 1, **{x: p[x] for x in ("start", "end", "titre", "citation")}, **({"source": p["source"]} if p.get("source") else {}),
                           "annonce": tx["blocs"][k]["annonce"]} for k, p in enumerate(ps)],
+            "script": txt,      # le texte lu : les montages calent chaque extrait dessus, même si « écoutez ça » est mal entendu
             "transcription": words}
     json.dump(data, open(os.path.join(d, "passages.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"mode": "commentaire", "video": video_nom, "duree": a.duree, "langue": lang["code"]},
