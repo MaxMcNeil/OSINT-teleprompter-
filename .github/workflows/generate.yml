@@ -219,7 +219,7 @@ jobs:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           command -v ffmpeg >/dev/null || { { timeout 180 sudo apt-get update -qq || true; } && timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
-          pip install -q "faster-whisper>=1.1,<2" || echo "::notice::transcription locale indisponible : Groq seulement"
+          pip install -q "faster-whisper>=1.1,<2" "av<17" || echo "::notice::transcription locale indisponible : Groq seulement"
           # accès Drive : pour lire la vidéo, et pour y déposer la liste des passages que le Montage lira
           R=""
           if [ -n "$RCLONE_CONF" ]; then
