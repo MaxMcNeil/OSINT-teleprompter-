@@ -133,6 +133,7 @@ def ecrire_dossier(d: str, lignes: list, faits: dict, lang: dict, data: dict, no
     w("verification.md", verif_commentaire.rapport(faits))
     yt = data["youtube"]
     w("script_annote.md", f"# ⚡ Short : {yt['titre']}\n\nÉcran : **{yt['accroche']}**\n\n{txt}\n## YouTube\n\n{yt['titre']}\n\n{yt['description']}\n")
+    data = {**data, "script": txt}      # le texte lu : le montage cale chaque extrait dessus
     w(nom_json, json.dumps(data, ensure_ascii=False, indent=1))
     w("requete.json", json.dumps(requete, ensure_ascii=False))
     mots = len(txt.split())
