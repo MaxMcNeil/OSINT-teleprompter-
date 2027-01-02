@@ -1006,7 +1006,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
                 len(cit_txt.split()), cr)
     tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
-                                 " / ".join(f"{b.get('titre') or ''} : {b.get('annonce') or ''}" for b in tx["blocs"])), tours=1)[0])
+                                 " / ".join(f"{b.get('titre') or ''} : {b.get('annonce') or ''}" for b in tx["blocs"]), tours=1)[0])
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
