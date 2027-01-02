@@ -716,8 +716,9 @@ exagération (« je vais faire un petit bracelet électronique ») n'est JAMAIS 
 (surveillance, complot…) ; au mieux, tu en souris en une demi-phrase. La protection ne refroidit JAMAIS le ton : indignation, colère, ironie
 glaciale restent entières, portées par les faits et les questions qui dérangent, pas par des précautions. Pas de ton de professeur ni de
 résumé neutre : chaque réaction mord.
-Le script commence déjà par une citation célèbre ultra choc (ajoutée automatiquement, juste après les ouvertures) : n'en écris
-pas d'autre ; ton hook rebondit sur elle.
+ORDRE DE LECTURE : la 1re phrase de ton hook est lue EN TOUT PREMIER ; une citation célèbre ultra choc vient juste après elle (ajoutée
+automatiquement, n'en écris pas d'autre) ; puis le reste de ton hook. Donc la 1re phrase se comprend SEULE et porte LE fait le plus dur
+(qui, quoi, combien, 25 mots au plus), et la 2e peut rebondir sur la citation.
 TON DE LA CHAÎNE (toutes langues) : ultra noir, critique, anxiogène — un « black assessment » : ce qui se passe vraiment, ce que
 ça annonce, le pire scénario PLAUSIBLE présenté comme une hypothèse (« si rien ne change… », « mon analyse, et c'est une
 analyse… »), jamais comme un fait. Le NON de la chaîne : on refuse la version officielle confortable.
@@ -735,7 +736,7 @@ s'il éclaire VRAIMENT ce sujet : n'importe quelle affaire, scandale, procès, g
 place. Zéro phrase neutre.
 {croise["consigne"] if croise else ""}{ouverture.REGLE}
 Écris :
-- "hook" : 3 à 6 phrases COURTES, ultra-choc, juste après la citation : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
+- "hook" : 3 à 6 phrases COURTES, ultra-choc : ta réaction à chaud à l'ouverture, sur le SUJET (pas sur
   un détail dit en passant), attribuée à la vidéo, ce qui est révoltant ou
   inquiétant, et la promesse PRÉCISE de ce qui vient plus tard (tirée d'un passage ci-dessous, sans le dévoiler) ; aucune salutation ;
 - "intro" : 80 à 150 mots ; sa PREMIÈRE phrase est le fait le plus choquant que la vidéo affirme (attribué), jamais une explication ;
@@ -1005,7 +1006,7 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     tx = ecrire(lang, a.style, a.these, ouv, ps, mots, info, " ".join(x["text"] for x in S), a.wpm,
                 len(cit_txt.split()), cr)
     tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
-                                 " / ".join(f"{b.get('titre') or ''} : {b.get('annonce') or ''}" for b in tx["blocs"]))[0])
+                                 " / ".join(f"{b.get('titre') or ''} : {b.get('annonce') or ''}" for b in tx["blocs"]), tours=1)[0])
     reste = 0                           # tes phrases : jamais « nous / notre / nos » (la traduction, elle, reste fidèle)
     for o, k in [(tx, "hook"), (tx, "intro"), (tx, "conclusion")] + [(bl, x) for bl in tx["blocs"] for x in ("annonce", "reaction")]:
         if o.get(k):
@@ -1032,14 +1033,18 @@ def run(a, video: str, video_nom: str, out_root: str) -> str:
     ch = structure.chaine(lang["code"])
     # ⏱ rythme mesuré sur le texte FINAL (après toutes les corrections) : 30 s, 1 min, 1 min 30 de ta parole
     cib = rythme.cibles(len(ps), a.wpm, len(cit_txt.split()))
+    ouverture.commentaire(tx, lang["code"], lang["nom"], llm.ask_json, a.wpm)      # ⏱ jamais d'ouverture faible : recontrôlée APRÈS toutes les corrections
     ts = rythme.caler(cib, tx, lang["nom"], llm.ask_json, " ".join(x["text"] for x in S), tours=1, couper=True)
-    k_acc = rythme.rang_accueil(ps)
-    tete = [cit_txt, tx.get("hook") or ""]
+    if ouverture.defauts(f"{tx.get('hook') or ''}\n{tx.get('intro') or ''}", lang["code"], a.wpm):      # le calage a pu couper la promesse : reposée sans IA
+        ouverture.commentaire(tx, lang["code"], lang["nom"], None, a.wpm)
+        ts = rythme.temps(cib, tx.get("hook"), tx.get("intro"), tx["blocs"])
+    k_acc = rythme.rang_accueil(ps, tx, cib)
+    tete = ouverture.choc_puis_citation(tx.get("hook") or "", cit_txt)      # le fait d'abord, la citation juste après
     # --- texte du prompteur
     L = [x for t in tete if t for x in (t, "")] + [tx["intro"] or "", ""]
     ann = [f"# Commentaire : {video_nom}", ""] + [f"**OUVERTURE CHOC {k + 1}** ({_fmt(o['start'])}) : « {o['citation']} »"
                                                for k, o in enumerate([ouv] + list(ouv.get("suite") or []))] + ["",
-           "## Citation, hook", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
+           "## Hook, citation", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(ps, tx["blocs"])):
         L += [b["annonce"] or f"{p['titre']}.", "", f"🎬 {DEC} !", "", (f"[ ne pas lire — on entend (VO) : « {_court(p['citation'], 320)} » — en clair : « {_court(b['traduction'], 360)} » ]"
                  if b.get("traduction") else f"[ ne pas lire — on entend{' (' + p['source'] + ')' if p.get('source') else ''} : « {_court(p['citation'], 320)} » ]"), "",

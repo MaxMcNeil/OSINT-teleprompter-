@@ -429,6 +429,28 @@ def _refaire_miniature(a, lang, ctx, nom):
         print("⚠ " + x)
 
 
+def _ouverture_sure(sections, secs, lang, wpm, pris):
+    """⏱ JAMAIS D'OUVERTURE FAIBLE (02/01/2027) : dernier contrôle du hook, APRÈS toutes les relectures qui ont pu l'abîmer. L'IA n'est appelée que
+    s'il reste un défaut et s'il reste du temps ; sinon réparation sans IA. Jamais bloquant ; un hook qui porte un Short ou une vidéo marqués
+    n'est pas touché (ses repères sont posés phrase par phrase)."""
+    try:
+        from . import ouverture, script
+        k = next((i for i, s in enumerate(sections) if s.get("kind") == "hook" and str(s.get("text") or "").strip()), None)
+        if k is None or k in pris:
+            return
+        titres = [s.get("titre") or "" for s in secs if s.get("kind") == "chapter"]
+        ask = llm.ask_json if llm.elapsed() < llm.DEADLINE - 150 else None
+        avant = sections[k]["text"]
+        t, reste = ouverture.corriger({"hook": avant}, lang["code"], lang["nom"], ask, wpm, " / ".join(titres), titres[2:] + titres[1:2])
+        if t["hook"] != avant:
+            sections[k]["text"] = t["hook"]
+            if sections is not secs:
+                secs[k]["text"] = t["hook"]
+        print("   ⏱ ouverture : " + ("solide ✅" if not reste else "à relire : " + " · ".join(reste)))
+    except Exception as e:  # noqa: BLE001 - le script est déjà écrit : rien ne peut le faire perdre
+        print(f"   ! contrôle de l'ouverture ignoré ({str(e)[:80]})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sujet", default="")
@@ -649,6 +671,8 @@ def main():
                 for x, t_ in zip(propres, sauve[0]):
                     x["text"] = t_
                 choix = sauve[1]
+            pris = {x["i"] for x in (choix or {}).get("shorts") or []} | {x["i"] for x in (choix or {}).get("videos") or []}
+            _ouverture_sure(propres, secs, lang, a.wpm, pris)
             prompteur, DEC = decoupe.marquer(propres, choix, lang["code"])
             for v in DEC["videos"]:            # la conclusion de reportage est aussi lue pendant le live
                 secs[v["section"] - 1]["text"] += "\n\n" + v["fin"]
@@ -661,8 +685,12 @@ def main():
             decoupe.ecrire(d, DEC, lang["code"], nom_chaine, titre)
             print(f"   découpage préparé : {len(DEC['shorts'])} short(s), {len(DEC['videos'])} vidéo(s) marqués au prompteur")
         except Exception as e:
+            _ouverture_sure(secs, secs, lang, a.wpm, set())
             prompteur, DEC = [script.clean(s["text"]) for s in secs], {"shorts": [], "videos": []}
             print(f"   ! découpage Shorts/vidéos ignoré ({str(e)[:80]}) → script sans passages marqués")
+    else:
+        _ouverture_sure(secs, secs, lang, a.wpm, set())
+        prompteur = [script.clean(s["text"]) for s in secs]
 
     # 📊 SONDAGES DU LIVE (26/12/2026) : une ligne « ▶ 📊 Question ? | A | B » au début de chaque chapitre → l'appli Prompteur
     # publie le vrai sondage YouTube dans le chat pendant le chapitre (src/sondages.py). Le Journal du NON seulement ; une seule
