@@ -180,8 +180,9 @@ Le spectateur vient de te voir LIRE l'ouverture choc, tirée du document, affich
 {prot}
 N'invente aucun fait, aucun chiffre, aucune conséquence que le document ou un fait public avéré ne dit pas : « à qui ça profite »
 devient une QUESTION, jamais une affirmation.
-Le script commence déjà par une citation célèbre ultra choc (ajoutée automatiquement, juste après l'ouverture) : n'en écris pas
-d'autre ; ton hook rebondit sur elle.
+ORDRE DE LECTURE : la 1re phrase de ton hook est lue juste après l'ouverture ; une citation célèbre ultra choc vient après elle (ajoutée
+automatiquement, n'en écris pas d'autre) ; puis le reste de ton hook. Donc la 1re phrase se comprend SEULE et porte LE fait le plus dur
+(qui, quoi, combien, 25 mots au plus), et la 2e peut rebondir sur la citation.
 TON DE LA CHAÎNE (toutes langues) : ultra noir, critique, anxiogène — un « black assessment » : ce que ce document révèle vraiment,
 ce qu'il annonce, ce qu'il cache entre les lignes, le pire scénario PLAUSIBLE présenté comme une hypothèse. Le NON de la chaîne :
 on refuse la version officielle confortable.
@@ -426,10 +427,14 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     except Exception as e:  # noqa: BLE001 - jamais bloquant
         print(f"   ! passages forts ignorés ({str(e)[:80]})")
     faits = verif_commentaire.relire_tx(tx, document.texte_pages(D, 20000), lang, llm)
-    tx.update(ouverture.corriger({"hook": tx.get("hook") or "", "intro": tx.get("intro") or ""}, lang["code"], lang["nom"], llm.ask_json, a.wpm,
-                                 " / ".join(str(b.get("annonce") or "") for b in tx["blocs"]))[0])
-    ts = rythme.caler(rythme.cibles(len(R["passages"]), a.wpm, len(cit_txt.split())), tx, lang["nom"], llm.ask_json,      # texte FINAL
-                      document.texte_pages(D, 20000), tours=1, couper=True)
+    for p_, b_ in zip(R["passages"], tx["blocs"]):
+        b_.setdefault("titre", p_.get("titre") or "")
+    ouverture.commentaire(tx, lang["code"], lang["nom"], llm.ask_json, a.wpm)      # ⏱ jamais d'ouverture faible
+    cib = rythme.cibles(len(R["passages"]), a.wpm, len(cit_txt.split()))
+    ts = rythme.caler(cib, tx, lang["nom"], llm.ask_json, document.texte_pages(D, 20000), tours=1, couper=True)      # texte FINAL
+    if ouverture.defauts(f"{tx.get('hook') or ''}\n{tx.get('intro') or ''}", lang["code"], a.wpm):      # le calage a pu couper la promesse
+        ouverture.commentaire(tx, lang["code"], lang["nom"], None, a.wpm)
+        ts = rythme.temps(cib, tx.get("hook"), tx.get("intro"), tx["blocs"])
     print("   " + rythme.ligne(ts))
     print("[4/5] Renvois au document (ce que tu cites s'affiche)…")
     RV = renvois(D, tx, R, lang)
@@ -439,16 +444,16 @@ def run(a, fichiers: list[str], nom: str, out_root: str) -> str:
     L = []
     for o in R["ouvertures"]:
         L += [T, "", q(o["lu"]), "", F, ""]
-    tete = [cit_txt, tx["hook"]]
+    tete = ouverture.choc_puis_citation(tx["hook"], cit_txt)      # le fait d'abord, la citation juste après
     L += [x for t in tete if t for x in (t, "")] + [tx["intro"], ""]
     meta = R["meta"]
     ann = [f"# Commentaire du document : {meta.get('titre') or nom}", "",
            f"*{meta.get('type') or 'document'}{(' — ' + meta['source']) if meta.get('source') else ''}{(' — ' + meta['date']) if meta.get('date') else ''} · langue {src}*", ""]
     for k, o in enumerate(R["ouvertures"]):
         ann += [f"**OUVERTURE CHOC {k + 1}** (p. {o['page']}) : « {o['citation']} »" + (f"\n> *{o['lu']}*" if o["lu"] != o["citation"] else ""), ""]
-    ann += ["## Citation, hook", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
+    ann += ["## Hook, citation", "", *[t for t in tete if t], "", "## Décor", "", tx["intro"], ""]
     for k, (p, b) in enumerate(zip(R["passages"], tx["blocs"])):
-        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""] + ([ch["accueil"], ""] if k == rythme.rang_accueil(R["passages"]) and ch.get("accueil") else [])   # accueil après la 3e réaction
+        L += [b["annonce"], "", T, "", q(p["lu"]), "", F, "", b["reaction"], ""] + ([ch["accueil"], ""] if k == rythme.rang_accueil(R["passages"], tx, cib) and ch.get("accueil") else [])   # accueil après la 3e réaction
         ann += [f"## {k + 1}. {p.get('titre') or 'Passage'} (p. {p['page']})", "", b["annonce"], "",
                 f"> 📄 « {p['citation']} »" + (f"\n>\n> *{p['lu']}*" if p["lu"] != p["citation"] else ""), "", b["reaction"], ""]
     L += [tx["conclusion"]] + (["", ch["signature"]] if ch.get("signature") else [])

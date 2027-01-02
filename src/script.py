@@ -589,7 +589,8 @@ def generate(ctx, facts, words):
                 s["text"] = oral.finition_orale(oral.phrases_courtes(s["text"]), max_tics=2)
             if s.get("kind") == "hook" and wc(s["text"]) >= 20:      # ⏱ règle des 90 premières secondes, vérifiée
                 s["text"] = ouverture.corriger({"hook": s["text"]}, ctx["lang"]["code"], ctx["lang"]["nom"], llm.ask_json,
-                                               suite=" / ".join([str(ctx.get("teaser") or "")] + [c["titre"] for c in chapters]))[0]["hook"]
+                                               suite=" / ".join([str(ctx.get("teaser") or "")] + [c["titre"] for c in chapters]),
+                                               titres=[c["titre"] for c in chapters[2:] + chapters[1:2]])[0]["hook"]
         except (SystemExit, RuntimeError) as e:     # quota/délai : on garde ce qui est déjà écrit
             print(f"   ! écriture interrompue ({str(e)[:110]}) : {len(secs) - k} section(s) non écrite(s)")
             for rest in secs[k:]:

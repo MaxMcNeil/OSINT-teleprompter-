@@ -10,7 +10,7 @@ import shutil
 import time
 
 from . import config, conformite, document, hors_contexte, llm, structure, verif_commentaire
-from . import passages, regle_short
+from . import ouverture, passages, regle_short
 
 OUV_MAX, PASSAGE_MAX = 6.0, 9.0   # Short de 20 à 55 s au total, ta voix comprise
 PASSAGES_MAX = 1                   # après l'ouverture : 1 à 3 extraits selon le contenu, TOI entre chacun
@@ -45,7 +45,7 @@ PROTECTION : ce qui vient de la source est ATTRIBUÉ (« selon {source} ») ; un
 question ; tu n'inventes aucun fait, aucun chiffre, aucun lien. Jamais « nous / notre / on » pour parler de la France. Jamais
 « écrivez X », « likez », « partagez », « abonnez-vous ».
 {('Angle : ' + these) if these else ''}{consigne}
-Le spectateur entend d'abord : « {entendu[0][:300]} », puis une citation célèbre (ajoutée automatiquement, n'en écris pas).
+Le spectateur entend d'abord : « {entendu[0][:300]} », puis la 1re phrase de ton hook (elle porte le fait le plus dur et se comprend seule), puis une citation célèbre (ajoutée automatiquement, n'en écris pas), puis la suite de ton hook.
 {passages.REGLE}
 Écris :
 - "hook" : 2 phrases, 18 mots au plus : ta réaction à chaud, le fait le plus choc, attribué, et une boucle ouverte ;
@@ -158,7 +158,7 @@ def video(a, out_root, lang, S, words, ouv, ps, info, video_nom, declencheur, tr
         from .croise import a_vous_de_juger
         a_vous_de_juger(ps, j["blocs"], lang["code"])
     dec = declencheur.upper()
-    lignes = [x for t in (cit, j["hook"]) if t for x in (t, "")]
+    lignes = [x for t in ouverture.choc_puis_citation(j["hook"], cit) for x in (t, "")]      # le fait d'abord, la citation juste après
     for p, bl in zip(ps, j["blocs"]):
         lignes += [bl["annonce"], "", f"🎬 {dec} !", "", f"[ ne pas lire — on entend : « {p['citation'][:320]} » ]", "",
                    bl["reaction"], ""]
@@ -193,7 +193,7 @@ def doc(a, out_root, lang, D, R, src, nom, travail, tete_cit, fin_cit, t0) -> st
     cit, faits = finir(j, lang, texte, nom, a.these)
     T, F = tete_cit.get(lang["code"], tete_cit["fr"]), fin_cit.get(lang["code"], fin_cit["fr"])
     lignes = [T, "", f"« {ouv['lu']} »", "", F, ""]
-    lignes += [x for t in (cit, j["hook"]) if t for x in (t, "")]
+    lignes += [x for t in ouverture.choc_puis_citation(j["hook"], cit) for x in (t, "")]      # le fait d'abord, la citation juste après
     if ps:
         for p, bl in zip(ps, j["blocs"]):
             lignes += [bl["annonce"], "", T, "", f"« {p['lu']} »", "", F, "", bl["reaction"], ""]

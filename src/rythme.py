@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 import re
 
+from .ouverture import est_promesse
+
 PAS_S, TOLERANCE_S, ANNONCE = 30.0, 4.0, 12
 _PHR = re.compile(r"(?<=[.!?…؟])\s+")
 _GARDE = re.compile(r"v[ée]rifi|authenticit|garantir|إثبات|أتأكد|التحقق|verif|[üu]berpr", re.I)
@@ -122,7 +124,10 @@ Réponds UNIQUEMENT en JSON avec les mêmes clés.""", temperature=0.3)
                         continue
                     # intro : tout peut partir ; hook : jamais la 1re ; réaction : ni la 1re ni la dernière (elle claque)
                     ids = range(len(ph)) if cle == "intro" else range(1, len(ph)) if cle == "hook" else range(1, len(ph) - 1)
+                    promesses = [p for x in ("hook", "intro") for p in _PHR.split(str(tx.get(x) or "")) if est_promesse(p)]
                     for i in ids:
+                        if len(promesses) == 1 and ph[i] in promesses and cle in ("hook", "intro"):
+                            continue                       # la seule promesse de l'ouverture : jamais coupée
                         if ph[i].strip() and not _GARDE.search(ph[i]):
                             trop = _segments(c, tx)[k] - c["seg"]
                             choix.append(({"intro": 0, "hook": 1}.get(cle, 0), abs(nb(ph[i]) - trop), -i, o, ch, i, ph))
@@ -133,9 +138,13 @@ Réponds UNIQUEMENT en JSON avec les mêmes clés.""", temperature=0.3)
     return temps(c, tx.get("hook"), tx.get("intro"), tx["blocs"])
 
 
-def rang_accueil(ps: list) -> int:
+def rang_accueil(ps: list, tx: dict | None = None, c: dict | None = None) -> int:
     """« Bienvenue » : après la 3e réaction au plus tôt (jamais dans les 90 premières secondes), jamais entre une phrase et sa réponse."""
     k = min(2, len(ps) - 1)
+    if tx and c:                                   # réactions courtes : l'accueil attend que 90 s de TA parole soient vraiment passées
+        dits = lambda n: c["cit"] + nb(tx.get("hook")) + nb(tx.get("intro")) + sum(nb(b.get("annonce")) + nb(b.get("reaction")) for b in tx["blocs"][:n + 1])   # noqa: E731
+        while k + 1 < len(ps) and dits(k) < c["wpm"] * 1.5:
+            k += 1
     while k + 1 < len(ps) and ps[k + 1].get("video") == 2:
         k += 1
     return k
